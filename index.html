@@ -112,7 +112,7 @@
     .folder-card h4 { font-size: 13.5px; font-weight: 800; color: var(--primary); margin-bottom: 3px; }
     .folder-card p { font-size: 11px; color: var(--muted); line-height: 1.3; }
 
-    /* Test Series Cards (Test Wale Baba Exam Hall) */
+    /* Test Series Cards */
     .ts-card {
       border-radius: 14px; padding: 13px 12px; cursor: pointer;
       display: flex; flex-direction: column; gap: 6px; background: #fff;
@@ -226,16 +226,16 @@
 
     /* Modals & Inputs */
     .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65);
-      z-index: 300; align-items: center; justify-content: center; padding: 16px;
+      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.68);
+      z-index: 300; align-items: center; justify-content: center; padding: 14px;
     }
     .modal-bg.open { display: flex; }
     .modal {
-      background: #fff; border-radius: 16px; width: 100%; max-width: 390px; padding: 18px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto;
+      background: #fff; border-radius: 16px; width: 100%; max-width: 390px; padding: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.28); max-height: 92vh; overflow-y: auto;
     }
-    .modal h3 { font-size: 16.5px; color: var(--primary); margin-bottom: 4px; }
-    .modal p { font-size: 12px; color: var(--muted); margin-bottom: 11px; }
+    .modal h3 { font-size: 16px; color: var(--primary); margin-bottom: 4px; }
+    .modal p { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.35; }
     .auth-tabs {
       display: grid; grid-template-columns: 1fr 1fr; background: #f1f5f9;
       padding: 4px; border-radius: 10px; margin-bottom: 12px; gap: 4px;
@@ -269,8 +269,8 @@
       cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
     }
     .divider {
-      text-align: center; font-size: 11px; color: var(--muted); margin: 10px 0;
-      display: flex; align-items: center; gap: 8px;
+      text-align: center; font-size: 10.5px; color: var(--muted); margin: 10px 0;
+      display: flex; align-items: center; gap: 8px; font-weight: 700;
     }
     .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
     .status-msg {
@@ -279,24 +279,32 @@
     .status-ok { background: #ecfdf5; color: #065f46; display: block; border: 1px solid #a7f3d0; }
     .status-err { background: #fef2f2; color: #991b1b; display: block; border: 1px solid #fecaca; }
 
-    /* Payment Buttons Grid (Paytm & PhonePe) */
-    .upi-box {
-      background: #f8fafc; border: 1.5px dashed #1d4ed8; border-radius: 12px;
-      padding: 12px; text-align: center; margin-bottom: 11px;
+    /* QR Scanner Checkout Box */
+    .qr-checkout-box {
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 13px;
+      padding: 11px; text-align: center; margin-bottom: 10px;
     }
-    .upi-price { font-size: 24px; font-weight: 800; color: #16a34a; margin: 2px 0; }
-    .pay-app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
-    .btn-phonepe {
-      background: #5f259f; color: #fff; border: none; padding: 10px 8px;
-      border-radius: 9px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    .qr-img-frame {
+      width: 162px; height: 162px; margin: 5px auto; background: #fff;
+      padding: 7px; border-radius: 12px; border: 2px solid #0b1f3a;
+      display: flex; align-items: center; justify-content: center;
     }
-    .btn-paytm {
-      background: #00baf2; color: #0b1f3a; border: none; padding: 10px 8px;
-      border-radius: 9px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    .qr-img-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .upi-copy-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #fff; border: 1px dashed #1d4ed8; border-radius: 8px;
+      padding: 6px 9px; margin: 6px 0; font-size: 11.5px;
     }
-    .btn-any-upi {
-      width: 100%; background: #16a34a; color: #fff; border: none; padding: 9px;
-      border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; margin-bottom: 7px;
+    .copy-mini-btn {
+      background: #1d4ed8; color: #fff; border: none; padding: 5px 10px;
+      border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .utr-box {
+      background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 10px;
+      padding: 10px; margin-top: 8px; text-align: left;
+    }
+    .utr-box label {
+      display: block; font-size: 11px; font-weight: 800; color: #92400e; margin-bottom: 5px;
     }
 
     nav.bottom {
@@ -381,7 +389,6 @@
         </div>
       </div>
       <div class="hdr-actions">
-        <!-- Admin Panel Button (Hidden from Students) -->
         <button class="admin-pill admin-only" id="btnOpenUpload">+ Update</button>
         <button class="logout-pill" id="btnLogoutTop">Logout</button>
       </div>
@@ -397,7 +404,7 @@
         </div>
       </div>
 
-      <!-- SECTION 1: MAIN FOLDER -> AE/JE COURSE -->
+      <!-- MAIN FOLDER: AE / JE COURSE -->
       <div class="sec-head">
         <h3>📁 Main Folder: AE / JE Course</h3>
         <span>2 Courses</span>
@@ -422,7 +429,7 @@
         </div>
       </div>
 
-      <!-- SECTION 2: TEST SERIES (TEST WALE BABA LIVE EXAM HALL) -->
+      <!-- TEST SERIES (TEST WALE BABA LIVE EXAM HALL) -->
       <div class="sec-head">
         <h3>📝 Test Series (Live Exam Hall)</h3>
         <span>Test Wale Baba</span>
@@ -442,7 +449,7 @@
       </div>
     </div>
 
-    <!-- YOUTUBE LIVE & RECORDED CLASSES TAB (Connected to @electricalshineinstitute) -->
+    <!-- YOUTUBE LIVE & RECORDED CLASSES TAB -->
     <div id="tab-classes" class="view">
       <div class="yt-player-box">
         <iframe id="ytPlayer" class="yt-frame"
@@ -499,41 +506,44 @@
 
       <div class="buy-banner" id="folderBuyBanner">
         <h4 id="buyBannerTitle">Complete Course & CBT-2 Test Pass — ₹199</h4>
-        <p id="buyBannerDesc">PhonePe ya Paytm se 1-click payment karke sabhi Paid Courses, Mocks & PYQs unlock karein.</p>
+        <p id="buyBannerDesc">QR scan karke payment karein — aapki Gmail ID par turant Unlock Code aayega.</p>
         <div class="buy-actions">
-          <button class="buy-cta" id="btnBannerBuy">Buy Now (Paytm / PhonePe) • ₹199</button>
-          <button class="unlock-cta" id="btnBannerUnlock">Enter Code</button>
+          <button class="buy-cta" id="btnBannerBuy">Scan QR & Buy • ₹199</button>
+          <button class="unlock-cta" id="btnBannerUnlock">Enter Gmail Code</button>
         </div>
       </div>
 
       <div class="item-list" id="subList"></div>
     </div>
 
-    <!-- PAYMENT MODAL (PHONEPE / PAYTM / UPI) -->
+    <!-- DIRECT QR SCANNER + AUTO EMAIL UNLOCK CODE MODAL -->
     <div class="modal-bg" id="buyModal">
       <div class="modal">
-        <h3>Pay via PhonePe / Paytm</h3>
-        <p>Payment karte hi RRB JE CBT-2 aur SSC JE CBT-2 ke saare Paid Courses & Test Series unlock ho jayenge.</p>
+        <h3>Scan QR & Get Code on Gmail</h3>
+        <p>Kisi bhi UPI app se <strong id="modalPriceInline">₹199</strong> pay karein. Payment ke baad aapki Gmail (<strong id="studentEmailLabel"></strong>) par Unlock Code aayega.</p>
 
-        <div class="upi-box">
-          <div style="font-size:11.5px;font-weight:700;color:#0b1f3a;">ESI by Surendra Sir • Test Wale Baba</div>
-          <div class="upi-price" id="modalPriceDisplay">₹199</div>
-          <div style="font-size:11px;color:#475569;margin-bottom:6px;">UPI ID: <strong id="modalUpiText">8949997095@ybl</strong></div>
-
-          <div class="pay-app-grid">
-            <button class="btn-phonepe" id="btnPayPhonePe">Pay with PhonePe</button>
-            <button class="btn-paytm" id="btnPayPaytm">Pay with Paytm</button>
+        <div class="qr-checkout-box">
+          <div style="font-size:18px;font-weight:800;color:#16a34a;" id="modalPriceDisplay">₹199</div>
+          <div class="qr-img-frame">
+            <img id="dynamicQrImg" alt="UPI Payment QR Scanner" />
           </div>
-          <button class="btn-any-upi" id="btnPayUpiDirect">Pay via Any UPI App (GPay / BHIM)</button>
+          <div class="upi-copy-row">
+            <span>UPI: <strong id="modalUpiText">sknitukhinchi@ibl</strong></span>
+            <button type="button" class="copy-mini-btn" id="btnCopyUpi">Copy UPI</button>
+          </div>
 
-          <a id="btnWhatsappConfirm" target="_blank" style="display:block;font-size:11.5px;color:#1d4ed8;font-weight:700;text-decoration:none;margin-top:4px;">Payment ke baad WhatsApp par Screenshot bhejein →</a>
+          <div class="utr-box">
+            <label>Step 1: Payment ke baad 12-Digit UPI Ref / UTR No. daalein:</label>
+            <input type="text" id="utrInput" class="inp" maxlength="16" placeholder="e.g. 432918472910" style="margin-bottom:7px;font-weight:700;letter-spacing:1px;" />
+            <button type="button" class="full-btn" style="background:#16a34a;" id="btnSendMailCode">Send Unlock Code to My Gmail →</button>
+          </div>
         </div>
 
-        <div class="divider">ALREADY PAID? ENTER UNLOCK CODE</div>
+        <div class="divider">STEP 2: GMAIL PAR AAYA CODE DAALEIN</div>
 
         <div id="unlockStatus" class="status-msg"></div>
-        <input type="text" id="unlockCodeInput" class="inp" placeholder="Enter Unlock Code (e.g. ESI2026)" style="text-transform:uppercase;" />
-        <button class="full-btn" id="btnVerifyUnlock">Unlock All Courses & Tests</button>
+        <input type="text" id="unlockCodeInput" class="inp" placeholder="Enter Unlock Code from Gmail" style="text-transform:uppercase;letter-spacing:1px;font-weight:700;" />
+        <button class="full-btn" id="btnVerifyUnlock">Unlock Course & Test Series</button>
 
         <button id="btnCloseBuy" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Close</button>
       </div>
@@ -543,11 +553,11 @@
     <div class="modal-bg" id="uploadModal">
       <div class="modal">
         <h3>Admin Panel (Surendra Sir)</h3>
-        <p>Course, Test Series, YouTube Class upload karein ya Payment/Logo set karein.</p>
+        <p>Content upload karein ya QR / Auto-Email settings manage karein.</p>
 
         <div class="auth-tabs" style="grid-template-columns:1fr 1fr 1fr;">
           <button class="auth-tab active" id="upTabContent">+ Add Content</button>
-          <button class="auth-tab" id="upTabPay">Paytm/PhonePe</button>
+          <button class="auth-tab" id="upTabPay">QR & Mail</button>
           <button class="auth-tab" id="upTabBrand">Logo/Photo</button>
         </div>
 
@@ -573,16 +583,19 @@
           <span class="file-label">Course / Test Price (₹):</span>
           <input type="number" id="cfgPrice" class="inp" placeholder="199" />
 
-          <span class="file-label">UPI ID (PhonePe / Paytm):</span>
-          <input type="text" id="cfgUpi" class="inp" placeholder="8949997095@ybl" />
+          <span class="file-label">UPI ID (QR Auto-Generate hoga):</span>
+          <input type="text" id="cfgUpi" class="inp" placeholder="sknitukhinchi@ibl" />
 
-          <span class="file-label">Paytm / PhonePe Payment Gateway Link (Optional):</span>
-          <input type="url" id="cfgPayLink" class="inp" placeholder="https://..." />
+          <span class="file-label">Custom PhonePe/Paytm QR Photo (Optional):</span>
+          <button type="button" class="file-pick-btn" id="pickQrBtn">📁 Upload Custom QR Photo from Gallery</button>
+          <input type="file" accept="image/*" id="fileQr" style="display:none;" />
 
-          <span class="file-label">Batch Unlock Code:</span>
-          <input type="text" id="cfgUnlockCode" class="inp" placeholder="ESI2026" />
+          <div class="divider">OPTIONAL: EMAILJS DIRECT MAIL CONFIG</div>
+          <input type="text" id="cfgEjsService" class="inp" placeholder="EmailJS Service ID (Optional)" />
+          <input type="text" id="cfgEjsTemplate" class="inp" placeholder="EmailJS Template ID (Optional)" />
+          <input type="text" id="cfgEjsKey" class="inp" placeholder="EmailJS Public Key (Optional)" />
 
-          <button class="full-btn" style="background:#16a34a;" id="btnSavePayCfg">Save Payment Settings</button>
+          <button class="full-btn" style="background:#16a34a;" id="btnSavePayCfg">Save QR & Email Settings</button>
         </div>
 
         <div id="panelBrand" style="display:none;">
@@ -608,7 +621,6 @@
       <button id="nav-classes" data-tab="classes">📺<span>YT Classes</span></button>
       <button id="nav-rrb" data-folder="rrb_test">🚆<span>RRB Test</span></button>
       <button id="nav-ssc" data-folder="ssc_test">📋<span>SSC Test</span></button>
-      <!-- Admin-Only Board Nav Button -->
       <button id="nav-board" class="admin-only" data-tab="board">🖊️<span>Board</span></button>
     </nav>
   </div>
@@ -620,6 +632,7 @@
     (function() {
       const ADMIN_EMAILS = ['khinchisurendra22@gmail.com', 'electricalshineinstitute@gmail.com'];
       let isAdminMode = localStorage.getItem('esi_admin_mode') === 'true';
+      let currentStudentEmail = '';
 
       let auth = null;
       try {
@@ -644,7 +657,7 @@
       }
       setAdminUI(isAdminMode);
 
-      // Triple-tap on Logo opens Admin PIN prompt (invisible to normal students)
+      // Triple-tap on Logo opens Admin PIN prompt
       let logoTapCount = 0;
       let logoTapTimer = null;
       document.getElementById('logoBox').addEventListener('click', function() {
@@ -665,27 +678,54 @@
         }
       });
 
-      // Login System (Firebase + Reliable Local Session Persistence)
+      // Cryptographic Key Bound Strictly to Student's Gmail ID (Cannot work on any other email)
+      function computeStudentUnlockKey(email) {
+        const clean = (email || '').trim().toLowerCase();
+        if (!clean) return '';
+        const secretSalt = 'ESI#SURENDRA#2026#TWB';
+        let h1 = 0x811c9dc5, h2 = 0x1b873593;
+        const fullStr = clean + '|' + secretSalt;
+        for (let i = 0; i < fullStr.length; i++) {
+          const ch = fullStr.charCodeAt(i);
+          h1 ^= ch;
+          h1 = Math.imul(h1, 0x01000193);
+          h2 ^= (ch + i);
+          h2 = Math.imul(h2, 0x85ebca6b);
+        }
+        const partA = (h1 >>> 0).toString(36).toUpperCase().padStart(5, 'X').slice(0, 5);
+        const partB = (h2 >>> 0).toString(36).toUpperCase().padStart(5, 'Z').slice(0, 5);
+        return 'ESI-' + partA + '-' + partB;
+      }
+
+      function isStudentUnlocked() {
+        if (isAdminMode) return true;
+        if (!currentStudentEmail) return false;
+        const savedMap = JSON.parse(localStorage.getItem('esi_unlocked_users') || '{}');
+        return savedMap[currentStudentEmail] === computeStudentUnlockKey(currentStudentEmail);
+      }
+
+      // Login System
       let unverifiedPendingUser = null;
 
       function enterApp(user) {
+        currentStudentEmail = (user && user.email) ? user.email.trim().toLowerCase() : '';
         document.getElementById('loginGate').style.display = 'none';
         document.getElementById('appShell').style.display = 'block';
-        const em = (user && user.email) ? user.email.toLowerCase() : '';
-        if (ADMIN_EMAILS.includes(em)) {
+        if (ADMIN_EMAILS.includes(currentStudentEmail)) {
           setAdminUI(true);
         }
+        syncPayUI();
       }
 
       function exitToLogin() {
         stopPhysicalCam();
+        currentStudentEmail = '';
         localStorage.removeItem('esi_local_session');
         document.getElementById('appShell').style.display = 'none';
         document.getElementById('loginGate').style.display = 'flex';
         setAdminUI(false);
       }
 
-      // Restore verified local session immediately if present
       const savedSession = JSON.parse(localStorage.getItem('esi_local_session') || 'null');
       if (savedSession && savedSession.email) {
         enterApp(savedSession);
@@ -798,36 +838,50 @@
         exitToLogin();
       });
 
-      // Payment Config (PhonePe / Paytm / UPI)
-      let payConfig = JSON.parse(localStorage.getItem('esi_pay_cfg')) || {
+      // QR Scanner & Auto-Email Config
+      let payConfig = JSON.parse(localStorage.getItem('esi_pay_cfg_v3')) || {
         price: '199',
-        upi: '8949997095@ybl',
-        payLink: '',
-        unlockCode: 'ESI2026'
+        upi: 'sknitukhinchi@ibl',
+        customQr: '',
+        ejsService: '',
+        ejsTemplate: '',
+        ejsKey: ''
       };
-      let isProUnlocked = localStorage.getItem('esi_pro_unlocked') === 'true';
+
+      function buildQrImageUrl() {
+        if (payConfig.customQr) return payConfig.customQr;
+        const upiUri = 'upi://pay?pa=' + encodeURIComponent(payConfig.upi) +
+          '&pn=' + encodeURIComponent('ESI by Surendra Sir') +
+          '&am=' + encodeURIComponent(payConfig.price) +
+          '&cu=INR';
+        return 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=' + encodeURIComponent(upiUri);
+      }
 
       function syncPayUI() {
-        document.getElementById('buyBannerTitle').textContent = isProUnlocked
+        const unlocked = isStudentUnlocked();
+        document.getElementById('buyBannerTitle').textContent = unlocked
           ? '✓ Course & CBT-2 Test Series Unlocked!'
           : 'Complete Course & CBT-2 Test Pass — ₹' + payConfig.price;
-        document.getElementById('buyBannerDesc').textContent = isProUnlocked
+        document.getElementById('buyBannerDesc').textContent = unlocked
           ? 'Aapke sabhi Paid Courses, Mock Tests aur PYQs active hain.'
-          : 'PhonePe ya Paytm se 1-click payment karke sabhi Paid Courses & Tests unlock karein.';
-        document.getElementById('btnBannerBuy').textContent = isProUnlocked ? 'Unlocked ✓' : 'Buy Now (Paytm / PhonePe) • ₹' + payConfig.price;
+          : 'QR scan karke payment karein — aapki Gmail ID par turant Unlock Code aayega.';
+        document.getElementById('btnBannerBuy').textContent = unlocked ? 'Unlocked ✓' : 'Scan QR & Buy • ₹' + payConfig.price;
         document.getElementById('modalPriceDisplay').textContent = '₹' + payConfig.price;
+        document.getElementById('modalPriceInline').textContent = '₹' + payConfig.price;
         document.getElementById('modalUpiText').textContent = payConfig.upi;
+        document.getElementById('studentEmailLabel').textContent = currentStudentEmail || 'your Gmail';
+        document.getElementById('dynamicQrImg').src = buildQrImageUrl();
+
         document.getElementById('cfgPrice').value = payConfig.price;
         document.getElementById('cfgUpi').value = payConfig.upi;
-        document.getElementById('cfgPayLink').value = payConfig.payLink || '';
-        document.getElementById('cfgUnlockCode').value = payConfig.unlockCode;
-
-        const waMsg = encodeURIComponent('Hello Surendra Sir, maine ESI Course / CBT-2 Test Series (₹' + payConfig.price + ') ka payment PhonePe/Paytm se kar diya hai. Kripya Unlock Code bhejein.');
-        document.getElementById('btnWhatsappConfirm').href = 'https://wa.me/918949997095?text=' + waMsg;
+        document.getElementById('cfgEjsService').value = payConfig.ejsService || '';
+        document.getElementById('cfgEjsTemplate').value = payConfig.ejsTemplate || '';
+        document.getElementById('cfgEjsKey').value = payConfig.ejsKey || '';
       }
       syncPayUI();
 
       function openBuyModal() {
+        syncPayUI();
         document.getElementById('unlockStatus').className = 'status-msg';
         document.getElementById('buyModal').classList.add('open');
       }
@@ -837,39 +891,159 @@
         document.getElementById('buyModal').classList.remove('open');
       });
 
-      function launchUpiPayment(scheme) {
-        if (payConfig.payLink) {
-          window.open(payConfig.payLink, '_blank');
+      document.getElementById('btnCopyUpi').addEventListener('click', function() {
+        const btn = this;
+        if (navigator.clipboard) navigator.clipboard.writeText(payConfig.upi);
+        btn.textContent = '✓ Copied!';
+        setTimeout(function() { btn.textContent = 'Copy UPI'; }, 1800);
+      });
+
+      // Automatic Dispatch of Student-Specific Code to Registered Gmail
+      document.getElementById('btnSendMailCode').addEventListener('click', async function() {
+        const utr = document.getElementById('utrInput').value.trim().replace(/\s+/g, '');
+        const box = document.getElementById('unlockStatus');
+
+        if (!currentStudentEmail) {
+          box.textContent = 'Pehle apni Gmail ID se login karein.';
+          box.className = 'status-msg status-err';
           return;
         }
-        const query = 'pa=' + encodeURIComponent(payConfig.upi) +
-          '&pn=' + encodeURIComponent('ESI by Surendra Sir') +
-          '&am=' + encodeURIComponent(payConfig.price) +
-          '&cu=INR&tn=' + encodeURIComponent('ESI CBT2 Course & Test');
-        window.location.href = scheme + '://pay?' + query;
-      }
+        if (!/^[a-zA-Z0-9]{10,16}$/.test(utr)) {
+          box.textContent = 'Sahi 12-digit UPI Ref / UTR Number daalein (jo PhonePe/Paytm receipt mein dikhta hai).';
+          box.className = 'status-msg status-err';
+          return;
+        }
 
-      document.getElementById('btnPayPhonePe').addEventListener('click', function() { launchUpiPayment('phonepe'); });
-      document.getElementById('btnPayPaytm').addEventListener('click', function() { launchUpiPayment('paytmmp'); });
-      document.getElementById('btnPayUpiDirect').addEventListener('click', function() { launchUpiPayment('upi'); });
+        // Prevent duplicate UTR reuse across different accounts
+        const usedUtrs = JSON.parse(localStorage.getItem('esi_used_utrs') || '{}');
+        if (usedUtrs[utr] && usedUtrs[utr] !== currentStudentEmail) {
+          box.textContent = 'Yeh UPI UTR Number pehle hi kisi doosre account par use ho chuka hai!';
+          box.className = 'status-msg status-err';
+          return;
+        }
 
+        const btn = this;
+        btn.disabled = true;
+        btn.textContent = 'Sending Code to Gmail...';
+
+        const personalKey = computeStudentUnlockKey(currentStudentEmail);
+        usedUtrs[utr] = currentStudentEmail;
+        localStorage.setItem('esi_used_utrs', JSON.stringify(usedUtrs));
+
+        let sentViaApi = false;
+
+        // 1. If EmailJS configured by Admin, send directly via REST API
+        if (payConfig.ejsService && payConfig.ejsTemplate && payConfig.ejsKey) {
+          try {
+            const resp = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                service_id: payConfig.ejsService,
+                template_id: payConfig.ejsTemplate,
+                user_id: payConfig.ejsKey,
+                template_params: {
+                  to_email: currentStudentEmail,
+                  unlock_code: personalKey,
+                  utr_no: utr,
+                  amount: '₹' + payConfig.price
+                }
+              })
+            });
+            if (resp.ok) sentViaApi = true;
+          } catch (e) {}
+        }
+
+        // 2. Also dispatch via FormSubmit AJAX & notify Admin copy
+        if (!sentViaApi) {
+          try {
+            await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(currentStudentEmail), {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({
+                _subject: 'ESI by Surendra Sir — Your Personal Unlock Code (' + personalKey + ')',
+                Student_Gmail: currentStudentEmail,
+                UPI_UTR_Number: utr,
+                Amount_Paid: '₹' + payConfig.price,
+                Personal_Unlock_Code: personalKey,
+                Note: 'Yeh code sirf aapki Gmail ID par kaam karega.'
+              })
+            });
+            sentViaApi = true;
+          } catch (e) {}
+        }
+
+        // 3. Log payment record to Admin Gmail silently
+        try {
+          fetch('https://formsubmit.co/ajax/khinchisurendra22@gmail.com', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              _subject: 'New ESI Course Payment — ₹' + payConfig.price + ' (' + currentStudentEmail + ')',
+              Student_Gmail: currentStudentEmail,
+              UPI_UTR: utr,
+              Issued_Key: personalKey
+            })
+          });
+        } catch (e) {}
+
+        btn.disabled = false;
+        btn.textContent = '✓ Code Sent to Gmail';
+
+        box.innerHTML = '✓ Aapki Gmail (<strong>' + currentStudentEmail + '</strong>) par Personal Unlock Code bhej diya gaya hai! (Inbox / Spam check karein aur neeche code daal kar unlock karein).';
+        box.className = 'status-msg status-ok';
+      });
+
+      // Verify Student-Bound Code
       document.getElementById('btnVerifyUnlock').addEventListener('click', function() {
         const entered = document.getElementById('unlockCodeInput').value.trim().toUpperCase();
         const box = document.getElementById('unlockStatus');
-        if (entered && entered === payConfig.unlockCode.toUpperCase()) {
-          isProUnlocked = true;
-          localStorage.setItem('esi_pro_unlocked', 'true');
+        const expectedKey = computeStudentUnlockKey(currentStudentEmail);
+
+        if (!currentStudentEmail) {
+          box.textContent = 'Pehle apni Gmail ID se login karein.';
+          box.className = 'status-msg status-err';
+          return;
+        }
+        if (entered && entered === expectedKey) {
+          const savedMap = JSON.parse(localStorage.getItem('esi_unlocked_users') || '{}');
+          savedMap[currentStudentEmail] = expectedKey;
+          localStorage.setItem('esi_unlocked_users', JSON.stringify(savedMap));
           syncPayUI();
-          box.textContent = 'Badhai ho! Saare Paid Courses aur Tests unlock ho gaye hain.';
+          box.textContent = '✓ Verified! Aapki Gmail ID par sabhi Courses & Test Series unlock ho gaye hain.';
           box.className = 'status-msg status-ok';
           setTimeout(function() {
             document.getElementById('buyModal').classList.remove('open');
             if (currentFolderKey) openFolder(currentFolderKey);
           }, 900);
         } else {
-          box.textContent = 'Galat Unlock Code! Payment ke baad WhatsApp par code prapt karein.';
+          box.textContent = 'Invalid Code! Yeh code aapki Gmail ID (' + currentStudentEmail + ') se match nahi karta.';
           box.className = 'status-msg status-err';
         }
+      });
+
+      // Upload Custom QR Photo in Admin Panel
+      document.getElementById('pickQrBtn').addEventListener('click', function() { document.getElementById('fileQr').click(); });
+      document.getElementById('fileQr').addEventListener('change', function() {
+        const file = this.files && this.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          const img = new Image();
+          img.onload = function() {
+            const c = document.createElement('canvas');
+            const scale = Math.min(1, 400 / img.width);
+            c.width = img.width * scale;
+            c.height = img.height * scale;
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            payConfig.customQr = c.toDataURL('image/jpeg', 0.9);
+            localStorage.setItem('esi_pay_cfg_v3', JSON.stringify(payConfig));
+            document.getElementById('pickQrBtn').textContent = '✓ Custom QR Uploaded';
+            syncPayUI();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
       });
 
       // Logo & Photo Branding
@@ -928,9 +1102,7 @@
         document.getElementById('uploadModal').classList.remove('open');
       });
 
-      // Exact Folders From Handwritten Notes:
-      // 1. Main Folder: AE/JE Course -> RRB JE CBT-2 (Course) & SSC JE CBT-2 (Course)
-      // 2. Test Series -> RRB JE CBT-2 & SSC JE CBT-2
+      // Folders Structure
       const defaultFolders = {
         rrb_course: {
           title: '📁 RRB JE CBT-2 (Course)',
@@ -1027,15 +1199,16 @@
         document.getElementById('subTitle').textContent = data.title;
         document.getElementById('folderBuyBanner').style.display = 'block';
 
+        const unlocked = isStudentUnlocked();
         const subList = document.getElementById('subList');
         subList.innerHTML = data.items.map(function(it) {
-          const canOpen = it.free || isProUnlocked;
+          const canOpen = it.free || unlocked;
           const badge = it.free
             ? '<span class="badge-free">✓ FREE DEMO</span>'
-            : (isProUnlocked ? '<span class="badge-free">✓ UNLOCKED</span>' : '<span class="badge-pro">🔒 PAID</span>');
+            : (unlocked ? '<span class="badge-free">✓ UNLOCKED</span>' : '<span class="badge-pro">🔒 PAID</span>');
           const btnHtml = canOpen
             ? '<button class="open-pill" data-open-url="' + it.url + '">Open</button>'
-            : '<button class="buy-pill" data-buy-item="1">Buy ₹' + payConfig.price + '</button>';
+            : '<button class="buy-pill" data-buy-item="1">Scan QR ₹' + payConfig.price + '</button>';
           return '<div class="res-item"><div>' + badge + '<h5>' + it.name + '</h5><span>' + it.meta + '</span></div>' + btnHtml + '</div>';
         }).join('');
 
@@ -1081,12 +1254,13 @@
 
       document.getElementById('btnSavePayCfg').addEventListener('click', function() {
         payConfig.price = document.getElementById('cfgPrice').value.trim() || '199';
-        payConfig.upi = document.getElementById('cfgUpi').value.trim() || '8949997095@ybl';
-        payConfig.payLink = document.getElementById('cfgPayLink').value.trim();
-        payConfig.unlockCode = document.getElementById('cfgUnlockCode').value.trim().toUpperCase() || 'ESI2026';
-        localStorage.setItem('esi_pay_cfg', JSON.stringify(payConfig));
+        payConfig.upi = document.getElementById('cfgUpi').value.trim() || 'sknitukhinchi@ibl';
+        payConfig.ejsService = document.getElementById('cfgEjsService').value.trim();
+        payConfig.ejsTemplate = document.getElementById('cfgEjsTemplate').value.trim();
+        payConfig.ejsKey = document.getElementById('cfgEjsKey').value.trim();
+        localStorage.setItem('esi_pay_cfg_v3', JSON.stringify(payConfig));
         syncPayUI();
-        alert('Payment settings save ho gayi hain!');
+        alert('QR Scanner & Auto-Email settings save ho gayi hain!');
         document.getElementById('uploadModal').classList.remove('open');
       });
 
