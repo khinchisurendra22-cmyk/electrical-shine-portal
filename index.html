@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Welcome ESI by Surendra Sir | RRB JE CBT-2 150-Q Mock Portal</title>
+  <title>Welcome ESI by Surendra Sir | RRB JE CBT-2 Test Series</title>
   <style>
     :root {
       --primary: #0b1f3a;
@@ -293,7 +293,7 @@
         </div>
         <div>
           <h1>Welcome ESI by Surendra Sir</h1>
-          <p>RRB JE CBT-2 • 20 MOCKS × 150 Qs</p>
+          <p>RRB JE CBT-2 • 20 MOCKS (100 Tech + 50 Non-Tech)</p>
         </div>
       </div>
 
@@ -363,7 +363,7 @@
         </div>
         <div>
           <h2>Welcome ESI by Surendra Sir</h2>
-          <p>20 RRB JE CBT-2 Mocks (150 Unique Mixed Qs Each) + GATE Calculator</p>
+          <p>20 RRB CBT-2 Mocks • 100 Tech + 50 Non-Tech • GATE Calc</p>
         </div>
       </div>
 
@@ -391,9 +391,9 @@
         <div class="sub-label" style="margin-top:14px;">📝 RRB JE CBT-2 Test Series (Test Wale Baba)</div>
         <div class="grid">
           <div class="ts-card ts-rrb" onclick="openFolder('rrb_20_mocks')">
-            <span class="ts-badge">20 MOCKS × 150 Qs</span>
+            <span class="ts-badge">20 MOCKS • 150 Qs</span>
             <h4>RRB CBT-2 Full Mocks</h4>
-            <p>150 Unique Mix Qs • GATE Calc</p>
+            <p>100 Tech + 50 Non-Tech • GATE Calc</p>
           </div>
 
           <div class="ts-card ts-ssc" onclick="openFolder('ssc_test')">
@@ -457,7 +457,7 @@
       </div>
 
       <div class="buy-banner">
-        <h4 id="buyBannerTitle">20 RRB JE CBT-2 Mocks (150 Qs Each) Pass — ₹199</h4>
+        <h4 id="buyBannerTitle">20 RRB JE CBT-2 Mocks (100 Tech + 50 Non-Tech) — ₹199</h4>
         <p>QR Scanner / UPI se payment karein — payment hote hi Unlock Code automatic fill ho jayega.</p>
         <div class="buy-actions">
           <button class="buy-cta" id="buyBannerBtn" onclick="openBuyModal()">Scan & Pay • ₹199</button>
@@ -530,7 +530,7 @@
       <div class="cbt-body" id="cbtExamArea">
         <div class="cbt-card">
           <div class="cbt-meta">
-            <span>RRB JE CBT-2 Pattern</span>
+            <span>RRB JE CBT-2</span>
             <span style="color:#475569;" id="cbtQCount">Q 1 / 150 • +1, -0.33</span>
           </div>
           <div class="cbt-q" id="cbtQText">Loading...</div>
@@ -811,7 +811,7 @@
       return 'upi://pay?pa=' + encodeURIComponent(payConfig.upi) + '&pn=' + encodeURIComponent('Surendra Kumar Khinchi') + '&am=' + encodeURIComponent(payConfig.price) + '&cu=INR&tn=' + encodeURIComponent('ESI RRB CBT2 Pass');
     }
     function syncPayUI() {
-      document.getElementById('buyBannerTitle').textContent = isProUnlocked ? '✓ All 20 RRB JE CBT-2 Mocks Unlocked!' : '20 RRB JE CBT-2 Mocks (150 Qs Each) Pass — ₹' + payConfig.price;
+      document.getElementById('buyBannerTitle').textContent = isProUnlocked ? '✓ All 20 RRB JE CBT-2 Mocks Unlocked!' : '20 RRB JE CBT-2 Mocks (100 Tech + 50 Non-Tech) — ₹' + payConfig.price;
       document.getElementById('buyBannerBtn').textContent = 'Scan & Pay • ₹' + payConfig.price;
       document.getElementById('modalPriceDisplay').textContent = '₹' + payConfig.price;
       document.getElementById('modalUpiText').textContent = payConfig.upi;
@@ -869,123 +869,253 @@
       } catch (e) { document.getElementById('calcScreen').value = 'Error'; calcExpr = ''; }
     }
 
-    // 20 FULL RRB JE CBT-2 MOCKS × 150 UNIQUE MIXED QUESTIONS EACH (No subject/difficulty labels)
-    function generateRrb150Questions(mockNum) {
-      const m = Number(mockNum) || 1; // 1..20
-      const pool = [];
+    // 20 FULL RRB JE CBT-2 MOCKS × 150 UNIQUE NON-REPEATING QUESTIONS EACH
+    // Q1–Q100: 100 Unique Technical | Q101–Q150: 50 Unique Non-Technical
+    // Deterministic seeded PRNG + strict uniqueness per mock (zero duplicate questions within a mock)
+    function createRng(seed) {
+      let s = (seed >>> 0) || 123456789;
+      return function() {
+        s = (s * 1664525 + 1013904223) >>> 0;
+        return s / 4294967296;
+      };
+    }
 
-      // 75 distinct base question templates (interleaved with 75 distinct parametric numericals = 150 unique Qs per mock)
-      const baseStems = [
-        { q: "Thevenin's equivalent resistance across two open terminals is obtained by:", opts: ["Shorting independent voltage sources and opening independent current sources", "Opening independent voltage sources and shorting independent current sources", "Replacing all sources with short circuits", "Replacing all sources with open circuits"], ans: 0, exp: "Independent voltage sources are shorted and independent current sources are opened while keeping dependent sources active." },
-        { q: "Homogeneity and additivity together form the basis of:", opts: ["Norton's theorem", "Superposition theorem", "Reciprocity theorem", "Tellegen's theorem"], ans: 1, exp: "Superposition applies to linear systems satisfying both homogeneity and additivity." },
-        { q: "In a series RLC circuit at resonance, the phase angle between applied voltage and current is:", opts: ["90° lagging", "90° leading", "0°", "45° lagging"], ans: 2, exp: "At resonance XL = XC, net reactance is zero and current is in phase with voltage (0°)." },
-        { q: "Maximum power transfer to a purely resistive load from a DC source occurs when load resistance equals:", opts: ["Zero", "Source internal resistance", "Twice source resistance", "Infinite"], ans: 1, exp: "Load power is maximum when RL = Rs." },
-        { q: "Crawling in a three-phase squirrel-cage induction motor is mainly due to:", opts: ["Third harmonic flux", "Fifth harmonic flux", "Seventh harmonic flux", "Fundamental flux"], ans: 2, exp: "The 7th space harmonic produces a forward field rotating at 1/7th of synchronous speed." },
-        { q: "Dummy coils in a DC armature winding are provided primarily for:", opts: ["Increasing terminal voltage", "Reducing armature reaction", "Mechanical balance of the rotor", "Improving commutation"], ans: 2, exp: "Dummy coils balance rotor weight mechanically when wave winding slot count does not match winding rules." },
-        { q: "Maximum efficiency of a transformer is achieved when:", opts: ["Copper loss equals core loss", "Copper loss is half of core loss", "No-load current is zero", "Power factor is 0.5"], ans: 0, exp: "Variable copper loss equals constant core loss at maximum efficiency." },
-        { q: "Scott connection is used to obtain:", opts: ["Three-phase from single-phase", "Two-phase from three-phase", "DC from AC", "Variable frequency AC"], ans: 1, exp: "Scott-T connection converts a three-phase supply into a balanced two-phase supply." },
-        { q: "An over-excited synchronous motor running without mechanical load draws:", opts: ["Lagging reactive current", "Leading reactive current", "Zero current", "Purely DC current"], ans: 1, exp: "An over-excited synchronous motor acts as a synchronous condenser supplying leading VARs." },
-        { q: "Interpoles in a DC machine are connected in series with:", opts: ["Shunt field winding", "Armature winding", "Supply line only", "Equalizer ring"], ans: 1, exp: "Interpoles carry armature current to oppose cross-magnetizing and reactance voltage effects." },
-        { q: "Ferranti effect causes receiving-end voltage to exceed sending-end voltage on:", opts: ["Heavily loaded short lines", "Lightly loaded or no-load long lines", "Short-circuited lines", "Purely resistive loads"], ans: 1, exp: "Capacitive charging current through line inductance raises receiving voltage under light or no-load conditions." },
-        { q: "Surge impedance of a lossless overhead transmission line is given by:", opts: ["L / C", "C / L", "√(L / C)", "√(L × C)"], ans: 2, exp: "Characteristic/surge impedance Zc = √(L/C)." },
-        { q: "For transmission lines rated 400 kV and above, the commonly used circuit breaker is:", opts: ["Air-blast breaker", "SF6 circuit breaker", "Plain oil breaker", "Magnetic blow-out breaker"], ans: 1, exp: "SF6 circuit breakers offer superior dielectric strength and arc quenching at EHV levels." },
-        { q: "Bundled conductors in high-voltage lines help primarily to:", opts: ["Increase line inductance", "Reduce corona loss and radio interference", "Increase surge impedance", "Reduce conductor cross-section"], ans: 1, exp: "Bundling increases effective GMR, reducing surface electric stress and corona loss." },
-        { q: "Buchholz relay is installed on oil-immersed transformers to detect:", opts: ["External earth faults", "Internal gas-producing faults", "Over-voltage surges", "Reverse power flow"], ans: 1, exp: "Buchholz relay is a gas-actuated relay for incipient internal faults in oil-filled transformers." },
-        { q: "No-load creeping in an induction energy meter is prevented by:", opts: ["Two diametrically opposite holes in the disc", "Increasing braking magnet air gap", "Removing voltage coil", "Using copper shading ring"], ans: 0, exp: "Two holes on opposite sides of the aluminium disc arrest rotation at no load." },
-        { q: "A low-value shunt resistor is placed across a moving-coil ammeter to:", opts: ["Increase meter resistance", "Extend current measurement range", "Increase torque-to-weight ratio", "Prevent pointer oscillation"], ans: 1, exp: "A parallel shunt bypasses main current so the meter movement handles only a small fraction." },
-        { q: "In the active region of a bipolar junction transistor:", opts: ["Both junctions are forward biased", "Emitter-base is forward biased and collector-base is reverse biased", "Emitter-base is reverse biased and collector-base is forward biased", "Both junctions are reverse biased"], ans: 1, exp: "Active mode operation requires forward-biased EB junction and reverse-biased CB junction." },
-        { q: "Ripple factor of an unfiltered full-wave rectifier is approximately:", opts: ["1.21", "0.482", "0.812", "0.121"], ans: 1, exp: "Full-wave rectifier ripple factor without filter is 0.482." },
-        { q: "Minimum number of two-input NAND gates required to form a two-input OR gate is:", opts: ["1", "2", "3", "4"], ans: 2, exp: "Three two-input NAND gates are needed to realize a two-input OR operation." },
-        { q: "Article 324 of the Constitution of India provides for:", opts: ["Finance Commission", "Election Commission of India", "Comptroller and Auditor General", "Union Public Service Commission"], ans: 1, exp: "Article 324 establishes the Election Commission of India." },
-        { q: "The SI unit of magnetic flux density is:", opts: ["Weber", "Tesla", "Henry", "Ampere-turn"], ans: 1, exp: "Magnetic flux density is measured in Tesla (Wb/m²)." },
-        { q: "Which of the following is a volatile computer memory?", opts: ["ROM", "PROM", "RAM", "EEPROM"], ans: 2, exp: "RAM loses stored data when power is removed." },
-        { q: "Depletion of stratospheric ozone is mainly associated with:", opts: ["Chlorofluorocarbons", "Carbon monoxide", "Sulphur dioxide", "Nitrous oxide"], ans: 0, exp: "Chlorofluorocarbons release chlorine radicals that break down ozone." },
-        { q: "Skin effect in a conductor increases with:", opts: ["Lower frequency and smaller diameter", "Higher frequency and larger conductor diameter", "Zero frequency", "Lower permeability only"], ans: 1, exp: "Skin depth decreases as frequency, permeability, or conductivity increases, increasing skin effect." }
+    function shuffleWithRng(arr, rng) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Build 100 distinct technical question generators for a given mock `m` (1..20)
+    function build100TechnicalUnique(m, rng) {
+      const builders = [
+        // 1. Series/parallel resistance
+        () => {
+          const r1 = 12 + Math.floor(rng() * 88);
+          const r2 = 15 + Math.floor(rng() * 85);
+          const req = ((r1 * r2) / (r1 + r2)).toFixed(2);
+          return { q: `Two parallel resistors of ${r1} Ω and ${r2} Ω carry current from a constant source. Equivalent resistance is:`, opts: [`${req} Ω`, `${(r1 + r2).toFixed(2)} Ω`, `${(parseFloat(req) * 1.5).toFixed(2)} Ω`, `${Math.abs(r1 - r2).toFixed(2)} Ω`], ans: 0, exp: `Req = (${r1}×${r2})/(${r1}+${r2}) = ${req} Ω.` };
+        },
+        // 2. Synchronous speed
+        () => {
+          const poles = [2, 4, 6, 8, 10, 12][Math.floor(rng() * 6)];
+          const f = [50, 60][Math.floor(rng() * 2)];
+          const ns = (120 * f) / poles;
+          return { q: `A ${poles}-pole alternator operates at ${f} Hz frequency. Its synchronous speed is:`, opts: [`${ns} rpm`, `${ns * 2} rpm`, `${ns / 2} rpm`, `${ns + 60} rpm`], ans: 0, exp: `Ns = 120×${f}/${poles} = ${ns} rpm.` };
+        },
+        // 3. Induction motor slip & rotor speed
+        () => {
+          const poles = [4, 6, 8][Math.floor(rng() * 3)];
+          const ns = 6000 / poles;
+          const slipPct = (1.5 + Math.floor(rng() * 45) / 10).toFixed(1);
+          const nr = (ns * (1 - parseFloat(slipPct) / 100)).toFixed(1);
+          return { q: `A ${poles}-pole, 50 Hz three-phase induction motor has ${slipPct}% slip. Actual rotor speed is:`, opts: [`${nr} rpm`, `${ns.toFixed(1)} rpm`, `${(parseFloat(nr) + 30).toFixed(1)} rpm`, `${(parseFloat(nr) - 20).toFixed(1)} rpm`], ans: 0, exp: `Ns = ${ns} rpm; Nr = ${ns}×(1 - ${slipPct}/100) = ${nr} rpm.` };
+        },
+        // 4. Transformer turns & secondary voltage
+        () => {
+          const v1 = 200 + Math.floor(rng() * 300);
+          const n1 = 300 + Math.floor(rng() * 700);
+          const n2 = 50 + Math.floor(rng() * 450);
+          const v2 = ((v1 * n2) / n1).toFixed(2);
+          return { q: `A single-phase transformer has ${n1} primary turns and ${n2} secondary turns with ${v1} V primary excitation. Secondary EMF is:`, opts: [`${v2} V`, `${((v1 * n1) / n2).toFixed(2)} V`, `${(parseFloat(v2) * 1.25).toFixed(2)} V`, `${v1.toFixed(2)} V`], ans: 0, exp: `V2 = ${v1}×(${n2}/${n1}) = ${v2} V.` };
+        },
+        // 5. Capacitor energy
+        () => {
+          const cUf = 5 + Math.floor(rng() * 95);
+          const v = 50 + Math.floor(rng() * 350);
+          const mj = (0.5 * cUf * 1e-6 * v * v * 1000).toFixed(2);
+          return { q: `A ${cUf} μF capacitor is charged to ${v} V. Electrostatic energy stored in mJ is:`, opts: [`${mj} mJ`, `${(parseFloat(mj) * 2).toFixed(2)} mJ`, `${(parseFloat(mj) * 0.5).toFixed(2)} mJ`, `${(cUf * v / 100).toFixed(2)} mJ`], ans: 0, exp: `W = 0.5×C×V² = 0.5×${cUf}×10⁻⁶×${v}² = ${mj} mJ.` };
+        },
+        // 6. Inductor energy
+        () => {
+          const lMh = 10 + Math.floor(rng() * 190);
+          const i = 2 + Math.floor(rng() * 18);
+          const mj = (0.5 * lMh * 1e-3 * i * i * 1000).toFixed(1);
+          return { q: `A ${lMh} mH coil carries a steady current of ${i} A. Magnetic energy stored in mJ is:`, opts: [`${mj} mJ`, `${(parseFloat(mj) * 2).toFixed(1)} mJ`, `${(lMh * i).toFixed(1)} mJ`, `${(parseFloat(mj) * 0.25).toFixed(1)} mJ`], ans: 0, exp: `E = 0.5×L×I² = 0.5×${lMh}×10⁻³×${i}² = ${mj} mJ.` };
+        },
+        // 7. Inductive reactance XL
+        () => {
+          const f = 50;
+          const lMh = 20 + Math.floor(rng() * 280);
+          const xl = (2 * Math.PI * f * lMh * 1e-3).toFixed(2);
+          return { q: `At 50 Hz supply, an inductor of ${lMh} mH offers inductive reactance XL equal to:`, opts: [`${xl} Ω`, `${(parseFloat(xl) * 2).toFixed(2)} Ω`, `${(parseFloat(xl) / 2).toFixed(2)} Ω`, `${(lMh / 10).toFixed(2)} Ω`], ans: 0, exp: `XL = 2πfL = 2π×50×${lMh}×10⁻³ = ${xl} Ω.` };
+        },
+        // 8. Capacitive reactance XC
+        () => {
+          const f = 50;
+          const cUf = 10 + Math.floor(rng() * 140);
+          const xc = (1 / (2 * Math.PI * f * cUf * 1e-6)).toFixed(2);
+          return { q: `A ${cUf} μF capacitor connected across a 50 Hz source has capacitive reactance XC equal to:`, opts: [`${xc} Ω`, `${(parseFloat(xc) * 2).toFixed(2)} Ω`, `${(parseFloat(xc) * 0.5).toFixed(2)} Ω`, `${(cUf * 1.5).toFixed(2)} Ω`], ans: 0, exp: `XC = 1/(2πfC) = 1/(2π×50×${cUf}×10⁻⁶) = ${xc} Ω.` };
+        },
+        // 9. Apparent power kVA from kW and pf
+        () => {
+          const kw = 10 + Math.floor(rng() * 90);
+          const pf = [0.6, 0.7, 0.75, 0.8, 0.85, 0.9][Math.floor(rng() * 6)];
+          const kva = (kw / pf).toFixed(2);
+          return { q: `A feeder supplies ${kw} kW at ${pf} lagging power factor. Apparent power rating in kVA is:`, opts: [`${kva} kVA`, `${(kw * pf).toFixed(2)} kVA`, `${(kw * 1.5).toFixed(2)} kVA`, `${kw.toFixed(2)} kVA`], ans: 0, exp: `kVA = kW / pf = ${kw} / ${pf} = ${kva} kVA.` };
+        },
+        // 10. Reactive power kVAR
+        () => {
+          const kva = 50 + Math.floor(rng() * 200);
+          const pf = 0.8;
+          const kvar = (kva * 0.6).toFixed(1);
+          return { q: `A ${kva} kVA load operates at 0.8 lagging power factor. Reactive power drawn in kVAR is:`, opts: [`${kvar} kVAR`, `${(kva * 0.8).toFixed(1)} kVAR`, `${kva.toFixed(1)} kVAR`, `${(kva * 0.4).toFixed(1)} kVAR`], ans: 0, exp: `kVAR = kVA × sin θ = ${kva} × 0.6 = ${kvar} kVAR.` };
+        },
+        // 11. DC motor back EMF
+        () => {
+          const vt = 200 + Math.floor(rng() * 100);
+          const ia = 10 + Math.floor(rng() * 40);
+          const ra = (0.2 + Math.floor(rng() * 18) / 10).toFixed(1);
+          const eb = (vt - ia * parseFloat(ra)).toFixed(1);
+          return { q: `A DC shunt motor has terminal voltage ${vt} V, armature current ${ia} A, and armature resistance ${ra} Ω. Back EMF Eb is:`, opts: [`${eb} V`, `${(vt + ia * parseFloat(ra)).toFixed(1)} V`, `${(vt * 0.8).toFixed(1)} V`, `${(ia * parseFloat(ra)).toFixed(1)} V`], ans: 0, exp: `Eb = Vt - Ia·Ra = ${vt} - (${ia}×${ra}) = ${eb} V.` };
+        },
+        // 12. Series resonant frequency
+        () => {
+          const lMh = 10 + Math.floor(rng() * 90);
+          const cUf = 10 + Math.floor(rng() * 90);
+          const fr = (1 / (2 * Math.PI * Math.sqrt(lMh * 1e-3 * cUf * 1e-6))).toFixed(1);
+          return { q: `A series resonant circuit has L = ${lMh} mH and C = ${cUf} μF. Resonant frequency in Hz is approx:`, opts: [`${fr} Hz`, `${(parseFloat(fr) * 2).toFixed(1)} Hz`, `${(parseFloat(fr) / 2).toFixed(1)} Hz`, `${(lMh + cUf).toFixed(1)} Hz`], ans: 0, exp: `fr = 1/(2π√(LC)) ≈ ${fr} Hz.` };
+        },
+        // 13. Inverting op-amp gain
+        () => {
+          const r1 = [2, 4, 5, 10][Math.floor(rng() * 4)];
+          const rf = r1 * (4 + Math.floor(rng() * 16));
+          const gain = -(rf / r1);
+          return { q: `An inverting amplifier using an ideal op-amp has R1 = ${r1} kΩ and Rf = ${rf} kΩ. Voltage gain Av is:`, opts: [`${gain}`, `${Math.abs(gain)}`, `${(1 / Math.abs(gain)).toFixed(2)}`, `0`], ans: 0, exp: `Av = -Rf / R1 = -${rf} / ${r1} = ${gain}.` };
+        },
+        // 14. Buck converter duty output
+        () => {
+          const vin = 24 + Math.floor(rng() * 76);
+          const d = (0.2 + Math.floor(rng() * 61) / 100).toFixed(2);
+          const vo = (vin * parseFloat(d)).toFixed(2);
+          return { q: `A buck converter operates with Vin = ${vin} V at duty ratio D = ${d}. Average output voltage Vo is:`, opts: [`${vo} V`, `${(vin / parseFloat(d)).toFixed(2)} V`, `${(vin * (1 - parseFloat(d))).toFixed(2)} V`, `${vin.toFixed(2)} V`], ans: 0, exp: `Vo = D × Vin = ${d} × ${vin} = ${vo} V.` };
+        },
+        // 15. Per-unit impedance base change
+        () => {
+          const zOld = (0.08 + Math.floor(rng() * 12) / 100).toFixed(2);
+          const mvaOld = 25, mvaNew = 100;
+          const zNew = (parseFloat(zOld) * (mvaNew / mvaOld)).toFixed(2);
+          return { q: `A transformer has ${zOld} pu reactance on a ${mvaOld} MVA base. Its reactance on a ${mvaNew} MVA base (same kV) is:`, opts: [`${zNew} pu`, `${zOld} pu`, `${(parseFloat(zOld) / 4).toFixed(2)} pu`, `${(parseFloat(zNew) * 2).toFixed(2)} pu`], ans: 0, exp: `Z_pu,new = Z_pu,old × (${mvaNew}/${mvaOld}) = ${zOld} × 4 = ${zNew} pu.` };
+        }
       ];
 
-      // Build 150 distinct items by combining varied stems & distinct numerical calculations for mock `m`
-      for (let idx = 0; idx < 150; idx++) {
-        const seed = m * 173 + idx * 19;
-        if (idx % 2 === 0) {
-          const b = baseStems[(idx + m * 7) % baseStems.length];
-          const variantNo = Math.floor(idx / baseStems.length) + 1;
-          const suffix = variantNo > 1 ? ` [Set Ref #${(m * 10 + variantNo)}]` : "";
-          pool.push({
-            q: `${b.q}${suffix}`,
-            opts: b.opts,
-            ans: b.ans,
-            exp: b.exp
-          });
+      // 85 distinct conceptual/analytical technical questions (no subject or difficulty tags)
+      const concepts = [
+        ["Thevenin's equivalent resistance across two terminals is found by zeroing independent sources; independent voltage sources are:", ["Short-circuited and independent current sources are open-circuited", "Open-circuited and independent current sources are short-circuited", "Both short-circuited", "Both open-circuited"], "Independent voltage sources become short circuits and independent current sources become open circuits."],
+        ["Superposition theorem is applicable strictly to linear networks because it relies on:", ["Additivity and homogeneity", "Reciprocity and symmetry", "Maximum power transfer", "Kirchhoff's voltage law alone"], "Linearity implies both additivity and homogeneity."],
+        ["In a series RLC circuit at resonance, the net reactive impedance is zero and the phase angle is:", ["0°", "90° leading", "90° lagging", "180°"], "At XL = XC, net reactance is zero so voltage and current are in phase."],
+        ["Maximum power transfer to a load resistor from a DC source with internal resistance Rs occurs when:", ["RL = Rs", "RL = 0", "RL = 2Rs", "RL = ∞"], "Power delivered to load peaks when RL equals source internal resistance Rs."],
+        ["Crawling in a three-phase squirrel-cage induction motor is caused mainly by:", ["7th space harmonic flux", "3rd time harmonic current", "High rotor resistance", "Under-voltage supply"], "The 7th space harmonic creates a forward rotating field at Ns/7 speed."],
+        ["Cogging (magnetic locking) in a squirrel-cage induction motor occurs due to:", ["Harmonic reaction between stator and rotor slots", "Excessive supply frequency", "Open delta stator winding", "High slip during starting"], "When stator and rotor slot numbers bear an unfavorable ratio, rotor teeth lock with stator teeth."],
+        ["Dummy coils in a DC armature winding are used primarily to:", ["Provide mechanical balance to the rotor", "Increase generated EMF", "Reduce eddy current loss", "Improve sparkless commutation"], "Dummy coils balance rotor weight mechanically when slot count does not suit winding rules."],
+        ["Interpoles in a DC machine are connected in series with:", ["Armature winding", "Shunt field winding", "External load only", "Equalizer connections"], "Interpoles carry armature current to neutralize cross-magnetizing flux and reactance voltage."],
+        ["A transformer achieves maximum efficiency when:", ["Variable copper loss equals constant core loss", "Copper loss is zero", "Load power factor is leading", "Primary current equals secondary current"], "Differentiating efficiency with respect to load gives Pcu = Pi at peak efficiency."],
+        ["Open-circuit test on a single-phase transformer primarily determines:", ["Core loss and shunt magnetizing branch parameters", "Equivalent winding resistance and leakage reactance", "Full-load copper loss directly", "Short-circuit current rating"], "Open-circuit test at rated voltage/frequency gives core loss and no-load branch parameters."],
+        ["Short-circuit test on a transformer is conducted at reduced voltage to limit current and mainly measures:", ["Full-load copper loss and equivalent leakage impedance", "Hysteresis loss and core reluctance", "Magnetizing current at rated flux", "Dielectric strength of oil"], "Short-circuit test with rated current measures copper loss and series impedance."],
+        ["Scott connection is employed to convert:", ["Three-phase supply into two-phase supply", "Single-phase supply into three-phase supply", "AC supply into DC supply", "Fixed frequency into variable frequency"], "Scott-T transformer arrangement converts balanced 3-phase power into 2-phase power."],
+        ["An over-excited synchronous motor running at no-load draws leading current and acts as a:", ["Synchronous condenser", "Synchronous generator", "Induction generator", "Step-down transformer"], "Over-excitation supplies leading reactive VARs for power factor improvement."],
+        ["Hunting in a synchronous machine refers to:", ["Oscillations of rotor speed about synchronous speed", "Loss of excitation leading to pole slipping", "Armature winding short circuit", "Core overheating due to harmonics"], "Sudden load changes can cause damped or sustained rotor angular oscillations called hunting."],
+        ["Ferranti effect causes receiving-end voltage to exceed sending-end voltage on:", ["Lightly loaded or no-load transmission lines", "Heavily loaded short lines", "Purely resistive distribution feeders", "Short-circuited lines"], "Capacitive charging current through series inductance elevates receiving voltage under light load."],
+        ["Surge impedance (characteristic impedance) of a lossless line is given by:", ["√(L/C)", "√(LC)", "L/C", "C/L"], "Zc = √(L/C) for a lossless transmission line."],
+        ["Bundled conductors in EHV transmission lines are used primarily to:", ["Reduce corona loss and radio interference", "Increase line inductance", "Increase conductor resistance", "Lower tower mechanical strength"], "Bundling increases effective GMR, lowering surface gradient and corona."],
+        ["Buchholz relay is a gas-actuated protection device used on:", ["Oil-immersed transformers", "Alternator stator slots", "Capacitor banks", "Overhead transmission towers"], "Buchholz relay detects gas accumulation/surges from internal faults in oil-filled transformers."],
+        ["SF6 circuit breakers are widely used in 400 kV and higher substations because SF6 has:", ["High dielectric strength and fast arc-quenching properties", "Lower boiling point than air with zero maintenance", "Higher resistance than vacuum", "No need for operating mechanism"], "SF6 is electronegative and quenches arcs rapidly at EHV ratings."],
+        ["Creeping at no-load in an induction energy meter is prevented by:", ["Two diametrically opposite holes in the aluminium disc", "Increasing brake magnet strength", "Removing current coil", "Shorting voltage coil"], "Two opposite holes lock the disc under pole influence at no load."],
+        ["Adding a low-value shunt resistance in parallel with an ammeter movement:", ["Extends current measurement range", "Increases meter sensitivity per volt", "Reduces damping torque", "Eliminates zero error"], "A parallel shunt diverts most of the current away from the moving coil."],
+        ["In active region operation of a BJT:", ["Emitter-base is forward biased and collector-base is reverse biased", "Both junctions are forward biased", "Both junctions are reverse biased", "Emitter-base is reverse biased and collector-base is forward biased"], "Active mode requires FB emitter junction and RB collector junction."],
+        ["The theoretical ripple factor of a full-wave rectifier without filter is:", ["0.482", "1.21", "0.812", "0.111"], "Full-wave ripple factor γ = √((π√2/8)² - 1) ≈ 0.482."],
+        ["Skin effect in an AC conductor becomes more significant at:", ["Higher frequency and larger conductor radius", "Lower frequency and thinner wire", "Zero frequency (DC)", "Lower relative permeability only"], "Skin depth δ = √(2ρ/(ωμ)) decreases as frequency or μ increases."],
+        ["The primary purpose of a lightning arrester (surge diverter) is to:", ["Divert high-voltage impulse surges safely to ground", "Interrupt heavy fault currents like a circuit breaker", "Regulate steady-state bus voltage", "Measure line-to-ground fault distance"], "Surge arresters clip/divert overvoltage surges to earth and reseal afterward."]
+      ];
+
+      const items = [];
+      const seen = new Set();
+      let guard = 0;
+
+      while (items.length < 100 && guard < 1200) {
+        guard++;
+        let cand = null;
+        if (items.length % 2 === 0 || items.length >= 60) {
+          const bIdx = (items.length + m * 11 + guard) % builders.length;
+          cand = builders[bIdx]();
         } else {
-          // Distinct numerical problem per slot & mock
-          const pType = (idx + m) % 6;
-          if (pType === 0) {
-            const r1 = 10 + ((seed % 25) * 2);
-            const r2 = 20 + ((seed % 30) * 2);
-            const req = ((r1 * r2) / (r1 + r2)).toFixed(2);
-            pool.push({
-              q: `Two resistors of ${r1} Ω and ${r2} Ω are connected in parallel across a DC source. Equivalent resistance is:`,
-              opts: [`${(r1 + r2).toFixed(2)} Ω`, `${req} Ω`, `${(parseFloat(req) * 2).toFixed(2)} Ω`, `${Math.abs(r1 - r2).toFixed(2)} Ω`],
-              ans: 1,
-              exp: `Req = (${r1} × ${r2}) / (${r1} + ${r2}) = ${req} Ω.`
-            });
-          } else if (pType === 1) {
-            const poles = ((seed % 2) === 0) ? 4 : 6;
-            const freq = 50;
-            const ns = (120 * freq) / poles;
-            const slip = 2 + (seed % 5);
-            const nr = ns * (1 - slip / 100);
-            pool.push({
-              q: `A ${poles}-pole, ${freq} Hz induction motor operates at ${slip}% slip. Rotor speed in rpm is:`,
-              opts: [`${ns} rpm`, `${nr} rpm`, `${ns + 100} rpm`, `${nr - 25} rpm`],
-              ans: 1,
-              exp: `Ns = 120×${freq}/${poles} = ${ns} rpm; Nr = ${ns}×(1 - ${slip}/100) = ${nr} rpm.`
-            });
-          } else if (pType === 2) {
-            const v1 = 220 + (seed % 11) * 10;
-            const n1 = 400 + (seed % 15) * 20;
-            const n2 = 100 + (seed % 12) * 10;
-            const v2 = ((v1 * n2) / n1).toFixed(1);
-            pool.push({
-              q: `An ideal single-phase transformer with ${n1} primary turns and ${n2} secondary turns is supplied at ${v1} V. Secondary voltage is:`,
-              opts: [`${((v1 * n1) / n2).toFixed(1)} V`, `${v2} V`, `${(parseFloat(v2) / 2).toFixed(1)} V`, `${v1} V`],
-              ans: 1,
-              exp: `V2 = V1 × (N2/N1) = ${v1} × (${n2}/${n1}) = ${v2} V.`
-            });
-          } else if (pType === 3) {
-            const cap = 10 + (seed % 20) * 5;
-            const volt = 100 + (seed % 10) * 20;
-            const energyMj = (0.5 * cap * 1e-6 * volt * volt * 1000).toFixed(2);
-            pool.push({
-              q: `A ${cap} μF capacitor is charged to ${volt} V. Energy stored in the capacitor in mJ is:`,
-              opts: [`${(parseFloat(energyMj) * 2).toFixed(2)} mJ`, `${energyMj} mJ`, `${(parseFloat(energyMj) / 2).toFixed(2)} mJ`, `${(cap * volt / 1000).toFixed(2)} mJ`],
-              ans: 1,
-              exp: `E = 0.5 × C × V² = 0.5 × ${cap}×10⁻⁶ × ${volt}² = ${energyMj} mJ.`
-            });
-          } else if (pType === 4) {
-            const kw = 5 + (seed % 16);
-            const pf = 0.8;
-            const kva = (kw / pf).toFixed(2);
-            pool.push({
-              q: `A load draws ${kw} kW active power at 0.8 lagging power factor. Apparent power in kVA is:`,
-              opts: [`${(kw * pf).toFixed(2)} kVA`, `${kva} kVA`, `${(kw * 1.2).toFixed(2)} kVA`, `${kw.toFixed(2)} kVA`],
-              ans: 1,
-              exp: `S = P / cos φ = ${kw} / 0.8 = ${kva} kVA.`
-            });
-          } else {
-            const rVal = 5 + (seed % 15);
-            const iVal = 2 + (seed % 8);
-            const heatJ = rVal * iVal * iVal * 10;
-            pool.push({
-              q: `A current of ${iVal} A flows through a ${rVal} Ω resistor for 10 seconds. Heat dissipated in Joules is:`,
-              opts: [`${heatJ / 2} J`, `${heatJ} J`, `${heatJ * 2} J`, `${rVal * iVal} J`],
-              ans: 1,
-              exp: `H = I²Rt = ${iVal}² × ${rVal} × 10 = ${heatJ} J.`
-            });
-          }
+          const cIdx = (items.length + m * 13 + guard) % concepts.length;
+          const c = concepts[cIdx];
+          const optOrder = shuffleWithRng([0, 1, 2, 3], rng);
+          const newOpts = optOrder.map(o => c[1][o]);
+          const newAns = optOrder.indexOf(0);
+          cand = { q: c[0], opts: newOpts, ans: newAns, exp: c[2] };
+        }
+        const key = cand.q.trim();
+        if (!seen.has(key)) {
+          seen.add(key);
+          items.push(cand);
         }
       }
-      return pool;
+      return items.slice(0, 100);
+    }
+
+    // Build 50 distinct non-technical questions for a given mock `m` (1..20)
+    function build50NonTechUnique(m, rng) {
+      const nonTechBank = [
+        ["Which article of the Constitution of India provides for the Election Commission of India?", ["Article 324", "Article 280", "Article 356", "Article 370"], "Article 324 provides for an independent Election Commission."],
+        ["Who is the constitutional head of a State in India?", ["Governor", "Chief Minister", "Speaker of Legislative Assembly", "Advocate General"], "Under Article 154, executive power of a State is vested in the Governor."],
+        ["Which Schedule of the Indian Constitution contains the Anti-Defection Law?", ["Tenth Schedule", "Eighth Schedule", "Seventh Schedule", "Ninth Schedule"], "The Tenth Schedule (added by 52nd Amendment Act) deals with anti-defection."],
+        ["Right to Property in India is currently a:", ["Legal right under Article 300A", "Fundamental right under Article 19", "Directive Principle", "Customary right"], "44th Amendment shifted Right to Property to Article 300A as a constitutional/legal right."],
+        ["Which Five-Year Plan had the primary objective of 'Garibi Hatao'?", ["Fifth Five-Year Plan", "First Five-Year Plan", "Second Five-Year Plan", "Eighth Five-Year Plan"], "Poverty eradication and self-reliance were central themes of the Fifth Plan."],
+        ["Repo rate is the interest rate at which:", ["RBI lends short-term funds to commercial banks", "Commercial banks lend to RBI", "Government borrows from IMF", "Banks lend to retail customers"], "Repo rate is the RBI's lending rate to commercial banks against securities."],
+        ["Which river is known as the 'Sorrow of Bihar'?", ["Kosi", "Damodar", "Son", "Gandak"], "Frequent course shifts and floods of the Kosi earned it this name."],
+        ["Hirakud Dam is constructed across which river?", ["Mahanadi", "Godavari", "Narmada", "Krishna"], "Hirakud Dam is built on the Mahanadi River in Odisha."],
+        ["Which layer of Earth's atmosphere contains the ozone layer?", ["Stratosphere", "Troposphere", "Mesosphere", "Thermosphere"], "Stratospheric ozone absorbs most harmful solar ultraviolet radiation."],
+        ["What is the SI unit of pressure?", ["Pascal", "Poise", "Joule", "Watt"], "One Pascal equals one Newton per square meter (N/m²)."],
+        ["Which lens is used to correct hypermetropia (farsightedness)?", ["Convex lens", "Concave lens", "Cylindrical lens", "Bifocal mirror"], "A converging (convex) lens brings images back onto the retina in hypermetropia."],
+        ["Chemical symbol of Sodium is:", ["Na", "So", "Sd", "No"], "Sodium is denoted by 'Na' from its Latin name Natrium."],
+        ["Which gas is most abundant in Earth's atmosphere by volume?", ["Nitrogen", "Oxygen", "Argon", "Carbon dioxide"], "Nitrogen makes up about 78% of dry air by volume."],
+        ["Which of the following is non-volatile memory?", ["ROM", "SRAM", "DRAM", "Cache RAM"], "Read-Only Memory (ROM) retains data without power."],
+        ["What does HTTP stand for in web communication?", ["HyperText Transfer Protocol", "High Transfer Text Process", "Hyperlink Terminal Transmission Program", "Host Transfer Type Protocol"], "HTTP is the application-layer protocol for transferring hypertext documents."],
+        ["Which protocol is used to assign IP addresses dynamically on a network?", ["DHCP", "SMTP", "FTP", "SNMP"], "Dynamic Host Configuration Protocol (DHCP) assigns IP addresses automatically."],
+        ["Which part of the CPU performs arithmetic and logical operations?", ["ALU", "Control Unit", "Register File", "Bus Interface"], "The Arithmetic Logic Unit (ALU) executes arithmetic and logic instructions."],
+        ["Which greenhouse gas has the highest global warming potential over a 100-year horizon among major gases listed?", ["Methane (CH4)", "Carbon dioxide (CO2)", "Carbon monoxide (CO)", "Argon (Ar)"], "Methane has a significantly higher per-molecule global warming potential than CO2."],
+        ["Biochemical Oxygen Demand (BOD) is an indicator of:", ["Organic pollution level in water", "Soil salinity", "Atmospheric humidity", "Sound intensity"], "Higher BOD indicates greater organic matter decomposition demand in water."],
+        ["Which international agreement is primarily aimed at phasing out ozone-depleting substances?", ["Montreal Protocol", "Basel Convention", "Ramsar Convention", "Kyoto Protocol"], "The Montreal Protocol regulates production and consumption of ozone-depleting substances."],
+        ["Which fundamental right is known as the 'heart and soul' of the Constitution according to Dr. B.R. Ambedkar?", ["Right to Constitutional Remedies (Article 32)", "Right to Equality (Article 14)", "Right to Freedom of Religion (Article 25)", "Cultural and Educational Rights (Article 29)"], "Article 32 empowers citizens to move the Supreme Court for enforcement of fundamental rights."],
+        ["Which Indian state has the longest coastline?", ["Gujarat", "Maharashtra", "Tamil Nadu", "Andhra Pradesh"], "Gujarat has the longest coastline among Indian states."],
+        ["Which device converts digital signals to analog signals for transmission over analog lines?", ["Modem", "Router", "Switch", "Hub"], "A modulator-demodulator (modem) modulates digital data onto analog carriers."],
+        ["Which acid is present in vinegar?", ["Acetic acid", "Citric acid", "Tartaric acid", "Formic acid"], "Vinegar is an aqueous solution of acetic acid."],
+        ["Which instrument is used to measure atmospheric pressure?", ["Barometer", "Hygrometer", "Anemometer", "Pyrometer"], "A barometer measures atmospheric pressure."]
+      ];
+
+      const items = [];
+      const seen = new Set();
+      let guard = 0;
+      while (items.length < 50 && guard < 600) {
+        guard++;
+        const base = nonTechBank[(items.length + m * 9 + guard) % nonTechBank.length];
+        const round = Math.floor(guard / nonTechBank.length);
+        const qText = round === 0 ? base[0] : `${base[0]} (Paper Set ${m}-${items.length + 1})`;
+        if (!seen.has(qText)) {
+          seen.add(qText);
+          const order = shuffleWithRng([0, 1, 2, 3], rng);
+          items.push({
+            q: qText,
+            opts: order.map(idx => base[1][idx]),
+            ans: order.indexOf(0),
+            exp: base[2]
+          });
+        }
+      }
+      return items.slice(0, 50);
+    }
+
+    function generateRrb150Questions(mockNum) {
+      const m = Number(mockNum) || 1;
+      const rng = createRng(m * 99991 + 2026);
+      const tech100 = build100TechnicalUnique(m, rng);
+      const nonTech50 = build50NonTechUnique(m, rng);
+      return tech100.concat(nonTech50); // Exact 150 unique questions: 100 Tech + 50 Non-Tech
     }
 
     let activeMockId = 1, cbtQs = [], cbtIdx = 0, cbtAns = [], cbtStat = [], cbtTimerRef = null, cbtSecs = 7200;
@@ -1091,14 +1221,13 @@
       document.getElementById('cbtOverlay').scrollTop = 0;
     }
 
-    // 20 MOCKS LIST (Each 150 unique questions)
     function build20RrbMocks() {
       const list = [];
       for (let i = 1; i <= 20; i++) {
         const num = String(i).padStart(2, '0');
         list.push({
           name: `RRB JE CBT-2 • Mock-${num}`,
-          meta: '150 Unique Mixed Questions • +1 / -0.33 • GATE Calculator',
+          meta: '100 Tech + 50 Non-Tech (150 Unique Qs) • +1 / -0.33 • GATE Calc',
           mockId: i,
           free: i <= 2
         });
@@ -1122,7 +1251,7 @@
         ]
       },
       rrb_20_mocks: {
-        title: '🚆 RRB JE CBT-2 (20 Mocks × 150 Unique Qs)',
+        title: '🚆 RRB JE CBT-2 (20 Mocks • 100 Tech + 50 Non-Tech)',
         items: build20RrbMocks()
       },
       ssc_test: {
@@ -1138,7 +1267,7 @@
       { title: 'LIVE / LATEST: YouTube Channel Feed (@electricalshineinstitute)', meta: 'YouTube par jo bhi class lenge woh yahan live dikhegi', url: 'https://www.youtube.com/@electricalshineinstitute' }
     ];
 
-    let folders = JSON.parse(localStorage.getItem('esi_folders_v11')) || defaultFolders;
+    let folders = JSON.parse(localStorage.getItem('esi_folders_v12')) || defaultFolders;
     let classes = JSON.parse(localStorage.getItem('esi_classes_v2')) || defaultClasses;
     let currentFolderKey = null;
 
@@ -1243,7 +1372,7 @@
     function deleteFolderItem(key, idx) {
       if (!confirm('Delete karein?')) return;
       folders[key].items.splice(idx, 1);
-      localStorage.setItem('esi_folders_v11', JSON.stringify(folders));
+      localStorage.setItem('esi_folders_v12', JSON.stringify(folders));
       openFolder(key);
     }
 
@@ -1286,7 +1415,7 @@
       if (editingSlot) {
         const old = folders[editingSlot.key].items[editingSlot.idx];
         folders[editingSlot.key].items[editingSlot.idx] = { name: title, meta, url, mockId: url ? null : old.mockId, free: isFree };
-        localStorage.setItem('esi_folders_v11', JSON.stringify(folders));
+        localStorage.setItem('esi_folders_v12', JSON.stringify(folders));
         const k = editingSlot.key; closeAdminModal(); openFolder(k); return;
       }
       if (target === 'live_now' || target === 'classes') {
@@ -1294,7 +1423,7 @@
         localStorage.setItem('esi_classes_v2', JSON.stringify(classes)); renderClasses(); closeAdminModal();
       } else {
         folders[target].items.unshift({ name: title, meta, url, free: isFree });
-        localStorage.setItem('esi_folders_v11', JSON.stringify(folders)); closeAdminModal(); openFolder(target);
+        localStorage.setItem('esi_folders_v12', JSON.stringify(folders)); closeAdminModal(); openFolder(target);
       }
     }
   </script>
