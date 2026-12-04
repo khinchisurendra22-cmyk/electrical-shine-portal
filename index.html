@@ -37,7 +37,7 @@
       border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center;
       overflow: hidden; flex-shrink: 0;
     }
-    .gate-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .gate-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .gate-brand h1 { font-size: 15.5px; font-weight: 800; color: var(--primary); }
     .gate-brand p { font-size: 11.5px; color: #b45309; font-weight: 700; }
 
@@ -55,7 +55,7 @@
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
       overflow: hidden; border: 1.5px solid var(--accent); cursor: pointer;
     }
-    .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .brand-text { min-width: 0; }
     .brand-text h1 { font-size: 14.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-text p { font-size: 10.5px; color: #fde68a; font-weight: 600; }
@@ -89,7 +89,7 @@
       display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px;
       border: 2px solid #fff; flex-shrink: 0; overflow: hidden;
     }
-    .sir-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .sir-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .welcome-card h2 { font-size: 15.5px; font-weight: 800; color: #fde68a; margin-bottom: 2px; }
     .welcome-card p { font-size: 11.5px; color: #e2e8f0; }
 
@@ -290,6 +290,11 @@
       border: none; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer;
     }
     .full-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .forgot-link {
+      display: block; width: 100%; text-align: right; background: none; border: none;
+      color: #1d4ed8; font-size: 12px; font-weight: 700; cursor: pointer;
+      margin: -3px 0 9px;
+    }
     .google-btn {
       width: 100%; padding: 10.5px; background: #fff; color: #0f172a;
       border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 13px; font-weight: 700;
@@ -305,6 +310,15 @@
     }
     .status-ok { background: #ecfdf5; color: #065f46; display: block; border: 1px solid #a7f3d0; }
     .status-err { background: #fef2f2; color: #991b1b; display: block; border: 1px solid #fecaca; }
+
+    /* Brand Preview Row */
+    .brand-preview-row {
+      display: flex; align-items: center; gap: 10px; background: #f8fafc;
+      padding: 8px 10px; border-radius: 10px; border: 1px solid #cbd5e1; margin-bottom: 8px;
+    }
+    .brand-preview-row img {
+      width: 44px; height: 44px; border-radius: 8px; object-fit: cover; border: 1px solid #94a3b8;
+    }
 
     /* UPI QR Scanner Box */
     .upi-box {
@@ -334,7 +348,7 @@
 </head>
 <body>
 
-  <!-- 1. LOGIN SYSTEM -->
+  <!-- 1. LOGIN SYSTEM (With Forgot Password) -->
   <div id="loginGate" class="login-gate">
     <div class="gate-card">
       <div class="gate-brand">
@@ -372,6 +386,7 @@
 
         <input type="email" id="loginEmail" class="inp" placeholder="Registered Gmail ID" />
         <input type="password" id="loginPass" class="inp" placeholder="Password" />
+        <button type="button" class="forgot-link" id="forgotPassBtn">Forgot Password? (Reset Link Bhejein)</button>
         <button class="full-btn" id="loginSubmitBtn">Login & Enter Portal</button>
         <button id="resendVerifyBtn" style="display:none;margin-top:7px;width:100%;padding:8px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">Resend Gmail Verification Link</button>
       </div>
@@ -537,7 +552,6 @@
           <div style="font-size:11.5px;font-weight:800;color:#0b1f3a;">ESI by Surendra Sir • Test Wale Baba</div>
           <div class="upi-price" id="modalPriceDisplay">₹199</div>
 
-          <!-- Dynamic UPI QR Scanner -->
           <div class="qr-wrap">
             <img id="upiQrImage" alt="Scan UPI QR" />
           </div>
@@ -552,23 +566,19 @@
 
         <div id="unlockStatus" class="status-msg"></div>
 
-        <!-- UTR / Auto-Verify Step -->
         <input type="text" id="utrInput" class="inp" placeholder="12-digit UPI Ref / UTR No. (Auto-Code ke liye)" maxlength="16" oninput="checkAutoUtr(this.value)" />
-
-        <!-- Auto-Filled Unlock Code Input -->
         <input type="text" id="unlockCodeInput" class="inp" placeholder="Unlock Code (Auto-Fill after Payment)" style="text-transform:uppercase;font-weight:800;letter-spacing:1px;" />
 
         <button class="full-btn" onclick="verifyUnlockCode()">Verify & Unlock All Courses & Tests</button>
-
         <button onclick="closeBuyModal()" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Close</button>
       </div>
     </div>
 
-    <!-- ADMIN AUTHORITY MODAL (Link Paste Add / Edit / QR Payment) -->
+    <!-- ADMIN AUTHORITY MODAL -->
     <div class="modal-bg" id="uploadModal">
       <div class="modal">
         <h3 id="adminModalHeading">Admin Panel (Link Update)</h3>
-        <p>Kisi bhi Test, Course ya Live/Recorded Class ka Link paste karke update karein.</p>
+        <p>Kisi bhi Test, Course, Logo ya Payment settings update karein.</p>
 
         <div class="auth-tabs" style="grid-template-columns:1fr 1fr 1fr;">
           <button class="auth-tab active" id="upTabContent" onclick="switchAdminTab('content')">+ Link Update</button>
@@ -614,16 +624,25 @@
 
         <div id="panelBrand" style="display:none;">
           <span class="file-label">1. ESI Logo Select Karein:</span>
+          <div class="brand-preview-row" id="logoPreviewRow" style="display:none;">
+            <img id="logoPreviewImg" alt="Logo Preview" />
+            <span style="font-size:12px;font-weight:700;color:#15803d;">✓ Naya Logo Ready hai</span>
+          </div>
           <button type="button" class="file-pick-btn" onclick="document.getElementById('fileLogo').click()">📁 Choose ESI Logo from Gallery</button>
           <input type="file" accept="image/*" id="fileLogo" style="display:none;" />
           <input type="url" id="urlLogo" class="inp" placeholder="Ya Logo Image URL paste karein" />
 
           <span class="file-label">2. Sir Photo Select Karein:</span>
+          <div class="brand-preview-row" id="photoPreviewRow" style="display:none;">
+            <img id="photoPreviewImg" alt="Photo Preview" />
+            <span style="font-size:12px;font-weight:700;color:#15803d;">✓ Nayi Photo Ready hai</span>
+          </div>
           <button type="button" class="file-pick-btn" onclick="document.getElementById('filePhoto').click()">📁 Choose Photo from Gallery</button>
           <input type="file" accept="image/*" id="filePhoto" style="display:none;" />
           <input type="url" id="urlPhoto" class="inp" placeholder="Ya Photo Image URL paste karein" />
 
           <button class="full-btn" style="background:#16a34a;" onclick="applyBrandUrls()">Save & Apply Logo & Photo</button>
+          <button type="button" onclick="resetBrandDefaults()" style="margin-top:6px;width:100%;padding:7px;background:#fee2e2;color:#dc2626;border:none;border-radius:8px;font-size:11.5px;font-weight:700;cursor:pointer;">Reset Default Logo</button>
         </div>
 
         <button onclick="closeAdminModal()" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Close</button>
@@ -674,7 +693,7 @@
     let logoTapTimer = null;
     document.getElementById('logoBox').addEventListener('click', function() {
       if (isAdminMode) {
-        openAdminModal('content');
+        openAdminModal('brand');
         return;
       }
       logoTapCount++;
@@ -692,7 +711,7 @@
       }
     });
 
-    // Login System
+    // Login System + Forgot Password
     let unverifiedPendingUser = null;
 
     function enterApp(user) {
@@ -750,6 +769,32 @@
     document.getElementById('tabBtnLogin').addEventListener('click', function() { switchAuthMode('login'); });
     document.getElementById('tabBtnReg').addEventListener('click', function() { switchAuthMode('register'); });
 
+    // Forgot Password Handler
+    document.getElementById('forgotPassBtn').addEventListener('click', function() {
+      const email = document.getElementById('loginEmail').value.trim();
+      if (!email || !email.includes('@')) {
+        setAuthStatus('Pehle upar box mein apna Registered Gmail ID likhein, phir Forgot Password dabayein.', false);
+        document.getElementById('loginEmail').focus();
+        return;
+      }
+      if (!auth) {
+        setAuthStatus('Internet connection check karein.', false);
+        return;
+      }
+      const btn = this;
+      btn.textContent = 'Sending Reset Link...';
+      auth.sendPasswordResetEmail(email)
+        .then(function() {
+          setAuthStatus('✓ Password Reset Link ' + email + ' par bhej diya gaya hai! Inbox ya Spam folder check karein.', true);
+        })
+        .catch(function(err) {
+          setAuthStatus('Error: ' + err.message, false);
+        })
+        .finally(function() {
+          btn.textContent = 'Forgot Password? (Reset Link Bhejein)';
+        });
+    });
+
     document.getElementById('btnGoogleLogin').addEventListener('click', function() {
       if (!auth) { setAuthStatus('Internet connection check karein.', false); return; }
       const provider = new firebase.auth.GoogleAuthProvider();
@@ -783,7 +828,7 @@
           }
         })
         .catch(function() {
-          setAuthStatus('Account registered nahi hai ya password galat hai. Pehle "New Registration" karein.', false);
+          setAuthStatus('Password galat hai ya account nahi bana hai. Password bhool gaye hain toh "Forgot Password?" dabayein.', false);
         })
         .finally(function() { btn.disabled = false; btn.textContent = 'Login & Enter Portal'; });
     });
@@ -866,19 +911,15 @@
     syncPayUI();
 
     document.getElementById('fileCustomQr').addEventListener('change', function() {
-      handleBrandFile(this, 'esi_custom_qr', 'Custom UPI QR');
-      setTimeout(syncPayUI, 400);
+      compressAndSaveImage(this, 'esi_custom_qr', 'Custom UPI QR', null, null);
+      setTimeout(syncPayUI, 500);
     });
 
     function openBuyModal() {
       syncPayUI();
       document.getElementById('unlockStatus').className = 'status-msg';
       document.getElementById('utrInput').value = '';
-      if (isProUnlocked) {
-        document.getElementById('unlockCodeInput').value = payConfig.unlockCode;
-      } else {
-        document.getElementById('unlockCodeInput').value = '';
-      }
+      document.getElementById('unlockCodeInput').value = isProUnlocked ? payConfig.unlockCode : '';
       document.getElementById('buyModal').classList.add('open');
     }
 
@@ -897,7 +938,6 @@
       window.location.href = getUpiDeepLink();
     }
 
-    // Automatic Code Fill when returning from UPI App or entering 12-digit UTR
     function autoFillAndUnlock(reasonText) {
       const codeInput = document.getElementById('unlockCodeInput');
       const box = document.getElementById('unlockStatus');
@@ -949,13 +989,16 @@
       }
     }
 
-    // Logo & Photo Branding
+    // Fixed Logo & Photo Branding (Lightweight 160px Compression + Instant Apply)
+    let pendingLogoData = '';
+    let pendingPhotoData = '';
+
     function applySavedBranding() {
       const logoData = localStorage.getItem('esi_logo_data');
       const photoData = localStorage.getItem('esi_photo_data');
       if (logoData) {
-        document.getElementById('logoBox').innerHTML = '<img src="' + logoData + '" alt="ESI" />';
-        document.getElementById('gateLogoBox').innerHTML = '<img src="' + logoData + '" alt="ESI" />';
+        document.getElementById('logoBox').innerHTML = '<img src="' + logoData + '" alt="ESI Logo" />';
+        document.getElementById('gateLogoBox').innerHTML = '<img src="' + logoData + '" alt="ESI Logo" />';
       }
       if (photoData) {
         document.getElementById('sirAvatarBox').innerHTML = '<img src="' + photoData + '" alt="Surendra Sir" />';
@@ -963,39 +1006,70 @@
     }
     applySavedBranding();
 
-    function handleBrandFile(input, key, labelText) {
+    function compressAndSaveImage(input, storageKey, labelText, previewRowId, previewImgId) {
       const file = input.files && input.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(ev) {
         const img = new Image();
         img.onload = function() {
-          const c = document.createElement('canvas');
-          const scale = Math.min(1, 320 / img.width);
-          c.width = img.width * scale;
-          c.height = img.height * scale;
-          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-          localStorage.setItem(key, c.toDataURL('image/jpeg', 0.88));
-          applySavedBranding();
-          alert(labelText + ' Saved!');
+          const canvas = document.createElement('canvas');
+          const maxDim = 160;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          if (storageKey === 'esi_logo_data') pendingLogoData = dataUrl;
+          if (storageKey === 'esi_photo_data') pendingPhotoData = dataUrl;
+
+          try {
+            localStorage.setItem(storageKey, dataUrl);
+            applySavedBranding();
+          } catch (err) {
+            alert('Storage full: Purana cache clear karke dobara try karein.');
+          }
+
+          if (previewRowId && previewImgId) {
+            document.getElementById(previewImgId).src = dataUrl;
+            document.getElementById(previewRowId).style.display = 'flex';
+          }
         };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     }
-    document.getElementById('fileLogo').addEventListener('change', function() { handleBrandFile(this, 'esi_logo_data', 'ESI Logo'); });
-    document.getElementById('filePhoto').addEventListener('change', function() { handleBrandFile(this, 'esi_photo_data', 'Sir Photo'); });
+
+    document.getElementById('fileLogo').addEventListener('change', function() {
+      compressAndSaveImage(this, 'esi_logo_data', 'ESI Logo', 'logoPreviewRow', 'logoPreviewImg');
+    });
+    document.getElementById('filePhoto').addEventListener('change', function() {
+      compressAndSaveImage(this, 'esi_photo_data', 'Sir Photo', 'photoPreviewRow', 'photoPreviewImg');
+    });
 
     function applyBrandUrls() {
       const uLogo = document.getElementById('urlLogo').value.trim();
       const uPhoto = document.getElementById('urlPhoto').value.trim();
+      if (pendingLogoData) localStorage.setItem('esi_logo_data', pendingLogoData);
+      if (pendingPhotoData) localStorage.setItem('esi_photo_data', pendingPhotoData);
       if (uLogo) localStorage.setItem('esi_logo_data', uLogo);
       if (uPhoto) localStorage.setItem('esi_photo_data', uPhoto);
       applySavedBranding();
+      alert('✓ Logo aur Photo update ho gaye hain!');
       closeAdminModal();
     }
 
-    // Generate 30 RRB JE CBT-2 Test Slots (Ready for Admin Link Paste)
+    function resetBrandDefaults() {
+      localStorage.removeItem('esi_logo_data');
+      localStorage.removeItem('esi_photo_data');
+      location.reload();
+    }
+
+    // Generate 30 RRB JE CBT-2 Test Slots
     function buildDefaultRRB30Tests() {
       const list = [];
       for (let i = 1; i <= 30; i++) {
@@ -1091,7 +1165,6 @@
       renderClasses();
     }
 
-    // Admin Direct Camera Live Class
     let camStream = null;
     async function toggleAdminCameraLive() {
       const vid = document.getElementById('adminLiveCam');
