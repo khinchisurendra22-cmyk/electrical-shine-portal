@@ -745,4 +745,503 @@
             if (!cred.user.emailVerified) {
               unverifiedPendingUser = cred.user;
               auth.signOut();
-              document.getElement
+              document.getElementById('resendVerifyBtn').style.display = 'block';
+              setAuthStatus('Gmail verify nahi hua hai! Inbox/Spam mein aaye link par click karke verify karein.', false);
+            } else {
+              localStorage.setItem('esi_local_session', JSON.stringify({ email: cred.user.email, name: cred.user.displayName || '' }));
+              enterApp(cred.user);
+            }
+          })
+          .catch(function() {
+            setAuthStatus('Account registered nahi hai ya password galat hai. Pehle "New Registration" karein.', false);
+          })
+          .finally(function() { btn.disabled = false; btn.textContent = 'Login & Enter Portal'; });
+      });
+
+      document.getElementById('regSubmitBtn').addEventListener('click', function() {
+        const name = document.getElementById('regName').value.trim();
+        const mob = document.getElementById('regMobile').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const pass = document.getElementById('regPass').value.trim();
+
+        if (name.length < 3) { setAuthStatus('Apna poora naam daalein.', false); return; }
+        if (!/^[6-9]\d{9}$/.test(mob)) { setAuthStatus('Sahi 10-digit mobile number daalein.', false); return; }
+        if (!email.includes('@')) { setAuthStatus('Sahi active Gmail ID daalein.', false); return; }
+        if (pass.length < 6) { setAuthStatus('Password min 6 characters ka rakhein.', false); return; }
+        if (!auth) { setAuthStatus('Internet connection check karein.', false); return; }
+
+        const btn = this;
+        btn.disabled = true; btn.textContent = 'Creating Account...';
+
+        auth.createUserWithEmailAndPassword(email, pass)
+          .then(async function(cred) {
+            await cred.user.updateProfile({ displayName: name + ' (' + mob + ')' });
+            await cred.user.sendEmailVerification();
+            await auth.signOut();
+            switchAuthMode('login');
+            document.getElementById('loginEmail').value = email;
+            setAuthStatus(email + ' par verification link bheja gaya hai. Gmail verify karke login karein.', true);
+          })
+          .catch(function(err) { setAuthStatus('Error: ' + err.message, false); })
+          .finally(function() { btn.disabled = false; btn.textContent = 'Register & Verify Gmail'; });
+      });
+
+      document.getElementById('resendVerifyBtn').addEventListener('click', function() {
+        if (!unverifiedPendingUser) return;
+        unverifiedPendingUser.sendEmailVerification()
+          .then(function() { setAuthStatus('Verification link dobara Gmail par bhej diya gaya hai!', true); })
+          .catch(function(e) { setAuthStatus('Error: ' + e.message, false); });
+      });
+
+      document.getElementById('btnLogoutTop').addEventListener('click', function() {
+        if (auth) auth.signOut();
+        exitToLogin();
+      });
+
+      // Payment Config (PhonePe / Paytm / UPI)
+      let payConfig = JSON.parse(localStorage.getItem('esi_pay_cfg')) || {
+        price: '199',
+        upi: '8949997095@ybl',
+        payLink: '',
+        unlockCode: 'ESI2026'
+      };
+      let isProUnlocked = localStorage.getItem('esi_pro_unlocked') === 'true';
+
+      function syncPayUI() {
+        document.getElementById('buyBannerTitle').textContent = isProUnlocked
+          ? '✓ Course & CBT-2 Test Series Unlocked!'
+          : 'Complete Course & CBT-2 Test Pass — ₹' + payConfig.price;
+        document.getElementById('buyBannerDesc').textContent = isProUnlocked
+          ? 'Aapke sabhi Paid Courses, Mock Tests aur PYQs active hain.'
+          : 'PhonePe ya Paytm se 1-click payment karke sabhi Paid Courses & Tests unlock karein.';
+        document.getElementById('btnBannerBuy').textContent = isProUnlocked ? 'Unlocked ✓' : 'Buy Now (Paytm / PhonePe) • ₹' + payConfig.price;
+        document.getElementById('modalPriceDisplay').textContent = '₹' + payConfig.price;
+        document.getElementById('modalUpiText').textContent = payConfig.upi;
+        document.getElementById('cfgPrice').value = payConfig.price;
+        document.getElementById('cfgUpi').value = payConfig.upi;
+        document.getElementById('cfgPayLink').value = payConfig.payLink || '';
+        document.getElementById('cfgUnlockCode').value = payConfig.unlockCode;
+
+        const waMsg = encodeURIComponent('Hello Surendra Sir, maine ESI Course / CBT-2 Test Series (₹' + payConfig.price + ') ka payment PhonePe/Paytm se kar diya hai. Kripya Unlock Code bhejein.');
+        document.getElementById('btnWhatsappConfirm').href = 'https://wa.me/918949997095?text=' + waMsg;
+      }
+      syncPayUI();
+
+      function openBuyModal() {
+        document.getElementById('unlockStatus').className = 'status-msg';
+        document.getElementById('buyModal').classList.add('open');
+      }
+      document.getElementById('btnBannerBuy').addEventListener('click', openBuyModal);
+      document.getElementById('btnBannerUnlock').addEventListener('click', openBuyModal);
+      document.getElementById('btnCloseBuy').addEventListener('click', function() {
+        document.getElementById('buyModal').classList.remove('open');
+      });
+
+      function launchUpiPayment(scheme) {
+        if (payConfig.payLink) {
+          window.open(payConfig.payLink, '_blank');
+          return;
+        }
+        const query = 'pa=' + encodeURIComponent(payConfig.upi) +
+          '&pn=' + encodeURIComponent('ESI by Surendra Sir') +
+          '&am=' + encodeURIComponent(payConfig.price) +
+          '&cu=INR&tn=' + encodeURIComponent('ESI CBT2 Course & Test');
+        window.location.href = scheme + '://pay?' + query;
+      }
+
+      document.getElementById('btnPayPhonePe').addEventListener('click', function() { launchUpiPayment('phonepe'); });
+      document.getElementById('btnPayPaytm').addEventListener('click', function() { launchUpiPayment('paytmmp'); });
+      document.getElementById('btnPayUpiDirect').addEventListener('click', function() { launchUpiPayment('upi'); });
+
+      document.getElementById('btnVerifyUnlock').addEventListener('click', function() {
+        const entered = document.getElementById('unlockCodeInput').value.trim().toUpperCase();
+        const box = document.getElementById('unlockStatus');
+        if (entered && entered === payConfig.unlockCode.toUpperCase()) {
+          isProUnlocked = true;
+          localStorage.setItem('esi_pro_unlocked', 'true');
+          syncPayUI();
+          box.textContent = 'Badhai ho! Saare Paid Courses aur Tests unlock ho gaye hain.';
+          box.className = 'status-msg status-ok';
+          setTimeout(function() {
+            document.getElementById('buyModal').classList.remove('open');
+            if (currentFolderKey) openFolder(currentFolderKey);
+          }, 900);
+        } else {
+          box.textContent = 'Galat Unlock Code! Payment ke baad WhatsApp par code prapt karein.';
+          box.className = 'status-msg status-err';
+        }
+      });
+
+      // Logo & Photo Branding
+      function applySavedBranding() {
+        const logoData = localStorage.getItem('esi_logo_data');
+        const photoData = localStorage.getItem('esi_photo_data');
+
+        const testLogo = new Image();
+        testLogo.onload = function() {
+          document.getElementById('logoBox').innerHTML = '<img src="' + testLogo.src + '" alt="ESI" />';
+          document.getElementById('gateLogoBox').innerHTML = '<img src="' + testLogo.src + '" alt="ESI" />';
+        };
+        testLogo.src = logoData || 'logo.png';
+
+        const testPhoto = new Image();
+        testPhoto.onload = function() {
+          document.getElementById('sirAvatarBox').innerHTML = '<img src="' + testPhoto.src + '" alt="Surendra Sir" />';
+        };
+        testPhoto.src = photoData || 'photo.jpg';
+      }
+      applySavedBranding();
+
+      document.getElementById('pickLogoBtn').addEventListener('click', function() { document.getElementById('fileLogo').click(); });
+      document.getElementById('pickPhotoBtn').addEventListener('click', function() { document.getElementById('filePhoto').click(); });
+
+      function handleBrandFile(input, key, btnId, labelText) {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          const img = new Image();
+          img.onload = function() {
+            const c = document.createElement('canvas');
+            const scale = Math.min(1, 320 / img.width);
+            c.width = img.width * scale;
+            c.height = img.height * scale;
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            localStorage.setItem(key, c.toDataURL('image/jpeg', 0.85));
+            document.getElementById(btnId).textContent = '✓ ' + labelText + ' Selected';
+            applySavedBranding();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      document.getElementById('fileLogo').addEventListener('change', function() { handleBrandFile(this, 'esi_logo_data', 'pickLogoBtn', 'ESI Logo'); });
+      document.getElementById('filePhoto').addEventListener('change', function() { handleBrandFile(this, 'esi_photo_data', 'pickPhotoBtn', 'Sir Photo'); });
+
+      document.getElementById('btnApplyBrand').addEventListener('click', function() {
+        const uLogo = document.getElementById('urlLogo').value.trim();
+        const uPhoto = document.getElementById('urlPhoto').value.trim();
+        if (uLogo) localStorage.setItem('esi_logo_data', uLogo);
+        if (uPhoto) localStorage.setItem('esi_photo_data', uPhoto);
+        applySavedBranding();
+        document.getElementById('uploadModal').classList.remove('open');
+      });
+
+      // Exact Folders From Handwritten Notes:
+      // 1. Main Folder: AE/JE Course -> RRB JE CBT-2 (Course) & SSC JE CBT-2 (Course)
+      // 2. Test Series -> RRB JE CBT-2 & SSC JE CBT-2
+      const defaultFolders = {
+        rrb_course: {
+          title: '📁 RRB JE CBT-2 (Course)',
+          items: [
+            { name: 'FREE DEMO CLASS: Network Theory & Basic Electrical', meta: 'Video Lecture + Handwritten Notes PDF', url: 'https://www.youtube.com/@electricalshineinstitute', free: true },
+            { name: 'FREE NOTES: RRB JE CBT-2 Short Formula Book PDF', meta: 'Complete Electrical Quick Revision Notes', url: 'https://t.me/electricalshineinstitue', free: true },
+            { name: 'RRB JE CBT-2 Complete Video Batch + PDF Notes', meta: 'Full Technical + Non-Tech Syllabus • ESI by Surendra Sir', url: 'https://www.youtube.com/@electricalshineinstitute', free: false }
+          ]
+        },
+        ssc_course: {
+          title: '📁 SSC JE CBT-2 (Course)',
+          items: [
+            { name: 'FREE DEMO CLASS: Electrical Machines & Power System', meta: 'CBT-2 Numericals & Concept Class', url: 'https://www.youtube.com/@electricalshineinstitute', free: true },
+            { name: 'FREE NOTES: SSC JE Paper-2 Handwritten Notes PDF', meta: 'Topic-Wise Formula & Key Points', url: 'https://t.me/electricalshineinstitue', free: true },
+            { name: 'SSC JE CBT-2 Full Technical Course + Notes', meta: 'Complete Paper-2 Batch • ESI by Surendra Sir', url: 'https://www.youtube.com/@electricalshineinstitute', free: false }
+          ]
+        },
+        rrb_test: {
+          title: '🚆 RRB JE CBT-2 • Test Series',
+          items: [
+            { name: 'FREE DEMO 01: RRB JE CBT-2 Official Pattern Mock', meta: 'Live Exam Hall • 100 Tech + 50 Non-Tech • +1/-0.33', url: 'rrb-je-cbt2.html', free: true },
+            { name: 'FREE DEMO 02: RRB JE CBT-2 Core Electrical & Machines', meta: 'Live Exam Hall • Detailed Step-by-Step Solutions', url: 'https://tiny-pudding-dc9865.netlify.app', free: true },
+            { name: 'RRB JE CBT-2 Last Year PYQ Paper – 01 (Official Shift)', meta: '150 Qs • 120 Mins • Full Solutions', url: 'rrb-je-cbt2.html', free: false },
+            { name: 'RRB JE CBT-2 Full-Length Mock Pack (15 Sets)', meta: 'Complete Syllabus • TCS Exam Hall Pattern', url: 'rrb-je-cbt2.html', free: false }
+          ]
+        },
+        ssc_test: {
+          title: '📋 SSC JE CBT-2 • Test Series',
+          items: [
+            { name: 'FREE DEMO 01: SSC JE Paper-2 Electrical CBT Mock', meta: 'Live Exam Hall • Scientific Calculator • +3/-1', url: 'https://tiny-pudding-dc9865.netlify.app', free: true },
+            { name: 'FREE DEMO 02: SSC JE CBT-2 Power System & Machines', meta: 'Live Exam Hall • Numericals + Statement Qs', url: 'rrb-je-cbt2.html', free: true },
+            { name: 'SSC JE CBT-2 Last Year PYQ Paper – 01 & 02', meta: 'Official Paper-2 Sets + Detailed Explanations', url: 'https://tiny-pudding-dc9865.netlify.app', free: false },
+            { name: 'SSC JE CBT-2 Full-Length Mock Series (15 Sets)', meta: '100 Technical Qs • 300 Marks • Live Timer', url: 'https://tiny-pudding-dc9865.netlify.app', free: false }
+          ]
+        }
+      };
+
+      const defaultClasses = [
+        { title: 'LIVE / LATEST: YouTube Channel Feed (@electricalshineinstitute)', meta: 'YouTube par jo bhi class lenge woh yahan live dikhegi', url: 'https://www.youtube.com/@electricalshineinstitute' },
+        { title: 'Network Theory: KCL, KVL & Nodal Analysis Numericals', meta: 'ESI by Surendra Sir • RRB JE / SSC JE CBT-2', url: 'https://www.youtube.com/@electricalshineinstitute' },
+        { title: 'Electrical Machines: Transformer & Induction Motor MCQs', meta: 'Live Practice Session • CBT-2 Special', url: 'https://www.youtube.com/@electricalshineinstitute' }
+      ];
+
+      let folders = JSON.parse(localStorage.getItem('esi_folders_v5')) || defaultFolders;
+      let classes = JSON.parse(localStorage.getItem('esi_classes')) || defaultClasses;
+      let currentFolderKey = null;
+
+      function extractYouTubeEmbed(url) {
+        const reg = /(?:youtube\.com\/(?:watch\?v=|live\/|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+        const m = url.match(reg);
+        return m ? 'https://www.youtube.com/embed/' + m[1] + '?autoplay=1' : null;
+      }
+
+      function renderClasses() {
+        const listEl = document.getElementById('classList');
+        listEl.innerHTML = classes.map(function(c, i) {
+          return '<div class="class-card"><div><h5>' + c.title + '</h5><span>' + c.meta + '</span></div><button class="open-pill" data-play="' + i + '">▶ Watch</button></div>';
+        }).join('');
+        listEl.querySelectorAll('[data-play]').forEach(function(btn) {
+          btn.addEventListener('click', function() { playClass(Number(this.getAttribute('data-play'))); });
+        });
+      }
+      renderClasses();
+
+      function playClass(i) {
+        const item = classes[i];
+        if (!item) return;
+        document.getElementById('nowPlayingTitle').textContent = item.title;
+        const embed = extractYouTubeEmbed(item.url);
+        if (embed) {
+          document.getElementById('ytPlayer').src = embed;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          document.getElementById('ytPlayer').src = 'https://www.youtube.com/embed?listType=user_uploads&list=electricalshineinstitute';
+          window.open(item.url, '_blank');
+        }
+      }
+
+      function switchTab(tab) {
+        document.getElementById('subview').classList.remove('open');
+        document.querySelectorAll('.view').forEach(function(v) { v.classList.remove('active'); });
+        document.querySelectorAll('nav.bottom button').forEach(function(b) { b.classList.remove('active'); });
+        const targetView = document.getElementById('tab-' + tab);
+        if (targetView) targetView.classList.add('active');
+        const navBtn = document.getElementById('nav-' + tab);
+        if (navBtn) navBtn.classList.add('active');
+        if (tab === 'board') initBoardSize();
+      }
+
+      function openFolder(key) {
+        currentFolderKey = key;
+        const data = folders[key];
+        if (!data) return;
+        document.getElementById('subTitle').textContent = data.title;
+        document.getElementById('folderBuyBanner').style.display = 'block';
+
+        const subList = document.getElementById('subList');
+        subList.innerHTML = data.items.map(function(it) {
+          const canOpen = it.free || isProUnlocked;
+          const badge = it.free
+            ? '<span class="badge-free">✓ FREE DEMO</span>'
+            : (isProUnlocked ? '<span class="badge-free">✓ UNLOCKED</span>' : '<span class="badge-pro">🔒 PAID</span>');
+          const btnHtml = canOpen
+            ? '<button class="open-pill" data-open-url="' + it.url + '">Open</button>'
+            : '<button class="buy-pill" data-buy-item="1">Buy ₹' + payConfig.price + '</button>';
+          return '<div class="res-item"><div>' + badge + '<h5>' + it.name + '</h5><span>' + it.meta + '</span></div>' + btnHtml + '</div>';
+        }).join('');
+
+        subList.querySelectorAll('[data-open-url]').forEach(function(b) {
+          b.addEventListener('click', function() { window.location.href = this.getAttribute('data-open-url'); });
+        });
+        subList.querySelectorAll('[data-buy-item]').forEach(function(b) {
+          b.addEventListener('click', openBuyModal);
+        });
+
+        document.getElementById('subview').classList.add('open');
+      }
+
+      document.getElementById('btnBackFolder').addEventListener('click', function() {
+        document.getElementById('subview').classList.remove('open');
+      });
+      document.querySelectorAll('[data-tab]').forEach(function(el) {
+        el.addEventListener('click', function() { switchTab(this.getAttribute('data-tab')); });
+      });
+      document.querySelectorAll('[data-folder]').forEach(function(el) {
+        el.addEventListener('click', function() { openFolder(this.getAttribute('data-folder')); });
+      });
+
+      // Admin Panel Controls
+      function openUploadModal() { document.getElementById('uploadModal').classList.add('open'); }
+      document.getElementById('btnOpenUpload').addEventListener('click', openUploadModal);
+      document.getElementById('btnAddClassInline').addEventListener('click', openUploadModal);
+      document.getElementById('btnCloseUpload').addEventListener('click', function() {
+        document.getElementById('uploadModal').classList.remove('open');
+      });
+
+      function switchAdminTab(tab) {
+        document.getElementById('panelContent').style.display = tab === 'content' ? 'block' : 'none';
+        document.getElementById('panelPay').style.display = tab === 'pay' ? 'block' : 'none';
+        document.getElementById('panelBrand').style.display = tab === 'brand' ? 'block' : 'none';
+        document.getElementById('upTabContent').classList.toggle('active', tab === 'content');
+        document.getElementById('upTabPay').classList.toggle('active', tab === 'pay');
+        document.getElementById('upTabBrand').classList.toggle('active', tab === 'brand');
+      }
+      document.getElementById('upTabContent').addEventListener('click', function() { switchAdminTab('content'); });
+      document.getElementById('upTabPay').addEventListener('click', function() { switchAdminTab('pay'); });
+      document.getElementById('upTabBrand').addEventListener('click', function() { switchAdminTab('brand'); });
+
+      document.getElementById('btnSavePayCfg').addEventListener('click', function() {
+        payConfig.price = document.getElementById('cfgPrice').value.trim() || '199';
+        payConfig.upi = document.getElementById('cfgUpi').value.trim() || '8949997095@ybl';
+        payConfig.payLink = document.getElementById('cfgPayLink').value.trim();
+        payConfig.unlockCode = document.getElementById('cfgUnlockCode').value.trim().toUpperCase() || 'ESI2026';
+        localStorage.setItem('esi_pay_cfg', JSON.stringify(payConfig));
+        syncPayUI();
+        alert('Payment settings save ho gayi hain!');
+        document.getElementById('uploadModal').classList.remove('open');
+      });
+
+      document.getElementById('btnPublish').addEventListener('click', function() {
+        const target = document.getElementById('uploadTarget').value;
+        const isFree = document.getElementById('uploadAccess').value === 'free';
+        const title = document.getElementById('uploadTitle').value.trim();
+        const meta = document.getElementById('uploadMeta').value.trim() || 'ESI by Surendra Sir';
+        const url = document.getElementById('uploadUrl').value.trim();
+        if (!title || !url) { alert('Title aur Link dono bharna zaroori hai'); return; }
+
+        if (target === 'classes') {
+          classes.unshift({ title: title, meta: meta, url: url });
+          localStorage.setItem('esi_classes', JSON.stringify(classes));
+          renderClasses();
+          document.getElementById('uploadModal').classList.remove('open');
+          switchTab('classes');
+          playClass(0);
+        } else {
+          folders[target].items.unshift({ name: title, meta: meta, url: url, free: isFree });
+          localStorage.setItem('esi_folders_v5', JSON.stringify(folders));
+          document.getElementById('uploadModal').classList.remove('open');
+          openFolder(target);
+        }
+      });
+
+      // Admin Physical Board Camera + Digital Overlay
+      const canvas = document.getElementById('whiteboard');
+      const ctx = canvas.getContext('2d');
+      const physCamVideo = document.getElementById('physBoardCam');
+      const physCamBtn = document.getElementById('physCamBtn');
+      const mirrorCamBtn = document.getElementById('mirrorCamBtn');
+      let camStream = null;
+      let drawing = false, penColor = '#0f172a', penSize = 3, isEraser = false, showGrid = false, history = [];
+
+      function stopPhysicalCam() {
+        if (camStream) {
+          camStream.getTracks().forEach(function(t) { t.stop(); });
+          camStream = null;
+        }
+        physCamVideo.style.display = 'none';
+        physCamVideo.srcObject = null;
+        physCamBtn.textContent = '📷 Physical Board Cam';
+        mirrorCamBtn.style.display = 'none';
+        fillBackground();
+      }
+
+      physCamBtn.addEventListener('click', async function() {
+        if (camStream) {
+          stopPhysicalCam();
+          return;
+        }
+        try {
+          camStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: 'environment' } },
+            audio: false
+          });
+          physCamVideo.srcObject = camStream;
+          physCamVideo.style.display = 'block';
+          physCamBtn.textContent = '⏹ Stop Board Cam';
+          mirrorCamBtn.style.display = 'inline-block';
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        } catch (err) {
+          alert('Camera permission allow karein ya Chrome browser mein kholein.');
+        }
+      });
+
+      mirrorCamBtn.addEventListener('click', function() {
+        physCamVideo.classList.toggle('mirrored');
+      });
+
+      function initBoardSize() {
+        const rect = canvas.getBoundingClientRect();
+        if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
+          const prev = canvas.toDataURL();
+          canvas.width = Math.floor(rect.width);
+          canvas.height = Math.floor(rect.height);
+          fillBackground();
+          const img = new Image();
+          img.onload = function() { ctx.drawImage(img, 0, 0); };
+          img.src = prev;
+        }
+      }
+      function fillBackground() {
+        if (camStream) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          return;
+        }
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        if (showGrid) {
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 1;
+          for (let x = 0; x < canvas.width; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
+          for (let y = 0; y < canvas.height; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
+        }
+      }
+      function saveState() { if (history.length > 20) history.shift(); history.push(canvas.toDataURL()); }
+      function getPos(e) {
+        const r = canvas.getBoundingClientRect();
+        const t = e.touches ? e.touches[0] : e;
+        return { x: t.clientX - r.left, y: t.clientY - r.top };
+      }
+      function startDraw(e) { e.preventDefault(); saveState(); drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }
+      function moveDraw(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        if (isEraser && camStream) {
+          ctx.clearRect(p.x - 12, p.y - 12, 24, 24);
+          return;
+        }
+        ctx.strokeStyle = isEraser ? '#ffffff' : penColor;
+        ctx.lineWidth = isEraser ? 22 : penSize;
+        ctx.lineTo(p.x, p.y); ctx.stroke();
+      }
+      function endDraw() { drawing = false; }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      canvas.addEventListener('touchend', endDraw);
+
+      document.querySelectorAll('.color-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          isEraser = false;
+          penColor = this.getAttribute('data-color');
+          document.querySelectorAll('.color-btn').forEach(function(b) { b.classList.remove('active'); });
+          document.getElementById('eraserBtn').classList.remove('active');
+          this.classList.add('active');
+        });
+      });
+      document.getElementById('eraserBtn').addEventListener('click', function() {
+        isEraser = true;
+        document.querySelectorAll('.color-btn').forEach(function(b) { b.classList.remove('active'); });
+        this.classList.add('active');
+      });
+      document.getElementById('gridBtn').addEventListener('click', function() { showGrid = !showGrid; saveState(); fillBackground(); });
+      document.getElementById('undoBtn').addEventListener('click', function() {
+        if (!history.length) return;
+        const img = new Image();
+        img.onload = function() { ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(img, 0, 0); };
+        img.src = history.pop();
+      });
+      document.getElementById('clearBtn').addEventListener('click', function() { saveState(); fillBackground(); });
+      document.getElementById('savePngBtn').addEventListener('click', function() {
+        const a = document.createElement('a');
+        a.download = 'ESI_Board_Slide_' + Date.now() + '.png';
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+      });
+    })();
+  </script>
+</body>
+</html>
