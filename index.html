@@ -321,4 +321,760 @@
           <svg width="18" height="18" viewBox="0 0 48 48">
             <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
             <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-            <path fill="#FBBC05" d="M10.53 28.59c-.48-
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          Continue with Google
+        </button>
+
+        <div class="divider">OR EMAIL & PASSWORD</div>
+
+        <input type="email" id="loginEmail" class="inp" placeholder="Registered Gmail ID" />
+        <input type="password" id="loginPass" class="inp" placeholder="Password" />
+        <button class="full-btn" id="loginSubmitBtn">Enter Exam Hall</button>
+        <button id="resendVerifyBtn" style="display:none;margin-top:7px;width:100%;padding:8px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">Resend Gmail Verification Link</button>
+      </div>
+
+      <div id="formRegister" style="display:none;">
+        <input type="text" id="regName" class="inp" placeholder="Student Full Name" />
+        <input type="tel" id="regMobile" class="inp" maxlength="10" placeholder="10-digit Mobile Number" />
+        <input type="email" id="regEmail" class="inp" placeholder="Active Gmail ID" />
+        <input type="password" id="regPass" class="inp" placeholder="Create Password (min 6 chars)" />
+        <button class="full-btn" style="background:#16a34a;" id="regSubmitBtn">Register & Verify Gmail</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MAIN APP SHELL (Visible Only After Login) -->
+  <div id="appShell">
+    <header>
+      <div class="brand">
+        <div class="logo-box" id="logoBox" title="Admin Access">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="29" stroke="#0b1f3a" stroke-width="4" fill="#eff6ff"/>
+            <path d="M36 10L18 35H31L27 54L46 29H33L36 10Z" fill="#f59e0b" stroke="#0b1f3a" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Electrical Shine Institute</h1>
+          <p>ESI by Surendra Sir • Test Wale Baba</p>
+        </div>
+      </div>
+      <div class="hdr-actions">
+        <!-- Admin Only Upload Button -->
+        <button class="admin-pill admin-only" id="btnOpenUpload">+ Update</button>
+        <button class="logout-pill" id="btnLogoutTop">Logout</button>
+      </div>
+    </header>
+
+    <div id="tab-home" class="view active">
+      <div class="hero-wrap">
+        <div class="hero-card" id="heroBannerCard">
+          <span class="hero-badge">TEST WALE BABA • LIVE CBT EXAM HALL</span>
+          <h2>Real Exam Hall CBT Interface</h2>
+          <p>RRB JE CBT-2 & SSC JE CBT-2 Full-Length Mock Tests, Last-Year PYQs, Live Timer, Palette & Instant Analytics.</p>
+          <button class="hero-cta" data-folder="rrbje">Enter Live Exam Hall →</button>
+        </div>
+      </div>
+
+      <div class="esi-strip">
+        <div class="sir-avatar" id="sirAvatarBox">ESI</div>
+        <div>
+          <h4>ESI by Surendra Sir</h4>
+          <p>Test Wale Baba • All-India Online CBT Test Series & Study Notes</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h3>Live CBT-2 Exam Hall</h3>
+        <span>Demo + Full Series</span>
+      </div>
+      <div class="quick-row">
+        <div class="q-card q-rrb" data-folder="rrbje">
+          <div class="q-top"><span style="font-size:19px;">🚆</span><span class="q-badge">LIVE HALL</span></div>
+          <h4>RRB JE CBT-2</h4>
+          <p>150 Qs Mocks + Last Year PYQs</p>
+        </div>
+        <div class="q-card q-ssc" data-folder="sscje">
+          <div class="q-top"><span style="font-size:19px;">📋</span><span class="q-badge">LIVE HALL</span></div>
+          <h4>SSC JE CBT-2</h4>
+          <p>Paper-2 Technical Mocks + PYQs</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h3>Exam Folders & Study Notes</h3>
+        <span>4 Active</span>
+      </div>
+      <div class="grid">
+        <div class="folder-card" data-folder="rrbje">
+          <div class="f-top"><div class="f-icon" style="background:#059669;">RRB</div><span class="f-count">CBT-2</span></div>
+          <h4>RRB JE CBT-2</h4>
+          <p>Free Demo + Full Mocks & PYQs</p>
+        </div>
+        <div class="folder-card" data-folder="sscje">
+          <div class="f-top"><div class="f-icon" style="background:#1d4ed8;">SSC</div><span class="f-count">CBT-2</span></div>
+          <h4>SSC JE CBT-2</h4>
+          <p>Paper-2 Mocks & Last Year PYQs</p>
+        </div>
+        <div class="folder-card" data-folder="aeje">
+          <div class="f-top"><div class="f-icon" style="background:#b45309;">AE/JE</div><span class="f-count">Tests</span></div>
+          <h4>State AE & JEN</h4>
+          <p>RSEB / RVUNL & State AE/JE Sets</p>
+        </div>
+        <div class="folder-card" data-folder="notes">
+          <div class="f-top"><div class="f-icon" style="background:#0f172a;">NOTES</div><span class="f-count">PDFs</span></div>
+          <h4>Study Notes</h4>
+          <p>Handwritten Notes & Formula PDFs</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin-Only Whiteboard View -->
+    <div id="tab-board" class="view">
+      <div class="wb-toolbar">
+        <div class="wb-group">
+          <button class="color-btn active" style="background:#0f172a;" data-color="#0f172a"></button>
+          <button class="color-btn" style="background:#1d4ed8;" data-color="#1d4ed8"></button>
+          <button class="color-btn" style="background:#dc2626;" data-color="#dc2626"></button>
+          <button class="color-btn" style="background:#15803d;" data-color="#15803d"></button>
+          <button class="wb-btn" id="eraserBtn">Eraser</button>
+        </div>
+        <div class="wb-group">
+          <button class="wb-btn" id="gridBtn">Grid</button>
+          <button class="wb-btn" id="undoBtn">Undo</button>
+          <button class="wb-btn" id="clearBtn">Clear</button>
+          <button class="wb-btn" id="savePngBtn" style="background:#16a34a;color:#fff;border-color:#16a34a;">Save Slide</button>
+        </div>
+      </div>
+      <div class="wb-canvas-wrap">
+        <canvas id="whiteboard"></canvas>
+      </div>
+    </div>
+
+    <!-- Folder View -->
+    <div class="subview" id="subview">
+      <div class="sub-header">
+        <button class="back-btn" id="btnBackFolder">← Back</button>
+        <h4 id="subTitle">Folder</h4>
+      </div>
+
+      <div class="buy-banner" id="folderBuyBanner">
+        <h4 id="buyBannerTitle">Test Wale Baba CBT-2 Full Pass — ₹199</h4>
+        <p id="buyBannerDesc">1 Click Payment se sabhi Full-Length Mock Tests, PYQs & Solutions unlock karein.</p>
+        <div class="buy-actions">
+          <button class="buy-cta" id="btnBannerBuy">Buy Now • ₹199</button>
+          <button class="unlock-cta" id="btnBannerUnlock">Enter Code</button>
+        </div>
+      </div>
+
+      <div class="item-list" id="subList"></div>
+    </div>
+
+    <!-- Buy & Payment Modal -->
+    <div class="modal-bg" id="buyModal">
+      <div class="modal">
+        <h3>Buy CBT-2 Test Series</h3>
+        <p>Payment karte hi RRB JE aur SSC JE CBT-2 ke saare Paid Mocks & PYQs unlock ho jayenge.</p>
+
+        <div class="upi-box">
+          <div style="font-size:11.5px;font-weight:700;color:#0b1f3a;">Test Wale Baba • ESI by Surendra Sir</div>
+          <div class="upi-price" id="modalPriceDisplay">₹199</div>
+          <div style="font-size:11px;color:#475569;margin-bottom:8px;">UPI ID: <strong id="modalUpiText">8949997095@ybl</strong></div>
+          <button class="full-btn" style="background:#16a34a;margin-bottom:7px;" id="btnPayUpiDirect">Pay Now via UPI (PhonePe / GPay / Paytm)</button>
+          <a id="btnWhatsappConfirm" target="_blank" style="display:block;font-size:11.5px;color:#1d4ed8;font-weight:700;text-decoration:none;">Payment ke baad WhatsApp par Screenshot bhejein →</a>
+        </div>
+
+        <div class="divider">ALREADY PAID? ENTER UNLOCK CODE</div>
+
+        <div id="unlockStatus" class="status-msg"></div>
+        <input type="text" id="unlockCodeInput" class="inp" placeholder="Enter Unlock Code (e.g. ESI2026)" style="text-transform:uppercase;" />
+        <button class="full-btn" id="btnVerifyUnlock">Unlock All Paid Tests</button>
+
+        <button id="btnCloseBuy" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Close</button>
+      </div>
+    </div>
+
+    <!-- Admin Control Panel Modal (Admin Only) -->
+    <div class="modal-bg" id="uploadModal">
+      <div class="modal">
+        <h3>Admin Update Panel</h3>
+        <p>Naye CBT Tests/Notes upload karein, Price set karein, ya Logo/Photo lagayein.</p>
+
+        <div class="auth-tabs" style="grid-template-columns:1fr 1fr 1fr;">
+          <button class="auth-tab active" id="upTabContent">+ Add Test/Note</button>
+          <button class="auth-tab" id="upTabPay">Price & UPI</button>
+          <button class="auth-tab" id="upTabBrand">Logo/Photo</button>
+        </div>
+
+        <div id="panelContent">
+          <select id="uploadTarget" class="inp">
+            <option value="rrbje">RRB JE CBT-2 Folder</option>
+            <option value="sscje">SSC JE CBT-2 Folder</option>
+            <option value="aeje">State AE & JEN Folder</option>
+            <option value="notes">Study Notes Folder (PDFs)</option>
+          </select>
+          <select id="uploadAccess" class="inp">
+            <option value="free">Free Demo Test / Free Notes</option>
+            <option value="paid">Paid Test Series (Buy Required)</option>
+          </select>
+          <input type="text" id="uploadTitle" class="inp" placeholder="Test / Notes Title" />
+          <input type="text" id="uploadMeta" class="inp" placeholder="Subtitle (e.g. 150 Qs • +1/-0.33)" />
+          <input type="url" id="uploadUrl" class="inp" placeholder="Paste Test Link (e.g. rrb-je-cbt2.html) or PDF Link" />
+          <button class="full-btn" id="btnPublish">Publish Now</button>
+        </div>
+
+        <div id="panelPay" style="display:none;">
+          <span class="file-label">Test Series Price (₹):</span>
+          <input type="number" id="cfgPrice" class="inp" placeholder="199" />
+
+          <span class="file-label">UPI ID (PhonePe / GPay / Paytm):</span>
+          <input type="text" id="cfgUpi" class="inp" placeholder="8949997095@ybl" />
+
+          <span class="file-label">Payment Link (Optional — Razorpay/Instamojo):</span>
+          <input type="url" id="cfgPayLink" class="inp" placeholder="https://..." />
+
+          <span class="file-label">Batch Unlock Code:</span>
+          <input type="text" id="cfgUnlockCode" class="inp" placeholder="ESI2026" />
+
+          <button class="full-btn" style="background:#16a34a;" id="btnSavePayCfg">Save Payment Settings</button>
+        </div>
+
+        <div id="panelBrand" style="display:none;">
+          <span class="file-label">1. ESI Logo Select Karein:</span>
+          <button type="button" class="file-pick-btn" id="pickLogoBtn">📁 Choose ESI Logo from Gallery</button>
+          <input type="file" accept="image/*" id="fileLogo" style="display:none;" />
+          <input type="url" id="urlLogo" class="inp" placeholder="Ya Logo Image URL paste karein" />
+
+          <span class="file-label">2. Sir Photo Select Karein:</span>
+          <button type="button" class="file-pick-btn" id="pickPhotoBtn">📁 Choose Photo from Gallery</button>
+          <input type="file" accept="image/*" id="filePhoto" style="display:none;" />
+          <input type="url" id="urlPhoto" class="inp" placeholder="Ya Photo Image URL paste karein" />
+
+          <button class="full-btn" style="background:#16a34a;" id="btnApplyBrand">Save & Apply Logo & Photo</button>
+        </div>
+
+        <button id="btnCloseUpload" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Close</button>
+      </div>
+    </div>
+
+    <nav class="bottom">
+      <button id="nav-home" class="active" data-tab="home">🏠<span>Home</span></button>
+      <button id="nav-rrb" data-folder="rrbje">🚆<span>RRB CBT-2</span></button>
+      <button id="nav-ssc" data-folder="sscje">📋<span>SSC CBT-2</span></button>
+      <button id="nav-notes" data-folder="notes">📚<span>Notes</span></button>
+      <!-- Admin Only Whiteboard Nav Button -->
+      <button id="nav-board" class="admin-only" data-tab="board">🖊️<span>Board</span></button>
+    </nav>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+  <script>
+    (function() {
+      // Admin Emails List (Only these accounts see Whiteboard & Update controls automatically)
+      const ADMIN_EMAILS = ['khinchisurendra22@gmail.com', 'electricalshineinstitute@gmail.com'];
+      let isAdminMode = localStorage.getItem('esi_admin_mode') === 'true';
+
+      let auth = null;
+      try {
+        if (window.firebase) {
+          firebase.initializeApp({
+            apiKey: "AIzaSyAm2KbQ5nuN_FkTNcxHdKVaM-PAB-8Utag",
+            authDomain: "electrical-shine-app.firebaseapp.com",
+            projectId: "electrical-shine-app",
+            storageBucket: "electrical-shine-app.firebasestorage.app",
+            messagingSenderId: "867298762258",
+            appId: "1:867298762258:web:b9541b031ec904d6e882cb",
+            measurementId: "G-XZ5LYKJ64X"
+          });
+          auth = firebase.auth();
+        }
+      } catch (e) {}
+
+      function setAdminUI(flag) {
+        isAdminMode = flag;
+        localStorage.setItem('esi_admin_mode', flag ? 'true' : 'false');
+        document.body.classList.toggle('is-admin', flag);
+      }
+      setAdminUI(isAdminMode);
+
+      // Secret tap on Logo Box for Admin PIN (1995) if logged in with another email
+      document.getElementById('logoBox').addEventListener('click', function() {
+        if (isAdminMode) {
+          document.getElementById('uploadModal').classList.add('open');
+          return;
+        }
+        const pin = prompt('Admin PIN daalein:');
+        if (pin === '1995') {
+          setAdminUI(true);
+          alert('Admin Mode ON: Whiteboard aur + Update ab active hain.');
+        }
+      });
+
+      // Auth Gate Logic (Login Required Before App Opens)
+      let unverifiedPendingUser = null;
+
+      function enterApp(user) {
+        document.getElementById('loginGate').style.display = 'none';
+        document.getElementById('appShell').style.display = 'block';
+        const em = (user && user.email) ? user.email.toLowerCase() : '';
+        if (ADMIN_EMAILS.includes(em)) {
+          setAdminUI(true);
+        }
+      }
+
+      function exitToLogin() {
+        document.getElementById('appShell').style.display = 'none';
+        document.getElementById('loginGate').style.display = 'flex';
+        setAdminUI(false);
+      }
+
+      if (auth) {
+        auth.onAuthStateChanged(function(user) {
+          if (user && user.emailVerified) {
+            enterApp(user);
+          } else {
+            exitToLogin();
+          }
+        });
+      }
+
+      function setAuthStatus(msg, ok) {
+        const box = document.getElementById('authStatus');
+        box.textContent = msg;
+        box.className = 'status-msg ' + (ok ? 'status-ok' : 'status-err');
+      }
+
+      function switchAuthMode(mode) {
+        document.getElementById('authStatus').className = 'status-msg';
+        document.getElementById('resendVerifyBtn').style.display = 'none';
+        document.getElementById('formLogin').style.display = mode === 'login' ? 'block' : 'none';
+        document.getElementById('formRegister').style.display = mode === 'register' ? 'block' : 'none';
+        document.getElementById('tabBtnLogin').classList.toggle('active', mode === 'login');
+        document.getElementById('tabBtnReg').classList.toggle('active', mode === 'register');
+      }
+
+      document.getElementById('tabBtnLogin').addEventListener('click', function() { switchAuthMode('login'); });
+      document.getElementById('tabBtnReg').addEventListener('click', function() { switchAuthMode('register'); });
+
+      document.getElementById('btnGoogleLogin').addEventListener('click', function() {
+        if (!auth) { setAuthStatus('Internet connection check karein.', false); return; }
+        const provider = new firebase.auth.GoogleAuthProvider();
+        auth.signInWithPopup(provider)
+          .then(function(res) { enterApp(res.user); })
+          .catch(function() { auth.signInWithRedirect(provider); });
+      });
+
+      document.getElementById('loginSubmitBtn').addEventListener('click', function() {
+        if (!auth) { setAuthStatus('Internet connection check karein.', false); return; }
+        const email = document.getElementById('loginEmail').value.trim();
+        const pass = document.getElementById('loginPass').value.trim();
+        if (!email || !pass) { setAuthStatus('Apna registered Gmail ID aur Password daalein.', false); return; }
+        const btn = this;
+        btn.disabled = true; btn.textContent = 'Verifying...';
+
+        auth.signInWithEmailAndPassword(email, pass)
+          .then(function(cred) {
+            if (!cred.user.emailVerified) {
+              unverifiedPendingUser = cred.user;
+              auth.signOut();
+              document.getElementById('resendVerifyBtn').style.display = 'block';
+              setAuthStatus('Gmail verify nahi hua hai! Inbox/Spam mein aaye link par click karke verify karein.', false);
+            } else {
+              enterApp(cred.user);
+            }
+          })
+          .catch(function() {
+            setAuthStatus('Account registered nahi hai ya password galat hai. Pehle "New Registration" karein.', false);
+          })
+          .finally(function() { btn.disabled = false; btn.textContent = 'Enter Exam Hall'; });
+      });
+
+      document.getElementById('regSubmitBtn').addEventListener('click', function() {
+        if (!auth) { setAuthStatus('Internet connection check karein.', false); return; }
+        const name = document.getElementById('regName').value.trim();
+        const mob = document.getElementById('regMobile').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const pass = document.getElementById('regPass').value.trim();
+
+        if (name.length < 3) { setAuthStatus('Apna poora naam daalein.', false); return; }
+        if (!/^[6-9]\d{9}$/.test(mob)) { setAuthStatus('Sahi 10-digit mobile number daalein.', false); return; }
+        if (!email.includes('@')) { setAuthStatus('Sahi active Gmail ID daalein.', false); return; }
+        if (pass.length < 6) { setAuthStatus('Password min 6 characters ka rakhein.', false); return; }
+
+        const btn = this;
+        btn.disabled = true; btn.textContent = 'Creating Account...';
+
+        auth.createUserWithEmailAndPassword(email, pass)
+          .then(async function(cred) {
+            await cred.user.updateProfile({ displayName: name + ' (' + mob + ')' });
+            await cred.user.sendEmailVerification();
+            await auth.signOut();
+            switchAuthMode('login');
+            document.getElementById('loginEmail').value = email;
+            setAuthStatus(email + ' par verification link bheja gaya hai. Gmail verify karke login karein.', true);
+          })
+          .catch(function(err) { setAuthStatus('Error: ' + err.message, false); })
+          .finally(function() { btn.disabled = false; btn.textContent = 'Register & Verify Gmail'; });
+      });
+
+      document.getElementById('resendVerifyBtn').addEventListener('click', function() {
+        if (!unverifiedPendingUser) return;
+        unverifiedPendingUser.sendEmailVerification()
+          .then(function() { setAuthStatus('Verification link dobara Gmail par bhej diya gaya hai!', true); })
+          .catch(function(e) { setAuthStatus('Error: ' + e.message, false); });
+      });
+
+      document.getElementById('btnLogoutTop').addEventListener('click', function() {
+        if (auth) auth.signOut();
+        exitToLogin();
+      });
+
+      // Payment & Unlock Config
+      let payConfig = JSON.parse(localStorage.getItem('esi_pay_cfg')) || {
+        price: '199',
+        upi: '8949997095@ybl',
+        payLink: '',
+        unlockCode: 'ESI2026'
+      };
+      let isProUnlocked = localStorage.getItem('esi_pro_unlocked') === 'true';
+
+      function syncPayUI() {
+        document.getElementById('buyBannerTitle').textContent = isProUnlocked
+          ? '✓ Test Wale Baba CBT-2 Full Pass Unlocked!'
+          : 'Test Wale Baba CBT-2 Full Pass — ₹' + payConfig.price;
+        document.getElementById('buyBannerDesc').textContent = isProUnlocked
+          ? 'Aapke sabhi Full Mock Tests aur Last-Year PYQs active hain.'
+          : '2 Free Demo Tests + Full CBT-2 Mocks & Previous Year Papers (PYQs).';
+        document.getElementById('btnBannerBuy').textContent = isProUnlocked ? 'Unlocked ✓' : 'Buy Now • ₹' + payConfig.price;
+        document.getElementById('modalPriceDisplay').textContent = '₹' + payConfig.price;
+        document.getElementById('modalUpiText').textContent = payConfig.upi;
+        document.getElementById('cfgPrice').value = payConfig.price;
+        document.getElementById('cfgUpi').value = payConfig.upi;
+        document.getElementById('cfgPayLink').value = payConfig.payLink || '';
+        document.getElementById('cfgUnlockCode').value = payConfig.unlockCode;
+
+        const waMsg = encodeURIComponent('Hello Surendra Sir, maine Test Wale Baba (ESI) CBT-2 Test Series (₹' + payConfig.price + ') ka payment kar diya hai. Kripya Unlock Code bhejein.');
+        document.getElementById('btnWhatsappConfirm').href = 'https://wa.me/918949997095?text=' + waMsg;
+      }
+      syncPayUI();
+
+      function openBuyModal() {
+        document.getElementById('unlockStatus').className = 'status-msg';
+        document.getElementById('buyModal').classList.add('open');
+      }
+      document.getElementById('btnBannerBuy').addEventListener('click', openBuyModal);
+      document.getElementById('btnBannerUnlock').addEventListener('click', openBuyModal);
+      document.getElementById('btnCloseBuy').addEventListener('click', function() {
+        document.getElementById('buyModal').classList.remove('open');
+      });
+
+      document.getElementById('btnPayUpiDirect').addEventListener('click', function() {
+        if (payConfig.payLink) {
+          window.open(payConfig.payLink, '_blank');
+        } else {
+          const upiUrl = 'upi://pay?pa=' + encodeURIComponent(payConfig.upi) +
+            '&pn=' + encodeURIComponent('Electrical Shine Institute') +
+            '&am=' + encodeURIComponent(payConfig.price) +
+            '&cu=INR&tn=' + encodeURIComponent('Test Wale Baba CBT2');
+          window.location.href = upiUrl;
+        }
+      });
+
+      document.getElementById('btnVerifyUnlock').addEventListener('click', function() {
+        const entered = document.getElementById('unlockCodeInput').value.trim().toUpperCase();
+        const box = document.getElementById('unlockStatus');
+        if (entered && entered === payConfig.unlockCode.toUpperCase()) {
+          isProUnlocked = true;
+          localStorage.setItem('esi_pro_unlocked', 'true');
+          syncPayUI();
+          box.textContent = 'Badhai ho! Saare Paid Tests unlock ho gaye hain.';
+          box.className = 'status-msg status-ok';
+          setTimeout(function() {
+            document.getElementById('buyModal').classList.remove('open');
+            if (currentFolderKey) openFolder(currentFolderKey);
+          }, 900);
+        } else {
+          box.textContent = 'Galat Unlock Code! Payment ke baad WhatsApp par code prapt karein.';
+          box.className = 'status-msg status-err';
+        }
+      });
+
+      // Logo & Photo Branding
+      function applySavedBranding() {
+        const logoData = localStorage.getItem('esi_logo_data');
+        const photoData = localStorage.getItem('esi_photo_data');
+
+        const testLogo = new Image();
+        testLogo.onload = function() {
+          document.getElementById('logoBox').innerHTML = '<img src="' + testLogo.src + '" alt="ESI" />';
+          document.getElementById('gateLogoBox').innerHTML = '<img src="' + testLogo.src + '" alt="ESI" />';
+        };
+        testLogo.src = logoData || 'logo.png';
+
+        const testPhoto = new Image();
+        testPhoto.onload = function() {
+          document.getElementById('sirAvatarBox').innerHTML = '<img src="' + testPhoto.src + '" alt="Surendra Sir" />';
+        };
+        testPhoto.src = photoData || 'photo.jpg';
+      }
+      applySavedBranding();
+
+      document.getElementById('pickLogoBtn').addEventListener('click', function() { document.getElementById('fileLogo').click(); });
+      document.getElementById('pickPhotoBtn').addEventListener('click', function() { document.getElementById('filePhoto').click(); });
+
+      function handleBrandFile(input, key, btnId, labelText) {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          const img = new Image();
+          img.onload = function() {
+            const c = document.createElement('canvas');
+            const scale = Math.min(1, 320 / img.width);
+            c.width = img.width * scale;
+            c.height = img.height * scale;
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            localStorage.setItem(key, c.toDataURL('image/jpeg', 0.85));
+            document.getElementById(btnId).textContent = '✓ ' + labelText + ' Selected';
+            applySavedBranding();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      document.getElementById('fileLogo').addEventListener('change', function() { handleBrandFile(this, 'esi_logo_data', 'pickLogoBtn', 'ESI Logo'); });
+      document.getElementById('filePhoto').addEventListener('change', function() { handleBrandFile(this, 'esi_photo_data', 'pickPhotoBtn', 'Sir Photo'); });
+
+      document.getElementById('btnApplyBrand').addEventListener('click', function() {
+        const uLogo = document.getElementById('urlLogo').value.trim();
+        const uPhoto = document.getElementById('urlPhoto').value.trim();
+        if (uLogo) localStorage.setItem('esi_logo_data', uLogo);
+        if (uPhoto) localStorage.setItem('esi_photo_data', uPhoto);
+        applySavedBranding();
+        document.getElementById('uploadModal').classList.remove('open');
+      });
+
+      // Live Exam Hall Folders
+      const defaultFolders = {
+        rrbje: {
+          title: '🚆 RRB JE CBT-2 • Live Exam Hall',
+          items: [
+            { name: 'FREE DEMO 01: RRB JE CBT-2 Official Pattern Mock', meta: 'Live Exam Hall • 100 Tech + 50 Non-Tech • +1/-0.33', url: 'rrb-je-cbt2.html', free: true },
+            { name: 'FREE DEMO 02: RRB JE CBT-2 Core Electrical & Machines', meta: 'Live Exam Hall • Detailed Step-by-Step Solutions', url: 'https://tiny-pudding-dc9865.netlify.app', free: true },
+            { name: 'RRB JE CBT-2 Last Year PYQ Paper – 01 (Official Shift)', meta: '150 Qs • 120 Mins • Full Solutions', url: 'rrb-je-cbt2.html', free: false },
+            { name: 'RRB JE CBT-2 Last Year PYQ Paper – 02 (Official Shift)', meta: '150 Qs • 120 Mins • Full Solutions', url: 'rrb-je-cbt2.html', free: false },
+            { name: 'RRB JE CBT-2 Full-Length Mock Pack (15 Sets)', meta: 'Complete Syllabus • TCS Exam Hall Pattern', url: 'rrb-je-cbt2.html', free: false }
+          ]
+        },
+        sscje: {
+          title: '📋 SSC JE CBT-2 • Live Exam Hall',
+          items: [
+            { name: 'FREE DEMO 01: SSC JE Paper-2 Electrical CBT Mock', meta: 'Live Exam Hall • Scientific Calculator • +3/-1', url: 'https://tiny-pudding-dc9865.netlify.app', free: true },
+            { name: 'FREE DEMO 02: SSC JE CBT-2 Power System & Machines', meta: 'Live Exam Hall • Numericals + Statement Qs', url: 'rrb-je-cbt2.html', free: true },
+            { name: 'SSC JE CBT-2 Last Year PYQ Paper – 01 & 02', meta: 'Official Paper-2 Sets + Detailed Explanations', url: 'https://tiny-pudding-dc9865.netlify.app', free: false },
+            { name: 'SSC JE CBT-2 Full-Length Mock Series (15 Sets)', meta: '100 Technical Qs • 300 Marks • Live Timer', url: 'https://tiny-pudding-dc9865.netlify.app', free: false }
+          ]
+        },
+        aeje: {
+          title: '⚡ State AE & JEN • Live Exam Hall',
+          items: [
+            { name: 'FREE DEMO: RSEB / RVUNL JEN Electrical CBT Mock', meta: '140 Qs • 200 Marks • IBPS Exam Hall Pattern', url: 'https://tiny-pudding-dc9865.netlify.app', free: true },
+            { name: 'State AE & JEN Full Practice Test Pack', meta: 'RSEB, RPSC AEN, UPPCL & State JE Sets', url: 'https://tiny-pudding-dc9865.netlify.app', free: false }
+          ]
+        },
+        notes: {
+          title: '📚 Study Notes & Formula PDFs',
+          items: [
+            { name: 'FREE: Network Theory & Basic Electrical Handwritten Notes', meta: 'KCL, KVL, Theorems, AC Circuits • Revision PDF', url: 'https://t.me/electricalshineinstitue', free: true },
+            { name: 'FREE: Electrical Machines & Power System Formula Book', meta: 'Quick Revision Short Notes for RRB JE & SSC JE', url: 'https://t.me/electricalshineinstitue', free: true },
+            { name: 'RRB JE & SSC JE 500 Most Expected Numericals PDF', meta: 'Step-by-Step Solved Questions Bank', url: 'https://t.me/electricalshineinstitue', free: true }
+          ]
+        }
+      };
+
+      let folders = JSON.parse(localStorage.getItem('esi_folders_v4')) || defaultFolders;
+      let currentFolderKey = null;
+
+      function switchTab(tab) {
+        document.getElementById('subview').classList.remove('open');
+        document.querySelectorAll('.view').forEach(function(v) { v.classList.remove('active'); });
+        document.querySelectorAll('nav.bottom button').forEach(function(b) { b.classList.remove('active'); });
+        const targetView = document.getElementById('tab-' + tab);
+        if (targetView) targetView.classList.add('active');
+        const navBtn = document.getElementById('nav-' + tab);
+        if (navBtn) navBtn.classList.add('active');
+        if (tab === 'board') initBoardSize();
+      }
+
+      function openFolder(key) {
+        currentFolderKey = key;
+        const data = folders[key];
+        if (!data) return;
+        document.getElementById('subTitle').textContent = data.title;
+        document.getElementById('folderBuyBanner').style.display = (key === 'notes') ? 'none' : 'block';
+
+        const subList = document.getElementById('subList');
+        subList.innerHTML = data.items.map(function(it) {
+          const canOpen = it.free || isProUnlocked;
+          const badge = it.free
+            ? '<span class="badge-free">✓ FREE DEMO / PDF</span>'
+            : (isProUnlocked ? '<span class="badge-free">✓ UNLOCKED</span>' : '<span class="badge-pro">🔒 FULL TEST SERIES</span>');
+          const btnHtml = canOpen
+            ? '<button class="open-pill" data-open-url="' + it.url + '">Start Test</button>'
+            : '<button class="buy-pill" data-buy-item="1">Buy ₹' + payConfig.price + '</button>';
+          return '<div class="res-item"><div>' + badge + '<h5>' + it.name + '</h5><span>' + it.meta + '</span></div>' + btnHtml + '</div>';
+        }).join('');
+
+        subList.querySelectorAll('[data-open-url]').forEach(function(b) {
+          b.addEventListener('click', function() { window.location.href = this.getAttribute('data-open-url'); });
+        });
+        subList.querySelectorAll('[data-buy-item]').forEach(function(b) {
+          b.addEventListener('click', openBuyModal);
+        });
+
+        document.getElementById('subview').classList.add('open');
+      }
+
+      document.getElementById('btnBackFolder').addEventListener('click', function() {
+        document.getElementById('subview').classList.remove('open');
+      });
+      document.querySelectorAll('[data-tab]').forEach(function(el) {
+        el.addEventListener('click', function() { switchTab(this.getAttribute('data-tab')); });
+      });
+      document.querySelectorAll('[data-folder]').forEach(function(el) {
+        el.addEventListener('click', function() { openFolder(this.getAttribute('data-folder')); });
+      });
+
+      // Admin Control Panel
+      document.getElementById('btnOpenUpload').addEventListener('click', function() {
+        document.getElementById('uploadModal').classList.add('open');
+      });
+      document.getElementById('btnCloseUpload').addEventListener('click', function() {
+        document.getElementById('uploadModal').classList.remove('open');
+      });
+
+      function switchAdminTab(tab) {
+        document.getElementById('panelContent').style.display = tab === 'content' ? 'block' : 'none';
+        document.getElementById('panelPay').style.display = tab === 'pay' ? 'block' : 'none';
+        document.getElementById('panelBrand').style.display = tab === 'brand' ? 'block' : 'none';
+        document.getElementById('upTabContent').classList.toggle('active', tab === 'content');
+        document.getElementById('upTabPay').classList.toggle('active', tab === 'pay');
+        document.getElementById('upTabBrand').classList.toggle('active', tab === 'brand');
+      }
+      document.getElementById('upTabContent').addEventListener('click', function() { switchAdminTab('content'); });
+      document.getElementById('upTabPay').addEventListener('click', function() { switchAdminTab('pay'); });
+      document.getElementById('upTabBrand').addEventListener('click', function() { switchAdminTab('brand'); });
+
+      document.getElementById('btnSavePayCfg').addEventListener('click', function() {
+        payConfig.price = document.getElementById('cfgPrice').value.trim() || '199';
+        payConfig.upi = document.getElementById('cfgUpi').value.trim() || '8949997095@ybl';
+        payConfig.payLink = document.getElementById('cfgPayLink').value.trim();
+        payConfig.unlockCode = document.getElementById('cfgUnlockCode').value.trim().toUpperCase() || 'ESI2026';
+        localStorage.setItem('esi_pay_cfg', JSON.stringify(payConfig));
+        syncPayUI();
+        alert('Payment & Price settings save ho gayi hain!');
+        document.getElementById('uploadModal').classList.remove('open');
+      });
+
+      document.getElementById('btnPublish').addEventListener('click', function() {
+        const target = document.getElementById('uploadTarget').value;
+        const isFree = document.getElementById('uploadAccess').value === 'free';
+        const title = document.getElementById('uploadTitle').value.trim();
+        const meta = document.getElementById('uploadMeta').value.trim() || 'Test Wale Baba • ESI by Surendra Sir';
+        const url = document.getElementById('uploadUrl').value.trim();
+        if (!title || !url) { alert('Title aur Link dono bharna zaroori hai'); return; }
+
+        folders[target].items.unshift({ name: title, meta: meta, url: url, free: isFree });
+        localStorage.setItem('esi_folders_v4', JSON.stringify(folders));
+        document.getElementById('uploadModal').classList.remove('open');
+        openFolder(target);
+      });
+
+      // Whiteboard (Admin Only)
+      const canvas = document.getElementById('whiteboard');
+      const ctx = canvas.getContext('2d');
+      let drawing = false, penColor = '#0f172a', penSize = 3, isEraser = false, showGrid = false, history = [];
+
+      function initBoardSize() {
+        const rect = canvas.getBoundingClientRect();
+        if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
+          const prev = canvas.toDataURL();
+          canvas.width = Math.floor(rect.width);
+          canvas.height = Math.floor(rect.height);
+          fillWhite();
+          const img = new Image();
+          img.onload = function() { ctx.drawImage(img, 0, 0); };
+          img.src = prev;
+        }
+      }
+      function fillWhite() {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        if (showGrid) {
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 1;
+          for (let x = 0; x < canvas.width; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
+          for (let y = 0; y < canvas.height; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
+        }
+      }
+      function saveState() { if (history.length > 20) history.shift(); history.push(canvas.toDataURL()); }
+      function getPos(e) {
+        const r = canvas.getBoundingClientRect();
+        const t = e.touches ? e.touches[0] : e;
+        return { x: t.clientX - r.left, y: t.clientY - r.top };
+      }
+      function startDraw(e) { e.preventDefault(); saveState(); drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }
+      function moveDraw(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.strokeStyle = isEraser ? '#ffffff' : penColor;
+        ctx.lineWidth = isEraser ? 22 : penSize;
+        ctx.lineTo(p.x, p.y); ctx.stroke();
+      }
+      function endDraw() { drawing = false; }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      canvas.addEventListener('touchend', endDraw);
+
+      document.querySelectorAll('.color-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          isEraser = false;
+          penColor = this.getAttribute('data-color');
+          document.querySelectorAll('.color-btn').forEach(function(b) { b.classList.remove('active'); });
+          document.getElementById('eraserBtn').classList.remove('active');
+          this.classList.add('active');
+        });
+      });
+      document.getElementById('eraserBtn').addEventListener('click', function() {
+        isEraser = true;
+        document.querySelectorAll('.color-btn').forEach(function(b) { b.classList.remove('active'); });
+        this.classList.add('active');
+      });
+      document.getElementById('gridBtn').addEventListener('click', function() { showGrid = !showGrid; saveState(); fillWhite(); });
+      document.getElementById('undoBtn').addEventListener('click', function() {
+        if (!history.length) return;
+        const img = new Image();
+        img.onload = function() { ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(img, 0, 0); };
+        img.src = history.pop();
+      });
+      document.getElementById('clearBtn').addEventListener('click', function() { saveState(); fillWhite(); });
+      document.getElementById('savePngBtn').addEventListener('click', function() {
+        const a = document.createElement('a');
+        a.download = 'ESI_Slide_' + Date.now() + '.png';
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+      });
+    })();
+  </script>
+</body>
+</html>
