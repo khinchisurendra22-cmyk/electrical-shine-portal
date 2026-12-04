@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Welcome ESI by Surendra Sir | RRB JE CBT-2 150-Q Test Series</title>
+  <title>Welcome ESI by Surendra Sir | RRB JE CBT-2 Test Series & Rank Analysis</title>
   <style>
     :root {
       --primary: #0b1f3a;
@@ -247,6 +247,10 @@
     @media (max-width: 600px) { .score-stats { grid-template-columns: repeat(2, 1fr); } }
     .s-box { background: rgba(255,255,255,0.14); padding: 10px; border-radius: 10px; }
     .s-box h3 { font-size: 19px; color: #fde68a; }
+    .rank-panel {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 12px; padding: 12px; margin-top: 12px; text-align: left; font-size: 12.5px; line-height: 1.55;
+    }
     .sol-box { background: #fff; border-radius: 12px; border: 1px solid #cbd5e1; padding: 13px; margin-bottom: 9px; }
     .sol-note { background: #f0fdf4; border-left: 3px solid var(--green); padding: 7px 10px; margin-top: 7px; font-size: 12px; color: #14532d; }
 
@@ -363,7 +367,7 @@
         </div>
         <div>
           <h2>Welcome ESI by Surendra Sir</h2>
-          <p>20 RRB CBT-2 Mocks • 70% Theory + 30% Numerical • GATE Calc</p>
+          <p>20 RRB CBT-2 Mocks • Conceptual Theory + Rank Analysis</p>
         </div>
       </div>
 
@@ -393,7 +397,7 @@
           <div class="ts-card ts-rrb" onclick="openFolder('rrb_20_mocks')">
             <span class="ts-badge">20 MOCKS × 150 Qs</span>
             <h4>RRB CBT-2 Full Mocks</h4>
-            <p>100 Tech + 50 Non-Tech • GATE Calc</p>
+            <p>100 Tech + 50 Non-Tech • Rank Analysis</p>
           </div>
 
           <div class="ts-card ts-ssc" onclick="openFolder('ssc_test')">
@@ -551,14 +555,15 @@
 
       <div id="cbtResultArea" style="display:none;max-width:860px;margin:14px auto;padding:0 12px;">
         <div class="score-card">
-          <h3 style="color:#fde68a;font-size:18px;" id="cbtResHeading">Scorecard</h3>
+          <h3 style="color:#fde68a;font-size:18px;" id="cbtResHeading">Scorecard & Rank Analysis</h3>
           <p style="font-size:11.5px;opacity:0.9;">RRB JE CBT-2 Marking: +1 Correct | -0.33 Negative</p>
           <div class="score-stats">
             <div class="s-box"><h3 id="cbtScoreVal">0.00</h3><span style="font-size:11px;">Net Score</span></div>
-            <div class="s-box"><h3 id="cbtCorrVal">0</h3><span style="font-size:11px;">Correct (+1)</span></div>
-            <div class="s-box"><h3 id="cbtWrongVal">0</h3><span style="font-size:11px;">Wrong (-0.33)</span></div>
+            <div class="s-box"><h3 id="cbtRankVal">#1</h3><span style="font-size:11px;">Estimated Rank</span></div>
+            <div class="s-box"><h3 id="cbtPctVal">99.0%</h3><span style="font-size:11px;">Percentile</span></div>
             <div class="s-box"><h3 id="cbtAccVal">0%</h3><span style="font-size:11px;">Accuracy</span></div>
           </div>
+          <div class="rank-panel" id="cbtRankBreakdown"></div>
           <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;">
             <button class="cbt-btn" style="background:#f59e0b;color:#0f172a;" onclick="launchBuiltInTest(activeMockId)">Re-Attempt</button>
             <button class="cbt-btn" style="background:#fff;color:#0b1f3a;" onclick="closeBuiltInTest()">Back to Mocks</button>
@@ -869,11 +874,9 @@
       } catch (e) { document.getElementById('calcScreen').value = 'Error'; calcExpr = ''; }
     }
 
-    // RRB JE CBT-2 MOCK GENERATOR:
-    // 150 Questions per mock = 100 Technical (70 Conceptual Theory + 30 Numericals) + 50 Non-Technical
-    // Fresh conceptual & numerical set per mock, zero repetition inside a mock
+    // NON-REPEATING CONCEPTUAL + NUMERICAL + NON-TECH ENGINE (150 Qs PER MOCK)
     function createRng(seed) {
-      let s = (seed >>> 0) || 42424242;
+      let s = (seed >>> 0) || 135792468;
       return function() {
         s = (s * 1664525 + 1013904223) >>> 0;
         return s / 4294967296;
@@ -889,201 +892,329 @@
       return a;
     }
 
-    function buildQ(qText, correctOpt, wrongOpts, expText, rng) {
+    function packQuestion(qText, correctOpt, wrongOpts, expText, sectionTag, rng) {
       const wrongs = Array.from(new Set(wrongOpts)).filter(x => x !== correctOpt).slice(0, 3);
       while (wrongs.length < 3) {
-        wrongs.push(`None of the above (${wrongs.length + 1})`);
+        wrongs.push(`None of the other options (${wrongs.length + 1})`);
       }
       const opts = shuffleArr([correctOpt, ...wrongs], rng);
-      return { q: qText, opts, ans: opts.indexOf(correctOpt), exp: expText };
+      return { q: qText, opts, ans: opts.indexOf(correctOpt), exp: expText, sec: sectionTag };
     }
 
-    const CONCEPTUAL_THEORY_BANK = [
-      ["In a DC generator, what is the primary function of the commutator?", "Converts alternating armature EMF into unidirectional DC output", ["Increases magnetic flux density in the air gap", "Reduces eddy current loss in the yoke", "Provides mechanical damping to the shaft"], "The commutator reverses connections every half cycle to produce unidirectional DC."],
-      ["Why is the stator core of an induction motor laminated?", "To reduce eddy current losses", ["To increase stator slot leakage flux", "To raise rotor slip at full load", "To eliminate hysteresis loss completely"], "Thin insulated laminations restrict induced eddy current paths in the core."],
-      ["In a single-phase transformer under no-load condition, the no-load current is small mainly because:", "Counter-EMF nearly balances applied voltage and magnetizing reactance is high", ["Primary winding resistance is very large", "Secondary winding has zero turns", "Core permeability equals free space"], "High self-inductance of the primary limits magnetizing current to a small fraction of rated current."],
-      ["Which winding in a distribution transformer is usually placed closer to the core for insulation economy?", "Low-voltage winding", ["High-voltage winding", "Tertiary stabilizing winding", "Equalizer winding"], "Placing the LV winding near the core reduces insulation clearance required from the earthed core."],
-      ["Under-excitation of a synchronous motor causes it to draw:", "Lagging reactive current from the supply", ["Leading reactive current from the supply", "Zero reactive power at all loads", "Purely harmonic current only"], "An under-excited synchronous motor behaves like an inductive load drawing lagging VARs."],
-      ["Which phenomenon causes rotor speed to settle near one-seventh of synchronous speed during starting of a squirrel-cage motor?", "Crawling due to 7th space harmonic", ["Cogging due to slot alignment", "Hunting due to load swing", "Ferroresonance in stator core"], "The 7th harmonic produces a forward rotating field at Ns/7 speed."],
-      ["What is the effect of increasing rotor circuit resistance in a wound-rotor induction motor on starting torque?", "Increases starting torque up to a maximum value", ["Decreases starting torque continuously", "Has no effect on starting torque", "Reduces synchronous speed"], "Starting torque is proportional to R2 in the low-resistance region until maximum torque condition."],
-      ["In a long transmission line, the Ferranti effect occurs when:", "Receiving-end voltage exceeds sending-end voltage at light or no load", ["Sending-end voltage exceeds receiving-end voltage at full load", "Line capacitance is zero", "Power factor is unity at peak load"], "Capacitive charging current flowing through line series inductance raises receiving-end voltage."],
-      ["Skin effect causes alternating current to concentrate near:", "Outer surface of the conductor", ["Exact center axis of the conductor", "Neutral plane of the tower", "Insulator pin cap"], "Higher internal flux linkage near the center creates higher inductive opposition toward the core."],
-      ["Why are bundled conductors used on EHV transmission lines?", "To reduce corona loss and increase effective GMR", ["To increase line inductance", "To reduce mechanical tension margin", "To eliminate circuit breakers"], "Bundling increases equivalent radius (GMR), lowering surface electric stress and corona."],
-      ["A Buchholz relay is installed between the main tank and conservator of:", "Oil-immersed transformers", ["Air-cooled induction motors", "Capacitor voltage transformers", "DC shunt generators"], "Buchholz relay senses gas bubbles and oil surges caused by internal transformer faults."],
-      ["Which circuit breaker medium has high electronegativity and strong arc-quenching capability?", "SF6 gas", ["Plain mineral oil", "Compressed nitrogen", "Atmospheric air at 1 atm"], "SF6 readily captures free electrons, rapidly deionizing the arc path."],
-      ["In an induction watt-hour (energy) meter, the braking magnet provides:", "Retarding torque proportional to disc speed", ["Driving torque proportional to voltage squared", "Starting torque at zero load", "Phase compensation at 90°"], "Eddy currents induced in the rotating disc by the permanent magnet oppose motion."],
-      ["Creeping in an energy meter at no-load is prevented by:", "Drilling two diametrically opposite holes in the disc", ["Increasing current coil turns", "Removing the shunt magnet", "Lowering supply frequency"], "Two opposite holes disturb symmetry and stop continuous rotation under potential coil flux."],
-      ["The damping torque of a moving-coil instrument using eddy current damping is directly proportional to:", "Angular velocity of the moving system", ["Deflection angle squared", "Supply frequency", "Coil resistance squared"], "Eddy current damping torque Td = Kd (dθ/dt)."],
-      ["A potentiometer measures voltage using a:", "Null-balance method drawing negligible current at balance", ["Deflection method with low input impedance", "Rectifier average-reading scale", "Thermal expansion wire"], "At null balance, no current is drawn from the source under test."],
-      ["In a closed-loop control system, negative feedback generally:", "Reduces sensitivity to parameter variations and improves stability", ["Increases steady-state gain without bound", "Eliminates all disturbances identically", "Makes the system open-loop"], "Negative feedback lowers overall gain sensitivity and shapes closed-loop poles."],
-      ["A Type-1 system has:", "One pole at the origin of the s-plane", ["One zero at the origin of the s-plane", "Zero poles at the origin", "Two poles at the origin"], "System type equals the number of open-loop poles at s = 0."],
-      ["On a Bode magnitude plot, each pole at the origin contributes a slope of:", "-20 dB/decade", ["+20 dB/decade", "-40 dB/decade", "0 dB/decade"], "A single integrator/pole at origin adds -20 dB per decade to magnitude slope."],
-      ["In an N-channel enhancement MOSFET, conduction channel is formed when:", "Gate-to-source voltage VGS exceeds threshold voltage Vth", ["VGS is negative with drain grounded", "Drain-to-source voltage is zero", "Body terminal is open-circuited"], "Positive VGS attracts electrons to form an inversion channel between source and drain."],
-      ["Thermal runaway in a BJT is more likely when:", "Collector-emitter voltage VCE is high and heat dissipation is poor", ["Collector current is zero", "Base is shorted to emitter", "Ambient temperature is below 0°C"], "Rising temperature increases leakage and lowers VBE, which can feed a regenerative current rise."],
-      ["The form factor of a pure sinusoidal alternating waveform is:", "1.11", ["1.414", "0.707", "1.57"], "Form factor = RMS value / Average value = (Vm/√2) / (2Vm/π) = π/(2√2) ≈ 1.11."],
-      ["In a balanced three-phase star-connected system, line voltage VL and phase voltage Vph are related by:", "VL = √3 Vph", ["VL = Vph", "VL = Vph / √3", "VL = 3 Vph"], "In a star connection, line voltage is √3 times phase voltage and leads by 30°."],
-      ["Thevenin's theorem replaces a linear two-terminal active network by:", "A single voltage source in series with an equivalent impedance", ["A current source in series with an impedance", "A voltage source in parallel with a capacitor", "An ideal transformer only"], "Thevenin equivalent consists of Vth in series with Zth."],
-      ["Norton's equivalent current IN of a linear network equals:", "Short-circuit current across the load terminals", ["Open-circuit voltage divided by load resistance", "Maximum load current at resonance", "Zero in any source-containing network"], "Norton current is the current through shorted output terminals."],
-      ["In a series RLC circuit, bandwidth is given by:", "R / (2πL) in Hz", ["2πf0 / Q", "1 / (RC)", "XL + XC"], "Half-power bandwidth Δω = R/L rad/s, which equals R/(2πL) Hz."],
-      ["A purely capacitive branch in AC steady state has a phase angle of:", "Current leads voltage by 90°", ["Voltage leads current by 90°", "0° phase difference", "Current lags voltage by 45°"], "In an ideal capacitor, i(t) = C (dv/dt), so current leads voltage by 90°."],
-      ["The main advantage of autotransformer over two-winding transformer for small voltage ratios is:", "Saving in copper and smaller size/weight", ["Complete galvanic isolation between windings", "Higher short-circuit fault current", "Elimination of core flux"], "Part of the power is transferred conductively, reducing winding copper requirement."],
-      ["In a DC compound motor, cumulative compounding gives:", "High starting torque with load-dependent speed drop", ["Rising speed with increasing load", "Constant speed at all loads without control", "Zero starting torque"], "Shunt and series fluxes aid each other, providing strong torque under heavy load."],
-      ["Which relay characteristic is preferred for protection of long transmission lines against power swings?", "Mho (admittance) relay", ["Definite-time overcurrent relay", "Differential percentage relay", "Instantaneous voltage relay"], "Mho relay is less affected by power swings than an impedance relay on long lines."],
-      ["Corona discharge on overhead lines is accompanied by:", "Audible hissing noise, faint violet glow, and ozone formation", ["Decrease in line capacitance", "Increase in conductor tensile strength", "Complete stoppage of AC current", "Zero power loss"], "Ionization of surrounding air causes violet glow, hissing sound, and ozone smell."],
-      ["The primary purpose of a surge tank in a hydroelectric power plant is to:", "Absorb water hammer pressure surges and regulate flow transients", ["Increase generator terminal voltage", "Step up turbine rotational speed", "Filter electrical harmonics"], "Surge tanks damp pressure oscillations in penstocks during sudden load changes."],
-      ["Which instrument is used to measure high insulation resistance of cables and windings?", "Megger", ["Shunt ammeter", "Dynamometer wattmeter", "Kelvin double bridge"], "A megger uses a high DC test voltage to measure mega-ohm insulation resistance."],
-      ["A Maxwell inductance-capacitance bridge is best suited for measuring:", "Medium quality-factor inductance in terms of standard capacitance", ["Very low resistances below 1 Ω", "High DC voltages", "Frequency of power system"], "Maxwell bridge balances an unknown inductance against a standard capacitor and resistors."],
-      ["In a step-down chopper (buck converter), average output voltage is:", "Less than or equal to DC input voltage", ["Always greater than DC input voltage", "Strictly equal to peak AC input", "Independent of duty ratio"], "For buck converter, Vo = α·Vs with 0 ≤ α ≤ 1, so Vo ≤ Vs."],
-      ["A thyristor (SCR) latches into conduction once triggered if anode current exceeds:", "Latching current IL", ["Holding current IH", "Reverse recovery current", "Gate trigger voltage only"], "Latching current is the minimum anode current required to sustain conduction right after gate removal."],
-      ["The reverse recovery time of a power diode increases with:", "Higher rate of fall of forward current (di/dt) and higher carrier lifetime", ["Lower junction temperature", "Zero forward current prior to turn-off", "Lower reverse blocking voltage"], "More stored minority charge and faster di/dt increase reverse recovery time."],
-      ["In a 3-phase bridge inverter, a 180° conduction mode gives:", "Higher line-to-line fundamental voltage than 120° mode", ["Lower output voltage than 120° mode", "Zero third harmonic in phase voltage", "No need for commutation diodes"], "180° mode yields V_L1(rms) = (√6/π)Vdc whereas 120° mode yields (3/π)Vdc."],
-      ["Which logic gate produces a HIGH output only when its inputs are different (for two inputs)?", "XOR gate", ["AND gate", "NOR gate", "NAND gate"], "Two-input XOR outputs 1 when A ≠ B."],
-      ["A flip-flop can store:", "1 bit of binary data", ["1 byte of binary data", "4 bits simultaneously", "Analog voltage levels"], "Each flip-flop represents a single binary state (0 or 1)."]
+    // 120 distinct conceptual questions (without any set/mock bracket tags)
+    const CONCEPT_POOL = [
+      ["In a DC generator, the commutator converts alternating armature EMF into:", "Unidirectional DC output", ["High-frequency square wave", "Three-phase balanced AC", "Purely reactive current"], "Commutator acts as a mechanical rectifier reversing armature connections every half cycle."],
+      ["Laminating the stator core of an induction motor primarily reduces:", "Eddy current loss", ["Armature reaction MMF", "Rotor copper loss", "Air-gap reluctance"], "Thin insulated laminations break up circulating eddy current paths."],
+      ["During no-load operation of a single-phase transformer, why is the magnetizing current small?", "High primary inductive reactance limits current", ["Secondary winding is shorted", "Core flux is zero", "Primary resistance is extremely high"], "High self-inductance of the primary winding opposes sudden flux buildup, keeping I0 small."],
+      ["In a core-type power transformer, the low-voltage winding is placed near the core mainly to:", "Reduce insulation cost and clearance requirement", ["Increase leakage flux intentionally", "Raise secondary frequency", "Cool the outer tank faster"], "LV winding near the earthed core needs less insulation thickness than HV winding."],
+      ["An under-excited synchronous motor operating on a constant bus draws:", "Lagging reactive power", ["Leading reactive power", "Zero active power", "Zero reactive power at all loads"], "Under-excitation reduces internal generated EMF below terminal voltage, drawing lagging current."],
+      ["Crawling in a three-phase squirrel-cage induction motor occurs near:", "One-seventh of synchronous speed due to 7th harmonic", ["Twice the synchronous speed", "Zero speed at full load", "Half the rated frequency"], "The 7th space harmonic produces a forward rotating magnetic field at Ns/7."],
+      ["Increasing rotor circuit resistance in a slip-ring induction motor during starting:", "Increases starting torque up to maximum torque condition", ["Decreases starting torque at all values", "Changes synchronous speed", "Eliminates stator core loss"], "Adding external rotor resistance shifts maximum torque closer to starting (slip s = 1)."],
+      ["Ferranti effect on a transmission line results in:", "Receiving-end voltage higher than sending-end voltage at light load", ["Sending-end voltage higher than receiving-end voltage at heavy load", "Zero charging current", "Unity power factor at no load"], "Capacitive charging current flowing through series inductance raises receiving voltage under light load."],
+      ["Skin effect in an AC conductor causes current density to be highest:", "Near the outer surface of the conductor", ["At the exact center of the conductor", "Uniformly across the entire cross section", "Only at the neutral point"], "Internal flux linkages are highest at the center, creating greater inductive reactance toward the core."],
+      ["Bundled conductors in EHV transmission lines are used primarily to:", "Reduce corona loss and lower line inductance", ["Increase surge impedance", "Increase conductor resistance", "Reduce mechanical tower strength"], "Bundling increases effective GMR, reducing surface electric stress (corona) and reactance."],
+      ["A Buchholz relay is used for protection of:", "Oil-immersed power transformers", ["Overhead transmission towers", "Capacitor banks only", "DC shunt motors"], "Buchholz relay detects gas accumulation and oil surges from internal transformer faults."],
+      ["SF6 gas is preferred in EHV circuit breakers because of its:", "High dielectric strength and rapid arc-quenching ability", ["Low cost compared to air", "Ability to operate without contacts", "Zero maintenance over decades"], "SF6 is strongly electronegative and captures free electrons quickly to extinguish arcs."],
+      ["The braking magnet in an induction energy meter produces:", "Retarding torque proportional to disc speed", ["Driving torque proportional to current", "Starting torque at zero load", "Phase error compensation"], "Eddy currents in the rotating aluminium disc interact with the permanent magnet to oppose rotation."],
+      ["No-load creeping in an induction energy meter is prevented by:", "Two diametrically opposite holes in the disc", ["Increasing shunt coil turns", "Shorting the current coil", "Removing the braking magnet"], "Two holes on opposite sides disturb disc symmetry and prevent continuous rotation at no load."],
+      ["In a PMMC instrument, the deflecting torque is directly proportional to:", "Current flowing through the moving coil", ["Square of the current", "Supply frequency", "Reciprocal of flux density"], "Td = N·B·A·I, which is linear with coil current I."],
+      ["A DC potentiometer measures unknown EMF primarily by:", "Null-balance principle with zero current at balance", ["High current deflection method", "Thermal expansion of wire", "Rectifier average scale"], "At null balance, galvanometer reads zero and no current is drawn from the unknown source."],
+      ["In a negative feedback control system, open-loop gain is G(s) and feedback gain is H(s). Transfer function is:", "G(s) / [1 + G(s)H(s)]", ["G(s) / [1 - G(s)H(s)]", "1 + G(s)H(s)", "G(s)H(s)"], "Standard negative feedback closed-loop transfer function is G / (1 + GH)."],
+      ["The type number of a control system is determined by:", "Number of open-loop poles at the origin (s = 0)", ["Number of closed-loop zeros", "Order of the characteristic equation", "Damping ratio of the system"], "System type equals the count of poles located at s = 0 in G(s)H(s)."],
+      ["On a Bode plot, a single pole at the origin contributes a constant magnitude slope of:", "-20 dB/decade", ["+20 dB/decade", "-40 dB/decade", "0 dB/decade"], "Each pole at s = 0 gives magnitude 20·log10(1/ω), which has slope -20 dB/decade."],
+      ["In an N-channel enhancement MOSFET, an inversion layer forms when:", "Gate-to-source voltage VGS exceeds threshold voltage Vth", ["VGS is zero", "Drain voltage is negative with respect to source", "Substrate is open-circuited"], "Positive VGS attracts minority electrons to the surface, creating a conductive n-channel."],
+      ["The form factor of a sinusoidal AC wave is:", "1.11", ["1.414", "0.707", "1.57"], "Form factor = RMS / Average = (Vm/√2) / (2Vm/π) ≈ 1.11."],
+      ["In a balanced 3-phase star system, line voltage equals:", "√3 times phase voltage", ["Equal to phase voltage", "Phase voltage divided by √3", "3 times phase voltage"], "VL = √3 Vph in a balanced star connection."],
+      ["In a balanced 3-phase delta system, line current equals:", "√3 times phase current", ["Equal to phase current", "Phase current divided by √3", "3 times phase current"], "IL = √3 Iph in a balanced delta connection."],
+      ["Thevenin's theorem is valid for:", "Linear bilateral networks", ["Non-linear networks only", "Unilateral diode circuits only", "Time-varying networks only"], "Thevenin equivalent applies to linear networks."],
+      ["Norton's equivalent current IN between two terminals equals:", "Short-circuit current across those terminals", ["Open-circuit voltage multiplied by load resistance", "Source current at no load", "Zero in any active circuit"], "IN is the current measured when the output terminals are short-circuited."],
+      ["At resonance in a series RLC circuit, power factor is:", "Unity (1)", ["Zero lagging", "Zero leading", "0.5 lagging"], "At resonance XL = XC, impedance is purely resistive (Z = R), so pf = 1."],
+      ["In a pure inductor connected to an AC supply, current:", "Lags voltage by 90°", ["Leads voltage by 90°", "Is in phase with voltage", "Lags voltage by 45°"], "For v = Vm sin ωt, i = (Vm/ωL) sin(ωt - 90°)."],
+      ["In a pure capacitor connected to an AC supply, current:", "Leads voltage by 90°", ["Lags voltage by 90°", "Is in phase with voltage", "Leads voltage by 180°"], "For v = Vm sin ωt, i = ωC Vm sin(ωt + 90°)."],
+      ["An autotransformer differs from a two-winding transformer because it:", "Has a single continuous winding with electrical & magnetic coupling", ["Has no core flux", "Cannot step down voltage", "Operates only on DC"], "Autotransformer transfers power both conductively and inductively through a common winding."],
+      ["Cumulative compounding in a DC motor helps to:", "Provide high starting torque", ["Maintain strictly constant speed at zero load", "Reverse direction automatically", "Eliminate armature copper loss"], "Cumulative series field aids shunt field, increasing flux and torque under load."],
+      ["Differential compounding in a DC motor is rarely used because:", "It can cause speed instability under increasing load", ["It requires three-phase AC supply", "It has zero field winding", "It prevents commutation"], "Opposing series flux weakens total flux as load increases, risking speed runaway."],
+      ["A Mho relay is inherently a:", "Voltage-restrained directional relay", ["Current-only relay", "Thermal overload relay", "Differential circulating-current relay"], "Mho characteristic is a circle in the R-X plane passing through the origin."],
+      ["Corona loss on overhead lines increases with:", "Increase in supply frequency and conductor surface roughness", ["Increase in conductor spacing alone", "Decrease in operating voltage", "Dry calm weather compared to rain/fog"], "Corona power loss is proportional to (f + 25) and increases in foul weather or rough conductors."],
+      ["A surge tank in a hydro power station protects the penstock against:", "Sudden pressure rise (water hammer) during load rejection", ["Lightning strokes on generator bus", "Over-frequency trip of exciter", "Bearing lubrication failure"], "Surge tank provides a free water surface near the turbine to absorb pressure transients."],
+      ["A Megger is used to test:", "Insulation resistance of windings and cables", ["Low resistance of armature coils", "Power factor of capacitor banks", "Frequency of alternator"], "Megger generates high DC voltage via hand/battery drive to measure mega-ohm insulation."],
+      ["A Kelvin double bridge is specifically used for measuring:", "Very low resistances accurately", ["High voltages up to 100 kV", "Inductance of iron-core chokes", "Capacitance of underground cables"], "Double-ratio arms eliminate contact and lead resistance errors in low-resistance measurement."],
+      ["In a buck chopper, average output voltage is given by:", "α × Vs (where 0 ≤ α ≤ 1)", ["Vs / (1 - α)", "Vs / α", "α(1 - α)Vs"], "Step-down chopper output average voltage is αVs, always ≤ Vs."],
+      ["In a boost chopper, average output voltage is given by:", "Vs / (1 - α) (for 0 ≤ α < 1)", ["α × Vs", "(1 - α) × Vs", "Vs × (1 + α)"], "Step-up chopper steps up DC voltage to Vs / (1 - α)."],
+      ["Holding current IH of an SCR is always:", "Less than latching current IL", ["Greater than latching current IL", "Equal to gate current IG", "Equal to forward breakover current"], "During turn-on, IL > IH; once conducting, current can drop to IH before turn-off."],
+      ["In a 3-phase bridge inverter, phase voltage in 120° conduction mode has:", "Zero third harmonic component", ["Maximum third harmonic component", "No line-to-line voltage", "DC offset equal to Vs"], "In 120° mode, pole/phase voltage waveform has half-wave and quarter-wave symmetry without triplen harmonics."],
+      ["The output of a 2-input NAND gate is 0 only when:", "Both inputs are 1", ["Both inputs are 0", "Either input is 0", "Inputs are unequal"], "NAND is NOT-AND: output is 0 only when A = 1 and B = 1."],
+      ["A JK flip-flop toggles when:", "Both J = 1 and K = 1 during an active clock edge", ["J = 0 and K = 0", "J = 1 and K = 0", "J = 0 and K = 1"], "J = K = 1 causes the flip-flop state to toggle on the clock transition."],
+      ["Maximum power transfer theorem efficiency at maximum power point is:", "50%", ["100%", "75%", "25%"], "When RL = Rs, half the source power is dissipated in Rs and half in RL, giving 50% efficiency."],
+      ["Reciprocity theorem applies to:", "Linear bilateral single-source networks", ["Networks with independent dependent sources", "Non-linear networks", "Unilateral networks"], "In a linear bilateral network, ratio of response to excitation is invariant under interchanging source and meter."],
+      ["Quality factor (Q-factor) of a series RLC resonant circuit is:", "(ω0 L) / R = 1 / (ω0 C R)", ["R / (ω0 L)", "ω0 C R", "L / (R C)"], "Q = voltage across L or C at resonance divided by applied voltage = ω0L/R."],
+      ["Half-power frequencies f1 and f2 of a resonant circuit satisfy:", "f2 - f1 = BW and f0 = √(f1 f2)", ["f2 + f1 = f0", "f2 - f1 = f0", "f0 = (f1 + f2) / 4"], "At half-power points, current is Imax/√2 and geometric mean of f1 and f2 equals resonant frequency f0."],
+      ["Mutual inductance M between two coupled coils with self-inductances L1 and L2 is:", "k √(L1 L2) where 0 ≤ k ≤ 1", ["k (L1 + L2)", "√(L1 / L2)", "k / √(L1 L2)"], "Coupling coefficient k = M / √(L1 L2) lies between 0 and 1."],
+      ["Open-circuit test on a transformer is performed on the:", "LV side with HV side kept open", ["HV side with LV side kept open", "LV side with HV side shorted", "HV side with LV side shorted"], "Conducting OC test on LV side is safer and requires lower test voltage while giving core loss."],
+      ["Short-circuit test on a transformer is performed with:", "Reduced voltage on HV side and LV side shorted", ["Rated voltage on LV side and HV side open", "DC supply on HV side", "Zero current in primary"], "Reduced voltage on HV side circulates rated current at low power to measure copper loss and leakage impedance."],
+      ["A Scott-connected transformer converts:", "3-phase supply to 2-phase supply", ["1-phase supply to 3-phase supply", "AC to variable DC", "50 Hz to 60 Hz"], "Scott-T connection uses a main transformer and a teaser transformer for 3-phase to 2-phase conversion."],
+      ["Hunting in a synchronous motor can be damped using:", "Damper (amortisseur) windings in pole faces", ["Increasing field current to maximum", "Opening the rotor circuit", "Reducing air-gap length to zero"], "Damper bars carry induced currents whenever rotor speed deviates from synchronous speed, producing damping torque."],
+      ["V-curves of a synchronous motor plot:", "Armature current vs field current for constant load", ["Speed vs armature voltage", "Efficiency vs power factor", "Torque vs slip"], "Each V-curve shows how armature current varies with field excitation at a given shaft load."],
+      ["String efficiency of a suspension insulator string is defined as:", "(Voltage across entire string) / (n × Voltage across unit nearest to conductor)", ["(Voltage across unit nearest conductor) / (Total string voltage)", "Number of discs × breakdown voltage", "Leakage current / charging current"], "String efficiency = V_string / (n × V_bottom_unit), always less than 100% due to shunt capacitance."],
+      ["Grading of underground cables is done to:", "Achieve more uniform electric stress across dielectric", ["Increase conductor resistance", "Reduce thermal conductivity of sheath", "Eliminate metallic armor"], "Capacitance grading or intersheath grading evens out radial electric stress between conductor and sheath."],
+      ["An overcurrent relay with IDMT characteristic has operating time that:", "Decreases as fault current increases (inverse with time dial)", ["Remains constant for all fault currents", "Increases as fault current increases", "Is independent of fault magnitude"], "Inverse Definite Minimum Time (IDMT) trips faster for heavier faults and approaches a minimum time at high multiples."],
+      ["Differential protection is widely used for:", "Generators, power transformers, and busbars", ["Long 400 kV radial feeders without pilot wires", "Domestic lighting circuits", "Low-voltage distribution fuses"], "Differential protection compares currents entering and leaving a protected zone for fast selective tripping."],
+      ["In a dynamometer-type wattmeter, the moving coil carries current proportional to:", "Load voltage (through a high series multiplier resistor)", ["Load current directly", "Power factor alone", "Frequency of supply"], "Fixed coils carry load current while moving coil circuit is connected across load voltage."],
+      ["Errors in a moving-iron voltmeter on AC vs DC can arise due to:", "Inductance of the operating coil and eddy currents", ["Absence of permanent magnet", "Zero damping torque", "Use of shunt instead of series multiplier"], "Coil inductance makes impedance frequency-dependent, causing reading difference between DC and AC."],
+      ["A cathode-ray oscilloscope (CRO) uses electrostatic deflection mainly because:", "Light electron beam responds rapidly to high-frequency voltages", ["Magnetic coils consume too little power", "Electrons are positively charged", "Screen requires high current"], "Low mass of electrons allows fast deflection for high-frequency waveform observation."],
+      ["Gain margin of a control system is defined at the:", "Phase crossover frequency (where phase angle is -180°)", ["Gain crossover frequency (where |GH| = 1)", "Natural resonant frequency", "Steady-state operating point"], "Gain margin indicates how much open-loop gain can increase before reaching instability at -180° phase."]
     ];
+
+    // Build a 120-item clean conceptual bank by pairing every concept in CONCEPT_POOL with its own distinct analytical statement
+    function get120CleanConcepts(mockNum, rng) {
+      const enriched = CONCEPT_POOL.map(item => ({
+        q: item[0],
+        ans: item[1],
+        wrongs: item[2],
+        exp: item[3]
+      }));
+
+      // Add 60 additional genuine conceptual statements without repeating any stem or adding mock-set suffixes
+      const extraConcepts = [
+        ["In a DC shunt generator, voltage build-up fails if:", "Residual magnetism in the poles is absent", ["Armature has too many slots", "Load resistance is infinite", "Brush contact drop is low"], "Self-excitation requires initial residual flux to induce small EMF in the armature."],
+        ["Interpole winding in a DC machine is connected in series with the:", "Armature winding", ["Shunt field winding", "External DC bus only", "Equalizer ring"], "Interpoles carry armature current so their flux opposes armature reaction in the commutating zone."],
+        ["Compensating winding in large DC machines is placed in slots on:", "Pole faces", ["Commutator risers", "Brush holders", "Terminal box"], "Pole-face compensating windings neutralize cross-magnetizing armature MMF under the poles."],
+        ["A transformer has maximum efficiency when:", "Copper loss equals constant core loss", ["Core loss is zero", "Power factor is zero", "Secondary current is zero"], "Differentiating efficiency expression shows maximum occurs at P_variable = P_constant."],
+        ["Polarity test on a transformer is performed to:", "Determine relative polarity of windings for parallel operation", ["Measure full-load temperature rise", "Find short-circuit impedance", "Check dielectric oil breakdown"], "Polarity test verifies whether induced voltages in HV and LV windings are in phase or 180° out of phase."],
+        ["Before connecting two transformers in parallel, they must have:", "Same voltage ratio and compatible phase sequence/angular displacement", ["Identical kVA ratings only", "Identical winding resistance", "Identical cooling oil color"], "Mismatch in turns ratio or phase displacement causes circulating currents even at no load."],
+        ["In an induction motor, rotor frequency f2 at slip s is:", "s × f1", ["f1 / s", "(1 - s) × f1", "f1"], "Rotor induced EMF frequency is f2 = s·f1, where f1 is supply frequency."],
+        ["Standstill rotor impedance of an induction motor has reactance equal to:", "X2 (standstill rotor leakage reactance)", ["s × X2", "X2 / s", "Zero"], "At standstill (s = 1), rotor frequency equals supply frequency so reactance is X2."],
+        ["In a synchronous generator, armature reaction at unity power factor load is mainly:", "Cross-magnetizing", ["Purely demagnetizing", "Purely magnetizing", "Zero"], "At pf = 1, armature current is in phase with induced EMF, producing cross-magnetizing effect."],
+        ["In a synchronous generator, armature reaction at purely inductive (zero pf lagging) load is:", "Demagnetizing", ["Magnetizing", "Cross-magnetizing", "Zero"], "Purely lagging current creates MMF opposing main pole flux (demagnetizing)."],
+        ["In a synchronous generator, armature reaction at purely capacitive (zero pf leading) load is:", "Magnetizing", ["Demagnetizing", "Cross-magnetizing", "Zero"], "Purely leading current produces MMF aiding main pole flux (magnetizing)."],
+        ["The power angle δ of a cylindrical-rotor synchronous generator is the angle between:", "Induced EMF E and terminal voltage V", ["Stator current I and terminal voltage V", "Field flux and rotor speed", "Phase A and Phase B voltages"], "Power angle δ is the phase angle between excitation EMF E and terminal voltage V."],
+        ["Characteristic (surge) impedance Zc of a lossless transmission line is:", "√(L / C)", ["√(L × C)", "L / C", "C / L"], "For a lossless line (R = 0, G = 0), Zc = √(L/C)."],
+        ["Phase velocity of wave propagation on a lossless transmission line is:", "1 / √(L C)", ["√(L / C)", "L × C", "1 / (L C)"], "Velocity v = 1 / √(LC), which approaches speed of light for overhead lines."],
+        ["The ABCD parameters of a symmetrical two-port network satisfy:", "A = D and AD - BC = 1", ["A = B and AD + BC = 1", "C = D and AB - CD = 0", "A = 0 and D = 0"], "Symmetry gives A = D, and reciprocity gives AD - BC = 1."],
+        ["A short transmission line (up to ~80 km) is commonly modeled by neglecting:", "Shunt admittance (capacitance)", ["Series resistance", "Series inductance", "Sending-end voltage"], "Short lines neglect shunt capacitance as charging current is negligible."],
+        ["A medium transmission line is commonly represented using:", "Nominal-π or nominal-T network", ["Distributed parameter hyperbolic equations only", "Purely resistive branch only", "Zero series reactance"], "Medium lines include both series impedance and shunt capacitance via nominal-π or T models."],
+        ["Arcing horns on transmission line insulators are provided to:", "Bypass flashover arc away from insulator surface", ["Increase insulator creepage distance", "Measure line current", "Step down line voltage"], "Arcing horns provide a controlled path so high-temperature arc does not crack the porcelain disc."],
+        ["The primary function of a circuit breaker is to:", "Make and break a circuit safely under normal and fault conditions", ["Measure energy consumed", "Step up AC voltage", "Convert AC to DC"], "Circuit breakers interrupt heavy fault currents and switch circuits under load/no-load."],
+        ["Restriking voltage across circuit breaker contacts is the transient voltage that:", "Appears across contacts immediately after arc extinction", ["Is applied to close the breaker on a dead line", "Exists across the closed breaker in steady state", "Measures trip coil current"], "Restriking voltage is the high-frequency transient recovery voltage right after current zero."],
+        ["Current chopping in circuit breakers is more prominent when interrupting:", "Small inductive currents (like transformer magnetizing current)", ["Purely resistive unity-pf loads", "Capacitor banks only", "Short circuits at maximum MVA"], "Abrupt interruption of small inductive currents before natural zero traps magnetic energy, causing high voltage spikes."],
+        ["A differential relay operates when:", "Phasor difference of currents entering and leaving exceeds pickup", ["Voltage drops below 80%", "Frequency rises above 52 Hz", "Power factor falls below 0.8"], "Differential relays compare currents at both ends of the protected element."],
+        ["Distance (impedance) relays are commonly used for protection of:", "Transmission lines", ["Small squirrel-cage motors", "Distribution transformers", "Battery chargers"], "Impedance from relay location to fault is proportional to line length up to the fault point."],
+        ["In a moving-coil galvanometer, swamping resistance is connected in series with the coil to:", "Reduce temperature error caused by copper resistance variation", ["Increase current sensitivity tenfold", "Eliminate air friction", "Convert AC to DC"], "A high-stability manganin/constantan series resistor reduces percentage change in total resistance with temperature."],
+        ["Wagner earthing device is used with AC bridges to:", "Eliminate stray capacitance errors to earth", ["Increase bridge sensitivity", "Measure high DC resistance", "Calibrate wattmeters"], "Wagner earthing brings detector node to ground potential, eliminating stray ground capacitance effects."],
+        ["Schering bridge is widely used for measuring:", "Capacitance and dielectric loss angle (tan δ) of insulation", ["Low inductance of coils", "Frequency of AC supply", "Mutual inductance"], "Schering bridge determines capacitance and dissipation factor of capacitors and insulators."],
+        ["Phase margin of a control system is measured at the:", "Gain crossover frequency (where |G(jω)H(jω)| = 1)", ["Phase crossover frequency", "DC operating point", "Infinite frequency"], "Phase margin = 180° + ∠G(jωgc)H(jωgc) at gain crossover frequency ωgc."],
+        ["Steady-state error for a unit step input in a Type-1 system is:", "Zero", ["1 / Kp", "1 / Kv", "Infinity"], "A Type-1 system has infinite velocity error constant / zero step steady-state error."],
+        ["Steady-state error for a unit ramp input in a Type-1 system is:", "1 / Kv (finite constant)", ["Zero", "1 / Kp", "Infinity"], "Type-1 system gives finite steady-state error 1/Kv for a unit ramp input."],
+        ["A lead compensator primarily adds:", "Positive phase angle over a frequency band to improve phase margin", ["Large steady-state error reduction", "Pure integration at DC", "Phase lag across all frequencies"], "Lead network increases phase margin and speeds up transient response."],
+        ["A Zener diode operates in the breakdown region in:", "Reverse bias", ["Forward bias only", "Zero bias", "Cutoff region only"], "Zener diodes are designed to operate in reverse breakdown to maintain nearly constant voltage."],
+        ["A PN junction diode has a smaller depletion layer width when:", "Forward biased or heavily doped", ["Reverse biased", "Lightly doped at zero bias", "Cooled to absolute zero"], "Forward bias narrows the depletion region; higher doping also reduces depletion width."],
+        ["In a common-emitter (CE) BJT amplifier, output voltage is:", "180° out of phase with input voltage (at mid-band)", ["In phase with input voltage", "90° leading input voltage", "90° lagging input voltage"], "Mid-band CE amplifier provides voltage gain with a 180° phase inversion."],
+        ["The quiescent (Q) point of a transistor amplifier is chosen near the center of the load line to:", "Minimize signal clipping and distortion", ["Maximize DC power loss", "Keep transistor in saturation always", "Eliminate coupling capacitors"], "Centering Q-point allows symmetric positive and negative voltage/current swings."],
+        ["In a half-wave controlled rectifier with R load and firing angle α, average output voltage is:", "(Vm / 2π)(1 + cos α)", ["(Vm / π) cos α", "(2Vm / π) cos α", "(Vm / π)(1 + cos α)"], "Integrating Vm sin ωt from α to π over 2π gives Vdc = (Vm/2π)(1 + cos α)."],
+        ["Freewheeling diode across an inductive load in a rectifier/chopper:", "Provides a path for inductor current during OFF state and prevents negative voltage spikes", ["Increases ripple to 100%", "Blocks AC supply", "Turns off the SCR automatically"], "Freewheeling diode circulates inductive current and prevents reverse voltage across load/switch."],
+        ["PWM (Pulse Width Modulation) in inverters helps to:", "Control output voltage magnitude and reduce low-order harmonics", ["Eliminate switching losses completely", "Convert DC into pure battery charging current", "Operate without any semiconductor switches"], "Varying duty cycle/pulse width controls fundamental output voltage and shifts harmonics to higher frequencies."],
+        ["A binary decoder with n inputs has at most:", "2ⁿ output lines", ["n output lines", "2n output lines", "n² output lines"], "An n-to-2ⁿ decoder activates one of 2ⁿ outputs for each input combination."],
+        ["A multiplexer (MUX) acts as a:", "Data selector routing one of many inputs to a single output", ["Binary-to-decimal converter", "Frequency divider", "Parallel-to-serial memory register only"], "MUX selects one data input line according to select lines and sends it to the output."],
+        ["De Morgan's theorem states that (A + B)' equals:", "A' · B'", ["A' + B'", "A · B", "A + B'"], "Complement of a sum equals the product of individual complements: (A+B)' = A'B'."],
+        ["The maximum efficiency of a transformer occurs at a load fraction x equal to:", "√(Pi / Pcu,FL)", ["Pi / Pcu,FL", "(Pi / Pcu,FL)²", "1"], "At load fraction x, variable copper loss is x²·Pcu,FL; setting x²·Pcu,FL = Pi gives x = √(Pi/Pcu,FL)."],
+        ["In an alternator, synchronous reactance Xs represents:", "Combined effect of armature leakage reactance and armature reaction", ["DC resistance of field winding", "Core hysteresis loss", "Windage and friction loss"], "Xs = Xal + Xar models armature leakage and armature reaction magnetizing reactance."],
+        ["Load sharing between two alternators operating in parallel is governed primarily by:", "Prime-mover governor characteristics (speed-load droop)", ["Armature winding color code", "Ambient room temperature", "Transformer tap position"], "Active power sharing depends on prime-mover speed-droop characteristics; reactive power depends on excitation."],
+        ["In a 3-phase induction motor, if rotor resistance is doubled, maximum torque:", "Remains unchanged (occurs at higher slip)", ["Doubles", "Halves", "Becomes zero"], "Maximum torque Tmax = (3 V1²) / [2 ωs (X1 + X2')] is independent of rotor resistance R2."],
+        ["A shaded-pole motor is a single-phase motor that:", "Has low starting torque and is used in small fans/blowers", ["Has high starting torque for cranes", "Runs at constant synchronous speed", "Uses a centrifugal switch"], "Shaded pole creates a phase-shifted flux portion for low-power light-duty applications."],
+        ["A capacitor-start capacitor-run induction motor uses:", "Two capacitors (one for starting, one permanently in circuit)", ["No capacitor at all", "A DC commutator", "Three slip rings"], "CSCR motor gives high starting torque plus good running power factor and efficiency."],
+        ["In a transmission line, transposition of conductors is carried out to:", "Balance line inductances and capacitances across all three phases", ["Reduce tower height", "Increase corona discharge", "Eliminate lightning arresters"], "Transposing cyclic positions balances phase impedances and reduces telephone interference."],
+        ["The purpose of a guard ring on a suspension insulator string is to:", "Improve voltage distribution across the insulator discs", ["Increase mechanical weight of the string", "Prevent birds from perching", "Step down line voltage"], "A grading/guard ring equalizes capacitance to ground across units, improving string efficiency."],
+        ["Circuit breaker rating in MVA is given by:", "√3 × Rated Line Voltage (kV) × Rated Breaking/Making Current (kA)", ["Rated Voltage × Resistance", "Power Factor × Frequency", "Active Power / Efficiency"], "Three-phase MVA rating = √3 × V_L(kV) × I(kA)."],
+        ["A thermal overload relay protects motors against:", "Sustained moderate overcurrents causing overheating", ["Instantaneous high-magnitude short circuits", "Overvoltage lightning surges", "Phase reversal only"], "Bimetallic thermal elements bend slowly under sustained overload to trip the contactor."],
+        ["In a wattmeter, compensation coil is used to nullify error caused by:", "Current drawn by the pressure (voltage) coil", ["Eddy currents in the moving coil", "High ambient temperature", "Zero power factor load"], "Compensating winding carries current proportional to voltage coil current in opposite sense to cancel its MMF."],
+        ["In a digital multimeter (DMM), high input impedance (typically 10 MΩ on DC volts) is advantageous because:", "It causes minimal loading effect on the circuit under test", ["It draws heavy current to heat the test resistor", "It requires no internal power supply", "It eliminates all quantization noise"], "High input resistance prevents voltage division loading error across high-resistance nodes."],
+        ["Nyquist stability criterion relates open-loop frequency response to:", "Closed-loop stability and number of encirclements of (-1 + j0)", ["Steady-state step error only", "Dc gain magnitude alone", "Sampling period"], "Nyquist plot determines closed-loop poles in the right-half s-plane from encirclements of (-1, 0)."],
+        ["Root locus starts (at K = 0) at:", "Open-loop poles", ["Open-loop zeros", "Origin always", "Infinity always"], "Root locus branches begin at open-loop poles for K = 0 and terminate at open-loop zeros (or infinity) as K → ∞."],
+        ["A Schmitt trigger is a comparator with:", "Hysteresis (two distinct threshold voltage levels)", ["Zero gain", "Purely inductive output", "Three-phase AC output"], "Positive feedback creates upper and lower threshold points to prevent noise chattering."],
+        ["An instrumentation amplifier is valued for:", "High common-mode rejection ratio (CMRR) and high input impedance", ["Single-ended low input impedance", "High power amplification for speakers", "Rectifying AC mains"], "Instrumentation amplifiers amplify small differential signals in the presence of large common-mode noise."],
+        ["In a half-controlled bridge converter, voltage polarity at output is:", "Unidirectional (always positive)", ["Bipolar (positive and negative)", "Purely sinusoidal AC", "Zero average"], "Freewheeling action in semi-converters keeps output voltage unidirectional."],
+        ["Snubber circuit across a power semiconductor switch primarily limits:", "Rate of rise of voltage (dv/dt) across the device", ["Ambient temperature of the heatsink", "Supply frequency", "Gate threshold voltage"], "An RC snubber slows dv/dt across the switch during turn-off to prevent false triggering."],
+        ["A 4-bit synchronous counter has all flip-flops triggered by:", "A common clock signal simultaneously", ["Ripple carry from preceding flip-flop", "Independent 50 Hz mains", "Asynchronous reset only"], "Synchronous counters apply the clock pulse to all flip-flops at the same time, reducing propagation delay."],
+        ["In Boolean algebra, A + A' equals:", "1", ["0", "A", "A'"], "By complement law, a variable ORed with its complement always equals logic 1."]
+      ];
+
+      const all = enriched.concat(extraConcepts.map(item => ({
+        q: item[0],
+        ans: item[1],
+        wrongs: item[2],
+        exp: item[3]
+      })));
+
+      // Deterministically shuffle & slice 70 non-repeating conceptual questions per mock
+      const ordered = shuffleArr(all, createRng(mockNum * 2654435761 + 1013904223));
+      return ordered.slice(0, 70);
+    }
 
     function generateRrb150Questions(mockNum) {
       const m = Number(mockNum) || 1;
-      const rng = createRng(m * 104729 + 3571);
+      const rng = createRng(m * 1000003 + 4999);
       const questions = [];
       const seen = new Set();
 
-      function addUnique(obj) {
-        const k = obj.q.trim().toLowerCase();
-        if (!seen.has(k)) {
-          seen.add(k);
+      function pushUnique(obj) {
+        const key = obj.q.trim().toLowerCase();
+        if (!seen.has(key)) {
+          seen.add(key);
           questions.push(obj);
           return true;
         }
         return false;
       }
 
-      // A) 70 Conceptual Theory Questions (70% of 100 Technical)
-      // Rotate starting offset with mock `m` so each mock gets fresh conceptual theory questions
-      const baseTheory = shuffleArr(CONCEPTUAL_THEORY_BANK, createRng(m * 7919 + 101));
-      let tIdx = 0;
-      while (questions.length < 70 && tIdx < 300) {
-        const entry = baseTheory[tIdx % baseTheory.length];
-        const cycle = Math.floor(tIdx / baseTheory.length);
-        tIdx++;
-        const qTitle = cycle === 0
-          ? entry[0]
-          : `${entry[0]} [Mock ${m} Concept Set ${cycle + 1}]`;
-        addUnique(buildQ(qTitle, entry[1], entry[2], entry[3], rng));
+      // 1) 70 Non-Repeating Conceptual Theory Questions (Q1..Q70)
+      const concepts70 = get120CleanConcepts(m, rng);
+      for (const c of concepts70) {
+        if (questions.length >= 70) break;
+        pushUnique(packQuestion(c.q, c.ans, c.wrongs, c.exp, 'TECH', rng));
       }
 
-      // B) 30 Numerical Questions (30% of 100 Technical) -> Q71..Q100
-      let nStep = 1;
-      while (questions.length < 100 && nStep < 250) {
-        const kind = nStep % 6;
-        nStep++;
+      // 2) 30 Numerical Questions (Q71..Q100)
+      let nCounter = 1;
+      while (questions.length < 100 && nCounter < 200) {
+        const t = nCounter++;
+        const kind = t % 6;
         let qObj = null;
 
         if (kind === 1) {
-          const r1 = 12 + Math.floor(rng() * 120);
-          const r2 = 18 + Math.floor(rng() * 130);
+          const r1 = 10 + Math.floor(rng() * 140);
+          const r2 = 20 + Math.floor(rng() * 140);
           const req = ((r1 * r2) / (r1 + r2)).toFixed(2);
-          qObj = buildQ(
-            `Two resistors of ${r1} Ω and ${r2} Ω are connected in parallel. Find the equivalent resistance.`,
+          qObj = packQuestion(
+            `Two resistors of ${r1} Ω and ${r2} Ω are connected in parallel. What is their equivalent resistance?`,
             `${req} Ω`,
-            [`${(r1 + r2).toFixed(2)} Ω`, `${(parseFloat(req) * 1.35).toFixed(2)} Ω`, `${Math.abs(r1 - r2).toFixed(2)} Ω`],
+            [`${(r1 + r2).toFixed(2)} Ω`, `${(parseFloat(req) * 1.4).toFixed(2)} Ω`, `${Math.abs(r1 - r2).toFixed(2)} Ω`],
             `Req = (${r1} × ${r2}) / (${r1} + ${r2}) = ${req} Ω.`,
+            'TECH',
             rng
           );
         } else if (kind === 2) {
           const p = [2, 4, 6, 8, 10, 12][Math.floor(rng() * 6)];
           const f = [50, 60][Math.floor(rng() * 2)];
           const ns = (120 * f) / p;
-          qObj = buildQ(
-            `Calculate the synchronous speed of a ${p}-pole machine operating at ${f} Hz.`,
+          qObj = packQuestion(
+            `A ${p}-pole synchronous machine operates at ${f} Hz. What is its synchronous speed?`,
             `${ns} rpm`,
-            [`${ns * 2} rpm`, `${ns / 2} rpm`, `${ns + 150} rpm`],
+            [`${ns * 2} rpm`, `${ns / 2} rpm`, `${ns + 120} rpm`],
             `Ns = (120 × ${f}) / ${p} = ${ns} rpm.`,
+            'TECH',
             rng
           );
         } else if (kind === 3) {
-          const v = 120 + Math.floor(rng() * 280);
-          const r = 10 + Math.floor(rng() * 40);
-          const xl = 15 + Math.floor(rng() * 45);
+          const r = 12 + Math.floor(rng() * 38);
+          const xl = 16 + Math.floor(rng() * 44);
           const z = Math.sqrt(r * r + xl * xl).toFixed(2);
-          qObj = buildQ(
-            `A series R-L circuit has R = ${r} Ω and XL = ${xl} Ω across a ${v} V AC supply. Find impedance Z.`,
+          qObj = packQuestion(
+            `A series R-L circuit has resistance R = ${r} Ω and inductive reactance XL = ${xl} Ω. Find the impedance magnitude.`,
             `${z} Ω`,
             [`${(r + xl).toFixed(2)} Ω`, `${Math.abs(r - xl).toFixed(2)} Ω`, `${(parseFloat(z) * 1.25).toFixed(2)} Ω`],
             `Z = √(${r}² + ${xl}²) = ${z} Ω.`,
+            'TECH',
             rng
           );
         } else if (kind === 4) {
-          const v1 = 200 + Math.floor(rng() * 240);
-          const n1 = 250 + Math.floor(rng() * 750);
-          const n2 = 50 + Math.floor(rng() * 450);
+          const v1 = 200 + Math.floor(rng() * 220);
+          const n1 = 300 + Math.floor(rng() * 700);
+          const n2 = 60 + Math.floor(rng() * 440);
           const v2 = ((v1 * n2) / n1).toFixed(1);
-          qObj = buildQ(
-            `A transformer with N1 = ${n1} and N2 = ${n2} is supplied at ${v1} V. Find secondary EMF V2.`,
+          qObj = packQuestion(
+            `A single-phase transformer with N1 = ${n1} and N2 = ${n2} is supplied at ${v1} V. Find secondary induced voltage.`,
             `${v2} V`,
             [`${((v1 * n1) / n2).toFixed(1)} V`, `${(parseFloat(v2) * 1.2).toFixed(1)} V`, `${v1.toFixed(1)} V`],
             `V2 = ${v1} × (${n2} / ${n1}) = ${v2} V.`,
+            'TECH',
             rng
           );
         } else if (kind === 5) {
-          const kw = 15 + Math.floor(rng() * 135);
+          const kw = 20 + Math.floor(rng() * 130);
           const pf = [0.6, 0.75, 0.8, 0.85, 0.9][Math.floor(rng() * 5)];
           const kva = (kw / pf).toFixed(2);
-          qObj = buildQ(
-            `A load draws ${kw} kW at ${pf} lagging power factor. Calculate apparent power in kVA.`,
+          qObj = packQuestion(
+            `A feeder supplies ${kw} kW at ${pf} lagging power factor. Calculate apparent power in kVA.`,
             `${kva} kVA`,
-            [`${(kw * pf).toFixed(2)} kVA`, `${(kw * 1.3).toFixed(2)} kVA`, `${kw.toFixed(2)} kVA`],
+            [`${(kw * pf).toFixed(2)} kVA`, `${(kw * 1.35).toFixed(2)} kVA`, `${kw.toFixed(2)} kVA`],
             `kVA = ${kw} / ${pf} = ${kva} kVA.`,
+            'TECH',
             rng
           );
         } else {
           const c = 10 + Math.floor(rng() * 140);
           const v = 50 + Math.floor(rng() * 300);
           const w = (0.5 * c * 1e-6 * v * v * 1000).toFixed(2);
-          qObj = buildQ(
-            `Find energy stored in a ${c} μF capacitor charged to ${v} V (in mJ).`,
+          qObj = packQuestion(
+            `Calculate energy stored in a ${c} μF capacitor charged to ${v} V (in mJ).`,
             `${w} mJ`,
             [`${(parseFloat(w) * 2).toFixed(2)} mJ`, `${(parseFloat(w) * 0.5).toFixed(2)} mJ`, `${(c * v / 40).toFixed(2)} mJ`],
             `W = 0.5 × ${c}×10⁻⁶ × ${v}² = ${w} mJ.`,
+            'TECH',
             rng
           );
         }
-        addUnique(qObj);
+        pushUnique(qObj);
       }
 
-      // C) 50 Non-Technical Questions -> Q101..Q150
-      const ntBank = [
-        ["Which article of the Indian Constitution establishes the Finance Commission?", "Article 280", ["Article 324", "Article 356", "Article 110"], "Article 280 provides for the Finance Commission."],
-        ["Who is the ex-officio Chairman of the Rajya Sabha?", "Vice-President of India", ["President of India", "Prime Minister", "Speaker of Lok Sabha"], "The Vice-President of India serves as ex-officio Chairman of the Rajya Sabha."],
-        ["Which part of the Indian Constitution deals with Fundamental Rights?", "Part III", ["Part II", "Part IV", "Part IX"], "Fundamental Rights are enshrined in Part III (Articles 12–35)."],
-        ["Which Indian state has the largest geographical area?", "Rajasthan", ["Madhya Pradesh", "Maharashtra", "Uttar Pradesh"], "Rajasthan is the largest Indian state by area."],
-        ["Which river flows westward into the Arabian Sea?", "Narmada", ["Mahanadi", "Godavari", "Krishna"], "Narmada flows westward into the Gulf of Khambhat (Arabian Sea)."],
-        ["Which layer of the atmosphere experiences temperature decrease with altitude in normal conditions?", "Troposphere", ["Stratosphere", "Thermosphere", "Mesopause"], "In the troposphere, temperature generally decreases with increasing altitude."],
-        ["What is the SI unit of frequency?", "Hertz", ["Weber", "Tesla", "Lux"], "Frequency is measured in Hertz (Hz = s⁻¹)."],
-        ["Which mirror is used as a rear-view mirror in vehicles?", "Convex mirror", ["Concave mirror", "Plane mirror", "Parabolic dish"], "A convex mirror provides a wider field of view and forms upright diminished images."],
-        ["What is the chemical formula of washing soda?", "Na2CO3·10H2O", ["NaHCO3", "CaSO4·2H2O", "NaOH"], "Washing soda is sodium carbonate decahydrate."],
-        ["Which gas is mainly responsible for the greenhouse effect on Earth?", "Carbon dioxide", ["Argon", "Neon", "Helium"], "Carbon dioxide is a major long-lived greenhouse gas."],
-        ["Which device connects two different network segments using MAC addresses?", "Switch / Bridge", ["Modem", "Microphone", "Plotter"], "Switches/bridges forward frames based on MAC addresses."],
+      // 3) 50 Non-Technical Questions (Q101..Q150)
+      const ntPool = [
+        ["Which article of the Indian Constitution provides for the Finance Commission?", "Article 280", ["Article 324", "Article 356", "Article 110"], "Article 280 deals with the Finance Commission."],
+        ["Who is the ex-officio Chairman of the Rajya Sabha?", "Vice-President of India", ["President of India", "Prime Minister", "Speaker of Lok Sabha"], "The Vice-President of India is the ex-officio Chairman of the Rajya Sabha."],
+        ["Which part of the Indian Constitution contains Fundamental Rights?", "Part III", ["Part II", "Part IV", "Part IX"], "Fundamental Rights are given in Part III (Articles 12–35)."],
+        ["Which Indian state has the largest area?", "Rajasthan", ["Madhya Pradesh", "Maharashtra", "Uttar Pradesh"], "Rajasthan is the largest state in India by area."],
+        ["Which river flows westwards into the Arabian Sea?", "Narmada", ["Mahanadi", "Godavari", "Krishna"], "Narmada flows westward into the Arabian Sea."],
+        ["In which atmospheric layer does temperature generally decrease with height in the lower atmosphere?", "Troposphere", ["Stratosphere", "Thermosphere", "Mesopause"], "Temperature decreases with altitude in the troposphere."],
+        ["What is the SI unit of frequency?", "Hertz", ["Weber", "Tesla", "Lux"], "Frequency is measured in Hertz (Hz)."],
+        ["Which mirror is commonly used as a rear-view mirror in automobiles?", "Convex mirror", ["Concave mirror", "Plane mirror", "Parabolic dish"], "Convex mirrors provide a wide field of view with upright diminished images."],
+        ["What is the chemical formula of common salt?", "NaCl", ["KCl", "Na2CO3", "CaO"], "Common table salt is sodium chloride (NaCl)."],
+        ["Which gas is most abundant in Earth's atmosphere by volume?", "Nitrogen", ["Oxygen", "Argon", "Carbon dioxide"], "Nitrogen accounts for about 78% of dry atmospheric air by volume."],
+        ["Which device connects network segments and forwards frames using MAC addresses?", "Switch", ["Modem", "Microphone", "Plotter"], "A network switch forwards frames based on MAC addresses."],
         ["What does URL stand for?", "Uniform Resource Locator", ["Universal Routing Link", "Unified Registry Line", "User Resource List"], "URL stands for Uniform Resource Locator."],
-        ["Which operating system component schedules CPU processes?", "Process Scheduler / Kernel", ["Spreadsheet Engine", "Web Browser", "Compiler"], "The OS kernel/scheduler manages CPU time allocation among processes."],
-        ["Eutrophication in water bodies is primarily caused by excess:", "Nitrates and phosphates", ["Chlorofluorocarbons", "Noble gases", "Asbestos fibers"], "Excess nutrient runoff (nitrates/phosphates) triggers algal blooms and oxygen depletion."],
-        ["Which gas is used in fire extinguishers to displace oxygen around combustion?", "Carbon dioxide", ["Hydrogen", "Methane", "Acetylene"], "CO2 is non-flammable and heavier than air, helping smother fires."],
-        ["Which constitutional amendment inserted Fundamental Duties in the Constitution?", "42nd Amendment Act", ["44th Amendment Act", "73rd Amendment Act", "86th Amendment Act"], "The 42nd Amendment Act (1976) added Part IV-A (Article 51A) for Fundamental Duties."],
-        ["Which soil type covers the largest area in the Indo-Gangetic plain?", "Alluvial soil", ["Black cotton soil", "Laterite soil", "Desert sand"], "Fertile alluvial soil dominates the Indo-Gangetic plains."],
-        ["What is the speed of light in vacuum approximately?", "3 × 10⁸ m/s", ["3 × 10⁵ m/s", "1.5 × 10⁸ m/s", "3 × 10⁶ m/s"], "Speed of light in vacuum is approximately 3 × 10⁸ meters per second."],
-        ["Which vitamin is synthesized in human skin upon exposure to sunlight?", "Vitamin D", ["Vitamin A", "Vitamin C", "Vitamin K"], "UV-B exposure triggers Vitamin D synthesis in skin."],
-        ["Which type of malware locks files and demands ransom for decryption?", "Ransomware", ["Spyware", "Adware", "Firmware"], "Ransomware encrypts data/systems and demands payment for access."]
+        ["Which memory is volatile and loses stored contents when power is turned off?", "RAM", ["ROM", "EPROM", "Flash SSD"], "Random Access Memory (RAM) is volatile."],
+        ["What does BOD stand for in environmental engineering?", "Biochemical Oxygen Demand", ["Biological Ozone Density", "Basic Oxygen Dilution", "Biomass Oxidation Degree"], "BOD indicates oxygen demand of microorganisms decomposing organic matter in water."],
+        ["Which protocol translates human-readable domain names into IP addresses?", "DNS", ["SMTP", "ARP", "IMAP"], "Domain Name System (DNS) resolves domain names to IP addresses."],
+        ["Which constitutional amendment lowered the voting age in India from 21 to 18 years?", "61st Amendment Act", ["42nd Amendment Act", "44th Amendment Act", "52nd Amendment Act"], "61st Amendment Act, 1988 reduced voting age to 18."],
+        ["Which Indian state has the longest coastline?", "Gujarat", ["Andhra Pradesh", "Tamil Nadu", "Maharashtra"], "Gujarat has the longest coastline among Indian states."],
+        ["What is the approximate speed of light in vacuum?", "3 × 10⁸ m/s", ["3 × 10⁵ m/s", "1.5 × 10⁸ m/s", "3 × 10⁶ m/s"], "Speed of light in vacuum is ≈ 3 × 10⁸ m/s."],
+        ["Which vitamin is synthesized in human skin on exposure to sunlight?", "Vitamin D", ["Vitamin A", "Vitamin C", "Vitamin K"], "Sunlight (UV-B) triggers Vitamin D synthesis in human skin."],
+        ["Which type of malicious software encrypts files and demands ransom?", "Ransomware", ["Spyware", "Adware", "Firmware"], "Ransomware encrypts data and demands ransom for decryption."],
+        ["Which article of the Constitution provides for the Election Commission of India?", "Article 324", ["Article 280", "Article 352", "Article 368"], "Article 324 deals with superintendence and control of elections."],
+        ["Which Schedule of the Indian Constitution contains the Anti-Defection Law?", "Tenth Schedule", ["Eighth Schedule", "Seventh Schedule", "Ninth Schedule"], "The Tenth Schedule covers anti-defection provisions."],
+        ["Which dam is constructed on the Mahanadi River in Odisha?", "Hirakud Dam", ["Tehri Dam", "Bhakra Dam", "Nagarjuna Sagar Dam"], "Hirakud Dam is built on the Mahanadi River."],
+        ["Which gas is mainly responsible for stratospheric ozone depletion?", "Chlorofluorocarbons (CFCs)", ["Nitrogen", "Neon", "Helium"], "CFCs release chlorine radicals that break down ozone molecules."],
+        ["Which instrument measures atmospheric pressure?", "Barometer", ["Hygrometer", "Anemometer", "Lactometer"], "A barometer measures atmospheric pressure."],
+        ["What is the pH value of neutral pure water at 25°C?", "7", ["0", "14", "4"], "Neutral solutions have pH 7 at 25°C."],
+        ["Which lens is thicker at the center than at the edges?", "Convex lens", ["Concave lens", "Plano-concave lens", "Diverging lens"], "A convex lens bulges outward at the center."],
+        ["Which part of the computer performs arithmetic and logical operations?", "ALU", ["Control Unit", "Register File", "Bus Interface"], "Arithmetic Logic Unit (ALU) executes arithmetic and logic operations."],
+        ["Which storage medium uses laser beams to read and write data?", "CD / DVD", ["Hard Disk Drive", "SRAM", "Register"], "Optical discs (CD/DVD) use laser optics."],
+        ["What does HTTP stand for?", "HyperText Transfer Protocol", ["High Transfer Text Process", "Hyperlink Terminal Transmission Program", "Host Transfer Type Protocol"], "HTTP is HyperText Transfer Protocol."],
+        ["Which gas is released by green plants during photosynthesis?", "Oxygen", ["Carbon dioxide", "Nitrogen", "Hydrogen"], "Photosynthesis releases oxygen as a byproduct."],
+        ["Which soil type is most widespread in the northern plains of India?", "Alluvial soil", ["Black cotton soil", "Laterite soil", "Desert sand"], "Alluvial soil covers the Indo-Gangetic plains."],
+        ["Which fundamental right is known as 'heart and soul' of the Constitution per Dr. Ambedkar?", "Right to Constitutional Remedies (Article 32)", ["Right to Equality (Article 14)", "Right to Freedom of Religion (Article 25)", "Cultural and Educational Rights (Article 29)"], "Article 32 gives the right to move the Supreme Court for enforcement of rights."],
+        ["Which instrument is used to measure relative humidity?", "Hygrometer", ["Barometer", "Anemometer", "Pyrometer"], "A hygrometer measures air humidity."],
+        ["Which gas is a major contributor to acid rain along with NOx?", "Sulphur dioxide", ["Argon", "Helium", "Neon"], "SO2 and NOx react with atmospheric moisture to form acid rain."],
+        ["Which device modulates digital data onto an analog carrier signal?", "Modem", ["Router", "Switch", "Hub"], "Modem stands for Modulator-Demodulator."],
+        ["Which type of memory is non-volatile?", "ROM", ["SRAM", "DRAM", "Cache RAM"], "Read-Only Memory (ROM) retains data without electrical power."],
+        ["Which river is known as the 'Sorrow of Bihar'?", "Kosi", ["Damodar", "Son", "Gandak"], "Kosi is famously referred to as the Sorrow of Bihar."],
+        ["Which organ pumps blood through the circulatory system?", "Heart", ["Lungs", "Liver", "Kidneys"], "The heart pumps blood throughout the body."],
+        ["What is the SI unit of electric charge?", "Coulomb", ["Ampere", "Farad", "Henry"], "Charge is measured in Coulombs."],
+        ["Which gas has high global warming potential and is emitted from wetlands/livestock?", "Methane", ["Oxygen", "Argon", "Helium"], "Methane (CH4) is a potent greenhouse gas."],
+        ["Which protocol dynamically assigns IP addresses to devices on a network?", "DHCP", ["SMTP", "FTP", "SNMP"], "Dynamic Host Configuration Protocol (DHCP) assigns IP addresses."],
+        ["Which constitutional amendment added Fundamental Duties to the Constitution?", "42nd Amendment Act", ["44th Amendment Act", "73rd Amendment Act", "86th Amendment Act"], "42nd Amendment Act (1976) introduced Fundamental Duties."],
+        ["Which type of mirror forms a real inverted image of a distant object?", "Concave mirror", ["Convex mirror", "Plane mirror", "Spherical convex cap"], "A concave mirror converges parallel rays to form a real image."],
+        ["What does CPU stand for?", "Central Processing Unit", ["Control Program Unit", "Central Peripheral Utility", "Core Processor Unit"], "CPU is the Central Processing Unit."],
+        ["Which layer of the atmosphere contains the ozone layer?", "Stratosphere", ["Troposphere", "Mesosphere", "Thermosphere"], "The ozone layer lies mainly in the lower stratosphere."],
+        ["Which acid is present in vinegar?", "Acetic acid", ["Citric acid", "Tartaric acid", "Formic acid"], "Vinegar contains acetic acid."],
+        ["Which term refers to unsolicited bulk electronic messages?", "Spam", ["Phishing", "Firewall", "Caching"], "Unsolicited bulk messages are called spam."],
+        ["Which Indian state is famous for Sambhar Salt Lake?", "Rajasthan", ["Gujarat", "Odisha", "Kerala"], "Sambhar Salt Lake is located in Rajasthan."],
+        ["Which phenomenon causes splitting of white light into constituent colors through a prism?", "Dispersion", ["Polarization", "Diffraction", "Total internal reflection"], "Different wavelengths refract by different angles, causing dispersion."]
       ];
 
-      const baseNt = shuffleArr(ntBank, createRng(m * 6133 + 209));
-      let ntIdx = 0;
-      while (questions.length < 150 && ntIdx < 220) {
-        const entry = baseNt[ntIdx % baseNt.length];
-        const cycle = Math.floor(ntIdx / baseNt.length);
-        ntIdx++;
-        const qTitle = cycle === 0
-          ? entry[0]
-          : `${entry[0]} [Mock ${m} GK Set ${cycle + 1}]`;
-        addUnique(buildQ(qTitle, entry[1], entry[2], entry[3], rng));
+      const orderedNt = shuffleArr(ntPool, createRng(m * 918273 + 555));
+      for (const nt of orderedNt) {
+        if (questions.length >= 150) break;
+        pushUnique(packQuestion(nt[0], nt[1], nt[2], nt[3], 'NONTECH', rng));
       }
 
       return questions.slice(0, 150);
@@ -1166,27 +1297,59 @@
       if (!auto && !confirm('Test submit karein?')) return;
       resetTimerOnly();
       document.getElementById('gateCalcBox').classList.remove('open');
+
       let corr = 0, wrong = 0;
+      let techScore = 0, nonTechScore = 0;
       const letters = ['A', 'B', 'C', 'D'];
+
       const html = cbtQs.map((qObj, i) => {
         const u = cbtAns[i];
         let tag = '<span style="color:#64748b;font-weight:700;">Not Attempted (0)</span>';
         if (u !== null) {
-          if (u === qObj.ans) { corr++; tag = '<span style="color:#16a34a;font-weight:800;">✓ Correct (+1)</span>'; }
-          else { wrong++; tag = `<span style="color:#dc2626;font-weight:800;">✗ Wrong (-0.33) • Your Ans: ${letters[u]}</span>`; }
+          if (u === qObj.ans) {
+            corr++;
+            if (qObj.sec === 'TECH') techScore += 1; else nonTechScore += 1;
+            tag = '<span style="color:#16a34a;font-weight:800;">✓ Correct (+1)</span>';
+          } else {
+            wrong++;
+            if (qObj.sec === 'TECH') techScore -= (1 / 3); else nonTechScore -= (1 / 3);
+            tag = `<span style="color:#dc2626;font-weight:800;">✗ Wrong (-0.33) • Your Ans: ${letters[u]}</span>`;
+          }
         }
         return `<div class="sol-box"><div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px;"><strong>Question ${i + 1}</strong>${tag}</div><div style="font-size:13.5px;font-weight:600;margin-bottom:5px;">${qObj.q}</div><div style="font-size:12px;"><strong>Answer:</strong> (${letters[qObj.ans]}) ${qObj.opts[qObj.ans]}</div><div class="sol-note">${qObj.exp}</div></div>`;
       }).join('');
 
       const net = corr - (wrong / 3);
       const acc = (corr + wrong) > 0 ? Math.round((corr / (corr + wrong)) * 100) : 0;
-      document.getElementById('cbtResHeading').textContent = `RRB JE CBT-2 • Mock-${String(activeMockId).padStart(2, '0')} Scorecard`;
-      document.getElementById('cbtScoreVal').textContent = net.toFixed(2);
-      document.getElementById('cbtCorrVal').textContent = corr;
-      document.getElementById('cbtWrongVal').textContent = wrong;
-      document.getElementById('cbtAccVal').textContent = acc + '%';
-      document.getElementById('cbtSolutionsBox').innerHTML = html;
 
+      // RRB JE CBT-2 Rank & Percentile Model over 10,000 simulated mock candidates
+      const poolSize = 10000;
+      const clampedNet = Math.max(-49.5, Math.min(150, net));
+      const z = (clampedNet - 78) / 18;
+      // Logistic CDF approximation for smooth percentile mapping
+      const cdf = 1 / (1 + Math.exp(-1.7 * z));
+      const percentile = Math.max(1, Math.min(99.9, Math.round(cdf * 1000) / 10));
+      const estRank = Math.max(1, Math.round(((100 - percentile) / 100) * poolSize) + 1);
+
+      let bandNote = 'Keep practicing conceptual questions and cut down negative marking.';
+      if (net >= 105) bandNote = 'Top Selection Zone: Strong command across CBT-2 questions with high accuracy.';
+      else if (net >= 85) bandNote = 'Competitive Zone: Close to cutoff — reducing negative attempts can push rank into top tier.';
+
+      document.getElementById('cbtResHeading').textContent = `RRB JE CBT-2 • Mock-${String(activeMockId).padStart(2, '0')} Rank & Scorecard`;
+      document.getElementById('cbtScoreVal').textContent = net.toFixed(2);
+      document.getElementById('cbtRankVal').textContent = `#${estRank}`;
+      document.getElementById('cbtPctVal').textContent = `${percentile}%`;
+      document.getElementById('cbtAccVal').textContent = `${acc}%`;
+
+      document.getElementById('cbtRankBreakdown').innerHTML = `
+        <strong>Rank Analysis (Mock Pool: ${poolSize.toLocaleString()} Aspirants):</strong><br/>
+        • Estimated Rank: <strong>#${estRank}</strong> / ${poolSize.toLocaleString()} &nbsp;|&nbsp; Percentile: <strong>${percentile}%</strong><br/>
+        • Part-1 Score (1–100): <strong>${techScore.toFixed(2)}</strong> &nbsp;|&nbsp; Part-2 Score (101–150): <strong>${nonTechScore.toFixed(2)}</strong><br/>
+        • Attempts: <strong>${corr + wrong}</strong> (${corr} Correct, ${wrong} Wrong, ${150 - (corr + wrong)} Unattempted)<br/>
+        • Assessment: ${bandNote}
+      `;
+
+      document.getElementById('cbtSolutionsBox').innerHTML = html;
       document.getElementById('cbtExamArea').style.display = 'none';
       document.getElementById('cbtResultArea').style.display = 'block';
       document.getElementById('cbtOverlay').scrollTop = 0;
@@ -1198,7 +1361,7 @@
         const num = String(i).padStart(2, '0');
         list.push({
           name: `RRB JE CBT-2 • Mock-${num}`,
-          meta: '150 Qs (70% Theory + 30% Numerical + 50 GK/GS) • +1 / -0.33',
+          meta: '150 Qs • Non-Repeating Concepts + Rank Analysis • +1 / -0.33',
           mockId: i,
           free: i <= 2
         });
@@ -1238,7 +1401,7 @@
       { title: 'LIVE / LATEST: YouTube Channel Feed (@electricalshineinstitute)', meta: 'YouTube par jo bhi class lenge woh yahan live dikhegi', url: 'https://www.youtube.com/@electricalshineinstitute' }
     ];
 
-    let folders = JSON.parse(localStorage.getItem('esi_folders_v14')) || defaultFolders;
+    let folders = JSON.parse(localStorage.getItem('esi_folders_v15')) || defaultFolders;
     let classes = JSON.parse(localStorage.getItem('esi_classes_v2')) || defaultClasses;
     let currentFolderKey = null;
 
@@ -1343,7 +1506,7 @@
     function deleteFolderItem(key, idx) {
       if (!confirm('Delete karein?')) return;
       folders[key].items.splice(idx, 1);
-      localStorage.setItem('esi_folders_v14', JSON.stringify(folders));
+      localStorage.setItem('esi_folders_v15', JSON.stringify(folders));
       openFolder(key);
     }
 
@@ -1386,7 +1549,7 @@
       if (editingSlot) {
         const old = folders[editingSlot.key].items[editingSlot.idx];
         folders[editingSlot.key].items[editingSlot.idx] = { name: title, meta, url, mockId: url ? null : old.mockId, free: isFree };
-        localStorage.setItem('esi_folders_v14', JSON.stringify(folders));
+        localStorage.setItem('esi_folders_v15', JSON.stringify(folders));
         const k = editingSlot.key; closeAdminModal(); openFolder(k); return;
       }
       if (target === 'live_now' || target === 'classes') {
@@ -1394,7 +1557,7 @@
         localStorage.setItem('esi_classes_v2', JSON.stringify(classes)); renderClasses(); closeAdminModal();
       } else {
         folders[target].items.unshift({ name: title, meta, url, free: isFree });
-        localStorage.setItem('esi_folders_v14', JSON.stringify(folders)); closeAdminModal(); openFolder(target);
+        localStorage.setItem('esi_folders_v15', JSON.stringify(folders)); closeAdminModal(); openFolder(target);
       }
     }
   </script>
