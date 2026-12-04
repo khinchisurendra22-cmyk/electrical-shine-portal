@@ -242,6 +242,10 @@
       background: #f59e0b; color: #0f172a; border: none; padding: 7px 12px;
       border-radius: 8px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
+    .edit-pill {
+      background: #e0f2fe; color: #0369a1; border: none; padding: 7px 9px;
+      border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
     .del-pill {
       background: #fee2e2; color: #dc2626; border: none; padding: 7px 9px;
       border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer;
@@ -322,7 +326,7 @@
 </head>
 <body>
 
-  <!-- 1. LOGIN SYSTEM (Same Simple & Clean) -->
+  <!-- 1. LOGIN SYSTEM -->
   <div id="loginGate" class="login-gate">
     <div class="gate-card">
       <div class="gate-brand">
@@ -409,7 +413,7 @@
       <div class="aeje-box">
         <div class="aeje-title">
           <span>🎓 AE / JE Preparation Hub</span>
-          <button class="open-pill admin-only" style="padding:4px 8px;font-size:10.5px;" onclick="openAdminModal('content')">+ Add Content</button>
+          <button class="open-pill admin-only" style="padding:4px 8px;font-size:10.5px;" onclick="openAdminModal('content')">+ Add Link</button>
         </div>
 
         <!-- 1. AE / JE Courses -->
@@ -436,9 +440,9 @@
         <div class="sub-label" style="margin-top:14px;">📝 AE / JE Test Series (Test Wale Baba)</div>
         <div class="grid">
           <div class="ts-card ts-rrb" onclick="openFolder('rrb_test')">
-            <span class="ts-badge">TEST SERIES</span>
+            <span class="ts-badge">30 TESTS SERIES</span>
             <h4>RRB JE CBT-2 Test Series</h4>
-            <p>Free Demo + Full Mocks & PYQs</p>
+            <p>Updated Pattern • 30 Tests (Link Paste)</p>
           </div>
 
           <div class="ts-card ts-ssc" onclick="openFolder('ssc_test')">
@@ -500,7 +504,7 @@
           <button class="back-btn" onclick="closeFolder()">← Back</button>
           <h4 id="subTitle">Folder</h4>
         </div>
-        <button class="admin-pill admin-only" onclick="openAdminModal('content')">+ Add Item</button>
+        <button class="admin-pill admin-only" onclick="openAdminModal('content')">+ Add Link</button>
       </div>
 
       <div class="buy-banner">
@@ -536,24 +540,24 @@
       </div>
     </div>
 
-    <!-- ADMIN AUTHORITY MODAL (Add Course, Test, Live/Recorded Class, Payment, Logo) -->
+    <!-- ADMIN AUTHORITY MODAL (Link Paste Add / Edit) -->
     <div class="modal-bg" id="uploadModal">
       <div class="modal">
-        <h3>Admin Authority Panel (Surendra Sir)</h3>
-        <p>Koi bhi Course, Test Series, Live/Recorded Class update karein.</p>
+        <h3 id="adminModalHeading">Admin Panel (Link Update)</h3>
+        <p>Kisi bhi Test, Course ya Live/Recorded Class ka Link paste karke update karein.</p>
 
         <div class="auth-tabs" style="grid-template-columns:1fr 1fr 1fr;">
-          <button class="auth-tab active" id="upTabContent" onclick="switchAdminTab('content')">+ Add / Live</button>
+          <button class="auth-tab active" id="upTabContent" onclick="switchAdminTab('content')">+ Link Update</button>
           <button class="auth-tab" id="upTabPay" onclick="switchAdminTab('pay')">Payment/Code</button>
           <button class="auth-tab" id="upTabBrand" onclick="switchAdminTab('brand')">Logo/Photo</button>
         </div>
 
         <div id="panelContent">
           <select id="uploadTarget" class="inp">
+            <option value="rrb_test">AE/JE → RRB JE CBT-2 Test Series (30 Tests)</option>
+            <option value="ssc_test">AE/JE → SSC JE CBT-2 Test Series</option>
             <option value="rrb_course">AE/JE → RRB JE CBT-2 Course</option>
             <option value="ssc_course">AE/JE → SSC JE CBT-2 Course</option>
-            <option value="rrb_test">AE/JE → RRB JE CBT-2 Test Series</option>
-            <option value="ssc_test">AE/JE → SSC JE CBT-2 Test Series</option>
             <option value="live_now">🔴 Start YouTube Live Class Now</option>
             <option value="classes">📺 Add Recorded / Scheduled Class</option>
           </select>
@@ -561,10 +565,10 @@
             <option value="free">Free Demo / Free Class / Notes</option>
             <option value="paid">Paid Course / Paid Test (Buy Required)</option>
           </select>
-          <input type="text" id="uploadTitle" class="inp" placeholder="Title (e.g. RRB JE Live Class / Mock-03)" />
-          <input type="text" id="uploadMeta" class="inp" placeholder="Details (e.g. 150 Qs • Full Solutions)" />
-          <input type="url" id="uploadUrl" class="inp" placeholder="Paste YouTube Live/Video Link, Test Link, or PDF Link" />
-          <button class="full-btn" onclick="publishContent()">Update & Publish Now</button>
+          <input type="text" id="uploadTitle" class="inp" placeholder="Title (e.g. Test-01: RRB JE CBT-2 Full Mock)" />
+          <input type="text" id="uploadMeta" class="inp" placeholder="Details (e.g. 150 Qs • 120 Mins • Updated Pattern)" />
+          <input type="url" id="uploadUrl" class="inp" placeholder="Paste Test Link / YouTube Link / PDF Link" />
+          <button class="full-btn" id="btnSaveContent" onclick="publishContent()">Save & Publish Link</button>
         </div>
 
         <div id="panelPay" style="display:none;">
@@ -594,14 +598,14 @@
           <button class="full-btn" style="background:#16a34a;" onclick="applyBrandUrls()">Save & Apply Logo & Photo</button>
         </div>
 
-        <button onclick="document.getElementById('uploadModal').classList.remove('open')" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Close</button>
+        <button onclick="closeAdminModal()" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Close</button>
       </div>
     </div>
 
     <nav class="bottom">
       <button id="nav-home" class="active" onclick="switchTab('home')">🏠<span>AE / JE</span></button>
       <button id="nav-classes" onclick="switchTab('classes')">📺<span>Live & Chat</span></button>
-      <button id="nav-rrb" onclick="openFolder('rrb_test')">🚆<span>RRB Test</span></button>
+      <button id="nav-rrb" onclick="openFolder('rrb_test')">🚆<span>RRB 30 Tests</span></button>
       <button id="nav-ssc" onclick="openFolder('ssc_test')">📋<span>SSC Test</span></button>
     </nav>
   </div>
@@ -613,6 +617,7 @@
     const ADMIN_EMAILS = ['khinchisurendra22@gmail.com', 'electricalshineinstitute@gmail.com'];
     let isAdminMode = localStorage.getItem('esi_admin_mode') === 'true';
     let currentUserName = 'Student';
+    let editingSlot = null;
 
     let auth = null;
     try {
@@ -888,10 +893,27 @@
       if (uLogo) localStorage.setItem('esi_logo_data', uLogo);
       if (uPhoto) localStorage.setItem('esi_photo_data', uPhoto);
       applySavedBranding();
-      document.getElementById('uploadModal').classList.remove('open');
+      closeAdminModal();
     }
 
-    // Folders Data (AE / JE Course & Test Series)
+    // Generate 30 RRB JE CBT-2 Test Slots (Ready for Admin Link Paste)
+    function buildDefaultRRB30Tests() {
+      const list = [];
+      for (let i = 1; i <= 30; i++) {
+        const num = String(i).padStart(2, '0');
+        let label = 'Full-Length Mock-' + num;
+        if (i >= 16 && i <= 24) label = 'Subject-Wise Test-' + num;
+        if (i >= 25) label = 'Official PYQ Shift-' + num;
+        list.push({
+          name: 'RRB JE CBT-2 • ' + label,
+          meta: '150 Qs (100 Tech + 50 Non-Tech) • 120 Mins • Updated Pattern',
+          url: 'https://tiny-pudding-dc9865.netlify.app',
+          free: i <= 2
+        });
+      }
+      return list;
+    }
+
     const defaultFolders = {
       rrb_course: {
         title: '📁 AE/JE → RRB JE CBT-2 Course',
@@ -910,19 +932,14 @@
         ]
       },
       rrb_test: {
-        title: '🚆 AE/JE → RRB JE CBT-2 Test Series',
-        items: [
-          { name: 'FREE DEMO 01: RRB JE CBT-2 Official Pattern Mock', meta: 'Live Exam Hall • 100 Tech + 50 Non-Tech • +1/-0.33', url: 'rrb-je-cbt2.html', free: true },
-          { name: 'FREE DEMO 02: RRB JE CBT-2 Core Electrical & Machines', meta: 'Live Exam Hall • Detailed Step-by-Step Solutions', url: 'https://tiny-pudding-dc9865.netlify.app', free: true },
-          { name: 'RRB JE CBT-2 Last Year PYQ Paper – 01 (Official Shift)', meta: '150 Qs • 120 Mins • Full Solutions', url: 'rrb-je-cbt2.html', free: false },
-          { name: 'RRB JE CBT-2 Full-Length Mock Pack (15 Sets)', meta: 'Complete Syllabus • TCS Exam Hall Pattern', url: 'rrb-je-cbt2.html', free: false }
-        ]
+        title: '🚆 AE/JE → RRB JE CBT-2 (30 Tests)',
+        items: buildDefaultRRB30Tests()
       },
       ssc_test: {
         title: '📋 AE/JE → SSC JE CBT-2 Test Series',
         items: [
           { name: 'FREE DEMO 01: SSC JE Paper-2 Electrical CBT Mock', meta: 'Live Exam Hall • Scientific Calculator • +3/-1', url: 'https://tiny-pudding-dc9865.netlify.app', free: true },
-          { name: 'FREE DEMO 02: SSC JE CBT-2 Power System & Machines', meta: 'Live Exam Hall • Numericals + Statement Qs', url: 'rrb-je-cbt2.html', free: true },
+          { name: 'FREE DEMO 02: SSC JE CBT-2 Power System & Machines', meta: 'Live Exam Hall • Numericals + Statement Qs', url: 'https://tiny-pudding-dc9865.netlify.app', free: true },
           { name: 'SSC JE CBT-2 Last Year PYQ Paper – 01 & 02', meta: 'Official Paper-2 Sets + Detailed Explanations', url: 'https://tiny-pudding-dc9865.netlify.app', free: false },
           { name: 'SSC JE CBT-2 Full-Length Mock Series (15 Sets)', meta: '100 Technical Qs • 300 Marks • Live Timer', url: 'https://tiny-pudding-dc9865.netlify.app', free: false }
         ]
@@ -935,7 +952,7 @@
       { title: 'Electrical Machines: Transformer & Induction Motor MCQs', meta: 'Live Practice Session • CBT-2 Special', url: 'https://www.youtube.com/@electricalshineinstitute' }
     ];
 
-    let folders = JSON.parse(localStorage.getItem('esi_folders_v6')) || defaultFolders;
+    let folders = JSON.parse(localStorage.getItem('esi_folders_v7')) || defaultFolders;
     let classes = JSON.parse(localStorage.getItem('esi_classes_v2')) || defaultClasses;
     let currentFolderKey = null;
 
@@ -1074,19 +1091,35 @@
           ? '<span class="badge-free">✓ FREE DEMO</span>'
           : (canOpen ? '<span class="badge-free">✓ UNLOCKED</span>' : '<span class="badge-pro">🔒 PAID</span>');
         const btnHtml = canOpen
-          ? '<button class="open-pill" onclick="window.location.href=\'' + it.url + '\'">Open</button>'
+          ? '<button class="open-pill" onclick="window.open(\'' + it.url + '\', \'_blank\')">Open</button>'
           : '<button class="buy-pill" onclick="openBuyModal()">Buy ₹' + payConfig.price + '</button>';
+        const editHtml = isAdminMode ? '<button class="edit-pill" onclick="editFolderItem(\'' + key + '\',' + idx + ')">✏️ Link</button>' : '';
         const delHtml = isAdminMode ? '<button class="del-pill" onclick="deleteFolderItem(\'' + key + '\',' + idx + ')">🗑️</button>' : '';
-        return '<div class="res-item"><div>' + badge + '<h5>' + it.name + '</h5><span>' + it.meta + '</span></div><div style="display:flex;gap:5px;">' + btnHtml + delHtml + '</div></div>';
+        return '<div class="res-item"><div>' + badge + '<h5>' + it.name + '</h5><span>' + it.meta + '</span></div><div style="display:flex;gap:5px;">' + btnHtml + editHtml + delHtml + '</div></div>';
       }).join('');
 
       document.getElementById('subview').classList.add('open');
     }
 
+    function editFolderItem(key, idx) {
+      const item = folders[key].items[idx];
+      if (!item) return;
+      editingSlot = { key: key, idx: idx };
+      document.getElementById('adminModalHeading').textContent = 'Edit Test / Course Link';
+      document.getElementById('btnSaveContent').textContent = 'Update Link Now';
+      document.getElementById('uploadTarget').value = key;
+      document.getElementById('uploadAccess').value = item.free ? 'free' : 'paid';
+      document.getElementById('uploadTitle').value = item.name;
+      document.getElementById('uploadMeta').value = item.meta;
+      document.getElementById('uploadUrl').value = item.url;
+      switchAdminTab('content');
+      document.getElementById('uploadModal').classList.add('open');
+    }
+
     function deleteFolderItem(key, idx) {
       if (!confirm('Is item ko delete karein?')) return;
       folders[key].items.splice(idx, 1);
-      localStorage.setItem('esi_folders_v6', JSON.stringify(folders));
+      localStorage.setItem('esi_folders_v7', JSON.stringify(folders));
       openFolder(key);
     }
 
@@ -1096,8 +1129,19 @@
 
     // Admin Modal Controls
     function openAdminModal(tab) {
+      editingSlot = null;
+      document.getElementById('adminModalHeading').textContent = 'Admin Panel (Link Update)';
+      document.getElementById('btnSaveContent').textContent = 'Save & Publish Link';
+      document.getElementById('uploadTitle').value = '';
+      document.getElementById('uploadMeta').value = '';
+      document.getElementById('uploadUrl').value = '';
       switchAdminTab(tab || 'content');
       document.getElementById('uploadModal').classList.add('open');
+    }
+
+    function closeAdminModal() {
+      editingSlot = null;
+      document.getElementById('uploadModal').classList.remove('open');
     }
 
     function switchAdminTab(tab) {
@@ -1116,20 +1160,25 @@
       localStorage.setItem('esi_pay_cfg', JSON.stringify(payConfig));
       syncPayUI();
       alert('Saved!');
-      document.getElementById('uploadModal').classList.remove('open');
+      closeAdminModal();
     }
 
     function publishContent() {
       const target = document.getElementById('uploadTarget').value;
       const isFree = document.getElementById('uploadAccess').value === 'free';
       const title = document.getElementById('uploadTitle').value.trim();
-      const meta = document.getElementById('uploadMeta').value.trim() || 'ESI by Surendra Sir';
+      const meta = document.getElementById('uploadMeta').value.trim() || '150 Qs • Updated Pattern • ESI by Surendra Sir';
       const url = document.getElementById('uploadUrl').value.trim();
       if (!title || !url) { alert('Title aur Link dono bharna zaroori hai'); return; }
 
-      document.getElementById('uploadTitle').value = '';
-      document.getElementById('uploadMeta').value = '';
-      document.getElementById('uploadUrl').value = '';
+      if (editingSlot) {
+        folders[editingSlot.key].items[editingSlot.idx] = { name: title, meta: meta, url: url, free: isFree };
+        localStorage.setItem('esi_folders_v7', JSON.stringify(folders));
+        const reloadKey = editingSlot.key;
+        closeAdminModal();
+        openFolder(reloadKey);
+        return;
+      }
 
       if (target === 'live_now' || target === 'classes') {
         classes.unshift({
@@ -1139,13 +1188,13 @@
         });
         localStorage.setItem('esi_classes_v2', JSON.stringify(classes));
         renderClasses();
-        document.getElementById('uploadModal').classList.remove('open');
+        closeAdminModal();
         switchTab('classes');
         playClass(0);
       } else {
         folders[target].items.unshift({ name: title, meta: meta, url: url, free: isFree });
-        localStorage.setItem('esi_folders_v6', JSON.stringify(folders));
-        document.getElementById('uploadModal').classList.remove('open');
+        localStorage.setItem('esi_folders_v7', JSON.stringify(folders));
+        closeAdminModal();
         openFolder(target);
       }
     }
