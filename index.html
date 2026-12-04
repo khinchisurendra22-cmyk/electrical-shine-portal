@@ -15,8 +15,14 @@
       --muted: #64748b;
       --border: #e2e8f0;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 76px; }
+    * {
+      box-sizing: border-box; margin: 0; padding: 0;
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    body { background: var(--bg); color: var(--text); padding-bottom: 76px; overflow-x: hidden; }
+    button, .folder-card, .ts-card { cursor: pointer; user-select: none; }
 
     /* Top-Level Login Screen */
     .login-gate {
@@ -45,7 +51,7 @@
     #appShell { display: none; }
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: #fff; padding: 11px 13px; position: sticky; top: 0; z-index: 100;
+      color: #fff; padding: 11px 13px; position: sticky; top: 0; z-index: 50;
       display: flex; align-items: center; justify-content: space-between;
       box-shadow: 0 2px 10px rgba(0,0,0,0.18); gap: 8px;
     }
@@ -68,11 +74,11 @@
 
     .admin-pill {
       background: #f59e0b; color: #0f172a; border: none;
-      padding: 6px 9px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer;
+      padding: 6px 9px; border-radius: 8px; font-size: 11px; font-weight: 800;
     }
     .logout-pill {
       background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3);
-      padding: 6px 9px; border-radius: 8px; font-size: 10.5px; font-weight: 700; cursor: pointer;
+      padding: 6px 9px; border-radius: 8px; font-size: 10.5px; font-weight: 700;
     }
 
     .view { display: none; }
@@ -101,8 +107,9 @@
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 14px; }
     .folder-card {
       background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
-      padding: 13px 11px; cursor: pointer; box-shadow: 0 2px 7px rgba(15,23,42,0.04);
+      padding: 13px 11px; box-shadow: 0 2px 7px rgba(15,23,42,0.04);
     }
+    .folder-card:active, .ts-card:active { transform: scale(0.98); }
     .f-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .f-icon {
       padding: 5px 8px; border-radius: 8px; display: inline-flex; align-items: center;
@@ -114,7 +121,7 @@
 
     /* Test Series Cards */
     .ts-card {
-      border-radius: 14px; padding: 13px 12px; cursor: pointer;
+      border-radius: 14px; padding: 13px 12px;
       display: flex; flex-direction: column; gap: 6px; background: #fff;
       box-shadow: 0 3px 10px rgba(15,23,42,0.05);
     }
@@ -128,12 +135,12 @@
 
     /* YouTube Live & Recorded Classes */
     .yt-player-box {
-      margin: 12px 14px; background: #000; border-radius: 14px; overflow: hidden;
+      margin: 12px 14px; background: #0b1f3a; border-radius: 14px; overflow: hidden;
       box-shadow: 0 6px 16px rgba(0,0,0,0.2);
     }
-    .yt-frame { width: 100%; aspect-ratio: 16 / 9; border: none; display: block; }
-    .yt-now { background: #fff; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; }
-    .yt-now h4 { font-size: 13.5px; color: var(--primary); font-weight: 700; }
+    .yt-frame { width: 100%; aspect-ratio: 16 / 9; border: none; display: block; background: #000; }
+    .yt-now { background: #fff; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .yt-now h4 { font-size: 13px; color: var(--primary); font-weight: 700; }
     .live-dot { background: #fee2e2; color: #dc2626; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px; white-space: nowrap; }
     .class-list { padding: 6px 14px; display: flex; flex-direction: column; gap: 9px; }
     .class-card {
@@ -143,17 +150,17 @@
     .class-card h5 { font-size: 13.5px; margin-bottom: 2px; }
     .class-card span { font-size: 11px; color: var(--muted); }
 
-    /* Admin Physical + Digital Whiteboard */
+    /* Admin Whiteboard */
     .wb-toolbar {
       background: #fff; padding: 8px 10px; border-bottom: 1px solid var(--border);
       display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
     }
     .wb-group { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
-    .color-btn { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #cbd5e1; cursor: pointer; }
+    .color-btn { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #cbd5e1; }
     .color-btn.active { transform: scale(1.18); border-color: #0f172a; }
     .wb-btn {
       background: #f1f5f9; border: 1px solid #cbd5e1; padding: 5px 8px; border-radius: 7px;
-      font-size: 11px; font-weight: 700; cursor: pointer; color: #0f172a;
+      font-size: 11px; font-weight: 700; color: #0f172a;
     }
     .wb-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .wb-cam-btn { background: #dc2626; color: #fff; border-color: #dc2626; }
@@ -168,12 +175,12 @@
     video#physBoardCam.mirrored { transform: scaleX(-1); }
     canvas#whiteboard {
       position: relative; width: 100%; height: 100%; display: block;
-      cursor: crosshair; z-index: 2; background: transparent;
+      z-index: 2; background: transparent;
     }
 
     /* Subview (Folder Contents) */
     .subview {
-      display: none; position: fixed; inset: 0; background: var(--bg); z-index: 200;
+      display: none; position: fixed; inset: 0; background: var(--bg); z-index: 120;
       overflow-y: auto; padding-bottom: 40px;
     }
     .subview.open { display: block; }
@@ -183,7 +190,7 @@
     }
     .back-btn {
       background: rgba(255,255,255,0.18); border: none; color: #fff;
-      padding: 6px 10px; border-radius: 8px; font-weight: 700; cursor: pointer;
+      padding: 7px 12px; border-radius: 8px; font-weight: 700;
     }
     .buy-banner {
       margin: 14px 14px 4px; background: linear-gradient(135deg, #0b1f3a, #1e40af);
@@ -193,12 +200,12 @@
     .buy-banner p { font-size: 11.5px; opacity: 0.92; margin-bottom: 10px; line-height: 1.35; }
     .buy-actions { display: flex; gap: 8px; }
     .buy-cta {
-      flex: 1; background: #f59e0b; color: #0f172a; border: none; padding: 9px 10px;
-      border-radius: 8px; font-weight: 800; font-size: 12.5px; cursor: pointer;
+      flex: 1; background: #f59e0b; color: #0f172a; border: none; padding: 10px;
+      border-radius: 8px; font-weight: 800; font-size: 12.5px;
     }
     .unlock-cta {
       background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.4);
-      padding: 9px 11px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;
+      padding: 10px 11px; border-radius: 8px; font-weight: 700; font-size: 12px;
     }
     .item-list { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
     .res-item {
@@ -216,18 +223,18 @@
       font-weight: 800; padding: 2px 7px; border-radius: 99px; margin-bottom: 4px;
     }
     .open-pill {
-      background: var(--primary-light); color: #fff; border: none; padding: 8px 13px;
-      border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      background: var(--primary-light); color: #fff; border: none; padding: 9px 14px;
+      border-radius: 8px; font-size: 12px; font-weight: 700; white-space: nowrap;
     }
     .buy-pill {
-      background: #f59e0b; color: #0f172a; border: none; padding: 8px 13px;
-      border-radius: 8px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      background: #f59e0b; color: #0f172a; border: none; padding: 9px 13px;
+      border-radius: 8px; font-size: 12px; font-weight: 800; white-space: nowrap;
     }
 
     /* Modals & Inputs */
     .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.68);
-      z-index: 300; align-items: center; justify-content: center; padding: 14px;
+      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.7);
+      z-index: 250; align-items: center; justify-content: center; padding: 14px;
     }
     .modal-bg.open { display: flex; }
     .modal {
@@ -241,8 +248,8 @@
       padding: 4px; border-radius: 10px; margin-bottom: 12px; gap: 4px;
     }
     .auth-tab {
-      border: none; background: transparent; padding: 7px 4px; border-radius: 8px;
-      font-size: 11.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+      border: none; background: transparent; padding: 8px 4px; border-radius: 8px;
+      font-size: 11.5px; font-weight: 700; color: var(--muted);
     }
     .auth-tab.active { background: #fff; color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
     .inp, select.inp {
@@ -252,7 +259,7 @@
     .file-pick-btn {
       display: block; width: 100%; padding: 10px 12px; background: #eff6ff;
       border: 1.5px dashed #1d4ed8; border-radius: 9px; color: #1d4ed8;
-      font-size: 12.5px; font-weight: 700; text-align: center; cursor: pointer; margin-bottom: 8px;
+      font-size: 12.5px; font-weight: 700; text-align: center; margin-bottom: 8px;
     }
     .file-label {
       display: block; font-size: 11.5px; font-weight: 700; color: var(--primary);
@@ -260,13 +267,13 @@
     }
     .full-btn {
       width: 100%; padding: 11px; background: var(--primary-light); color: #fff;
-      border: none; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+      border: none; border-radius: 9px; font-size: 13.5px; font-weight: 700;
     }
-    .full-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .full-btn:disabled { opacity: 0.6; }
     .google-btn {
       width: 100%; padding: 10.5px; background: #fff; color: #0f172a;
       border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 13px; font-weight: 700;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
     }
     .divider {
       text-align: center; font-size: 10.5px; color: var(--muted); margin: 10px 0;
@@ -279,7 +286,7 @@
     .status-ok { background: #ecfdf5; color: #065f46; display: block; border: 1px solid #a7f3d0; }
     .status-err { background: #fef2f2; color: #991b1b; display: block; border: 1px solid #fecaca; }
 
-    /* QR Scanner Checkout Box */
+    /* Offline Instant QR Box */
     .qr-checkout-box {
       background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 13px;
       padding: 11px; text-align: center; margin-bottom: 10px;
@@ -289,7 +296,7 @@
       padding: 7px; border-radius: 12px; border: 2px solid #0b1f3a;
       display: flex; align-items: center; justify-content: center;
     }
-    .qr-img-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .qr-img-frame canvas, .qr-img-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .upi-copy-row {
       display: flex; align-items: center; justify-content: space-between;
       background: #fff; border: 1px dashed #1d4ed8; border-radius: 8px;
@@ -297,7 +304,7 @@
     }
     .copy-mini-btn {
       background: #1d4ed8; color: #fff; border: none; padding: 5px 10px;
-      border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;
+      border-radius: 6px; font-size: 11px; font-weight: 700;
     }
     .utr-box {
       background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 10px;
@@ -310,11 +317,12 @@
     nav.bottom {
       position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
       border-top: 1px solid var(--border); display: flex; justify-content: space-around;
-      padding: 7px 0; z-index: 95;
+      padding: 7px 0; z-index: 90;
     }
     nav.bottom button {
       background: none; border: none; font-size: 10px; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 700; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 700;
+      padding: 4px 10px;
     }
     nav.bottom button.active { color: var(--primary-light); }
   </style>
@@ -338,14 +346,14 @@
       </div>
 
       <div class="auth-tabs">
-        <button class="auth-tab active" id="tabBtnLogin">Student Login</button>
-        <button class="auth-tab" id="tabBtnReg">New Registration</button>
+        <button type="button" class="auth-tab active" id="tabBtnLogin">Student Login</button>
+        <button type="button" class="auth-tab" id="tabBtnReg">New Registration</button>
       </div>
 
       <div id="authStatus" class="status-msg"></div>
 
       <div id="formLogin">
-        <button class="google-btn" id="btnGoogleLogin">
+        <button type="button" class="google-btn" id="btnGoogleLogin">
           <svg width="18" height="18" viewBox="0 0 48 48">
             <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
             <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
@@ -359,8 +367,8 @@
 
         <input type="email" id="loginEmail" class="inp" placeholder="Registered Gmail ID" />
         <input type="password" id="loginPass" class="inp" placeholder="Password" />
-        <button class="full-btn" id="loginSubmitBtn">Login & Enter Portal</button>
-        <button id="resendVerifyBtn" style="display:none;margin-top:7px;width:100%;padding:8px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">Resend Gmail Verification Link</button>
+        <button type="button" class="full-btn" id="loginSubmitBtn">Login & Enter Portal</button>
+        <button type="button" id="resendVerifyBtn" style="display:none;margin-top:7px;width:100%;padding:8px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;border-radius:8px;font-weight:700;font-size:12px;">Resend Gmail Verification Link</button>
       </div>
 
       <div id="formRegister" style="display:none;">
@@ -368,7 +376,7 @@
         <input type="tel" id="regMobile" class="inp" maxlength="10" placeholder="10-digit Mobile Number" />
         <input type="email" id="regEmail" class="inp" placeholder="Active Gmail ID" />
         <input type="password" id="regPass" class="inp" placeholder="Create Password (min 6 chars)" />
-        <button class="full-btn" style="background:#16a34a;" id="regSubmitBtn">Register & Verify Gmail</button>
+        <button type="button" class="full-btn" style="background:#16a34a;" id="regSubmitBtn">Register & Verify Gmail</button>
       </div>
     </div>
   </div>
@@ -389,8 +397,8 @@
         </div>
       </div>
       <div class="hdr-actions">
-        <button class="admin-pill admin-only" id="btnOpenUpload">+ Update</button>
-        <button class="logout-pill" id="btnLogoutTop">Logout</button>
+        <button type="button" class="admin-pill admin-only" id="btnOpenUpload">+ Update</button>
+        <button type="button" class="logout-pill" id="btnLogoutTop">Logout</button>
       </div>
     </header>
 
@@ -449,25 +457,22 @@
       </div>
     </div>
 
-    <!-- YOUTUBE LIVE & RECORDED CLASSES TAB -->
+    <!-- YOUTUBE LIVE & RECORDED CLASSES TAB (Lazy-Loaded so app never hangs) -->
     <div id="tab-classes" class="view">
       <div class="yt-player-box">
-        <iframe id="ytPlayer" class="yt-frame"
-          src="https://www.youtube.com/embed?listType=user_uploads&list=electricalshineinstitute"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen></iframe>
+        <div id="ytPlayerContainer"></div>
         <div class="yt-now">
           <div>
             <h4 id="nowPlayingTitle">YouTube Live & Latest Class — ESI by Surendra Sir</h4>
-            <span style="font-size:11px;color:#64748b;">@electricalshineinstitute • Auto-Synced with App</span>
+            <span style="font-size:11px;color:#64748b;">@electricalshineinstitute • Auto-Synced</span>
           </div>
-          <span class="live-dot">● YOUTUBE LIVE</span>
+          <a href="https://www.youtube.com/@electricalshineinstitute" target="_blank" class="live-dot" style="text-decoration:none;">● OPEN YT</a>
         </div>
       </div>
 
       <div class="sec-head">
         <h3>Live & Recorded Class Feed</h3>
-        <button class="open-pill admin-only" id="btnAddClassInline" style="padding:4px 9px;font-size:11px;">+ Add Video</button>
+        <button type="button" class="open-pill admin-only" id="btnAddClassInline" style="padding:4px 9px;font-size:11px;">+ Add Video</button>
       </div>
       <div class="class-list" id="classList"></div>
     </div>
@@ -476,19 +481,19 @@
     <div id="tab-board" class="view">
       <div class="wb-toolbar">
         <div class="wb-group">
-          <button class="wb-btn wb-cam-btn" id="physCamBtn">📷 Physical Board Cam</button>
-          <button class="wb-btn" id="mirrorCamBtn" style="display:none;">Flip</button>
-          <button class="color-btn active" style="background:#0f172a;" data-color="#0f172a"></button>
-          <button class="color-btn" style="background:#1d4ed8;" data-color="#1d4ed8"></button>
-          <button class="color-btn" style="background:#dc2626;" data-color="#dc2626"></button>
-          <button class="color-btn" style="background:#15803d;" data-color="#15803d"></button>
-          <button class="wb-btn" id="eraserBtn">Eraser</button>
+          <button type="button" class="wb-btn wb-cam-btn" id="physCamBtn">📷 Physical Board Cam</button>
+          <button type="button" class="wb-btn" id="mirrorCamBtn" style="display:none;">Flip</button>
+          <button type="button" class="color-btn active" style="background:#0f172a;" data-color="#0f172a"></button>
+          <button type="button" class="color-btn" style="background:#1d4ed8;" data-color="#1d4ed8"></button>
+          <button type="button" class="color-btn" style="background:#dc2626;" data-color="#dc2626"></button>
+          <button type="button" class="color-btn" style="background:#15803d;" data-color="#15803d"></button>
+          <button type="button" class="wb-btn" id="eraserBtn">Eraser</button>
         </div>
         <div class="wb-group">
-          <button class="wb-btn" id="gridBtn">Grid</button>
-          <button class="wb-btn" id="undoBtn">Undo</button>
-          <button class="wb-btn" id="clearBtn">Clear</button>
-          <button class="wb-btn" id="savePngBtn" style="background:#16a34a;color:#fff;border-color:#16a34a;">Save Slide</button>
+          <button type="button" class="wb-btn" id="gridBtn">Grid</button>
+          <button type="button" class="wb-btn" id="undoBtn">Undo</button>
+          <button type="button" class="wb-btn" id="clearBtn">Clear</button>
+          <button type="button" class="wb-btn" id="savePngBtn" style="background:#16a34a;color:#fff;border-color:#16a34a;">Save Slide</button>
         </div>
       </div>
       <div class="wb-canvas-wrap">
@@ -500,7 +505,7 @@
     <!-- FOLDER SUBVIEW -->
     <div class="subview" id="subview">
       <div class="sub-header">
-        <button class="back-btn" id="btnBackFolder">← Back</button>
+        <button type="button" class="back-btn" id="btnBackFolder">← Back</button>
         <h4 id="subTitle">Folder</h4>
       </div>
 
@@ -508,8 +513,8 @@
         <h4 id="buyBannerTitle">Complete Course & CBT-2 Test Pass — ₹199</h4>
         <p id="buyBannerDesc">QR scan karke payment karein — aapki Gmail ID par turant Unlock Code aayega.</p>
         <div class="buy-actions">
-          <button class="buy-cta" id="btnBannerBuy">Scan QR & Buy • ₹199</button>
-          <button class="unlock-cta" id="btnBannerUnlock">Enter Gmail Code</button>
+          <button type="button" class="buy-cta" id="btnBannerBuy">Scan QR & Buy • ₹199</button>
+          <button type="button" class="unlock-cta" id="btnBannerUnlock">Enter Gmail Code</button>
         </div>
       </div>
 
@@ -524,9 +529,7 @@
 
         <div class="qr-checkout-box">
           <div style="font-size:18px;font-weight:800;color:#16a34a;" id="modalPriceDisplay">₹199</div>
-          <div class="qr-img-frame">
-            <img id="dynamicQrImg" alt="UPI Payment QR Scanner" />
-          </div>
+          <div class="qr-img-frame" id="qrFrameBox"></div>
           <div class="upi-copy-row">
             <span>UPI: <strong id="modalUpiText">sknitukhinchi@ibl</strong></span>
             <button type="button" class="copy-mini-btn" id="btnCopyUpi">Copy UPI</button>
@@ -543,9 +546,9 @@
 
         <div id="unlockStatus" class="status-msg"></div>
         <input type="text" id="unlockCodeInput" class="inp" placeholder="Enter Unlock Code from Gmail" style="text-transform:uppercase;letter-spacing:1px;font-weight:700;" />
-        <button class="full-btn" id="btnVerifyUnlock">Unlock Course & Test Series</button>
+        <button type="button" class="full-btn" id="btnVerifyUnlock">Unlock Course & Test Series</button>
 
-        <button id="btnCloseBuy" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Close</button>
+        <button type="button" id="btnCloseBuy" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;">Close</button>
       </div>
     </div>
 
@@ -556,9 +559,9 @@
         <p>Content upload karein ya QR / Auto-Email settings manage karein.</p>
 
         <div class="auth-tabs" style="grid-template-columns:1fr 1fr 1fr;">
-          <button class="auth-tab active" id="upTabContent">+ Add Content</button>
-          <button class="auth-tab" id="upTabPay">QR & Mail</button>
-          <button class="auth-tab" id="upTabBrand">Logo/Photo</button>
+          <button type="button" class="auth-tab active" id="upTabContent">+ Add Content</button>
+          <button type="button" class="auth-tab" id="upTabPay">QR & Mail</button>
+          <button type="button" class="auth-tab" id="upTabBrand">Logo/Photo</button>
         </div>
 
         <div id="panelContent">
@@ -576,18 +579,18 @@
           <input type="text" id="uploadTitle" class="inp" placeholder="Course / Test / Video Title" />
           <input type="text" id="uploadMeta" class="inp" placeholder="Subtitle (e.g. 150 Qs • Full Solutions)" />
           <input type="url" id="uploadUrl" class="inp" placeholder="Paste Test Link, YouTube Link, or PDF Link" />
-          <button class="full-btn" id="btnPublish">Publish Now</button>
+          <button type="button" class="full-btn" id="btnPublish">Publish Now</button>
         </div>
 
         <div id="panelPay" style="display:none;">
           <span class="file-label">Course / Test Price (₹):</span>
           <input type="number" id="cfgPrice" class="inp" placeholder="199" />
 
-          <span class="file-label">UPI ID (QR Auto-Generate hoga):</span>
+          <span class="file-label">UPI ID:</span>
           <input type="text" id="cfgUpi" class="inp" placeholder="sknitukhinchi@ibl" />
 
-          <span class="file-label">Custom PhonePe/Paytm QR Photo (Optional):</span>
-          <button type="button" class="file-pick-btn" id="pickQrBtn">📁 Upload Custom QR Photo from Gallery</button>
+          <span class="file-label">PhonePe / Paytm QR Photo Upload Karein:</span>
+          <button type="button" class="file-pick-btn" id="pickQrBtn">📁 Choose PhonePe/Paytm QR from Gallery</button>
           <input type="file" accept="image/*" id="fileQr" style="display:none;" />
 
           <div class="divider">OPTIONAL: EMAILJS DIRECT MAIL CONFIG</div>
@@ -595,7 +598,7 @@
           <input type="text" id="cfgEjsTemplate" class="inp" placeholder="EmailJS Template ID (Optional)" />
           <input type="text" id="cfgEjsKey" class="inp" placeholder="EmailJS Public Key (Optional)" />
 
-          <button class="full-btn" style="background:#16a34a;" id="btnSavePayCfg">Save QR & Email Settings</button>
+          <button type="button" class="full-btn" style="background:#16a34a;" id="btnSavePayCfg">Save QR & Email Settings</button>
         </div>
 
         <div id="panelBrand" style="display:none;">
@@ -609,46 +612,55 @@
           <input type="file" accept="image/*" id="filePhoto" style="display:none;" />
           <input type="url" id="urlPhoto" class="inp" placeholder="Ya Photo Image URL paste karein" />
 
-          <button class="full-btn" style="background:#16a34a;" id="btnApplyBrand">Save & Apply Logo & Photo</button>
+          <button type="button" class="full-btn" style="background:#16a34a;" id="btnApplyBrand">Save & Apply Logo & Photo</button>
         </div>
 
-        <button id="btnCloseUpload" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Close</button>
+        <button type="button" id="btnCloseUpload" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;">Close</button>
       </div>
     </div>
 
     <nav class="bottom">
-      <button id="nav-home" class="active" data-tab="home">🏠<span>Home</span></button>
-      <button id="nav-classes" data-tab="classes">📺<span>YT Classes</span></button>
-      <button id="nav-rrb" data-folder="rrb_test">🚆<span>RRB Test</span></button>
-      <button id="nav-ssc" data-folder="ssc_test">📋<span>SSC Test</span></button>
-      <button id="nav-board" class="admin-only" data-tab="board">🖊️<span>Board</span></button>
+      <button type="button" id="nav-home" class="active" data-tab="home">🏠<span>Home</span></button>
+      <button type="button" id="nav-classes" data-tab="classes">📺<span>YT Classes</span></button>
+      <button type="button" id="nav-rrb" data-folder="rrb_test">🚆<span>RRB Test</span></button>
+      <button type="button" id="nav-ssc" data-folder="ssc_test">📋<span>SSC Test</span></button>
+      <button type="button" id="nav-board" class="admin-only" data-tab="board">🖊️<span>Board</span></button>
     </nav>
   </div>
 
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
 
   <script>
-    (function() {
+    window.addEventListener('DOMContentLoaded', function() {
       const ADMIN_EMAILS = ['khinchisurendra22@gmail.com', 'electricalshineinstitute@gmail.com'];
       let isAdminMode = localStorage.getItem('esi_admin_mode') === 'true';
       let currentStudentEmail = '';
-
       let auth = null;
-      try {
-        if (window.firebase) {
-          firebase.initializeApp({
-            apiKey: "AIzaSyAm2KbQ5nuN_FkTNcxHdKVaM-PAB-8Utag",
-            authDomain: "electrical-shine-app.firebaseapp.com",
-            projectId: "electrical-shine-app",
-            storageBucket: "electrical-shine-app.firebasestorage.app",
-            messagingSenderId: "867298762258",
-            appId: "1:867298762258:web:b9541b031ec904d6e882cb",
-            measurementId: "G-XZ5LYKJ64X"
-          });
-          auth = firebase.auth();
-        }
-      } catch (e) {}
+
+      function initFirebaseSafe() {
+        try {
+          if (window.firebase && !firebase.apps.length) {
+            firebase.initializeApp({
+              apiKey: "AIzaSyAm2KbQ5nuN_FkTNcxHdKVaM-PAB-8Utag",
+              authDomain: "electrical-shine-app.firebaseapp.com",
+              projectId: "electrical-shine-app",
+              storageBucket: "electrical-shine-app.firebasestorage.app",
+              messagingSenderId: "867298762258",
+              appId: "1:867298762258:web:b9541b031ec904d6e882cb",
+              measurementId: "G-XZ5LYKJ64X"
+            });
+            auth = firebase.auth();
+            auth.onAuthStateChanged(function(user) {
+              if (user && user.emailVerified) {
+                localStorage.setItem('esi_local_session', JSON.stringify({ email: user.email, name: user.displayName || '' }));
+                enterApp(user);
+              }
+            });
+          }
+        } catch (e) {}
+      }
+      setTimeout(initFirebaseSafe, 300);
 
       function setAdminUI(flag) {
         isAdminMode = flag;
@@ -678,7 +690,7 @@
         }
       });
 
-      // Cryptographic Key Bound Strictly to Student's Gmail ID (Cannot work on any other email)
+      // Cryptographic Key Bound Strictly to Student's Gmail ID
       function computeStudentUnlockKey(email) {
         const clean = (email || '').trim().toLowerCase();
         if (!clean) return '';
@@ -704,7 +716,6 @@
         return savedMap[currentStudentEmail] === computeStudentUnlockKey(currentStudentEmail);
       }
 
-      // Login System
       let unverifiedPendingUser = null;
 
       function enterApp(user) {
@@ -731,17 +742,6 @@
         enterApp(savedSession);
       }
 
-      if (auth) {
-        auth.onAuthStateChanged(function(user) {
-          if (user && user.emailVerified) {
-            localStorage.setItem('esi_local_session', JSON.stringify({ email: user.email, name: user.displayName || '' }));
-            enterApp(user);
-          } else if (!localStorage.getItem('esi_local_session')) {
-            exitToLogin();
-          }
-        });
-      }
-
       function setAuthStatus(msg, ok) {
         const box = document.getElementById('authStatus');
         box.textContent = msg;
@@ -761,17 +761,21 @@
       document.getElementById('tabBtnReg').addEventListener('click', function() { switchAuthMode('register'); });
 
       document.getElementById('btnGoogleLogin').addEventListener('click', function() {
-        if (!auth) { setAuthStatus('Internet connection check karein.', false); return; }
+        initFirebaseSafe();
+        if (!auth) { setAuthStatus('Neeche Gmail ID aur Password se login karein.', false); return; }
         const provider = new firebase.auth.GoogleAuthProvider();
         auth.signInWithPopup(provider)
           .then(function(res) {
             localStorage.setItem('esi_local_session', JSON.stringify({ email: res.user.email, name: res.user.displayName || '' }));
             enterApp(res.user);
           })
-          .catch(function() { auth.signInWithRedirect(provider); });
+          .catch(function() {
+            setAuthStatus('WebView mein Google popup block hai — neeche apna Gmail aur Password daal kar login karein.', false);
+          });
       });
 
       document.getElementById('loginSubmitBtn').addEventListener('click', function() {
+        initFirebaseSafe();
         const email = document.getElementById('loginEmail').value.trim();
         const pass = document.getElementById('loginPass').value.trim();
         if (!email || !pass) { setAuthStatus('Apna registered Gmail ID aur Password daalein.', false); return; }
@@ -799,6 +803,7 @@
       });
 
       document.getElementById('regSubmitBtn').addEventListener('click', function() {
+        initFirebaseSafe();
         const name = document.getElementById('regName').value.trim();
         const mob = document.getElementById('regMobile').value.trim();
         const email = document.getElementById('regEmail').value.trim();
@@ -848,13 +853,19 @@
         ejsKey: ''
       };
 
-      function buildQrImageUrl() {
-        if (payConfig.customQr) return payConfig.customQr;
+      function renderQrInFrame() {
+        const frame = document.getElementById('qrFrameBox');
+        if (!frame) return;
+        if (payConfig.customQr) {
+          frame.innerHTML = '<img src="' + payConfig.customQr + '" alt="Payment QR" />';
+          return;
+        }
         const upiUri = 'upi://pay?pa=' + encodeURIComponent(payConfig.upi) +
           '&pn=' + encodeURIComponent('ESI by Surendra Sir') +
           '&am=' + encodeURIComponent(payConfig.price) +
           '&cu=INR';
-        return 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=' + encodeURIComponent(upiUri);
+        const imgUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=4&data=' + encodeURIComponent(upiUri);
+        frame.innerHTML = '<img src="' + imgUrl + '" alt="UPI QR" onerror="this.outerHTML=\'<div style=font-size:11px;font-weight:700;color:#0b1f3a;padding:10px;>UPI ID:<br>' + payConfig.upi + '<br>Amount: ₹' + payConfig.price + '</div>\'" />';
       }
 
       function syncPayUI() {
@@ -870,7 +881,6 @@
         document.getElementById('modalPriceInline').textContent = '₹' + payConfig.price;
         document.getElementById('modalUpiText').textContent = payConfig.upi;
         document.getElementById('studentEmailLabel').textContent = currentStudentEmail || 'your Gmail';
-        document.getElementById('dynamicQrImg').src = buildQrImageUrl();
 
         document.getElementById('cfgPrice').value = payConfig.price;
         document.getElementById('cfgUpi').value = payConfig.upi;
@@ -882,6 +892,7 @@
 
       function openBuyModal() {
         syncPayUI();
+        renderQrInFrame();
         document.getElementById('unlockStatus').className = 'status-msg';
         document.getElementById('buyModal').classList.add('open');
       }
@@ -898,7 +909,6 @@
         setTimeout(function() { btn.textContent = 'Copy UPI'; }, 1800);
       });
 
-      // Automatic Dispatch of Student-Specific Code to Registered Gmail
       document.getElementById('btnSendMailCode').addEventListener('click', async function() {
         const utr = document.getElementById('utrInput').value.trim().replace(/\s+/g, '');
         const box = document.getElementById('unlockStatus');
@@ -909,12 +919,11 @@
           return;
         }
         if (!/^[a-zA-Z0-9]{10,16}$/.test(utr)) {
-          box.textContent = 'Sahi 12-digit UPI Ref / UTR Number daalein (jo PhonePe/Paytm receipt mein dikhta hai).';
+          box.textContent = 'Sahi 12-digit UPI Ref / UTR Number daalein.';
           box.className = 'status-msg status-err';
           return;
         }
 
-        // Prevent duplicate UTR reuse across different accounts
         const usedUtrs = JSON.parse(localStorage.getItem('esi_used_utrs') || '{}');
         if (usedUtrs[utr] && usedUtrs[utr] !== currentStudentEmail) {
           box.textContent = 'Yeh UPI UTR Number pehle hi kisi doosre account par use ho chuka hai!';
@@ -931,8 +940,6 @@
         localStorage.setItem('esi_used_utrs', JSON.stringify(usedUtrs));
 
         let sentViaApi = false;
-
-        // 1. If EmailJS configured by Admin, send directly via REST API
         if (payConfig.ejsService && payConfig.ejsTemplate && payConfig.ejsKey) {
           try {
             const resp = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
@@ -954,7 +961,6 @@
           } catch (e) {}
         }
 
-        // 2. Also dispatch via FormSubmit AJAX & notify Admin copy
         if (!sentViaApi) {
           try {
             await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(currentStudentEmail), {
@@ -965,21 +971,18 @@
                 Student_Gmail: currentStudentEmail,
                 UPI_UTR_Number: utr,
                 Amount_Paid: '₹' + payConfig.price,
-                Personal_Unlock_Code: personalKey,
-                Note: 'Yeh code sirf aapki Gmail ID par kaam karega.'
+                Personal_Unlock_Code: personalKey
               })
             });
-            sentViaApi = true;
           } catch (e) {}
         }
 
-        // 3. Log payment record to Admin Gmail silently
         try {
           fetch('https://formsubmit.co/ajax/khinchisurendra22@gmail.com', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify({
-              _subject: 'New ESI Course Payment — ₹' + payConfig.price + ' (' + currentStudentEmail + ')',
+              _subject: 'New ESI Payment — ₹' + payConfig.price + ' (' + currentStudentEmail + ')',
               Student_Gmail: currentStudentEmail,
               UPI_UTR: utr,
               Issued_Key: personalKey
@@ -994,7 +997,6 @@
         box.className = 'status-msg status-ok';
       });
 
-      // Verify Student-Bound Code
       document.getElementById('btnVerifyUnlock').addEventListener('click', function() {
         const entered = document.getElementById('unlockCodeInput').value.trim().toUpperCase();
         const box = document.getElementById('unlockStatus');
@@ -1015,14 +1017,13 @@
           setTimeout(function() {
             document.getElementById('buyModal').classList.remove('open');
             if (currentFolderKey) openFolder(currentFolderKey);
-          }, 900);
+          }, 800);
         } else {
           box.textContent = 'Invalid Code! Yeh code aapki Gmail ID (' + currentStudentEmail + ') se match nahi karta.';
           box.className = 'status-msg status-err';
         }
       });
 
-      // Upload Custom QR Photo in Admin Panel
       document.getElementById('pickQrBtn').addEventListener('click', function() { document.getElementById('fileQr').click(); });
       document.getElementById('fileQr').addEventListener('change', function() {
         const file = this.files && this.files[0];
@@ -1032,11 +1033,11 @@
           const img = new Image();
           img.onload = function() {
             const c = document.createElement('canvas');
-            const scale = Math.min(1, 400 / img.width);
+            const scale = Math.min(1, 360 / img.width);
             c.width = img.width * scale;
             c.height = img.height * scale;
             c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-            payConfig.customQr = c.toDataURL('image/jpeg', 0.9);
+            payConfig.customQr = c.toDataURL('image/jpeg', 0.88);
             localStorage.setItem('esi_pay_cfg_v3', JSON.stringify(payConfig));
             document.getElementById('pickQrBtn').textContent = '✓ Custom QR Uploaded';
             syncPayUI();
@@ -1046,23 +1047,17 @@
         reader.readAsDataURL(file);
       });
 
-      // Logo & Photo Branding
+      // Logo & Photo Branding (Only from localStorage so no broken file loop)
       function applySavedBranding() {
         const logoData = localStorage.getItem('esi_logo_data');
         const photoData = localStorage.getItem('esi_photo_data');
-
-        const testLogo = new Image();
-        testLogo.onload = function() {
-          document.getElementById('logoBox').innerHTML = '<img src="' + testLogo.src + '" alt="ESI" />';
-          document.getElementById('gateLogoBox').innerHTML = '<img src="' + testLogo.src + '" alt="ESI" />';
-        };
-        testLogo.src = logoData || 'logo.png';
-
-        const testPhoto = new Image();
-        testPhoto.onload = function() {
-          document.getElementById('sirAvatarBox').innerHTML = '<img src="' + testPhoto.src + '" alt="Surendra Sir" />';
-        };
-        testPhoto.src = photoData || 'photo.jpg';
+        if (logoData) {
+          document.getElementById('logoBox').innerHTML = '<img src="' + logoData + '" alt="ESI" />';
+          document.getElementById('gateLogoBox').innerHTML = '<img src="' + logoData + '" alt="ESI" />';
+        }
+        if (photoData) {
+          document.getElementById('sirAvatarBox').innerHTML = '<img src="' + photoData + '" alt="Surendra Sir" />';
+        }
       }
       applySavedBranding();
 
@@ -1077,7 +1072,7 @@
           const img = new Image();
           img.onload = function() {
             const c = document.createElement('canvas');
-            const scale = Math.min(1, 320 / img.width);
+            const scale = Math.min(1, 300 / img.width);
             c.width = img.width * scale;
             c.height = img.height * scale;
             c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
@@ -1149,6 +1144,7 @@
       let folders = JSON.parse(localStorage.getItem('esi_folders_v5')) || defaultFolders;
       let classes = JSON.parse(localStorage.getItem('esi_classes')) || defaultClasses;
       let currentFolderKey = null;
+      let ytLoaded = false;
 
       function extractYouTubeEmbed(url) {
         const reg = /(?:youtube\.com\/(?:watch\?v=|live\/|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
@@ -1156,16 +1152,30 @@
         return m ? 'https://www.youtube.com/embed/' + m[1] + '?autoplay=1' : null;
       }
 
+      function ensureYouTubeLoaded(customSrc) {
+        const box = document.getElementById('ytPlayerContainer');
+        if (!box) return;
+        const src = customSrc || 'https://www.youtube.com/embed?listType=user_uploads&list=electricalshineinstitute';
+        if (!ytLoaded || customSrc) {
+          box.innerHTML = '<iframe class="yt-frame" src="' + src + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+          ytLoaded = true;
+        }
+      }
+
       function renderClasses() {
         const listEl = document.getElementById('classList');
         listEl.innerHTML = classes.map(function(c, i) {
-          return '<div class="class-card"><div><h5>' + c.title + '</h5><span>' + c.meta + '</span></div><button class="open-pill" data-play="' + i + '">▶ Watch</button></div>';
+          return '<div class="class-card"><div><h5>' + c.title + '</h5><span>' + c.meta + '</span></div><button type="button" class="open-pill" data-play="' + i + '">▶ Watch</button></div>';
         }).join('');
-        listEl.querySelectorAll('[data-play]').forEach(function(btn) {
-          btn.addEventListener('click', function() { playClass(Number(this.getAttribute('data-play'))); });
-        });
       }
       renderClasses();
+
+      // Event Delegation for Class Watch buttons
+      document.getElementById('classList').addEventListener('click', function(e) {
+        const btn = e.target.closest('[data-play]');
+        if (!btn) return;
+        playClass(Number(btn.getAttribute('data-play')));
+      });
 
       function playClass(i) {
         const item = classes[i];
@@ -1173,10 +1183,10 @@
         document.getElementById('nowPlayingTitle').textContent = item.title;
         const embed = extractYouTubeEmbed(item.url);
         if (embed) {
-          document.getElementById('ytPlayer').src = embed;
+          ensureYouTubeLoaded(embed);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
-          document.getElementById('ytPlayer').src = 'https://www.youtube.com/embed?listType=user_uploads&list=electricalshineinstitute';
+          ensureYouTubeLoaded();
           window.open(item.url, '_blank');
         }
       }
@@ -1189,6 +1199,7 @@
         if (targetView) targetView.classList.add('active');
         const navBtn = document.getElementById('nav-' + tab);
         if (navBtn) navBtn.classList.add('active');
+        if (tab === 'classes') ensureYouTubeLoaded();
         if (tab === 'board') initBoardSize();
       }
 
@@ -1207,29 +1218,42 @@
             ? '<span class="badge-free">✓ FREE DEMO</span>'
             : (unlocked ? '<span class="badge-free">✓ UNLOCKED</span>' : '<span class="badge-pro">🔒 PAID</span>');
           const btnHtml = canOpen
-            ? '<button class="open-pill" data-open-url="' + it.url + '">Open</button>'
-            : '<button class="buy-pill" data-buy-item="1">Scan QR ₹' + payConfig.price + '</button>';
+            ? '<button type="button" class="open-pill" data-open-url="' + it.url + '">Open</button>'
+            : '<button type="button" class="buy-pill" data-buy-item="1">Scan QR ₹' + payConfig.price + '</button>';
           return '<div class="res-item"><div>' + badge + '<h5>' + it.name + '</h5><span>' + it.meta + '</span></div>' + btnHtml + '</div>';
         }).join('');
-
-        subList.querySelectorAll('[data-open-url]').forEach(function(b) {
-          b.addEventListener('click', function() { window.location.href = this.getAttribute('data-open-url'); });
-        });
-        subList.querySelectorAll('[data-buy-item]').forEach(function(b) {
-          b.addEventListener('click', openBuyModal);
-        });
 
         document.getElementById('subview').classList.add('open');
       }
 
+      // Single Fast Delegated Click Handler for Sublist items
+      document.getElementById('subList').addEventListener('click', function(e) {
+        const openBtn = e.target.closest('[data-open-url]');
+        if (openBtn) {
+          window.location.href = openBtn.getAttribute('data-open-url');
+          return;
+        }
+        const buyBtn = e.target.closest('[data-buy-item]');
+        if (buyBtn) {
+          openBuyModal();
+        }
+      });
+
       document.getElementById('btnBackFolder').addEventListener('click', function() {
         document.getElementById('subview').classList.remove('open');
       });
-      document.querySelectorAll('[data-tab]').forEach(function(el) {
-        el.addEventListener('click', function() { switchTab(this.getAttribute('data-tab')); });
-      });
-      document.querySelectorAll('[data-folder]').forEach(function(el) {
-        el.addEventListener('click', function() { openFolder(this.getAttribute('data-folder')); });
+
+      // Single Delegated Click Handler for Tabs & Folder Cards
+      document.getElementById('appShell').addEventListener('click', function(e) {
+        const tabEl = e.target.closest('[data-tab]');
+        if (tabEl) {
+          switchTab(tabEl.getAttribute('data-tab'));
+          return;
+        }
+        const folderEl = e.target.closest('[data-folder]');
+        if (folderEl) {
+          openFolder(folderEl.getAttribute('data-folder'));
+        }
       });
 
       // Admin Panel Controls
@@ -1287,7 +1311,7 @@
         }
       });
 
-      // Admin Physical Board Camera + Digital Overlay
+      // Admin Whiteboard
       const canvas = document.getElementById('whiteboard');
       const ctx = canvas.getContext('2d');
       const physCamVideo = document.getElementById('physBoardCam');
@@ -1309,28 +1333,20 @@
       }
 
       physCamBtn.addEventListener('click', async function() {
-        if (camStream) {
-          stopPhysicalCam();
-          return;
-        }
+        if (camStream) { stopPhysicalCam(); return; }
         try {
-          camStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: { ideal: 'environment' } },
-            audio: false
-          });
+          camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
           physCamVideo.srcObject = camStream;
           physCamVideo.style.display = 'block';
           physCamBtn.textContent = '⏹ Stop Board Cam';
           mirrorCamBtn.style.display = 'inline-block';
           ctx.clearRect(0, 0, canvas.width, canvas.height);
         } catch (err) {
-          alert('Camera permission allow karein ya Chrome browser mein kholein.');
+          alert('Camera permission allow karein.');
         }
       });
 
-      mirrorCamBtn.addEventListener('click', function() {
-        physCamVideo.classList.toggle('mirrored');
-      });
+      mirrorCamBtn.addEventListener('click', function() { physCamVideo.classList.toggle('mirrored'); });
 
       function initBoardSize() {
         const rect = canvas.getBoundingClientRect();
@@ -1345,10 +1361,7 @@
         }
       }
       function fillBackground() {
-        if (camStream) {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          return;
-        }
+        if (camStream) { ctx.clearRect(0, 0, canvas.width, canvas.height); return; }
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         if (showGrid) {
@@ -1370,10 +1383,7 @@
         e.preventDefault();
         const p = getPos(e);
         ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-        if (isEraser && camStream) {
-          ctx.clearRect(p.x - 12, p.y - 12, 24, 24);
-          return;
-        }
+        if (isEraser && camStream) { ctx.clearRect(p.x - 12, p.y - 12, 24, 24); return; }
         ctx.strokeStyle = isEraser ? '#ffffff' : penColor;
         ctx.lineWidth = isEraser ? 22 : penSize;
         ctx.lineTo(p.x, p.y); ctx.stroke();
@@ -1415,7 +1425,7 @@
         a.href = canvas.toDataURL('image/png');
         a.click();
       });
-    })();
+    });
   </script>
 </body>
 </html>
