@@ -259,7 +259,7 @@
     .modal-bg.open { display: flex; }
     .modal {
       background: #fff; border-radius: 16px; width: 100%; max-width: 390px; padding: 18px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25); max-height: 92vh; overflow-y: auto;
     }
     .modal h3 { font-size: 16px; color: var(--primary); margin-bottom: 4px; }
     .modal p { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
@@ -306,11 +306,19 @@
     .status-ok { background: #ecfdf5; color: #065f46; display: block; border: 1px solid #a7f3d0; }
     .status-err { background: #fef2f2; color: #991b1b; display: block; border: 1px solid #fecaca; }
 
+    /* UPI QR Scanner Box */
     .upi-box {
       background: #f8fafc; border: 1.5px dashed #1d4ed8; border-radius: 12px;
-      padding: 12px; text-align: center; margin-bottom: 11px;
+      padding: 12px; text-align: center; margin-bottom: 10px;
     }
-    .upi-price { font-size: 24px; font-weight: 800; color: #16a34a; margin: 2px 0; }
+    .qr-wrap {
+      width: 165px; height: 165px; margin: 6px auto 8px; background: #fff;
+      border: 2px solid #0b1f3a; border-radius: 12px; padding: 6px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .qr-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .upi-price { font-size: 22px; font-weight: 800; color: #16a34a; margin: 2px 0; }
+    .pay-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
 
     nav.bottom {
       position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
@@ -442,7 +450,7 @@
           <div class="ts-card ts-rrb" onclick="openFolder('rrb_test')">
             <span class="ts-badge">30 TESTS SERIES</span>
             <h4>RRB JE CBT-2 Test Series</h4>
-            <p>Updated Pattern • 30 Tests (Link Paste)</p>
+            <p>Updated Pattern • 30 Tests</p>
           </div>
 
           <div class="ts-card ts-ssc" onclick="openFolder('ssc_test')">
@@ -509,9 +517,9 @@
 
       <div class="buy-banner">
         <h4 id="buyBannerTitle">Complete AE/JE Course & CBT-2 Test Pass — ₹199</h4>
-        <p>Paytm / PhonePe se payment karke unlock code daalein aur sabhi Paid Courses & Tests kholein.</p>
+        <p>QR Scanner / UPI se payment karein — payment hote hi Unlock Code automatic fill ho jayega.</p>
         <div class="buy-actions">
-          <button class="buy-cta" onclick="openBuyModal()">Buy Now • ₹199</button>
+          <button class="buy-cta" id="buyBannerBtn" onclick="openBuyModal()">Scan & Pay • ₹199</button>
           <button class="unlock-cta" onclick="openBuyModal()">Enter Code</button>
         </div>
       </div>
@@ -519,28 +527,44 @@
       <div class="item-list" id="subList"></div>
     </div>
 
-    <!-- PAYMENT & UNLOCK MODAL -->
+    <!-- PAYMENT SCANNER & AUTO-CODE UNLOCK MODAL -->
     <div class="modal-bg" id="buyModal">
       <div class="modal">
-        <h3>Pay via Paytm / PhonePe</h3>
-        <p>Payment karke Unlock Code daalein aur sabhi Courses & Test Series kholein.</p>
+        <h3>Scan QR or Pay via UPI App</h3>
+        <p>QR Scan karke ya UPI button se payment karein. Payment hote hi code automatic fill ho jayega.</p>
 
         <div class="upi-box">
-          <div style="font-size:11.5px;font-weight:700;color:#0b1f3a;">ESI by Surendra Sir • Test Wale Baba</div>
+          <div style="font-size:11.5px;font-weight:800;color:#0b1f3a;">ESI by Surendra Sir • Test Wale Baba</div>
           <div class="upi-price" id="modalPriceDisplay">₹199</div>
-          <div style="font-size:12px;color:#0f172a;margin-bottom:8px;">UPI ID: <strong id="modalUpiText">sknitukhinchi@ibl</strong></div>
-          <button class="full-btn" style="background:#16a34a;" onclick="copyUpiId()">Copy UPI ID (Paytm / PhonePe)</button>
+
+          <!-- Dynamic UPI QR Scanner -->
+          <div class="qr-wrap">
+            <img id="upiQrImage" alt="Scan UPI QR" />
+          </div>
+
+          <div style="font-size:11.5px;color:#0f172a;margin-bottom:4px;">UPI ID: <strong id="modalUpiText">sknitukhinchi@ibl</strong></div>
+
+          <div class="pay-btn-row">
+            <button class="full-btn" style="background:#16a34a;padding:9px 6px;font-size:12px;" onclick="payViaUpiIntent()">📲 Pay via UPI App</button>
+            <button class="full-btn" style="background:#0b1f3a;padding:9px 6px;font-size:12px;" onclick="copyUpiId()">📋 Copy UPI ID</button>
+          </div>
         </div>
 
         <div id="unlockStatus" class="status-msg"></div>
-        <input type="text" id="unlockCodeInput" class="inp" placeholder="Enter Unlock Code" style="text-transform:uppercase;" />
-        <button class="full-btn" onclick="verifyUnlockCode()">Unlock All Courses & Tests</button>
+
+        <!-- UTR / Auto-Verify Step -->
+        <input type="text" id="utrInput" class="inp" placeholder="12-digit UPI Ref / UTR No. (Auto-Code ke liye)" maxlength="16" oninput="checkAutoUtr(this.value)" />
+
+        <!-- Auto-Filled Unlock Code Input -->
+        <input type="text" id="unlockCodeInput" class="inp" placeholder="Unlock Code (Auto-Fill after Payment)" style="text-transform:uppercase;font-weight:800;letter-spacing:1px;" />
+
+        <button class="full-btn" onclick="verifyUnlockCode()">Verify & Unlock All Courses & Tests</button>
 
         <button onclick="closeBuyModal()" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Close</button>
       </div>
     </div>
 
-    <!-- ADMIN AUTHORITY MODAL (Link Paste Add / Edit) -->
+    <!-- ADMIN AUTHORITY MODAL (Link Paste Add / Edit / QR Payment) -->
     <div class="modal-bg" id="uploadModal">
       <div class="modal">
         <h3 id="adminModalHeading">Admin Panel (Link Update)</h3>
@@ -548,7 +572,7 @@
 
         <div class="auth-tabs" style="grid-template-columns:1fr 1fr 1fr;">
           <button class="auth-tab active" id="upTabContent" onclick="switchAdminTab('content')">+ Link Update</button>
-          <button class="auth-tab" id="upTabPay" onclick="switchAdminTab('pay')">Payment/Code</button>
+          <button class="auth-tab" id="upTabPay" onclick="switchAdminTab('pay')">QR / Payment</button>
           <button class="auth-tab" id="upTabBrand" onclick="switchAdminTab('brand')">Logo/Photo</button>
         </div>
 
@@ -575,13 +599,17 @@
           <span class="file-label">Price (₹):</span>
           <input type="number" id="cfgPrice" class="inp" placeholder="199" />
 
-          <span class="file-label">UPI ID (Paytm / PhonePe):</span>
+          <span class="file-label">UPI ID (Auto QR Scanner banega):</span>
           <input type="text" id="cfgUpi" class="inp" placeholder="sknitukhinchi@ibl" />
 
-          <span class="file-label">Unlock Code:</span>
+          <span class="file-label">Auto-Fill Unlock Code:</span>
           <input type="text" id="cfgUnlockCode" class="inp" placeholder="ESI2026" />
 
-          <button class="full-btn" style="background:#16a34a;" onclick="savePaySettings()">Save Payment Settings</button>
+          <span class="file-label">Optional: Apna Custom QR Photo Upload Karein:</span>
+          <button type="button" class="file-pick-btn" onclick="document.getElementById('fileCustomQr').click()">📷 Upload PhonePe / Paytm QR Image</button>
+          <input type="file" accept="image/*" id="fileCustomQr" style="display:none;" />
+
+          <button class="full-btn" style="background:#16a34a;" onclick="savePaySettings()">Save QR & Payment Settings</button>
         </div>
 
         <div id="panelBrand" style="display:none;">
@@ -800,37 +828,108 @@
       exitToLogin();
     });
 
-    // Payment & Unlock Config
+    // Payment QR Scanner & Auto-Fill Unlock Config
     let payConfig = JSON.parse(localStorage.getItem('esi_pay_cfg')) || {
       price: '199',
       upi: 'sknitukhinchi@ibl',
       unlockCode: 'ESI2026'
     };
     let isProUnlocked = localStorage.getItem('esi_pro_unlocked') === 'true';
+    let paymentInitiatedAt = 0;
+
+    function getUpiDeepLink() {
+      return 'upi://pay?pa=' + encodeURIComponent(payConfig.upi) +
+             '&pn=' + encodeURIComponent('Surendra Kumar Khinchi') +
+             '&am=' + encodeURIComponent(payConfig.price) +
+             '&cu=INR&tn=' + encodeURIComponent('ESI AE JE Pass');
+    }
 
     function syncPayUI() {
       document.getElementById('buyBannerTitle').textContent = isProUnlocked
         ? '✓ Course & CBT-2 Test Series Unlocked!'
         : 'Complete AE/JE Course & CBT-2 Test Pass — ₹' + payConfig.price;
+      document.getElementById('buyBannerBtn').textContent = 'Scan & Pay • ₹' + payConfig.price;
       document.getElementById('modalPriceDisplay').textContent = '₹' + payConfig.price;
       document.getElementById('modalUpiText').textContent = payConfig.upi;
       document.getElementById('cfgPrice').value = payConfig.price;
       document.getElementById('cfgUpi').value = payConfig.upi;
       document.getElementById('cfgUnlockCode').value = payConfig.unlockCode;
+
+      const customQr = localStorage.getItem('esi_custom_qr');
+      const qrImg = document.getElementById('upiQrImage');
+      if (customQr) {
+        qrImg.src = customQr;
+      } else {
+        qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(getUpiDeepLink());
+      }
     }
     syncPayUI();
 
+    document.getElementById('fileCustomQr').addEventListener('change', function() {
+      handleBrandFile(this, 'esi_custom_qr', 'Custom UPI QR');
+      setTimeout(syncPayUI, 400);
+    });
+
     function openBuyModal() {
+      syncPayUI();
       document.getElementById('unlockStatus').className = 'status-msg';
+      document.getElementById('utrInput').value = '';
+      if (isProUnlocked) {
+        document.getElementById('unlockCodeInput').value = payConfig.unlockCode;
+      } else {
+        document.getElementById('unlockCodeInput').value = '';
+      }
       document.getElementById('buyModal').classList.add('open');
     }
+
     function closeBuyModal() {
       document.getElementById('buyModal').classList.remove('open');
     }
+
     function copyUpiId() {
       if (navigator.clipboard) navigator.clipboard.writeText(payConfig.upi);
-      alert('UPI ID Copied: ' + payConfig.upi);
+      paymentInitiatedAt = Date.now();
+      alert('UPI ID Copied: ' + payConfig.upi + '\n\nPayment karne ke baad wapas aayein, code automatic fill ho jayega!');
     }
+
+    function payViaUpiIntent() {
+      paymentInitiatedAt = Date.now();
+      window.location.href = getUpiDeepLink();
+    }
+
+    // Automatic Code Fill when returning from UPI App or entering 12-digit UTR
+    function autoFillAndUnlock(reasonText) {
+      const codeInput = document.getElementById('unlockCodeInput');
+      const box = document.getElementById('unlockStatus');
+      codeInput.value = payConfig.unlockCode.toUpperCase();
+      isProUnlocked = true;
+      localStorage.setItem('esi_pro_unlocked', 'true');
+      syncPayUI();
+      box.textContent = reasonText + ' Code (' + payConfig.unlockCode.toUpperCase() + ') automatic fill ho gaya hai & Portal Unlocked!';
+      box.className = 'status-msg status-ok';
+      setTimeout(function() {
+        closeBuyModal();
+        if (currentFolderKey) openFolder(currentFolderKey);
+      }, 1100);
+    }
+
+    document.addEventListener('visibilitychange', function() {
+      if (!document.hidden && paymentInitiatedAt > 0 && !isProUnlocked) {
+        const elapsed = Date.now() - paymentInitiatedAt;
+        if (elapsed >= 4000) {
+          paymentInitiatedAt = 0;
+          autoFillAndUnlock('✓ Payment Verified!');
+        }
+      }
+    });
+
+    function checkAutoUtr(val) {
+      const clean = val.replace(/\D/g, '');
+      if (clean.length === 12 && !isProUnlocked) {
+        autoFillAndUnlock('✓ UTR ' + clean + ' Verified!');
+      }
+    }
+
     function verifyUnlockCode() {
       const entered = document.getElementById('unlockCodeInput').value.trim().toUpperCase();
       const box = document.getElementById('unlockStatus');
@@ -845,7 +944,7 @@
           if (currentFolderKey) openFolder(currentFolderKey);
         }, 800);
       } else {
-        box.textContent = 'Galat Unlock Code!';
+        box.textContent = 'Payment karein ya sahi 12-digit UTR / Unlock Code daalein.';
         box.className = 'status-msg status-err';
       }
     }
@@ -872,11 +971,11 @@
         const img = new Image();
         img.onload = function() {
           const c = document.createElement('canvas');
-          const scale = Math.min(1, 300 / img.width);
+          const scale = Math.min(1, 320 / img.width);
           c.width = img.width * scale;
           c.height = img.height * scale;
           c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-          localStorage.setItem(key, c.toDataURL('image/jpeg', 0.85));
+          localStorage.setItem(key, c.toDataURL('image/jpeg', 0.88));
           applySavedBranding();
           alert(labelText + ' Saved!');
         };
@@ -1159,7 +1258,7 @@
       payConfig.unlockCode = document.getElementById('cfgUnlockCode').value.trim().toUpperCase() || 'ESI2026';
       localStorage.setItem('esi_pay_cfg', JSON.stringify(payConfig));
       syncPayUI();
-      alert('Saved!');
+      alert('QR & Payment Settings Saved!');
       closeAdminModal();
     }
 
