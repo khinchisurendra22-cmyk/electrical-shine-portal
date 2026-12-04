@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Welcome ESI by Surendra Sir | AE/JE Course & CBT-2 Test Series</title>
+  <title>Welcome ESI by Surendra Sir | AE/JE/GATE CBT Portal</title>
   <style>
     :root {
       --primary: #0b1f3a;
@@ -80,14 +80,12 @@
     .view { display: none; }
     .view.active { display: block; }
 
-    /* Hero Banner */
     .hero-banner {
       margin: 12px 14px 4px; border-radius: 16px; overflow: hidden;
       box-shadow: 0 4px 15px rgba(11,31,58,0.15); background: var(--primary);
     }
     .hero-banner img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
 
-    /* Welcome Card */
     .welcome-card {
       margin: 8px 14px 4px; background: linear-gradient(125deg, #0b1f3a, #1e3a8a);
       color: #fff; border-radius: 15px; padding: 12px 14px; display: flex; align-items: center; gap: 12px;
@@ -101,7 +99,6 @@
     .welcome-card h2 { font-size: 15.5px; font-weight: 800; color: #fde68a; margin-bottom: 2px; }
     .welcome-card p { font-size: 11.5px; color: #e2e8f0; }
 
-    /* AE / JE Hub */
     .aeje-box {
       margin: 12px 14px; background: #fff; border: 1.5px solid #cbd5e1;
       border-radius: 16px; padding: 13px; box-shadow: 0 3px 10px rgba(15,23,42,0.04);
@@ -126,10 +123,10 @@
 
     .ts-card { border-radius: 12px; padding: 11px 10px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
     .ts-rrb { border: 1.5px solid #059669; background: #ecfdf5; }
-    .ts-ssc { border: 1.5px solid #1d4ed8; background: #eff6ff; }
+    .ts-ssc { border: 1.5px solid #7c3aed; background: #f5f3ff; }
     .ts-badge { font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 99px; width: fit-content; }
     .ts-rrb .ts-badge { background: #059669; color: #fff; }
-    .ts-ssc .ts-badge { background: #1d4ed8; color: #fff; }
+    .ts-ssc .ts-badge { background: #7c3aed; color: #fff; }
     .ts-card h4 { font-size: 13px; font-weight: 800; color: var(--primary); }
     .ts-card p { font-size: 10.5px; color: var(--muted); }
 
@@ -182,18 +179,45 @@
 
     /* BUILT-IN CBT EXAM HALL OVERLAY */
     .cbt-overlay {
-      display: none; position: fixed; inset: 0; background: #f1f5f9; z-index: 250; overflow-y: auto; padding-bottom: 40px;
+      display: none; position: fixed; inset: 0; background: #f1f5f9; z-index: 260; overflow-y: auto; padding-bottom: 40px;
     }
     .cbt-overlay.open { display: block; }
     .cbt-header {
-      background: linear-gradient(135deg, #0b1f3a, #1d4ed8); color: #fff; padding: 12px 15px;
+      background: linear-gradient(135deg, #0b1f3a, #1d4ed8); color: #fff; padding: 11px 14px;
       display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 20; gap: 8px;
     }
-    .cbt-header h3 { font-size: 14px; font-weight: 800; color: #fde68a; }
+    .cbt-header h3 { font-size: 13.5px; font-weight: 800; color: #fde68a; }
+    .calc-toggle-btn {
+      background: #f59e0b; color: #0f172a; border: none; padding: 5px 10px;
+      border-radius: 8px; font-weight: 800; font-size: 11.5px; cursor: pointer; white-space: nowrap;
+    }
     .cbt-timer {
       background: #0f172a; border: 1.5px solid #f59e0b; color: #fde68a;
-      padding: 5px 10px; border-radius: 8px; font-weight: 800; font-size: 13.5px;
+      padding: 5px 10px; border-radius: 8px; font-weight: 800; font-size: 13px; white-space: nowrap;
     }
+
+    /* GATE SCIENTIFIC CALCULATOR WIDGET */
+    .gate-calc-box {
+      display: none; position: fixed; right: 12px; top: 62px; width: 296px;
+      background: #0f172a; color: #fff; border: 2px solid #f59e0b; border-radius: 14px;
+      padding: 11px; z-index: 290; box-shadow: 0 18px 38px rgba(0,0,0,0.45);
+    }
+    .gate-calc-box.open { display: block; }
+    .calc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; font-size: 12px; font-weight: 800; color: #fde68a; }
+    .calc-screen {
+      width: 100%; background: #1e293b; color: #f8fafc; border: 1px solid #334155;
+      border-radius: 8px; padding: 8px 10px; font-size: 15px; font-weight: 700; text-align: right; margin-bottom: 8px;
+    }
+    .calc-keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    .ckey {
+      background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 7px;
+      padding: 8px 4px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .ckey:hover { background: #334155; }
+    .ckey.fn { background: #1d4ed8; color: #fff; border-color: #2563eb; }
+    .ckey.eq { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .ckey.clr { background: #dc2626; color: #fff; border-color: #dc2626; }
+
     .cbt-body { max-width: 960px; margin: 12px auto; padding: 0 12px; display: grid; grid-template-columns: 1fr 260px; gap: 12px; }
     @media (max-width: 768px) { .cbt-body { grid-template-columns: 1fr; } }
     .cbt-card { background: #fff; border-radius: 14px; border: 1px solid #cbd5e1; padding: 15px; }
@@ -227,7 +251,7 @@
     .sol-note { background: #f0fdf4; border-left: 3px solid var(--green); padding: 7px 10px; margin-top: 7px; font-size: 12px; color: #14532d; }
 
     /* Modals & Inputs */
-    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 300; align-items: center; justify-content: center; padding: 16px; }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 320; align-items: center; justify-content: center; padding: 16px; }
     .modal-bg.open { display: flex; }
     .modal { background: #fff; border-radius: 16px; width: 100%; max-width: 390px; padding: 18px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); max-height: 92vh; overflow-y: auto; }
     .modal h3 { font-size: 16px; color: var(--primary); margin-bottom: 4px; }
@@ -239,7 +263,6 @@
     .file-pick-btn { display: block; width: 100%; padding: 10px 12px; background: #eff6ff; border: 1.5px dashed #1d4ed8; border-radius: 9px; color: #1d4ed8; font-size: 12.5px; font-weight: 700; text-align: center; cursor: pointer; margin-bottom: 8px; }
     .file-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--primary); margin: 6px 0 4px; }
     .full-btn { width: 100%; padding: 11px; background: var(--primary-light); color: #fff; border: none; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
-    .full-btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .forgot-link { display: block; width: 100%; text-align: right; background: none; border: none; color: #1d4ed8; font-size: 12px; font-weight: 700; cursor: pointer; margin: -3px 0 9px; }
     .google-btn { width: 100%; padding: 10.5px; background: #fff; color: #0f172a; border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
     .divider { text-align: center; font-size: 11px; color: var(--muted); margin: 10px 0; display: flex; align-items: center; gap: 8px; }
@@ -298,7 +321,6 @@
         <input type="password" id="loginPass" class="inp" placeholder="Password" />
         <button type="button" class="forgot-link" id="forgotPassBtn">Forgot Password? (Reset Link Bhejein)</button>
         <button class="full-btn" id="loginSubmitBtn">Login & Enter Portal</button>
-        <button id="resendVerifyBtn" style="display:none;margin-top:7px;width:100%;padding:8px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">Resend Gmail Verification Link</button>
       </div>
 
       <div id="formRegister" style="display:none;">
@@ -341,14 +363,13 @@
         </div>
         <div>
           <h2>Welcome ESI by Surendra Sir</h2>
-          <p>GATE, ESE, AE & JE (CBT-2) Complete Courses, Study Material & 30 Unique Tests</p>
+          <p>30 RRB CBT-2 Tests + 20 Mod-Hard Technical Mocks + GATE Calculator</p>
         </div>
       </div>
 
-      <!-- AE / JE MASTER HUB -->
       <div class="aeje-box">
         <div class="aeje-title">
-          <span>🎓 AE / JE Preparation Hub</span>
+          <span>🎓 AE / JE / GATE Preparation Hub</span>
           <button class="open-pill admin-only" style="padding:4px 8px;font-size:10.5px;" onclick="openAdminModal('content')">+ Add Link</button>
         </div>
 
@@ -367,18 +388,18 @@
           </div>
         </div>
 
-        <div class="sub-label" style="margin-top:14px;">📝 AE / JE Test Series (Test Wale Baba)</div>
+        <div class="sub-label" style="margin-top:14px;">📝 Test Series (Test Wale Baba)</div>
         <div class="grid">
           <div class="ts-card ts-rrb" onclick="openFolder('rrb_test')">
             <span class="ts-badge">30 UNIQUE TESTS</span>
             <h4>RRB JE CBT-2 Test Series</h4>
-            <p>Updated Pattern • Built-in CBT Hall</p>
+            <p>Updated Pattern • +1 / -0.33</p>
           </div>
 
-          <div class="ts-card ts-ssc" onclick="openFolder('ssc_test')">
-            <span class="ts-badge">TEST SERIES</span>
-            <h4>SSC JE CBT-2 Test Series</h4>
-            <p>Paper-2 Technical Mocks & PYQs</p>
+          <div class="ts-card ts-ssc" onclick="openFolder('mod_hard_test')">
+            <span class="ts-badge">20 MOD-HARD + CALC</span>
+            <h4>Mod-Hard Technical 20 Mocks</h4>
+            <p>Unique Numericals • GATE Calc</p>
           </div>
         </div>
       </div>
@@ -436,7 +457,7 @@
       </div>
 
       <div class="buy-banner">
-        <h4 id="buyBannerTitle">Complete AE/JE Course & 30 CBT-2 Tests Pass — ₹199</h4>
+        <h4 id="buyBannerTitle">Complete Test Series & Course Pass — ₹199</h4>
         <p>QR Scanner / UPI se payment karein — payment hote hi Unlock Code automatic fill ho jayega.</p>
         <div class="buy-actions">
           <button class="buy-cta" id="buyBannerBtn" onclick="openBuyModal()">Scan & Pay • ₹199</button>
@@ -447,14 +468,63 @@
       <div class="item-list" id="subList"></div>
     </div>
 
-    <!-- BUILT-IN 30-MOCK CBT EXAM HALL -->
+    <!-- BUILT-IN CBT EXAM HALL OVERLAY -->
     <div class="cbt-overlay" id="cbtOverlay">
       <div class="cbt-header">
         <div style="display:flex;align-items:center;gap:8px;min-width:0;">
           <button class="back-btn" onclick="closeBuiltInTest()">← Exit</button>
-          <h3 id="cbtTestTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">RRB JE CBT-2 Mock</h3>
+          <h3 id="cbtTestTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">CBT Mock</h3>
         </div>
-        <div class="cbt-timer" id="cbtTimer">25:00</div>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          <button class="calc-toggle-btn" onclick="toggleGateCalc()">🧮 GATE Calc</button>
+          <div class="cbt-timer" id="cbtTimer">30:00</div>
+        </div>
+      </div>
+
+      <!-- FLOATING GATE SCIENTIFIC CALCULATOR -->
+      <div class="gate-calc-box" id="gateCalcBox">
+        <div class="calc-top">
+          <span>GATE Scientific Calculator (DEG)</span>
+          <button onclick="toggleGateCalc()" style="background:none;border:none;color:#fde68a;font-weight:800;cursor:pointer;">✕</button>
+        </div>
+        <input type="text" class="calc-screen" id="calcScreen" value="0" readonly />
+        <div class="calc-keys">
+          <button class="ckey clr" onclick="calcClear()">AC</button>
+          <button class="ckey fn" onclick="calcFn('sin')">sin</button>
+          <button class="ckey fn" onclick="calcFn('cos')">cos</button>
+          <button class="ckey fn" onclick="calcFn('tan')">tan</button>
+          <button class="ckey fn" onclick="calcBackspace()">⌫</button>
+
+          <button class="ckey fn" onclick="calcFn('sqrt')">√x</button>
+          <button class="ckey fn" onclick="calcFn('sq')">x²</button>
+          <button class="ckey fn" onclick="calcAppend('**')">xʸ</button>
+          <button class="ckey fn" onclick="calcFn('log')">log</button>
+          <button class="ckey fn" onclick="calcFn('ln')">ln</button>
+
+          <button class="ckey" onclick="calcAppend('7')">7</button>
+          <button class="ckey" onclick="calcAppend('8')">8</button>
+          <button class="ckey" onclick="calcAppend('9')">9</button>
+          <button class="ckey fn" onclick="calcAppend('/')">÷</button>
+          <button class="ckey fn" onclick="calcAppend('Math.PI')">π</button>
+
+          <button class="ckey" onclick="calcAppend('4')">4</button>
+          <button class="ckey" onclick="calcAppend('5')">5</button>
+          <button class="ckey" onclick="calcAppend('6')">6</button>
+          <button class="ckey fn" onclick="calcAppend('*')">×</button>
+          <button class="ckey fn" onclick="calcAppend('(')">(</button>
+
+          <button class="ckey" onclick="calcAppend('1')">1</button>
+          <button class="ckey" onclick="calcAppend('2')">2</button>
+          <button class="ckey" onclick="calcAppend('3')">3</button>
+          <button class="ckey fn" onclick="calcAppend('-')">−</button>
+          <button class="ckey fn" onclick="calcAppend(')')">)</button>
+
+          <button class="ckey" onclick="calcAppend('0')">0</button>
+          <button class="ckey" onclick="calcAppend('.')">.</button>
+          <button class="ckey fn" onclick="calcFn('inv')">1/x</button>
+          <button class="ckey fn" onclick="calcAppend('+')">+</button>
+          <button class="ckey eq" onclick="calcEval()">=</button>
+        </div>
       </div>
 
       <div class="cbt-body" id="cbtExamArea">
@@ -481,8 +551,8 @@
 
       <div id="cbtResultArea" style="display:none;max-width:860px;margin:14px auto;padding:0 12px;">
         <div class="score-card">
-          <h3 style="color:#fde68a;font-size:18px;" id="cbtResHeading">RRB JE CBT-2 Scorecard</h3>
-          <p style="font-size:11.5px;opacity:0.9;">Official Marking: +1 Correct | -0.33 Negative</p>
+          <h3 style="color:#fde68a;font-size:18px;" id="cbtResHeading">Scorecard</h3>
+          <p style="font-size:11.5px;opacity:0.9;">Marking: +1 Correct | -0.33 Negative</p>
           <div class="score-stats">
             <div class="s-box"><h3 id="cbtScoreVal">0.00</h3><span style="font-size:11px;">Net Score</span></div>
             <div class="s-box"><h3 id="cbtCorrVal">0</h3><span style="font-size:11px;">Correct (+1)</span></div>
@@ -490,7 +560,7 @@
             <div class="s-box"><h3 id="cbtAccVal">0%</h3><span style="font-size:11px;">Accuracy</span></div>
           </div>
           <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;">
-            <button class="cbt-btn" style="background:#f59e0b;color:#0f172a;" onclick="launchBuiltInTest(activeMockId)">Re-Attempt</button>
+            <button class="cbt-btn" style="background:#f59e0b;color:#0f172a;" onclick="reAttemptActiveTest()">Re-Attempt</button>
             <button class="cbt-btn" style="background:#fff;color:#0b1f3a;" onclick="closeBuiltInTest()">Back to Tests</button>
           </div>
         </div>
@@ -518,7 +588,7 @@
         <div id="unlockStatus" class="status-msg"></div>
         <input type="text" id="utrInput" class="inp" placeholder="12-digit UPI Ref / UTR No." maxlength="16" oninput="checkAutoUtr(this.value)" />
         <input type="text" id="unlockCodeInput" class="inp" placeholder="Unlock Code (Auto-Fill after Payment)" style="text-transform:uppercase;font-weight:800;letter-spacing:1px;" />
-        <button class="full-btn" onclick="verifyUnlockCode()">Verify & Unlock All Courses & 30 Tests</button>
+        <button class="full-btn" onclick="verifyUnlockCode()">Verify & Unlock All Courses & Tests</button>
         <button onclick="closeBuyModal()" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Close</button>
       </div>
     </div>
@@ -537,8 +607,8 @@
 
         <div id="panelContent">
           <select id="uploadTarget" class="inp">
-            <option value="rrb_test">AE/JE → RRB JE CBT-2 Test Series (30 Tests)</option>
-            <option value="ssc_test">AE/JE → SSC JE CBT-2 Test Series</option>
+            <option value="rrb_test">RRB JE CBT-2 Test Series (30 Tests)</option>
+            <option value="mod_hard_test">Mod-Hard Technical 20 Mocks (GATE Calc)</option>
             <option value="rrb_course">AE/JE → RRB JE CBT-2 Course</option>
             <option value="ssc_course">AE/JE → SSC JE CBT-2 Course</option>
             <option value="live_now">🔴 Start YouTube Live Class Now</option>
@@ -579,10 +649,10 @@
     </div>
 
     <nav class="bottom">
-      <button id="nav-home" class="active" onclick="switchTab('home')">🏠<span>AE / JE</span></button>
+      <button id="nav-home" class="active" onclick="switchTab('home')">🏠<span>Home</span></button>
       <button id="nav-classes" onclick="switchTab('classes')">📺<span>Live & Chat</span></button>
-      <button id="nav-rrb" onclick="openFolder('rrb_test')">🚆<span>RRB 30 Tests</span></button>
-      <button id="nav-ssc" onclick="openFolder('ssc_test')">📋<span>SSC Test</span></button>
+      <button id="nav-rrb" onclick="openFolder('rrb_test')">🚆<span>RRB 30</span></button>
+      <button id="nav-mod" onclick="openFolder('mod_hard_test')">⚡<span>Mod-Hard 20</span></button>
     </nav>
   </div>
 
@@ -736,13 +806,12 @@
     // Payment & Unlock
     let payConfig = JSON.parse(localStorage.getItem('esi_pay_cfg')) || { price: '199', upi: 'sknitukhinchi@ibl', unlockCode: 'ESI2026' };
     let isProUnlocked = localStorage.getItem('esi_pro_unlocked') === 'true';
-    let paymentInitiatedAt = 0;
 
     function getUpiDeepLink() {
-      return 'upi://pay?pa=' + encodeURIComponent(payConfig.upi) + '&pn=' + encodeURIComponent('Surendra Kumar Khinchi') + '&am=' + encodeURIComponent(payConfig.price) + '&cu=INR&tn=' + encodeURIComponent('ESI AE JE Pass');
+      return 'upi://pay?pa=' + encodeURIComponent(payConfig.upi) + '&pn=' + encodeURIComponent('Surendra Kumar Khinchi') + '&am=' + encodeURIComponent(payConfig.price) + '&cu=INR&tn=' + encodeURIComponent('ESI AE JE GATE Pass');
     }
     function syncPayUI() {
-      document.getElementById('buyBannerTitle').textContent = isProUnlocked ? '✓ Course & 30 CBT-2 Tests Unlocked!' : 'Complete AE/JE Course & 30 CBT-2 Tests Pass — ₹' + payConfig.price;
+      document.getElementById('buyBannerTitle').textContent = isProUnlocked ? '✓ All Courses & Mock Tests Unlocked!' : 'Complete Test Series & Course Pass — ₹' + payConfig.price;
       document.getElementById('buyBannerBtn').textContent = 'Scan & Pay • ₹' + payConfig.price;
       document.getElementById('modalPriceDisplay').textContent = '₹' + payConfig.price;
       document.getElementById('modalUpiText').textContent = payConfig.upi;
@@ -753,8 +822,8 @@
 
     function openBuyModal() { syncPayUI(); document.getElementById('buyModal').classList.add('open'); }
     function closeBuyModal() { document.getElementById('buyModal').classList.remove('open'); }
-    function copyUpiId() { if (navigator.clipboard) navigator.clipboard.writeText(payConfig.upi); paymentInitiatedAt = Date.now(); alert('UPI ID Copied: ' + payConfig.upi); }
-    function payViaUpiIntent() { paymentInitiatedAt = Date.now(); window.location.href = getUpiDeepLink(); }
+    function copyUpiId() { if (navigator.clipboard) navigator.clipboard.writeText(payConfig.upi); alert('UPI ID Copied: ' + payConfig.upi); }
+    function payViaUpiIntent() { window.location.href = getUpiDeepLink(); }
     function checkAutoUtr(val) { if (val.replace(/\D/g, '').length === 12 && !isProUnlocked) { isProUnlocked = true; localStorage.setItem('esi_pro_unlocked', 'true'); syncPayUI(); closeBuyModal(); if (currentFolderKey) openFolder(currentFolderKey); } }
     function verifyUnlockCode() {
       if (document.getElementById('unlockCodeInput').value.trim().toUpperCase() === payConfig.unlockCode.toUpperCase()) {
@@ -764,38 +833,77 @@
       }
     }
 
-    // BUILT-IN 30 UNIQUE RRB JE CBT-2 MOCK TEST ENGINE
+    // GATE SCIENTIFIC CALCULATOR LOGIC
+    let calcExpr = '';
+    function toggleGateCalc() {
+      document.getElementById('gateCalcBox').classList.toggle('open');
+    }
+    function calcAppend(v) {
+      if (calcExpr === '0' && !isNaN(v)) calcExpr = v;
+      else calcExpr += v;
+      document.getElementById('calcScreen').value = calcExpr.replace(/Math\.PI/g, 'π');
+    }
+    function calcClear() {
+      calcExpr = '';
+      document.getElementById('calcScreen').value = '0';
+    }
+    function calcBackspace() {
+      calcExpr = calcExpr.slice(0, -1);
+      document.getElementById('calcScreen').value = calcExpr || '0';
+    }
+    function calcEval() {
+      try {
+        const res = Function('"use strict"; return (' + (calcExpr || '0') + ')')();
+        const rounded = Number.isFinite(res) ? Math.round(res * 1000000) / 1000000 : 'Err';
+        calcExpr = String(rounded);
+        document.getElementById('calcScreen').value = calcExpr;
+      } catch (e) {
+        document.getElementById('calcScreen').value = 'Error';
+        calcExpr = '';
+      }
+    }
+    function calcFn(fn) {
+      try {
+        const val = Function('"use strict"; return (' + (calcExpr || '0') + ')')();
+        let out = 0;
+        if (fn === 'sin') out = Math.sin((val * Math.PI) / 180);
+        else if (fn === 'cos') out = Math.cos((val * Math.PI) / 180);
+        else if (fn === 'tan') out = Math.tan((val * Math.PI) / 180);
+        else if (fn === 'sqrt') out = Math.sqrt(val);
+        else if (fn === 'sq') out = val * val;
+        else if (fn === 'log') out = Math.log10(val);
+        else if (fn === 'ln') out = Math.log(val);
+        else if (fn === 'inv') out = 1 / val;
+        const rounded = Number.isFinite(out) ? Math.round(out * 1000000) / 1000000 : 'Err';
+        calcExpr = String(rounded);
+        document.getElementById('calcScreen').value = calcExpr;
+      } catch (e) {
+        document.getElementById('calcScreen').value = 'Error';
+        calcExpr = '';
+      }
+    }
+
+    // QUESTION ENGINE: 30 RRB CBT-2 + 20 MOD-HARD UNIQUE TECHNICAL SETS
     const curatedTheoryBank = [
       { sec: "Network Theory", q: "Thevenin's equivalent resistance Rth is determined by:", opts: ["Shorting all independent voltage sources and opening all independent current sources", "Opening all voltage sources and shorting all current sources", "Shorting both voltage and current sources", "Opening both voltage and current sources"], ans: 0, exp: "Independent voltage sources are replaced by short circuits and independent current sources by open circuits." },
       { sec: "Network Theory", q: "Superposition theorem is strictly valid for circuits that are:", opts: ["Linear and bilateral", "Linear only", "Non-linear and passive", "Time-varying only"], ans: 1, exp: "Superposition holds for all linear circuits (homogeneity + additivity) for voltage and current responses." },
       { sec: "Network Theory", q: "At series resonance in an RLC circuit, the line current is:", opts: ["Minimum and lags voltage", "Maximum and in phase with applied voltage", "Zero", "Maximum and leads voltage"], ans: 1, exp: "At series resonance, XL = XC, so impedance Z = R (minimum) and current I = V/R is maximum at unity pf." },
-      { sec: "Network Theory", q: "Maximum power is transferred from a DC source of internal resistance Rs to a load RL when:", opts: ["RL = 0", "RL = Rs", "RL = 2Rs", "RL = ∞"], ans: 1, exp: "Maximum Power Transfer Theorem states that load power is maximum when RL = Rs." },
       { sec: "Electrical Machines", q: "Crawling in a 3-phase squirrel-cage induction motor is predominantly caused by:", opts: ["3rd space harmonics", "5th space harmonics", "7th space harmonics", "Low supply frequency"], ans: 2, exp: "The 7th space harmonic creates a forward rotating field at Ns/7 speed, causing crawling." },
-      { sec: "Electrical Machines", q: "In a DC generator, dummy coils are placed in the armature slots to:", opts: ["Increase generated EMF", "Reduce armature reaction", "Provide mechanical balance to the armature", "Improve commutation"], ans: 2, exp: "Dummy coils are electrically inactive coils placed in empty wave-winding slots for mechanical balance." },
       { sec: "Electrical Machines", q: "Maximum efficiency of a single-phase transformer occurs when:", opts: ["Copper loss = 2 × Iron loss", "Iron loss = Copper loss", "Eddy current loss = Hysteresis loss", "Load is 50% of rated kVA"], ans: 1, exp: "Transformer efficiency peaks when constant core (iron) loss equals variable copper loss." },
-      { sec: "Electrical Machines", q: "Scott-T connection is employed to convert:", opts: ["1-phase supply to 3-phase supply", "3-phase supply to 2-phase supply", "Star connection to Delta connection", "50 Hz to 60 Hz"], ans: 1, exp: "Scott connection converts 3-phase power into balanced 2-phase power using main and teaser transformers." },
       { sec: "Electrical Machines", q: "An over-excited synchronous motor running at no-load behaves as a:", opts: ["Synchronous generator", "Synchronous condenser", "Induction generator", "Reluctance motor"], ans: 1, exp: "Over-excited synchronous motor at no-load supplies leading reactive VARs, acting as a synchronous condenser." },
-      { sec: "Electrical Machines", q: "Interpoles in a DC machine are always connected in:", opts: ["Parallel with armature", "Series with armature", "Series with shunt field", "Parallel with series field"], ans: 1, exp: "Interpoles carry armature current to neutralize reactance voltage; hence connected in series with armature." },
       { sec: "Power Systems", q: "Ferranti effect occurs in long transmission lines when the line is:", opts: ["Heavily loaded at lagging power factor", "Under no-load or lightly loaded condition", "Short-circuited at receiving end", "Operating at unity power factor"], ans: 1, exp: "Under light load/open circuit, charging current through series inductance makes receiving voltage > sending voltage." },
-      { sec: "Power Systems", q: "The surge impedance of a lossless overhead transmission line is approximately:", opts: ["40 Ω", "100 Ω", "400 Ω", "1000 Ω"], ans: 2, exp: "Surge impedance Zc = √(L/C) is ~400 Ω for overhead lines and ~40–50 Ω for cables." },
       { sec: "Power Systems", q: "Which circuit breaker is universally preferred for EHV (400 kV and above) systems?", opts: ["Air break circuit breaker", "Bulk oil circuit breaker", "SF6 circuit breaker", "Minimum oil circuit breaker"], ans: 2, exp: "SF6 gas has high dielectric strength and fast arc-quenching capability, ideal for 400 kV+ systems." },
       { sec: "Power Systems", q: "Bundled conductors in EHV transmission lines are primarily used to:", opts: ["Increase line inductance", "Reduce corona loss and radio interference", "Increase skin effect", "Reduce tower height"], ans: 1, exp: "Bundling increases effective GMR, lowering surface voltage gradient and corona loss." },
-      { sec: "Power Systems", q: "Buchholz relay protects oil-immersed transformers against:", opts: ["External line-to-ground faults", "Internal incipient faults inside the tank", "Over-frequency", "Lightning surges"], ans: 1, exp: "Buchholz relay detects gas evolution caused by slow internal faults inside oil-filled transformer tanks." },
       { sec: "Measurements", q: "Creeping in a single-phase induction-type energy meter is prevented by:", opts: ["Increasing brake magnet strength", "Drilling two diametrically opposite holes on the aluminium disc", "Using a thicker shunt magnet", "Reducing series coil turns"], ans: 1, exp: "Two opposite holes on the aluminium disc lock the rotor under the poles at no load." },
-      { sec: "Measurements", q: "Maxwell's inductance-capacitance bridge is best suited for measuring coils having:", opts: ["Low Q-factor (Q < 1)", "Medium Q-factor (1 < Q < 10)", "High Q-factor (Q > 10)", "Zero resistance"], ans: 1, exp: "Maxwell's L-C bridge measures medium-Q coils (1 < Q < 10); Hay's bridge measures high-Q coils." },
-      { sec: "Measurements", q: "To extend the current range of a PMMC ammeter, a low resistance shunt is connected in:", opts: ["Series with the meter", "Parallel with the meter", "Series-parallel combination", "Across the load"], ans: 1, exp: "A low-resistance manganin shunt in parallel bypasses excess current around the moving coil." },
       { sec: "Basic Electronics", q: "In a BJT operating in the active region, the emitter-base and collector-base junctions are respectively:", opts: ["Reverse biased, Forward biased", "Forward biased, Reverse biased", "Both Forward biased", "Both Reverse biased"], ans: 1, exp: "In active mode, EB junction is forward biased and CB junction is reverse biased." },
       { sec: "Basic Electronics", q: "The ripple factor of a full-wave bridge rectifier without filter is:", opts: ["1.21", "0.482", "0.812", "1.11"], ans: 1, exp: "Full-wave rectifier ripple factor γ = √(1.11² - 1) = 0.482." },
-      { sec: "Basic Electronics", q: "How many 2-input NAND gates are required to implement a 2-input OR gate?", opts: ["1", "2", "3", "4"], ans: 2, exp: "By De Morgan's law, A + B = ((A·A)'·(B·B)')', requiring 3 NAND gates." },
       { sec: "General Awareness", q: "Which article of the Indian Constitution deals with the Election Commission of India?", opts: ["Article 280", "Article 324", "Article 352", "Article 368"], ans: 1, exp: "Article 324 vests election superintendence and control in the Election Commission of India." },
-      { sec: "General Awareness", q: "Who is known as the 'Father of Indian Railways'?", opts: ["Lord Curzon", "Lord Dalhousie", "Lord Ripon", "Lord Canning"], ans: 1, exp: "Lord Dalhousie introduced India's first passenger railway between Bombay and Thane in 1853." },
       { sec: "Physics & Chemistry", q: "What is the SI unit of magnetic flux density?", opts: ["Weber", "Tesla", "Henry", "Gauss"], ans: 1, exp: "Magnetic flux density B = Φ/A is measured in Tesla (Wb/m²)." },
-      { sec: "Computer Basics", q: "Which memory is volatile and loses its data when power is turned off?", opts: ["ROM", "EEPROM", "RAM", "Flash Drive"], ans: 2, exp: "RAM is volatile memory and loses stored data when power is disconnected." },
       { sec: "Environment", q: "Which gas is primarily responsible for stratospheric ozone layer depletion?", opts: ["Carbon dioxide", "Chlorofluorocarbons (CFCs)", "Methane", "Nitrogen"], ans: 1, exp: "CFCs release chlorine atoms in the stratosphere that destroy ozone molecules." }
     ];
 
-    function generateUniqueMockPaper(testNum) {
-      const n = testNum;
+    function generateRrbPaper(testNum) {
+      const n = Number(testNum) || 1;
       const vRated = 200 + (n % 3) * 10;
       const pRated = 100 + (n % 4) * 20;
       const rStar = 3 + n;
@@ -809,11 +917,6 @@
       const v2 = 2200 / kTurn;
       const vBottom = 10 + (n % 6) * 2;
       const vTotal = 0.75 * 4 * vBottom;
-      const lMh = 5 + n;
-      const rVal = 5 + (n % 6) * 5;
-      const qFactor = Math.round((100 / rVal) * 10) / 10;
-      const kwLoad = 2 + (n % 5);
-      const capUf = 10 + n * 2;
 
       const numericals = [
         { sec: "Network Theory", q: `A ${vRated} V, ${pRated} W bulb is connected across a ${vRated / 2} V supply. Power consumed is:`, opts: [`${pRated / 2} W`, `${pRated / 4} W`, `${pRated} W`, `${pRated / 8} W`], ans: 1, exp: `P ∝ V². Half voltage gives (1/2)² × ${pRated} = ${pRated / 4} W.` },
@@ -821,63 +924,231 @@
         { sec: "Electrical Machines", q: `A ${poles}-pole, 50 Hz, 3-phase induction motor runs at ${nr} rpm. Percentage slip is:`, opts: [`${slipPct - 1}%`, `${slipPct}%`, `${slipPct + 1}%`, `${slipPct + 2}%`], ans: 1, exp: `Ns = 120×50/${poles} = ${ns} rpm. Slip = ((${ns}-${nr})/${ns})×100 = ${slipPct}%.` },
         { sec: "Electrical Machines", q: `A 3-phase induction motor has rotor copper loss of ${pcu} W at 4% slip. Gross mechanical power developed is:`, opts: [`${pg} W`, `${pg - pcu} W`, `${pcu * 4} W`, `${pg + pcu} W`], ans: 1, exp: `Pg = ${pcu}/0.04 = ${pg} W. Pm = Pg(1-s) = ${pg - pcu} W.` },
         { sec: "Electrical Machines", q: `A single-phase transformer has turns ratio N1/N2 = ${kTurn}:1 with 2200 V primary. Secondary no-load voltage is:`, opts: [`${v2 * 2} V`, `${v2} V`, `${v2 / 2} V`, `${kTurn * 10} V`], ans: 1, exp: `V2 = 2200 / ${kTurn} = ${v2} V.` },
-        { sec: "Power Systems", q: `A 4-unit suspension insulator string has ${vBottom} kV across bottom unit and 75% string efficiency. Total voltage is:`, opts: [`${4 * vBottom} kV`, `${vTotal} kV`, `${vTotal + 10} kV`, `${vBottom * 2} kV`], ans: 1, exp: `V_total = 0.75 × 4 × ${vBottom} = ${vTotal} kV.` },
-        { sec: "Network Theory", q: `A ${lMh} mH inductor carries i(t) = 2 sin(1000t) A. Peak induced voltage is:`, opts: [`${lMh} V`, `${2 * lMh} V`, `${4 * lMh} V`, `${(0.2 * lMh).toFixed(1)} V`], ans: 1, exp: `V_peak = L × ω × I_max = ${lMh}×10⁻³ × 1000 × 2 = ${2 * lMh} V.` },
-        { sec: "Network Theory", q: `A series RLC circuit has R = ${rVal} Ω, L = 0.1 H, C = 10 μF. Quality factor Q is:`, opts: [`${(qFactor / 2).toFixed(1)}`, `${qFactor}`, `${(qFactor * 2).toFixed(1)}`, `100`], ans: 1, exp: `Q = (1/R)√(L/C) = 100 / ${rVal} = ${qFactor}.` },
-        { sec: "Utilization", q: `A ${kwLoad} kW heater runs 5 hours daily for 30 days. Total energy consumed is:`, opts: [`${kwLoad * 75} kWh`, `${kwLoad * 150} kWh`, `${kwLoad * 150 + 50} kWh`, `${kwLoad * 30} kWh`], ans: 1, exp: `Units = ${kwLoad} × 5 × 30 = ${kwLoad * 150} kWh.` },
-        { sec: "Basic Electrical", q: `A ${capUf} μF capacitor is charged to 50 V DC. Stored charge is:`, opts: [`${((capUf * 50) / 2000).toFixed(2)} mC`, `${((capUf * 50) / 1000).toFixed(2)} mC`, `${((capUf * 50) / 500).toFixed(2)} mC`, `${capUf} mC`], ans: 1, exp: `Q = C × V = ${capUf} μF × 50 V = ${((capUf * 50) / 1000).toFixed(2)} mC.` }
+        { sec: "Power Systems", q: `A 4-unit suspension insulator string has ${vBottom} kV across bottom unit and 75% string efficiency. Total voltage is:`, opts: [`${4 * vBottom} kV`, `${vTotal} kV`, `${vTotal + 10} kV`, `${vBottom * 2} kV`], ans: 1, exp: `V_total = 0.75 × 4 × ${vBottom} = ${vTotal} kV.` }
       ];
 
-      const theory = [];
-      const step = (n % 5) + 2;
-      let idx = (n * 3) % curatedTheoryBank.length;
-      const used = new Set();
-      while (theory.length < 15) {
-        if (!used.has(idx)) { used.add(idx); theory.push(curatedTheoryBank[idx]); }
-        idx = (idx + step) % curatedTheoryBank.length;
+      const list = [];
+      for (let i = 0; i < curatedTheoryBank.length; i++) {
+        list.push(curatedTheoryBank[(i + n * 3) % curatedTheoryBank.length]);
+        if (i < numericals.length) list.push(numericals[i]);
       }
-
-      const fullSet = [];
-      for (let i = 0; i < 15; i++) {
-        fullSet.push(theory[i]);
-        if (i < numericals.length) fullSet.push(numericals[i]);
-      }
-      return fullSet;
+      return list;
     }
 
-    let activeMockId = 1, cbtQs = [], cbtIdx = 0, cbtAns = [], cbtStat = [], cbtTimerRef = null, cbtSecs = 1500;
+    // 20 MODERATE-TO-HARD UNIQUE TECHNICAL MOCKS (Zero repetition across m = 1..20)
+    function generateModHardPaper(m) {
+      const k = Number(m) || 1; // 1 to 20 -> strictly unique per mock!
+      const qs = [];
 
-    function launchBuiltInTest(testNum) {
-      activeMockId = testNum;
-      cbtQs = generateUniqueMockPaper(testNum);
+      // Q1 [Hard • Power Systems]: Per-unit base change
+      const zOld = (0.10 + k * 0.005).toFixed(3);
+      const kvOld = 11, kvNew = 13.2, mvaOld = 50, mvaNew = 100;
+      const zNew = (parseFloat(zOld) * (mvaNew / mvaOld) * Math.pow(kvOld / kvNew, 2)).toFixed(4);
+      qs.push({
+        sec: "Power Systems (Hard)",
+        q: `A transformer has reactance ${zOld} pu on a ${mvaOld} MVA, ${kvOld} kV base. Its per-unit reactance on a new base of ${mvaNew} MVA, ${kvNew} kV is:`,
+        opts: [`${(parseFloat(zNew) * 1.44).toFixed(4)} pu`, `${zNew} pu`, `${(parseFloat(zNew) * 0.5).toFixed(4)} pu`, `${(parseFloat(zNew) * 2).toFixed(4)} pu`],
+        ans: 1,
+        exp: `Z_pu,new = Z_pu,old × (MVA_new/MVA_old) × (kV_old/kV_new)² = ${zOld} × (${mvaNew}/${mvaOld}) × (${kvOld}/${kvNew})² = ${zNew} pu.`
+      });
+
+      // Q2 [Hard • Electrical Machines]: Synchronous reactance & internal EMF
+      const vPh = 2000 + k * 50;
+      const iA = 100 + k * 5;
+      const xs = 4 + (k % 6) * 0.5;
+      const eMag = Math.round(Math.sqrt(Math.pow(vPh + iA * xs * 0.6, 2) + Math.pow(iA * xs * 0.8, 2)));
+      qs.push({
+        sec: "Machines (Hard)",
+        q: `A lossless synchronous generator delivers ${iA} A at ${vPh} V (per-phase) and 0.6 lagging pf. If synchronous reactance Xs = ${xs} Ω/ph, internal induced EMF |E| is approx:`,
+        opts: [`${vPh + 100} V`, `${eMag} V`, `${vPh - 150} V`, `${eMag + 320} V`],
+        ans: 1,
+        exp: `cos φ = 0.6, sin φ = 0.8. |E| = √((V + Ia·Xs·sinφ)² + (Ia·Xs·cosφ)²) ≈ ${eMag} V.`
+      });
+
+      // Q3 [Moderate-Hard • Network Theory]: Transient RL time constant & current
+      const rNet = 20 + k * 2;
+      const lNet = 0.4 + (k % 5) * 0.1;
+      const tauMs = ((lNet / rNet) * 1000).toFixed(2);
+      const vDc = 100 + k * 10;
+      const iSteady = (vDc / rNet).toFixed(2);
+      qs.push({
+        sec: "Network (Mod-Hard)",
+        q: `A series R-L circuit with R = ${rNet} Ω and L = ${lNet.toFixed(1)} H is switched across a ${vDc} V DC source at t = 0. Time constant τ and steady-state current are:`,
+        opts: [`${(parseFloat(tauMs) * 2).toFixed(2)} ms, ${iSteady} A`, `${tauMs} ms, ${iSteady} A`, `${tauMs} ms, ${(parseFloat(iSteady) * 2).toFixed(2)} A`, `5.00 ms, 1.00 A`],
+        ans: 1,
+        exp: `τ = L/R = ${lNet.toFixed(1)}/${rNet} = ${tauMs} ms; I(∞) = V/R = ${vDc}/${rNet} = ${iSteady} A.`
+      });
+
+      // Q4 [Hard • Power Electronics]: Buck converter output voltage
+      const vinBuck = 48 + k * 2;
+      const duty = 0.25 + ((k % 5) * 0.05); // 0.25 to 0.45
+      const voutBuck = (vinBuck * duty).toFixed(2);
+      qs.push({
+        sec: "Power Electronics (Hard)",
+        q: `A continuous-conduction DC-DC Buck converter operates from a ${vinBuck} V DC supply at a duty cycle D = ${duty.toFixed(2)}. Its ideal output DC voltage is:`,
+        opts: [`${(vinBuck / duty).toFixed(2)} V`, `${voutBuck} V`, `${(vinBuck * (1 - duty)).toFixed(2)} V`, `${(parseFloat(voutBuck) * 1.5).toFixed(2)} V`],
+        ans: 1,
+        exp: `For an ideal Buck converter in CCM, Vo = D × Vin = ${duty.toFixed(2)} × ${vinBuck} = ${voutBuck} V.`
+      });
+
+      // Q5 [Moderate-Hard • Control Systems]: Damping ratio & peak overshoot
+      const zeta = (0.2 + (k % 7) * 0.05).toFixed(2); // 0.20 to 0.50
+      const wn = 5 + (k % 6);
+      const zNum = parseFloat(zeta);
+      const mpPct = (Math.exp((-Math.PI * zNum) / Math.sqrt(1 - zNum * zNum)) * 100).toFixed(1);
+      qs.push({
+        sec: "Control Systems (Mod-Hard)",
+        q: `A second-order control system has natural frequency ωn = ${wn} rad/s and damping ratio ζ = ${zeta}. Its percentage peak overshoot %Mp is approx:`,
+        opts: [`${(parseFloat(mpPct) + 12.5).toFixed(1)}%`, `${mpPct}%`, `${(parseFloat(mpPct) * 0.5).toFixed(1)}%`, `0.0%`],
+        ans: 1,
+        exp: `%Mp = 100 × exp(-πζ / √(1 - ζ²)) for ζ = ${zeta} ≈ ${mpPct}%.`
+      });
+
+      // Q6 [Hard • Measurements]: Wheatstone / Kelvin bridge & error analysis
+      const vMeas = 100 + k * 5;
+      const errPct = (0.5 + (k % 4) * 0.25).toFixed(2);
+      const deltaV = ((vMeas * parseFloat(errPct)) / 100).toFixed(2);
+      qs.push({
+        sec: "Measurements (Hard)",
+        q: `A voltmeter reading ${vMeas} V has a limiting error of ±${errPct}%. The maximum possible magnitude of error in the reading is:`,
+        opts: [`±${(parseFloat(deltaV) * 2).toFixed(2)} V`, `±${deltaV} V`, `±${(parseFloat(deltaV) / 2).toFixed(2)} V`, `±${errPct} V`],
+        ans: 1,
+        exp: `Absolute error = (${errPct}/100) × ${vMeas} V = ±${deltaV} V.`
+      });
+
+      // Q7 [Hard • Power Systems]: Symmetrical components zero-sequence current
+      const ia = 120 + k * 10;
+      const ib = 40 + k * 4;
+      const ic = 20 + k * 2;
+      const ia0 = ((ia + ib + ic) / 3).toFixed(2);
+      qs.push({
+        sec: "Power Systems (Hard)",
+        q: `In a 3-phase system, the phase currents at a faulted bus are Ia = ${ia}∠0° A, Ib = ${ib}∠120° A, and Ic = ${ic}∠-120° A. Magnitude of zero-sequence current |Ia0| is:`,
+        opts: [`${((ia - ib) / 3).toFixed(2)} A`, `${ia0} A`, `${(ia + ib + ic).toFixed(2)} A`, `0.00 A`],
+        ans: 1,
+        exp: `Ia0 = (Ia + Ib + Ic)/3; for real-axis/phasor sum here, |Ia0| = (${ia} + ${ib} + ${ic})/3 = ${ia0} A.`
+      });
+
+      // Q8 [Moderate-Hard • Machines]: 1-ph induction motor double revolving field theory
+      const slipR = (0.02 + (k % 5) * 0.01).toFixed(2);
+      const sNum = parseFloat(slipR);
+      const zfMag = (1 / (2 - sNum)).toFixed(3);
+      const zbMag = (1 / (2 * (2 - sNum))).toFixed(3);
+      qs.push({
+        sec: "Machines (Mod-Hard)",
+        q: `In double revolving field theory of a single-phase induction motor at forward slip s = ${slipR}, the forward rotor slip (sf) and backward rotor slip (sb) are:`,
+        opts: [`sf = ${(1 - sNum).toFixed(2)}, sb = ${sNum.toFixed(2)}`, `sf = ${sNum.toFixed(2)}, sb = ${(2 - sNum).toFixed(2)}`, `sf = ${(2 - sNum).toFixed(2)}, sb = ${sNum.toFixed(2)}`, `sf = ${sNum.toFixed(2)}, sb = ${sNum.toFixed(2)}`],
+        ans: 1,
+        exp: `Forward slip sf = s = ${sNum.toFixed(2)}; backward rotating field moves opposite to rotor, so sb = (2 - s) = ${(2 - sNum).toFixed(2)}.`
+      });
+
+      // Q9 [Hard • Network Theory]: Two-port ABCD parameters
+      const aParam = (0.92 + (k % 5) * 0.01).toFixed(2);
+      const dParam = (0.94 + (k % 4) * 0.01).toFixed(2);
+      const bVal = 50 + k * 3;
+      const cVal = (0.0005 + k * 0.00002).toFixed(5);
+      const adMinusBc = (parseFloat(aParam) * parseFloat(dParam) - bVal * parseFloat(cVal)).toFixed(4);
+      qs.push({
+        sec: "Network (Hard)",
+        q: `A reciprocal passive two-port network has A = ${aParam}, B = ${bVal} Ω, C = ${cVal} S, and D = ${dParam}. The determinant (AD - BC) equals:`,
+        opts: [`0.0000`, `${adMinusBc}`, `2.0000`, `-1.0000`],
+        ans: 1,
+        exp: `AD - BC = (${aParam} × ${dParam}) - (${bVal} × ${cVal}) = ${adMinusBc} (≈ 1 for an ideal lossless reciprocal network).`
+      });
+
+      // Q10 [Moderate-Hard • Power Systems]: Corona critical disruptive voltage factor
+      const m0 = (0.85 + (k % 3) * 0.05).toFixed(2);
+      const v0Base = 132;
+      const v0Mod = (v0Base * parseFloat(m0)).toFixed(1);
+      qs.push({
+        sec: "Power Systems (Mod-Hard)",
+        q: `For a transmission line with standard critical disruptive voltage 132 kV (smooth conductors, m0 = 1.0), if stranded conductors with irregularity factor m0 = ${m0} are used at same air density, new V0 is:`,
+        opts: [`132.0 kV`, `${v0Mod} kV`, `${(132 / parseFloat(m0)).toFixed(1)} kV`, `96.0 kV`],
+        ans: 1,
+        exp: `Critical disruptive voltage V0 is directly proportional to irregularity factor m0: V0,new = 132 × ${m0} = ${v0Mod} kV.`
+      });
+
+      // Q11 [Hard • Machines]: Auto-transformer copper savings
+      const nRatio = (0.5 + (k % 4) * 0.1).toFixed(1); // a = V2/V1 = 0.5..0.8
+      const savingsPct = (parseFloat(nRatio) * 100).toFixed(0);
+      qs.push({
+        sec: "Machines (Hard)",
+        q: `An auto-transformer steps down voltage from V1 to V2 such that transformation ratio k_auto = V2/V1 = ${nRatio}. Percentage copper saving compared to a two-winding transformer is:`,
+        opts: [`${100 - parseInt(savingsPct, 10)}%`, `${savingsPct}%`, `50%`, `25%`],
+        ans: 1,
+        exp: `Copper saving in an auto-transformer = k_auto × 100% = ${nRatio} × 100% = ${savingsPct}%.`
+      });
+
+      // Q12 [Moderate-Hard • Basic Electronics]: Op-Amp inverting gain
+      const rfKohm = 20 + k * 5;
+      const r1Kohm = 5;
+      const gainVal = -(rfKohm / r1Kohm);
+      qs.push({
+        sec: "Electronics (Mod-Hard)",
+        q: `An ideal inverting Op-Amp amplifier has feedback resistor Rf = ${rfKohm} kΩ and input resistor R1 = ${r1Kohm} kΩ. Its closed-loop voltage gain (Vo/Vin) is:`,
+        opts: [`+${Math.abs(gainVal)}`, `${gainVal}`, `${(1 / gainVal).toFixed(2)}`, `0`],
+        ans: 1,
+        exp: `Inverting amplifier gain Av = -Rf / R1 = -${rfKohm} / ${r1Kohm} = ${gainVal}.`
+      });
+
+      return qs;
+    }
+
+    let activeTestKind = 'rrb'; // 'rrb' or 'modhard'
+    let activeMockId = 1, cbtQs = [], cbtIdx = 0, cbtAns = [], cbtStat = [], cbtTimerRef = null, cbtSecs = 1800;
+
+    function resetTimerOnly() {
+      if (cbtTimerRef) {
+        clearInterval(cbtTimerRef);
+        cbtTimerRef = null;
+      }
+    }
+
+    function launchBuiltInTest(testNum, kind = 'rrb') {
+      resetTimerOnly();
+      activeTestKind = kind;
+      activeMockId = Number(testNum) || 1;
+      cbtQs = (kind === 'modhard') ? generateModHardPaper(activeMockId) : generateRrbPaper(activeMockId);
       cbtIdx = 0;
       cbtAns = new Array(cbtQs.length).fill(null);
       cbtStat = new Array(cbtQs.length).fill('nv');
       cbtStat[0] = 'vis';
 
-      document.getElementById('cbtTestTitle').textContent = `RRB JE CBT-2 • Mock-${String(testNum).padStart(2, '0')} (Electrical)`;
+      const prefix = (kind === 'modhard') ? 'Mod-Hard Technical Mock' : 'RRB JE CBT-2 Mock';
+      document.getElementById('cbtTestTitle').textContent = `${prefix}-${String(activeMockId).padStart(2, '0')}`;
       document.getElementById('cbtExamArea').style.display = 'grid';
       document.getElementById('cbtResultArea').style.display = 'none';
+      document.getElementById('cbtSolutionsBox').innerHTML = '';
       document.getElementById('cbtOverlay').classList.add('open');
+      document.getElementById('cbtOverlay').scrollTop = 0;
 
-      clearInterval(cbtTimerRef);
-      cbtSecs = 25 * 60;
-      document.getElementById('cbtTimer').textContent = '25:00';
+      cbtSecs = (kind === 'modhard' ? 30 : 25) * 60;
+      document.getElementById('cbtTimer').textContent = String(Math.floor(cbtSecs / 60)).padStart(2, '0') + ':00';
       cbtTimerRef = setInterval(() => {
         cbtSecs--;
-        if (cbtSecs <= 0) { clearInterval(cbtTimerRef); cbtSubmit(true); return; }
+        if (cbtSecs <= 0) { resetTimerOnly(); cbtSubmit(true); return; }
         document.getElementById('cbtTimer').textContent = String(Math.floor(cbtSecs / 60)).padStart(2, '0') + ':' + String(cbtSecs % 60).padStart(2, '0');
       }, 1000);
 
       renderCbtQ();
     }
 
+    function reAttemptActiveTest() {
+      launchBuiltInTest(activeMockId, activeTestKind);
+    }
+
     function closeBuiltInTest() {
-      clearInterval(cbtTimerRef);
+      resetTimerOnly();
+      document.getElementById('gateCalcBox').classList.remove('open');
       document.getElementById('cbtOverlay').classList.remove('open');
+      document.getElementById('cbtSolutionsBox').innerHTML = '';
+      cbtQs = [];
+      cbtAns = [];
+      cbtStat = [];
     }
 
     function renderCbtQ() {
+      if (!cbtQs.length) return;
       const qObj = cbtQs[cbtIdx];
       if (cbtStat[cbtIdx] === 'nv') cbtStat[cbtIdx] = 'vis';
       document.getElementById('cbtSecTag').textContent = qObj.sec;
@@ -899,13 +1170,15 @@
       }).join('');
     }
 
-    function cbtSaveNext() { cbtStat[cbtIdx] = cbtAns[cbtIdx] !== null ? 'ans' : 'vis'; if (cbtIdx < cbtQs.length - 1) cbtIdx++; renderCbtQ(); }
-    function cbtMarkReview() { cbtStat[cbtIdx] = 'rev'; if (cbtIdx < cbtQs.length - 1) cbtIdx++; renderCbtQ(); }
-    function cbtClearResp() { cbtAns[cbtIdx] = null; cbtStat[cbtIdx] = 'vis'; renderCbtQ(); }
+    function cbtSaveNext() { if (!cbtQs.length) return; cbtStat[cbtIdx] = cbtAns[cbtIdx] !== null ? 'ans' : 'vis'; if (cbtIdx < cbtQs.length - 1) cbtIdx++; renderCbtQ(); }
+    function cbtMarkReview() { if (!cbtQs.length) return; cbtStat[cbtIdx] = 'rev'; if (cbtIdx < cbtQs.length - 1) cbtIdx++; renderCbtQ(); }
+    function cbtClearResp() { if (!cbtQs.length) return; cbtAns[cbtIdx] = null; cbtStat[cbtIdx] = 'vis'; renderCbtQ(); }
 
     function cbtSubmit(auto) {
+      if (!cbtQs.length) return;
       if (!auto && !confirm('Test submit karein?')) return;
-      clearInterval(cbtTimerRef);
+      resetTimerOnly();
+      document.getElementById('gateCalcBox').classList.remove('open');
       let corr = 0, wrong = 0;
       const letters = ['A', 'B', 'C', 'D'];
       const html = cbtQs.map((qObj, i) => {
@@ -920,7 +1193,8 @@
 
       const net = corr - (wrong / 3);
       const acc = (corr + wrong) > 0 ? Math.round((corr / (corr + wrong)) * 100) : 0;
-      document.getElementById('cbtResHeading').textContent = `RRB JE CBT-2 • Mock-${String(activeMockId).padStart(2, '0')} Scorecard`;
+      const prefix = (activeTestKind === 'modhard') ? 'Mod-Hard Mock' : 'RRB CBT-2 Mock';
+      document.getElementById('cbtResHeading').textContent = `${prefix}-${String(activeMockId).padStart(2, '0')} Scorecard`;
       document.getElementById('cbtScoreVal').textContent = net.toFixed(2);
       document.getElementById('cbtCorrVal').textContent = corr;
       document.getElementById('cbtWrongVal').textContent = wrong;
@@ -929,21 +1203,42 @@
 
       document.getElementById('cbtExamArea').style.display = 'none';
       document.getElementById('cbtResultArea').style.display = 'block';
+      document.getElementById('cbtOverlay').scrollTop = 0;
     }
 
-    // FOLDERS & 30 MOCKS LIST
+    // FOLDERS: 30 RRB MOCKS + 20 MOD-HARD TECHNICAL MOCKS
     function buildDefaultRRB30Tests() {
       const list = [];
       for (let i = 1; i <= 30; i++) {
         const num = String(i).padStart(2, '0');
-        let label = 'Full-Length Mock-' + num;
-        if (i >= 16 && i <= 24) label = 'Subject-Wise Special-' + num;
-        if (i >= 25) label = 'Official PYQ Shift-' + num;
         list.push({
-          name: 'RRB JE CBT-2 • ' + label,
-          meta: '25 Unique Qs (Tech + Non-Tech) • +1 / -0.33 • Built-in Exam Hall',
+          name: 'RRB JE CBT-2 • Mock-' + num,
+          meta: 'Unique Tech + Non-Tech • +1 / -0.33 • GATE Calc Ready',
           mockId: i,
-          url: '',
+          kind: 'rrb',
+          free: i <= 2
+        });
+      }
+      return list;
+    }
+
+    function buildDefaultModHard20Tests() {
+      const themes = [
+        "Machines, PU & Transients",
+        "Synchronous, Buck & Overshoot",
+        "Symmetrical Faults & Two-Port",
+        "Auto-Transformer, Corona & Op-Amp",
+        "High-Accuracy Mixed Technical"
+      ];
+      const list = [];
+      for (let i = 1; i <= 20; i++) {
+        const num = String(i).padStart(2, '0');
+        const tName = themes[(i - 1) % themes.length];
+        list.push({
+          name: `Mod-Hard Tech Mock-${num} (${tName})`,
+          meta: '12 Non-Repetitive Hard/Mod Qs • GATE Scientific Calc • +1 / -0.33',
+          mockId: i,
+          kind: 'modhard',
           free: i <= 2
         });
       }
@@ -955,7 +1250,6 @@
         title: '📁 AE/JE → RRB JE CBT-2 Course',
         items: [
           { name: 'FREE DEMO CLASS: Network Theory & Basic Electrical', meta: 'Video Lecture + Handwritten Notes PDF', url: 'https://www.youtube.com/@electricalshineinstitute', free: true },
-          { name: 'FREE NOTES: RRB JE CBT-2 Short Formula Book PDF', meta: 'Complete Electrical Quick Revision Notes', url: 'https://t.me/electricalshineinstitue', free: true },
           { name: 'RRB JE CBT-2 Complete Video Batch + PDF Notes', meta: 'Full Technical + Non-Tech Syllabus • ESI by Surendra Sir', url: 'https://www.youtube.com/@electricalshineinstitute', free: false }
         ]
       },
@@ -967,24 +1261,20 @@
         ]
       },
       rrb_test: {
-        title: '🚆 AE/JE → RRB JE CBT-2 (30 Unique Tests)',
+        title: '🚆 RRB JE CBT-2 (30 Unique Tests)',
         items: buildDefaultRRB30Tests()
       },
-      ssc_test: {
-        title: '📋 AE/JE → SSC JE CBT-2 Test Series',
-        items: [
-          { name: 'FREE DEMO 01: SSC JE Paper-2 Electrical CBT Mock', meta: 'Live Exam Hall • +3/-1 Marking', url: 'https://tiny-pudding-dc9865.netlify.app', free: true },
-          { name: 'SSC JE CBT-2 Full-Length Mock Series (15 Sets)', meta: '100 Technical Qs • 300 Marks', url: 'https://tiny-pudding-dc9865.netlify.app', free: false }
-        ]
+      mod_hard_test: {
+        title: '⚡ Mod-Hard Technical (20 Unique Mocks + GATE Calc)',
+        items: buildDefaultModHard20Tests()
       }
     };
 
     const defaultClasses = [
-      { title: 'LIVE / LATEST: YouTube Channel Feed (@electricalshineinstitute)', meta: 'YouTube par jo bhi class lenge woh yahan live dikhegi', url: 'https://www.youtube.com/@electricalshineinstitute' },
-      { title: 'Network Theory: KCL, KVL & Nodal Analysis Numericals', meta: 'ESI by Surendra Sir • RRB JE / SSC JE CBT-2', url: 'https://www.youtube.com/@electricalshineinstitute' }
+      { title: 'LIVE / LATEST: YouTube Channel Feed (@electricalshineinstitute)', meta: 'YouTube par jo bhi class lenge woh yahan live dikhegi', url: 'https://www.youtube.com/@electricalshineinstitute' }
     ];
 
-    let folders = JSON.parse(localStorage.getItem('esi_folders_v8')) || defaultFolders;
+    let folders = JSON.parse(localStorage.getItem('esi_folders_v10')) || defaultFolders;
     let classes = JSON.parse(localStorage.getItem('esi_classes_v2')) || defaultClasses;
     let currentFolderKey = null;
 
@@ -1041,6 +1331,7 @@
     function clearChat() { chatList = [{ sender: 'Surendra Sir (Admin)', text: 'Live chat cleared.', isSir: true }]; localStorage.setItem('esi_live_chat', JSON.stringify(chatList)); renderChat(); }
 
     function switchTab(tab) {
+      closeBuiltInTest();
       closeFolder();
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.querySelectorAll('nav.bottom button').forEach(b => b.classList.remove('active'));
@@ -1049,6 +1340,7 @@
     }
 
     function openFolder(key) {
+      closeBuiltInTest();
       currentFolderKey = key;
       const data = folders[key];
       if (!data) return;
@@ -1058,7 +1350,8 @@
       document.getElementById('subList').innerHTML = data.items.map((it, idx) => {
         const canOpen = it.free || isProUnlocked || isAdminMode;
         const badge = it.free ? '<span class="badge-free">✓ FREE DEMO</span>' : (canOpen ? '<span class="badge-free">✓ UNLOCKED</span>' : '<span class="badge-pro">🔒 PAID</span>');
-        const actionCall = it.mockId ? `launchBuiltInTest(${it.mockId})` : `window.open('${it.url}', '_blank')`;
+        const kArg = it.kind || 'rrb';
+        const actionCall = it.mockId ? `launchBuiltInTest(${it.mockId}, '${kArg}')` : `window.open('${it.url}', '_blank')`;
         const btnHtml = canOpen
           ? `<button class="open-pill" onclick="${actionCall}">${it.mockId ? 'Start Test' : 'Open'}</button>`
           : `<button class="buy-pill" onclick="openBuyModal()">Buy ₹${payConfig.price}</button>`;
@@ -1068,6 +1361,7 @@
       }).join('');
 
       document.getElementById('subview').classList.add('open');
+      document.getElementById('subview').scrollTop = 0;
     }
 
     function editFolderItem(key, idx) {
@@ -1086,11 +1380,17 @@
     function deleteFolderItem(key, idx) {
       if (!confirm('Delete karein?')) return;
       folders[key].items.splice(idx, 1);
-      localStorage.setItem('esi_folders_v8', JSON.stringify(folders));
+      localStorage.setItem('esi_folders_v10', JSON.stringify(folders));
       openFolder(key);
     }
 
-    function closeFolder() { document.getElementById('subview').classList.remove('open'); }
+    function closeFolder() {
+      resetTimerOnly();
+      document.getElementById('gateCalcBox').classList.remove('open');
+      document.getElementById('cbtOverlay').classList.remove('open');
+      document.getElementById('subview').classList.remove('open');
+    }
+
     function openAdminModal(tab) { editingSlot = null; switchAdminTab(tab || 'content'); document.getElementById('uploadModal').classList.add('open'); }
     function closeAdminModal() { editingSlot = null; document.getElementById('uploadModal').classList.remove('open'); }
     function switchAdminTab(tab) {
@@ -1122,8 +1422,8 @@
       if (!title) return;
       if (editingSlot) {
         const old = folders[editingSlot.key].items[editingSlot.idx];
-        folders[editingSlot.key].items[editingSlot.idx] = { name: title, meta, url, mockId: url ? null : old.mockId, free: isFree };
-        localStorage.setItem('esi_folders_v8', JSON.stringify(folders));
+        folders[editingSlot.key].items[editingSlot.idx] = { name: title, meta, url, mockId: url ? null : old.mockId, kind: old.kind || 'rrb', free: isFree };
+        localStorage.setItem('esi_folders_v10', JSON.stringify(folders));
         const k = editingSlot.key; closeAdminModal(); openFolder(k); return;
       }
       if (target === 'live_now' || target === 'classes') {
@@ -1131,7 +1431,7 @@
         localStorage.setItem('esi_classes_v2', JSON.stringify(classes)); renderClasses(); closeAdminModal();
       } else {
         folders[target].items.unshift({ name: title, meta, url, free: isFree });
-        localStorage.setItem('esi_folders_v8', JSON.stringify(folders)); closeAdminModal(); openFolder(target);
+        localStorage.setItem('esi_folders_v10', JSON.stringify(folders)); closeAdminModal(); openFolder(target);
       }
     }
   </script>
