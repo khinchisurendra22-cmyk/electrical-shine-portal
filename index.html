@@ -19,25 +19,32 @@
     body { background: var(--bg); color: var(--text); padding-bottom: 76px; }
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: #fff; padding: 11px 14px; position: sticky; top: 0; z-index: 100;
+      color: #fff; padding: 10px 12px; position: sticky; top: 0; z-index: 100;
       display: flex; align-items: center; justify-content: space-between;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.16);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.16); gap: 8px;
     }
-    .brand { display: flex; align-items: center; gap: 9px; }
-    .logo-svg {
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .logo-box {
       width: 40px; height: 40px; background: #fff; border-radius: 10px;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      overflow: hidden; border: 1.5px solid #f59e0b;
     }
-    .brand-text h1 { font-size: 15px; font-weight: 700; }
-    .brand-text p { font-size: 10.5px; color: #fde68a; font-weight: 500; }
-    .hdr-actions { display: flex; gap: 6px; align-items: center; }
+    .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .sir-avatar {
+      width: 38px; height: 38px; border-radius: 50%; border: 2px solid #fde68a;
+      object-fit: cover; flex-shrink: 0; background: #1e3a8a;
+    }
+    .brand-text { min-width: 0; }
+    .brand-text h1 { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-text p { font-size: 10px; color: #fde68a; font-weight: 500; }
+    .hdr-actions { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
     .admin-pill {
       background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3);
-      padding: 6px 9px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+      padding: 6px 8px; border-radius: 8px; font-size: 10.5px; font-weight: 700; cursor: pointer;
     }
     .login-btn {
-      background: var(--accent); color: #0f172a; border: none; padding: 6px 11px;
-      border-radius: 8px; font-weight: 700; font-size: 11.5px; cursor: pointer;
+      background: var(--accent); color: #0f172a; border: none; padding: 6px 9px;
+      border-radius: 8px; font-weight: 700; font-size: 11px; cursor: pointer;
     }
     .view { display: none; }
     .view.active { display: block; }
@@ -45,10 +52,19 @@
     .banner-slider { position: relative; overflow: hidden; border-radius: 14px; box-shadow: 0 4px 12px rgba(15,41,82,0.12); }
     .slides { display: flex; transition: transform 0.45s ease; }
     .slide {
-      min-width: 100%; padding: 16px; color: #fff;
-      display: flex; flex-direction: column; justify-content: space-between; min-height: 128px;
+      min-width: 100%; padding: 16px; color: #fff; position: relative;
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 142px;
     }
-    .s1 { background: linear-gradient(120deg, #0f2952, #2563eb); }
+    .s1 {
+      background: linear-gradient(120deg, rgba(15,41,82,0.92), rgba(37,99,235,0.88));
+      background-size: cover; background-position: center;
+    }
+    .s1-img {
+      padding: 0; min-height: 150px; background: #0f2952;
+    }
+    .s1-img img {
+      width: 100%; height: 155px; object-fit: cover; display: block;
+    }
     .s2 { background: linear-gradient(120deg, #991b1b, #dc2626); }
     .s3 { background: linear-gradient(120deg, #064e3b, #059669); }
     .slide-tag {
@@ -64,6 +80,17 @@
     .dots { display: flex; justify-content: center; gap: 6px; margin-top: 7px; }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: #cbd5e1; }
     .dot.active { width: 18px; border-radius: 4px; background: var(--primary-light); }
+    .teacher-strip {
+      margin: 10px 14px 2px; background: #fff; border: 1px solid var(--border);
+      border-radius: 13px; padding: 10px 12px; display: flex; align-items: center; gap: 11px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .teacher-strip img {
+      width: 52px; height: 52px; border-radius: 50%; object-fit: cover;
+      border: 2.5px solid var(--primary-light); flex-shrink: 0;
+    }
+    .teacher-strip h4 { font-size: 13.5px; color: var(--primary); font-weight: 700; }
+    .teacher-strip p { font-size: 11px; color: var(--muted); line-height: 1.3; }
     .sec-head { padding: 13px 16px 7px; display: flex; justify-content: space-between; align-items: center; }
     .sec-head h3 { font-size: 14.5px; font-weight: 700; color: var(--primary); }
     .sec-head span { font-size: 11px; color: var(--muted); }
@@ -156,30 +183,44 @@
       box-shadow: 0 20px 40px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto;
     }
     .modal h3 { font-size: 16.5px; color: var(--primary); margin-bottom: 4px; }
-    .modal p { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .modal p { font-size: 12px; color: var(--muted); margin-bottom: 11px; }
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; background: #f1f5f9;
+      padding: 4px; border-radius: 10px; margin-bottom: 12px; gap: 4px;
+    }
+    .auth-tab {
+      border: none; background: transparent; padding: 8px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .auth-tab.active { background: #fff; color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
     .inp, select.inp {
       width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 9px;
       font-size: 14px; margin-bottom: 9px; outline: none; background: #fff;
+    }
+    .file-label {
+      display: block; font-size: 11.5px; font-weight: 700; color: var(--primary);
+      margin: 6px 0 4px;
     }
     .full-btn {
       width: 100%; padding: 10.5px; background: var(--primary-light); color: #fff;
       border: none; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer;
     }
+    .full-btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .google-btn {
-      width: 100%; padding: 10.5px; background: #fff; color: #0f172a;
-      border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 13.5px; font-weight: 700;
+      width: 100%; padding: 10px; background: #fff; color: #0f172a;
+      border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 13px; font-weight: 700;
       cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
     }
     .divider {
-      text-align: center; font-size: 11px; color: var(--muted); margin: 11px 0;
+      text-align: center; font-size: 11px; color: var(--muted); margin: 10px 0;
       display: flex; align-items: center; gap: 8px;
     }
     .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
     .status-msg {
-      font-size: 12px; padding: 8px 10px; border-radius: 8px; margin-bottom: 9px; display: none;
+      font-size: 12px; padding: 9px 10px; border-radius: 8px; margin-bottom: 9px; display: none; line-height: 1.35;
     }
-    .status-ok { background: #ecfdf5; color: #065f46; display: block; }
-    .status-err { background: #fef2f2; color: #991b1b; display: block; }
+    .status-ok { background: #ecfdf5; color: #065f46; display: block; border: 1px solid #a7f3d0; }
+    .status-err { background: #fef2f2; color: #991b1b; display: block; border: 1px solid #fecaca; }
     nav.bottom {
       position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
       border-top: 1px solid var(--border); display: flex; justify-content: space-around;
@@ -196,8 +237,9 @@
 
   <header>
     <div class="brand">
-      <div class="logo-svg">
-        <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+      <div class="logo-box" id="logoContainer">
+        <img id="esiLogoImg" src="logo.png" alt="ESI" onerror="this.style.display='none'; document.getElementById('fallbackLogo').style.display='block';" />
+        <svg id="fallbackLogo" style="display:none;" width="26" height="26" viewBox="0 0 64 64" fill="none">
           <circle cx="32" cy="32" r="29" stroke="#0f2952" stroke-width="4" fill="#eff6ff"/>
           <path d="M36 10L18 35H31L27 54L46 29H33L36 10Z" fill="#f59e0b" stroke="#0f2952" stroke-width="2.5" stroke-linejoin="round"/>
         </svg>
@@ -209,7 +251,7 @@
     </div>
     <div class="hdr-actions">
       <button class="admin-pill" onclick="openUploadModal()">+ Upload</button>
-      <button class="login-btn" id="authBtn" onclick="openLogin()">Student Login</button>
+      <button class="login-btn" id="authBtn" onclick="openLogin()">Login</button>
     </div>
   </header>
 
@@ -217,13 +259,15 @@
     <div class="banner-wrap">
       <div class="banner-slider">
         <div class="slides" id="slides">
-          <div class="slide s1">
-            <div>
+          <!-- Slide 1: Custom Banner Image (banner.jpg or uploaded) -->
+          <div class="slide s1" id="bannerSlide1">
+            <img id="customBannerImg" src="banner.jpg" alt="Electrical Shine Banner" style="display:none;width:100%;height:142px;object-fit:cover;border-radius:10px;" onload="this.style.display='block'; document.getElementById('defaultSlide1Text').style.display='none'; document.getElementById('bannerSlide1').style.padding='0';" />
+            <div id="defaultSlide1Text">
               <span class="slide-tag">ALL-INDIA CBT PORTAL</span>
               <h2>GATE, ESE, AE/JE & PSU Test Series</h2>
               <p>IBPS & TCS Pattern • Virtual Calculator • Detailed Solutions</p>
+              <button class="slide-cta" onclick="openFolder('testseries')">Open Test Series →</button>
             </div>
-            <button class="slide-cta" onclick="openFolder('testseries')">Open Test Series →</button>
           </div>
           <div class="slide s2">
             <div>
@@ -247,6 +291,15 @@
         <div class="dot active"></div>
         <div class="dot"></div>
         <div class="dot"></div>
+      </div>
+    </div>
+
+    <!-- Faculty Profile Strip with Photo -->
+    <div class="teacher-strip">
+      <img id="sirPhotoImg" src="photo.jpg" alt="Surendra Sir" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230f2952%22/><text x=%2250%22 y=%2260%22 font-size=%2238%22 text-anchor=%22middle%22 fill=%22%23f59e0b%22 font-family=%22sans-serif%22 font-weight=%22bold%22>ESI</text></svg>';" />
+      <div>
+        <h4>Er. Surendra Sir (GATE Qualified)</h4>
+        <p>Founder, Electrical Shine Institute • 10+ Yrs Exp in GATE, ESE, SSC JE, RRB JE & State AE/JEN</p>
       </div>
     </div>
 
@@ -356,56 +409,99 @@
     <div class="item-list" id="subList"></div>
   </div>
 
-  <!-- Free Student Login Modal (1-Click Google + Mobile Number & Password) -->
+  <!-- Verified Student Login & Registration Modal -->
   <div class="modal-bg" id="loginModal">
     <div class="modal">
-      <h3>Student Portal Login</h3>
-      <p>Free instant login — tests, live classes aur notes kholein.</p>
+      <h3>Verified Student Portal</h3>
+      <p>Sirf registered aur email-verified students hi tests aur notes khol sakte hain.</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabBtnLogin" onclick="switchAuthMode('login')">Student Login</button>
+        <button class="auth-tab" id="tabBtnReg" onclick="switchAuthMode('register')">New Registration</button>
+      </div>
+
       <div id="authStatus" class="status-msg"></div>
 
-      <button class="google-btn" onclick="loginWithGoogle()">
-        <svg width="18" height="18" viewBox="0 0 48 48">
-          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-        </svg>
-        Continue with Google (1-Click)
-      </button>
+      <div id="formLogin">
+        <button class="google-btn" onclick="loginWithGoogle()">
+          <svg width="18" height="18" viewBox="0 0 48 48">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          Continue with Google (Verified)
+        </button>
 
-      <div class="divider">OR MOBILE + PASSWORD</div>
+        <div class="divider">OR REGISTERED EMAIL LOGIN</div>
 
-      <input type="tel" id="mobInput" class="inp" maxlength="10" placeholder="10-digit Mobile Number (e.g. 8949997095)" />
-      <input type="password" id="passInput" class="inp" placeholder="Password (min 6 characters)" />
-      <button class="full-btn" id="mobLoginBtn" onclick="loginWithMobilePass()">Login / Register Account</button>
+        <input type="email" id="loginEmail" class="inp" placeholder="Registered Gmail ID" />
+        <input type="password" id="loginPass" class="inp" placeholder="Your Password" />
+        <button class="full-btn" id="loginSubmitBtn" onclick="handleStrictLogin()">Login to Portal</button>
+        <button id="resendVerifyBtn" onclick="resendVerification()" style="display:none;margin-top:7px;width:100%;padding:8px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">Resend Gmail Verification Link</button>
+      </div>
 
-      <div id="logoutRow" style="display:none;margin-top:8px;">
-        <button onclick="logoutUser()" style="width:100%;padding:8px;background:#fee2e2;color:#b91c1c;border:none;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">Logout Current Account</button>
+      <div id="formRegister" style="display:none;">
+        <input type="text" id="regName" class="inp" placeholder="Student Full Name" />
+        <input type="tel" id="regMobile" class="inp" maxlength="10" placeholder="10-digit Mobile Number" />
+        <input type="email" id="regEmail" class="inp" placeholder="Your Active Gmail ID" />
+        <input type="password" id="regPass" class="inp" placeholder="Create Password (min 6 chars)" />
+        <button class="full-btn" style="background:#16a34a;" id="regSubmitBtn" onclick="handleNewRegistration()">Register & Send Gmail Verification</button>
+      </div>
+
+      <div id="logoutRow" style="display:none;margin-top:9px;">
+        <button onclick="logoutUser()" style="width:100%;padding:8px;background:#fee2e2;color:#b91c1c;border:none;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">Logout Current Student</button>
       </div>
 
       <button onclick="closeLogin()" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Close</button>
     </div>
   </div>
 
+  <!-- Admin Upload + Branding (Logo / Photo / Banner) Modal -->
   <div class="modal-bg" id="uploadModal">
     <div class="modal">
-      <h3>Upload Class / Test / Notes</h3>
-      <p>YouTube Live link, Recorded lecture, ya Test/PDF link publish karein.</p>
+      <h3>Teacher Control Panel</h3>
+      <p>Classes/Tests publish karein ya ESI Logo, Photo & Banner lagayein.</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="upTabContent" onclick="switchUploadTab('content')">+ Class / Test</button>
+        <button class="auth-tab" id="upTabBrand" onclick="switchUploadTab('brand')">Logo / Photo / Banner</button>
+      </div>
+
       <input type="password" id="teacherPin" class="inp" placeholder="Teacher PIN (1995)" />
-      <select id="uploadTarget" class="inp">
-        <option value="classes">YouTube Live / Recorded Classes</option>
-        <option value="testseries">Test Series Folder</option>
-        <option value="gate">GATE Electrical Folder</option>
-        <option value="ese">UPSC ESE Folder</option>
-        <option value="aeje">State AE & JEN Folder</option>
-        <option value="rrbje">RRB JE Electrical Folder</option>
-        <option value="sscje">SSC JE Electrical Folder</option>
-        <option value="psus">PSUs Folder</option>
-      </select>
-      <input type="text" id="uploadTitle" class="inp" placeholder="Class / Test Title" />
-      <input type="text" id="uploadMeta" class="inp" placeholder="Subtitle (e.g. By Surendra Sir • Live)" />
-      <input type="url" id="uploadUrl" class="inp" placeholder="Paste YouTube Live / Video / PDF / Test Link" />
-      <button class="full-btn" onclick="publishContent()">Publish Now</button>
+
+      <!-- Content Upload -->
+      <div id="panelContent">
+        <select id="uploadTarget" class="inp">
+          <option value="classes">YouTube Live / Recorded Classes</option>
+          <option value="testseries">Test Series Folder</option>
+          <option value="gate">GATE Electrical Folder</option>
+          <option value="ese">UPSC ESE Folder</option>
+          <option value="aeje">State AE & JEN Folder</option>
+          <option value="rrbje">RRB JE Electrical Folder</option>
+          <option value="sscje">SSC JE Electrical Folder</option>
+          <option value="psus">PSUs Folder</option>
+        </select>
+        <input type="text" id="uploadTitle" class="inp" placeholder="Class / Test Title" />
+        <input type="text" id="uploadMeta" class="inp" placeholder="Subtitle (e.g. By Surendra Sir • Live)" />
+        <input type="url" id="uploadUrl" class="inp" placeholder="Paste YouTube Live / Video / PDF / Test Link" />
+        <button class="full-btn" onclick="publishContent()">Publish Now</button>
+      </div>
+
+      <!-- Branding Upload (Logo, Photo, Banner from Gallery) -->
+      <div id="panelBrand" style="display:none;">
+        <span class="file-label">1. ESI Logo Select Karein:</span>
+        <input type="file" accept="image/*" class="inp" onchange="saveBrandImage(this, 'esi_logo_data')" />
+
+        <span class="file-label">2. Aapka Photo (Surendra Sir) Select Karein:</span>
+        <input type="file" accept="image/*" class="inp" onchange="saveBrandImage(this, 'esi_photo_data')" />
+
+        <span class="file-label">3. Home Banner Select Karein:</span>
+        <input type="file" accept="image/*" class="inp" onchange="saveBrandImage(this, 'esi_banner_data')" />
+
+        <button class="full-btn" style="background:#16a34a;" onclick="applySavedBranding(); closeUploadModal();">Apply Logo, Photo & Banner</button>
+      </div>
+
       <button onclick="closeUploadModal()" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Close</button>
     </div>
   </div>
@@ -432,6 +528,64 @@
     };
     firebase.initializeApp(firebaseConfig);
     const auth = firebase.auth();
+
+    // Load Logo, Photo & Banner from LocalStorage or GitHub Files
+    function applySavedBranding() {
+      const logoData = localStorage.getItem('esi_logo_data');
+      const photoData = localStorage.getItem('esi_photo_data');
+      const bannerData = localStorage.getItem('esi_banner_data');
+
+      if (logoData) {
+        const img = document.getElementById('esiLogoImg');
+        img.src = logoData;
+        img.style.display = 'block';
+        document.getElementById('fallbackLogo').style.display = 'none';
+      }
+      if (photoData) {
+        document.getElementById('sirPhotoImg').src = photoData;
+      }
+      if (bannerData) {
+        const bImg = document.getElementById('customBannerImg');
+        bImg.src = bannerData;
+        bImg.style.display = 'block';
+        document.getElementById('defaultSlide1Text').style.display = 'none';
+        document.getElementById('bannerSlide1').style.padding = '0';
+      }
+    }
+    applySavedBranding();
+
+    function saveBrandImage(input, storageKey) {
+      if (document.getElementById('teacherPin').value.trim() !== '1995') {
+        alert('Pehle upar Teacher PIN (1995) daalein!');
+        input.value = '';
+        return;
+      }
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const c = document.createElement('canvas');
+          const maxW = storageKey === 'esi_banner_data' ? 900 : 320;
+          const scale = Math.min(1, maxW / img.width);
+          c.width = img.width * scale;
+          c.height = img.height * scale;
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          localStorage.setItem(storageKey, c.toDataURL('image/jpeg', 0.85));
+          applySavedBranding();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function switchUploadTab(mode) {
+      document.getElementById('panelContent').style.display = mode === 'content' ? 'block' : 'none';
+      document.getElementById('panelBrand').style.display = mode === 'brand' ? 'block' : 'none';
+      document.getElementById('upTabContent').classList.toggle('active', mode === 'content');
+      document.getElementById('upTabBrand').classList.toggle('active', mode === 'brand');
+    }
 
     let idx = 0;
     const slides = document.getElementById('slides');
@@ -499,277 +653,4 @@
       { title: 'Network Theory: KCL, KVL & Nodal Analysis Numericals', meta: 'By Surendra Sir • GATE / SSC JE / RRB JE', url: 'https://www.youtube.com/@electricalshineinstitute' },
       { title: 'Electrical Machines: Transformer & Induction Motor MCQs', meta: 'Live Practice Session • RSEB / PSU Special', url: 'https://www.youtube.com/@electricalshineinstitute' },
       { title: 'Power Systems: Fault Analysis & Protection Rapid Revision', meta: 'Recorded Class • All AE/JE Exams', url: 'https://www.youtube.com/@electricalshineinstitute' }
-    ];
-
-    let folders = JSON.parse(localStorage.getItem('esi_folders')) || defaultFolders;
-    let classes = JSON.parse(localStorage.getItem('esi_classes')) || defaultClasses;
-
-    function extractYouTubeEmbed(url) {
-      const reg = /(?:youtube\.com\/(?:watch\?v=|live\/|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
-      const m = url.match(reg);
-      return m ? `https://www.youtube.com/embed/${m[1]}?autoplay=1` : null;
-    }
-
-    function renderClasses() {
-      document.getElementById('classList').innerHTML = classes.map((c, i) => `
-        <div class="class-card">
-          <div>
-            <h5>${c.title}</h5>
-            <span>${c.meta}</span>
-          </div>
-          <button class="open-pill" onclick="playClass(${i})">▶ Watch</button>
-        </div>
-      `).join('');
-    }
-    renderClasses();
-
-    function playClass(i) {
-      const item = classes[i];
-      document.getElementById('nowPlayingTitle').textContent = item.title;
-      const embed = extractYouTubeEmbed(item.url);
-      if (embed) {
-        document.getElementById('ytPlayer').src = embed;
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        window.open(item.url, '_blank');
-      }
-    }
-
-    function switchTab(tab) {
-      closeFolder();
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.querySelectorAll('nav.bottom button').forEach(b => b.classList.remove('active'));
-      document.getElementById('tab-' + tab).classList.add('active');
-      const navBtn = document.getElementById('nav-' + tab);
-      if (navBtn) navBtn.classList.add('active');
-      if (tab === 'board') initBoardSize();
-    }
-
-    // Free Auth (1-Click Google Sign-In + Mobile Number & Password)
-    let currentUserLabel = localStorage.getItem('esi_free_user');
-
-    auth.onAuthStateChanged(user => {
-      if (user) {
-        currentUserLabel = user.displayName || (user.email ? user.email.split('@')[0] : 'Student');
-        localStorage.setItem('esi_free_user', currentUserLabel);
-      }
-      updateAuthUI();
-    });
-
-    function updateAuthUI() {
-      const btn = document.getElementById('authBtn');
-      const logoutRow = document.getElementById('logoutRow');
-      if (currentUserLabel) {
-        btn.textContent = '✓ ' + currentUserLabel.slice(0, 10);
-        btn.style.background = '#bbf7d0';
-        logoutRow.style.display = 'block';
-      } else {
-        btn.textContent = 'Student Login';
-        btn.style.background = '#f59e0b';
-        logoutRow.style.display = 'none';
-      }
-    }
-    updateAuthUI();
-
-    function setAuthStatus(msg, ok) {
-      const box = document.getElementById('authStatus');
-      box.textContent = msg;
-      box.className = 'status-msg ' + (ok ? 'status-ok' : 'status-err');
-    }
-
-    function openLogin() {
-      document.getElementById('authStatus').className = 'status-msg';
-      document.getElementById('loginModal').classList.add('open');
-    }
-    function closeLogin() { document.getElementById('loginModal').classList.remove('open'); }
-
-    function loginWithGoogle() {
-      const provider = new firebase.auth.GoogleAuthProvider();
-      auth.signInWithPopup(provider)
-        .then(res => {
-          currentUserLabel = res.user.displayName || res.user.email.split('@')[0];
-          localStorage.setItem('esi_free_user', currentUserLabel);
-          updateAuthUI();
-          closeLogin();
-        })
-        .catch(() => {
-          auth.signInWithRedirect(provider);
-        });
-    }
-
-    function loginWithMobilePass() {
-      const mob = document.getElementById('mobInput').value.trim();
-      const pass = document.getElementById('passInput').value.trim();
-      if (!/^[6-9]\d{9}$/.test(mob)) {
-        setAuthStatus('Sahi 10-digit Indian mobile number daalein.', false);
-        return;
-      }
-      if (pass.length < 6) {
-        setAuthStatus('Password kam se kam 6 characters ka daalein.', false);
-        return;
-      }
-      const btn = document.getElementById('mobLoginBtn');
-      btn.disabled = true;
-      btn.textContent = 'Logging in...';
-      const pseudoEmail = mob + '@electricalshine.in';
-
-      auth.signInWithEmailAndPassword(pseudoEmail, pass)
-        .then(() => {
-          currentUserLabel = mob;
-          localStorage.setItem('esi_free_user', mob);
-          updateAuthUI();
-          closeLogin();
-        })
-        .catch(err => {
-          if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') {
-            auth.createUserWithEmailAndPassword(pseudoEmail, pass)
-              .then(() => {
-                currentUserLabel = mob;
-                localStorage.setItem('esi_free_user', mob);
-                updateAuthUI();
-                closeLogin();
-              })
-              .catch(e => setAuthStatus('Error: ' + e.message, false));
-          } else {
-            setAuthStatus('Error: ' + err.message, false);
-          }
-        })
-        .finally(() => {
-          btn.disabled = false;
-          btn.textContent = 'Login / Register Account';
-        });
-    }
-
-    function logoutUser() {
-      auth.signOut().finally(() => {
-        currentUserLabel = null;
-        localStorage.removeItem('esi_free_user');
-        updateAuthUI();
-        closeLogin();
-      });
-    }
-
-    function openFolder(key) {
-      if (!currentUserLabel) { openLogin(); return; }
-      const data = folders[key];
-      document.getElementById('subTitle').textContent = data.title;
-      document.getElementById('subList').innerHTML = data.items.map(it => `
-        <div class="res-item">
-          <div>
-            <h5>${it.name}</h5>
-            <span>${it.meta}</span>
-          </div>
-          <button class="open-pill" onclick="window.location.href='${it.url}'">Open</button>
-        </div>
-      `).join('');
-      document.getElementById('subview').classList.add('open');
-    }
-    function closeFolder() { document.getElementById('subview').classList.remove('open'); }
-
-    function openUploadModal() { document.getElementById('uploadModal').classList.add('open'); }
-    function closeUploadModal() { document.getElementById('uploadModal').classList.remove('open'); }
-    function publishContent() {
-      if (document.getElementById('teacherPin').value.trim() !== '1995') {
-        alert('Galat Teacher PIN!');
-        return;
-      }
-      const target = document.getElementById('uploadTarget').value;
-      const title = document.getElementById('uploadTitle').value.trim();
-      const meta = document.getElementById('uploadMeta').value.trim() || 'By Surendra Sir • Electrical Shine Institute';
-      const url = document.getElementById('uploadUrl').value.trim();
-      if (!title || !url) { alert('Title aur Link dono bharna zaroori hai'); return; }
-
-      if (target === 'classes') {
-        classes.unshift({ title, meta, url });
-        localStorage.setItem('esi_classes', JSON.stringify(classes));
-        renderClasses();
-        closeUploadModal();
-        switchTab('classes');
-        playClass(0);
-      } else {
-        folders[target].items.unshift({ name: title, meta, url });
-        localStorage.setItem('esi_folders', JSON.stringify(folders));
-        closeUploadModal();
-        openFolder(target);
-      }
-    }
-
-    const canvas = document.getElementById('whiteboard');
-    const ctx = canvas.getContext('2d');
-    let drawing = false, penColor = '#0f172a', penSize = 3, isEraser = false, showGrid = false, history = [];
-
-    function initBoardSize() {
-      const rect = canvas.getBoundingClientRect();
-      if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
-        const prev = canvas.toDataURL();
-        canvas.width = Math.floor(rect.width);
-        canvas.height = Math.floor(rect.height);
-        fillWhite();
-        const img = new Image();
-        img.onload = () => ctx.drawImage(img, 0, 0);
-        img.src = prev;
-      }
-    }
-    function fillWhite() {
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      if (showGrid) {
-        ctx.strokeStyle = '#e2e8f0';
-        ctx.lineWidth = 1;
-        for (let x = 0; x < canvas.width; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
-        for (let y = 0; y < canvas.height; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
-      }
-    }
-    function saveState() { if (history.length > 20) history.shift(); history.push(canvas.toDataURL()); }
-    function getPos(e) {
-      const r = canvas.getBoundingClientRect();
-      const t = e.touches ? e.touches[0] : e;
-      return { x: t.clientX - r.left, y: t.clientY - r.top };
-    }
-    function startDraw(e) { e.preventDefault(); saveState(); drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }
-    function moveDraw(e) {
-      if (!drawing) return;
-      e.preventDefault();
-      const p = getPos(e);
-      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      ctx.strokeStyle = isEraser ? '#ffffff' : penColor;
-      ctx.lineWidth = isEraser ? 22 : penSize;
-      ctx.lineTo(p.x, p.y); ctx.stroke();
-    }
-    function endDraw() { drawing = false; }
-
-    canvas.addEventListener('mousedown', startDraw);
-    canvas.addEventListener('mousemove', moveDraw);
-    window.addEventListener('mouseup', endDraw);
-    canvas.addEventListener('touchstart', startDraw, { passive: false });
-    canvas.addEventListener('touchmove', moveDraw, { passive: false });
-    canvas.addEventListener('touchend', endDraw);
-
-    function setPen(color, size, el) {
-      isEraser = false; penColor = color; penSize = size;
-      document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('eraserBtn').classList.remove('active');
-      el.classList.add('active');
-    }
-    function setEraser(el) {
-      isEraser = true;
-      document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
-      el.classList.add('active');
-    }
-    function toggleGrid() { showGrid = !showGrid; saveState(); fillWhite(); }
-    function undoBoard() {
-      if (!history.length) return;
-      const img = new Image();
-      img.onload = () => { ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(img, 0, 0); };
-      img.src = history.pop();
-    }
-    function clearBoard() { saveState(); fillWhite(); }
-    function saveBoardPNG() {
-      const a = document.createElement('a');
-      a.download = 'Electrical_Shine_Slide_' + Date.now() + '.png';
-      a.href = canvas.toDataURL('image/png');
-      a.click();
-    }
-  </script>
-</body>
-</html>
+    
