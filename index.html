@@ -162,10 +162,19 @@
       font-size: 14px; margin-bottom: 9px; outline: none; background: #fff;
     }
     .full-btn {
-      width: 100%; padding: 10.5px; background: #16a34a; color: #fff;
+      width: 100%; padding: 10.5px; background: var(--primary-light); color: #fff;
       border: none; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer;
     }
-    .full-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .google-btn {
+      width: 100%; padding: 10.5px; background: #fff; color: #0f172a;
+      border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .divider {
+      text-align: center; font-size: 11px; color: var(--muted); margin: 11px 0;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
     .status-msg {
       font-size: 12px; padding: 8px 10px; border-radius: 8px; margin-bottom: 9px; display: none;
     }
@@ -200,7 +209,7 @@
     </div>
     <div class="hdr-actions">
       <button class="admin-pill" onclick="openUploadModal()">+ Upload</button>
-      <button class="login-btn" id="authBtn" onclick="openLogin()">SMS OTP</button>
+      <button class="login-btn" id="authBtn" onclick="openLogin()">Student Login</button>
     </div>
   </header>
 
@@ -347,22 +356,34 @@
     <div class="item-list" id="subList"></div>
   </div>
 
-  <!-- Real Firebase SMS OTP Modal -->
+  <!-- Free Student Login Modal (1-Click Google + Mobile Number & Password) -->
   <div class="modal-bg" id="loginModal">
     <div class="modal">
-      <h3>Real SMS OTP Verification</h3>
-      <p>Apne 10-digit Indian mobile number (+91) par Google SMS OTP mangwayein.</p>
+      <h3>Student Portal Login</h3>
+      <p>Free instant login — tests, live classes aur notes kholein.</p>
       <div id="authStatus" class="status-msg"></div>
-      <div id="stepPhone">
-        <input type="tel" id="phoneInput" class="inp" maxlength="10" placeholder="10-digit Mobile Number (e.g. 8949997095)" />
-        <div id="recaptcha-container" style="margin-bottom:10px;display:flex;justify-content:center;"></div>
-        <button class="full-btn" id="sendOtpBtn" onclick="sendRealOtp()">Send Real SMS OTP</button>
+
+      <button class="google-btn" onclick="loginWithGoogle()">
+        <svg width="18" height="18" viewBox="0 0 48 48">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        Continue with Google (1-Click)
+      </button>
+
+      <div class="divider">OR MOBILE + PASSWORD</div>
+
+      <input type="tel" id="mobInput" class="inp" maxlength="10" placeholder="10-digit Mobile Number (e.g. 8949997095)" />
+      <input type="password" id="passInput" class="inp" placeholder="Password (min 6 characters)" />
+      <button class="full-btn" id="mobLoginBtn" onclick="loginWithMobilePass()">Login / Register Account</button>
+
+      <div id="logoutRow" style="display:none;margin-top:8px;">
+        <button onclick="logoutUser()" style="width:100%;padding:8px;background:#fee2e2;color:#b91c1c;border:none;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">Logout Current Account</button>
       </div>
-      <div id="stepOtp" style="display:none;">
-        <input type="number" id="otpInput" class="inp" maxlength="6" placeholder="Enter 6-digit SMS OTP" />
-        <button class="full-btn" id="verifyOtpBtn" onclick="verifyRealOtp()">Verify & Open Portal</button>
-      </div>
-      <button onclick="closeLogin()" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Cancel</button>
+
+      <button onclick="closeLogin()" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Close</button>
     </div>
   </div>
 
@@ -411,7 +432,6 @@
     };
     firebase.initializeApp(firebaseConfig);
     const auth = firebase.auth();
-    auth.languageCode = 'en';
 
     let idx = 0;
     const slides = document.getElementById('slides');
@@ -525,26 +545,28 @@
       if (tab === 'board') initBoardSize();
     }
 
-    let currentUser = localStorage.getItem('esi_real_user');
-    let confirmationResultObj = null;
-    let recaptchaVerifierObj = null;
+    // Free Auth (1-Click Google Sign-In + Mobile Number & Password)
+    let currentUserLabel = localStorage.getItem('esi_free_user');
 
     auth.onAuthStateChanged(user => {
-      if (user && user.phoneNumber) {
-        currentUser = user.phoneNumber;
-        localStorage.setItem('esi_real_user', currentUser);
+      if (user) {
+        currentUserLabel = user.displayName || (user.email ? user.email.split('@')[0] : 'Student');
+        localStorage.setItem('esi_free_user', currentUserLabel);
       }
       updateAuthUI();
     });
 
     function updateAuthUI() {
       const btn = document.getElementById('authBtn');
-      if (currentUser) {
-        btn.textContent = '✓ ' + currentUser.slice(-10, -5) + '•••';
+      const logoutRow = document.getElementById('logoutRow');
+      if (currentUserLabel) {
+        btn.textContent = '✓ ' + currentUserLabel.slice(0, 10);
         btn.style.background = '#bbf7d0';
+        logoutRow.style.display = 'block';
       } else {
-        btn.textContent = 'SMS OTP';
+        btn.textContent = 'Student Login';
         btn.style.background = '#f59e0b';
+        logoutRow.style.display = 'none';
       }
     }
     updateAuthUI();
@@ -555,8 +577,80 @@
       box.className = 'status-msg ' + (ok ? 'status-ok' : 'status-err');
     }
 
+    function openLogin() {
+      document.getElementById('authStatus').className = 'status-msg';
+      document.getElementById('loginModal').classList.add('open');
+    }
+    function closeLogin() { document.getElementById('loginModal').classList.remove('open'); }
+
+    function loginWithGoogle() {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      auth.signInWithPopup(provider)
+        .then(res => {
+          currentUserLabel = res.user.displayName || res.user.email.split('@')[0];
+          localStorage.setItem('esi_free_user', currentUserLabel);
+          updateAuthUI();
+          closeLogin();
+        })
+        .catch(() => {
+          auth.signInWithRedirect(provider);
+        });
+    }
+
+    function loginWithMobilePass() {
+      const mob = document.getElementById('mobInput').value.trim();
+      const pass = document.getElementById('passInput').value.trim();
+      if (!/^[6-9]\d{9}$/.test(mob)) {
+        setAuthStatus('Sahi 10-digit Indian mobile number daalein.', false);
+        return;
+      }
+      if (pass.length < 6) {
+        setAuthStatus('Password kam se kam 6 characters ka daalein.', false);
+        return;
+      }
+      const btn = document.getElementById('mobLoginBtn');
+      btn.disabled = true;
+      btn.textContent = 'Logging in...';
+      const pseudoEmail = mob + '@electricalshine.in';
+
+      auth.signInWithEmailAndPassword(pseudoEmail, pass)
+        .then(() => {
+          currentUserLabel = mob;
+          localStorage.setItem('esi_free_user', mob);
+          updateAuthUI();
+          closeLogin();
+        })
+        .catch(err => {
+          if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') {
+            auth.createUserWithEmailAndPassword(pseudoEmail, pass)
+              .then(() => {
+                currentUserLabel = mob;
+                localStorage.setItem('esi_free_user', mob);
+                updateAuthUI();
+                closeLogin();
+              })
+              .catch(e => setAuthStatus('Error: ' + e.message, false));
+          } else {
+            setAuthStatus('Error: ' + err.message, false);
+          }
+        })
+        .finally(() => {
+          btn.disabled = false;
+          btn.textContent = 'Login / Register Account';
+        });
+    }
+
+    function logoutUser() {
+      auth.signOut().finally(() => {
+        currentUserLabel = null;
+        localStorage.removeItem('esi_free_user');
+        updateAuthUI();
+        closeLogin();
+      });
+    }
+
     function openFolder(key) {
-      if (!currentUser) { openLogin(); return; }
+      if (!currentUserLabel) { openLogin(); return; }
       const data = folders[key];
       document.getElementById('subTitle').textContent = data.title;
       document.getElementById('subList').innerHTML = data.items.map(it => `
@@ -571,66 +665,6 @@
       document.getElementById('subview').classList.add('open');
     }
     function closeFolder() { document.getElementById('subview').classList.remove('open'); }
-
-    function openLogin() {
-      document.getElementById('authStatus').className = 'status-msg';
-      document.getElementById('stepPhone').style.display = 'block';
-      document.getElementById('stepOtp').style.display = 'none';
-      document.getElementById('loginModal').classList.add('open');
-      if (!recaptchaVerifierObj) {
-        recaptchaVerifierObj = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
-          size: 'normal'
-        });
-        recaptchaVerifierObj.render();
-      }
-    }
-    function closeLogin() { document.getElementById('loginModal').classList.remove('open'); }
-
-    function sendRealOtp() {
-      const ph = document.getElementById('phoneInput').value.trim();
-      if (!/^[6-9]\d{9}$/.test(ph)) {
-        setAuthStatus('Kripya sahi 10-digit Indian mobile number daalein.', false);
-        return;
-      }
-      const btn = document.getElementById('sendOtpBtn');
-      btn.disabled = true;
-      btn.textContent = 'Sending Real SMS...';
-      auth.signInWithPhoneNumber('+91' + ph, recaptchaVerifierObj)
-        .then(res => {
-          confirmationResultObj = res;
-          document.getElementById('stepPhone').style.display = 'none';
-          document.getElementById('stepOtp').style.display = 'block';
-          setAuthStatus(`+91-${ph} par asli SMS OTP bhej diya gaya hai!`, true);
-        })
-        .catch(err => {
-          setAuthStatus('Error: ' + err.message, false);
-          btn.disabled = false;
-          btn.textContent = 'Send Real SMS OTP';
-        });
-    }
-
-    function verifyRealOtp() {
-      const code = document.getElementById('otpInput').value.trim();
-      if (code.length !== 6 || !confirmationResultObj) {
-        setAuthStatus('6-digit SMS OTP daalein.', false);
-        return;
-      }
-      const btn = document.getElementById('verifyOtpBtn');
-      btn.disabled = true;
-      btn.textContent = 'Verifying...';
-      confirmationResultObj.confirm(code)
-        .then(result => {
-          currentUser = result.user.phoneNumber;
-          localStorage.setItem('esi_real_user', currentUser);
-          updateAuthUI();
-          closeLogin();
-        })
-        .catch(() => {
-          setAuthStatus('Galat ya expired OTP! Dobara check karein.', false);
-          btn.disabled = false;
-          btn.textContent = 'Verify & Open Portal';
-        });
-    }
 
     function openUploadModal() { document.getElementById('uploadModal').classList.add('open'); }
     function closeUploadModal() { document.getElementById('uploadModal').classList.remove('open'); }
