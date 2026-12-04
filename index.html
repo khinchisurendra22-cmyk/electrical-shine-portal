@@ -30,10 +30,6 @@
       overflow: hidden; border: 1.5px solid #f59e0b;
     }
     .logo-box img { width: 100%; height: 100%; object-fit: cover; }
-    .sir-avatar {
-      width: 38px; height: 38px; border-radius: 50%; border: 2px solid #fde68a;
-      object-fit: cover; flex-shrink: 0; background: #1e3a8a;
-    }
     .brand-text { min-width: 0; }
     .brand-text h1 { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-text p { font-size: 10px; color: #fde68a; font-weight: 500; }
@@ -43,7 +39,7 @@
       padding: 6px 8px; border-radius: 8px; font-size: 10.5px; font-weight: 700; cursor: pointer;
     }
     .login-btn {
-      background: var(--accent); color: #0f172a; border: none; padding: 6px 9px;
+      background: var(--accent); color: #0f172a; border: none; padding: 6px 10px;
       border-radius: 8px; font-weight: 700; font-size: 11px; cursor: pointer;
     }
     .view { display: none; }
@@ -55,16 +51,7 @@
       min-width: 100%; padding: 16px; color: #fff; position: relative;
       display: flex; flex-direction: column; justify-content: space-between; min-height: 142px;
     }
-    .s1 {
-      background: linear-gradient(120deg, rgba(15,41,82,0.92), rgba(37,99,235,0.88));
-      background-size: cover; background-position: center;
-    }
-    .s1-img {
-      padding: 0; min-height: 150px; background: #0f2952;
-    }
-    .s1-img img {
-      width: 100%; height: 155px; object-fit: cover; display: block;
-    }
+    .s1 { background: linear-gradient(120deg, #0f2952, #2563eb); }
     .s2 { background: linear-gradient(120deg, #991b1b, #dc2626); }
     .s3 { background: linear-gradient(120deg, #064e3b, #059669); }
     .slide-tag {
@@ -85,10 +72,12 @@
       border-radius: 13px; padding: 10px 12px; display: flex; align-items: center; gap: 11px;
       box-shadow: 0 2px 6px rgba(15,23,42,0.04);
     }
-    .teacher-strip img {
-      width: 52px; height: 52px; border-radius: 50%; object-fit: cover;
-      border: 2.5px solid var(--primary-light); flex-shrink: 0;
+    .teacher-avatar {
+      width: 50px; height: 50px; border-radius: 50%; background: #0f2952; color: #f59e0b;
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px;
+      border: 2.5px solid var(--primary-light); flex-shrink: 0; overflow: hidden;
     }
+    .teacher-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .teacher-strip h4 { font-size: 13.5px; color: var(--primary); font-weight: 700; }
     .teacher-strip p { font-size: 11px; color: var(--muted); line-height: 1.3; }
     .sec-head { padding: 13px 16px 7px; display: flex; justify-content: space-between; align-items: center; }
@@ -237,9 +226,8 @@
 
   <header>
     <div class="brand">
-      <div class="logo-box" id="logoContainer">
-        <img id="esiLogoImg" src="logo.png" alt="ESI" onerror="this.style.display='none'; document.getElementById('fallbackLogo').style.display='block';" />
-        <svg id="fallbackLogo" style="display:none;" width="26" height="26" viewBox="0 0 64 64" fill="none">
+      <div class="logo-box" id="logoBox">
+        <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
           <circle cx="32" cy="32" r="29" stroke="#0f2952" stroke-width="4" fill="#eff6ff"/>
           <path d="M36 10L18 35H31L27 54L46 29H33L36 10Z" fill="#f59e0b" stroke="#0f2952" stroke-width="2.5" stroke-linejoin="round"/>
         </svg>
@@ -250,8 +238,8 @@
       </div>
     </div>
     <div class="hdr-actions">
-      <button class="admin-pill" onclick="openUploadModal()">+ Upload</button>
-      <button class="login-btn" id="authBtn" onclick="openLogin()">Login</button>
+      <button class="admin-pill" id="btnOpenUpload">+ Upload</button>
+      <button class="login-btn" id="authBtn">Login</button>
     </div>
   </header>
 
@@ -259,15 +247,13 @@
     <div class="banner-wrap">
       <div class="banner-slider">
         <div class="slides" id="slides">
-          <!-- Slide 1: Custom Banner Image (banner.jpg or uploaded) -->
           <div class="slide s1" id="bannerSlide1">
-            <img id="customBannerImg" src="banner.jpg" alt="Electrical Shine Banner" style="display:none;width:100%;height:142px;object-fit:cover;border-radius:10px;" onload="this.style.display='block'; document.getElementById('defaultSlide1Text').style.display='none'; document.getElementById('bannerSlide1').style.padding='0';" />
-            <div id="defaultSlide1Text">
+            <div>
               <span class="slide-tag">ALL-INDIA CBT PORTAL</span>
               <h2>GATE, ESE, AE/JE & PSU Test Series</h2>
               <p>IBPS & TCS Pattern • Virtual Calculator • Detailed Solutions</p>
-              <button class="slide-cta" onclick="openFolder('testseries')">Open Test Series →</button>
             </div>
+            <button class="slide-cta" data-folder="testseries">Open Test Series →</button>
           </div>
           <div class="slide s2">
             <div>
@@ -275,7 +261,7 @@
               <h2>Daily Live & Recorded EE Lectures</h2>
               <p>Network Theory, Machines, Power System & Numericals</p>
             </div>
-            <button class="slide-cta" onclick="switchTab('classes')">Watch Live Class →</button>
+            <button class="slide-cta" data-tab="classes">Watch Live Class →</button>
           </div>
           <div class="slide s3">
             <div>
@@ -283,7 +269,7 @@
               <h2>Interactive Whiteboard & Slide Export</h2>
               <p>Draw Circuit Diagrams, Solve Numericals & Save PNG</p>
             </div>
-            <button class="slide-cta" onclick="switchTab('board')">Open Whiteboard →</button>
+            <button class="slide-cta" data-tab="board">Open Whiteboard →</button>
           </div>
         </div>
       </div>
@@ -294,9 +280,8 @@
       </div>
     </div>
 
-    <!-- Faculty Profile Strip with Photo -->
     <div class="teacher-strip">
-      <img id="sirPhotoImg" src="photo.jpg" alt="Surendra Sir" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230f2952%22/><text x=%2250%22 y=%2260%22 font-size=%2238%22 text-anchor=%22middle%22 fill=%22%23f59e0b%22 font-family=%22sans-serif%22 font-weight=%22bold%22>ESI</text></svg>';" />
+      <div class="teacher-avatar" id="sirAvatarBox">ESI</div>
       <div>
         <h4>Er. Surendra Sir (GATE Qualified)</h4>
         <p>Founder, Electrical Shine Institute • 10+ Yrs Exp in GATE, ESE, SSC JE, RRB JE & State AE/JEN</p>
@@ -308,12 +293,12 @@
       <span>Direct Access</span>
     </div>
     <div class="quick-row">
-      <div class="q-card q-live" onclick="switchTab('classes')">
+      <div class="q-card q-live" data-tab="classes">
         <div class="q-top"><span style="font-size:20px;">📺</span><span class="q-badge">LIVE + VOD</span></div>
         <h4>YouTube Classes</h4>
         <p>Live Stream & Topic-wise Lectures</p>
       </div>
-      <div class="q-card q-ts" onclick="openFolder('testseries')">
+      <div class="q-card q-ts" data-folder="testseries">
         <div class="q-top"><span style="font-size:20px;">📝</span><span class="q-badge">30+ TESTS</span></div>
         <h4>Test Series Folder</h4>
         <p>Full Mocks & Subject CBT Tests</p>
@@ -325,32 +310,32 @@
       <span>6 Folders</span>
     </div>
     <div class="grid">
-      <div class="folder-card" onclick="openFolder('gate')">
+      <div class="folder-card" data-folder="gate">
         <div class="f-top"><div class="f-icon" style="background:#1d4ed8;">GATE</div><span class="f-count">Folder</span></div>
         <h4>GATE Electrical</h4>
         <p>GATE 2027 Mocks, PYQs & Formula Notes</p>
       </div>
-      <div class="folder-card" onclick="openFolder('ese')">
+      <div class="folder-card" data-folder="ese">
         <div class="f-top"><div class="f-icon" style="background:#7c3aed;">ESE</div><span class="f-count">Folder</span></div>
         <h4>UPSC ESE (IES)</h4>
         <p>Prelims Paper-1/2 & Conventional Sets</p>
       </div>
-      <div class="folder-card" onclick="openFolder('aeje')">
+      <div class="folder-card" data-folder="aeje">
         <div class="f-top"><div class="f-icon" style="background:#b45309;">AE/JE</div><span class="f-count">Folder</span></div>
         <h4>State AE & JEN</h4>
         <p>RSEB / RVUNL, RPSC AEN & State JE</p>
       </div>
-      <div class="folder-card" onclick="openFolder('rrbje')">
+      <div class="folder-card" data-folder="rrbje">
         <div class="f-top"><div class="f-icon" style="background:#047857;">RRB</div><span class="f-count">Folder</span></div>
         <h4>RRB JE Electrical</h4>
         <p>CBT-1 & CBT-2 Technical + Science</p>
       </div>
-      <div class="folder-card" onclick="openFolder('sscje')">
+      <div class="folder-card" data-folder="sscje">
         <div class="f-top"><div class="f-icon" style="background:#be123c;">SSC</div><span class="f-count">Folder</span></div>
         <h4>SSC JE Electrical</h4>
         <p>Paper-1 & 2 CBT Mocks + Rank Tool</p>
       </div>
-      <div class="folder-card" onclick="openFolder('psus')">
+      <div class="folder-card" data-folder="psus">
         <div class="f-top"><div class="f-icon" style="background:#0f766e;">PSUs</div><span class="f-count">Folder</span></div>
         <h4>PSUs (MT / ET)</h4>
         <p>CIL, HAL, NMDC, NTPC, PGCIL & BEL</p>
@@ -375,7 +360,7 @@
 
     <div class="sec-head">
       <h3>Uploaded Lectures & Live Streams</h3>
-      <button class="open-pill" style="padding:4px 9px;font-size:11px;" onclick="openUploadModal()">+ Add Class</button>
+      <button class="open-pill" id="btnAddClassInline" style="padding:4px 9px;font-size:11px;">+ Add Class</button>
     </div>
     <div class="class-list" id="classList"></div>
   </div>
@@ -383,17 +368,17 @@
   <div id="tab-board" class="view">
     <div class="wb-toolbar">
       <div class="wb-group">
-        <button class="color-btn active" style="background:#0f172a;" onclick="setPen('#0f172a', 3, this)"></button>
-        <button class="color-btn" style="background:#1d4ed8;" onclick="setPen('#1d4ed8', 3, this)"></button>
-        <button class="color-btn" style="background:#dc2626;" onclick="setPen('#dc2626', 3, this)"></button>
-        <button class="color-btn" style="background:#15803d;" onclick="setPen('#15803d', 3, this)"></button>
-        <button class="wb-btn" id="eraserBtn" onclick="setEraser(this)">Eraser</button>
+        <button class="color-btn active" style="background:#0f172a;" data-color="#0f172a"></button>
+        <button class="color-btn" style="background:#1d4ed8;" data-color="#1d4ed8"></button>
+        <button class="color-btn" style="background:#dc2626;" data-color="#dc2626"></button>
+        <button class="color-btn" style="background:#15803d;" data-color="#15803d"></button>
+        <button class="wb-btn" id="eraserBtn">Eraser</button>
       </div>
       <div class="wb-group">
-        <button class="wb-btn" onclick="toggleGrid()">Grid</button>
-        <button class="wb-btn" onclick="undoBoard()">Undo</button>
-        <button class="wb-btn" onclick="clearBoard()">Clear</button>
-        <button class="wb-btn" style="background:#16a34a;color:#fff;border-color:#16a34a;" onclick="saveBoardPNG()">Save Slide</button>
+        <button class="wb-btn" id="gridBtn">Grid</button>
+        <button class="wb-btn" id="undoBtn">Undo</button>
+        <button class="wb-btn" id="clearBtn">Clear</button>
+        <button class="wb-btn" id="savePngBtn" style="background:#16a34a;color:#fff;border-color:#16a34a;">Save Slide</button>
       </div>
     </div>
     <div class="wb-canvas-wrap">
@@ -403,27 +388,26 @@
 
   <div class="subview" id="subview">
     <div class="sub-header">
-      <button class="back-btn" onclick="closeFolder()">← Back</button>
+      <button class="back-btn" id="btnBackFolder">← Back</button>
       <h4 id="subTitle">Folder</h4>
     </div>
     <div class="item-list" id="subList"></div>
   </div>
 
-  <!-- Verified Student Login & Registration Modal -->
   <div class="modal-bg" id="loginModal">
     <div class="modal">
       <h3>Verified Student Portal</h3>
       <p>Sirf registered aur email-verified students hi tests aur notes khol sakte hain.</p>
 
       <div class="auth-tabs">
-        <button class="auth-tab active" id="tabBtnLogin" onclick="switchAuthMode('login')">Student Login</button>
-        <button class="auth-tab" id="tabBtnReg" onclick="switchAuthMode('register')">New Registration</button>
+        <button class="auth-tab active" id="tabBtnLogin">Student Login</button>
+        <button class="auth-tab" id="tabBtnReg">New Registration</button>
       </div>
 
       <div id="authStatus" class="status-msg"></div>
 
       <div id="formLogin">
-        <button class="google-btn" onclick="loginWithGoogle()">
+        <button class="google-btn" id="btnGoogleLogin">
           <svg width="18" height="18" viewBox="0 0 48 48">
             <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
             <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
@@ -437,8 +421,8 @@
 
         <input type="email" id="loginEmail" class="inp" placeholder="Registered Gmail ID" />
         <input type="password" id="loginPass" class="inp" placeholder="Your Password" />
-        <button class="full-btn" id="loginSubmitBtn" onclick="handleStrictLogin()">Login to Portal</button>
-        <button id="resendVerifyBtn" onclick="resendVerification()" style="display:none;margin-top:7px;width:100%;padding:8px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">Resend Gmail Verification Link</button>
+        <button class="full-btn" id="loginSubmitBtn">Login to Portal</button>
+        <button id="resendVerifyBtn" style="display:none;margin-top:7px;width:100%;padding:8px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">Resend Gmail Verification Link</button>
       </div>
 
       <div id="formRegister" style="display:none;">
@@ -446,31 +430,29 @@
         <input type="tel" id="regMobile" class="inp" maxlength="10" placeholder="10-digit Mobile Number" />
         <input type="email" id="regEmail" class="inp" placeholder="Your Active Gmail ID" />
         <input type="password" id="regPass" class="inp" placeholder="Create Password (min 6 chars)" />
-        <button class="full-btn" style="background:#16a34a;" id="regSubmitBtn" onclick="handleNewRegistration()">Register & Send Gmail Verification</button>
+        <button class="full-btn" style="background:#16a34a;" id="regSubmitBtn">Register & Send Gmail Verification</button>
       </div>
 
       <div id="logoutRow" style="display:none;margin-top:9px;">
-        <button onclick="logoutUser()" style="width:100%;padding:8px;background:#fee2e2;color:#b91c1c;border:none;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">Logout Current Student</button>
+        <button id="btnLogout" style="width:100%;padding:8px;background:#fee2e2;color:#b91c1c;border:none;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">Logout Current Student</button>
       </div>
 
-      <button onclick="closeLogin()" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Close</button>
+      <button id="btnCloseLogin" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Close</button>
     </div>
   </div>
 
-  <!-- Admin Upload + Branding (Logo / Photo / Banner) Modal -->
   <div class="modal-bg" id="uploadModal">
     <div class="modal">
       <h3>Teacher Control Panel</h3>
       <p>Classes/Tests publish karein ya ESI Logo, Photo & Banner lagayein.</p>
 
       <div class="auth-tabs">
-        <button class="auth-tab active" id="upTabContent" onclick="switchUploadTab('content')">+ Class / Test</button>
-        <button class="auth-tab" id="upTabBrand" onclick="switchUploadTab('brand')">Logo / Photo / Banner</button>
+        <button class="auth-tab active" id="upTabContent">+ Class / Test</button>
+        <button class="auth-tab" id="upTabBrand">Logo / Photo / Banner</button>
       </div>
 
       <input type="password" id="teacherPin" class="inp" placeholder="Teacher PIN (1995)" />
 
-      <!-- Content Upload -->
       <div id="panelContent">
         <select id="uploadTarget" class="inp">
           <option value="classes">YouTube Live / Recorded Classes</option>
@@ -485,172 +467,519 @@
         <input type="text" id="uploadTitle" class="inp" placeholder="Class / Test Title" />
         <input type="text" id="uploadMeta" class="inp" placeholder="Subtitle (e.g. By Surendra Sir • Live)" />
         <input type="url" id="uploadUrl" class="inp" placeholder="Paste YouTube Live / Video / PDF / Test Link" />
-        <button class="full-btn" onclick="publishContent()">Publish Now</button>
+        <button class="full-btn" id="btnPublish">Publish Now</button>
       </div>
 
-      <!-- Branding Upload (Logo, Photo, Banner from Gallery) -->
       <div id="panelBrand" style="display:none;">
         <span class="file-label">1. ESI Logo Select Karein:</span>
-        <input type="file" accept="image/*" class="inp" onchange="saveBrandImage(this, 'esi_logo_data')" />
+        <input type="file" accept="image/*" class="inp" id="fileLogo" />
 
         <span class="file-label">2. Aapka Photo (Surendra Sir) Select Karein:</span>
-        <input type="file" accept="image/*" class="inp" onchange="saveBrandImage(this, 'esi_photo_data')" />
+        <input type="file" accept="image/*" class="inp" id="filePhoto" />
 
         <span class="file-label">3. Home Banner Select Karein:</span>
-        <input type="file" accept="image/*" class="inp" onchange="saveBrandImage(this, 'esi_banner_data')" />
+        <input type="file" accept="image/*" class="inp" id="fileBanner" />
 
-        <button class="full-btn" style="background:#16a34a;" onclick="applySavedBranding(); closeUploadModal();">Apply Logo, Photo & Banner</button>
+        <button class="full-btn" style="background:#16a34a;" id="btnApplyBrand">Apply Logo, Photo & Banner</button>
       </div>
 
-      <button onclick="closeUploadModal()" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Close</button>
+      <button id="btnCloseUpload" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Close</button>
     </div>
   </div>
 
   <nav class="bottom">
-    <button id="nav-home" class="active" onclick="switchTab('home')">🏠<span>Home</span></button>
-    <button id="nav-classes" onclick="switchTab('classes')">📺<span>Live Classes</span></button>
-    <button id="nav-board" onclick="switchTab('board')">🖊️<span>Whiteboard</span></button>
-    <button id="nav-ts" onclick="openFolder('testseries')">📝<span>Test Series</span></button>
+    <button id="nav-home" class="active" data-tab="home">🏠<span>Home</span></button>
+    <button id="nav-classes" data-tab="classes">📺<span>Live Classes</span></button>
+    <button id="nav-board" data-tab="board">🖊️<span>Whiteboard</span></button>
+    <button id="nav-ts" data-folder="testseries">📝<span>Test Series</span></button>
   </nav>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 
   <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyAm2KbQ5nuN_FkTNcxHdKVaM-PAB-8Utag",
-      authDomain: "electrical-shine-app.firebaseapp.com",
-      projectId: "electrical-shine-app",
-      storageBucket: "electrical-shine-app.firebasestorage.app",
-      messagingSenderId: "867298762258",
-      appId: "1:867298762258:web:b9541b031ec904d6e882cb",
-      measurementId: "G-XZ5LYKJ64X"
-    };
-    firebase.initializeApp(firebaseConfig);
-    const auth = firebase.auth();
+    (function() {
+      // 1. Safe Firebase Initialization
+      let auth = null;
+      try {
+        if (window.firebase) {
+          firebase.initializeApp({
+            apiKey: "AIzaSyAm2KbQ5nuN_FkTNcxHdKVaM-PAB-8Utag",
+            authDomain: "electrical-shine-app.firebaseapp.com",
+            projectId: "electrical-shine-app",
+            storageBucket: "electrical-shine-app.firebasestorage.app",
+            messagingSenderId: "867298762258",
+            appId: "1:867298762258:web:b9541b031ec904d6e882cb",
+            measurementId: "G-XZ5LYKJ64X"
+          });
+          auth = firebase.auth();
+        }
+      } catch (e) {
+        console.warn("Firebase init warning:", e);
+      }
 
-    // Load Logo, Photo & Banner from LocalStorage or GitHub Files
-    function applySavedBranding() {
-      const logoData = localStorage.getItem('esi_logo_data');
-      const photoData = localStorage.getItem('esi_photo_data');
-      const bannerData = localStorage.getItem('esi_banner_data');
+      // 2. Branding (Logo, Photo & Banner from LocalStorage or Repo Files)
+      function applySavedBranding() {
+        const logoData = localStorage.getItem('esi_logo_data');
+        const photoData = localStorage.getItem('esi_photo_data');
+        const bannerData = localStorage.getItem('esi_banner_data');
 
-      if (logoData) {
-        const img = document.getElementById('esiLogoImg');
-        img.src = logoData;
-        img.style.display = 'block';
-        document.getElementById('fallbackLogo').style.display = 'none';
-      }
-      if (photoData) {
-        document.getElementById('sirPhotoImg').src = photoData;
-      }
-      if (bannerData) {
-        const bImg = document.getElementById('customBannerImg');
-        bImg.src = bannerData;
-        bImg.style.display = 'block';
-        document.getElementById('defaultSlide1Text').style.display = 'none';
-        document.getElementById('bannerSlide1').style.padding = '0';
-      }
-    }
-    applySavedBranding();
+        const logoBox = document.getElementById('logoBox');
+        const testLogo = new Image();
+        testLogo.onload = function() { logoBox.innerHTML = '<img src="' + testLogo.src + '" alt="ESI" />'; };
+        testLogo.src = logoData || 'logo.png';
 
-    function saveBrandImage(input, storageKey) {
-      if (document.getElementById('teacherPin').value.trim() !== '1995') {
-        alert('Pehle upar Teacher PIN (1995) daalein!');
-        input.value = '';
-        return;
-      }
-      const file = input.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const c = document.createElement('canvas');
-          const maxW = storageKey === 'esi_banner_data' ? 900 : 320;
-          const scale = Math.min(1, maxW / img.width);
-          c.width = img.width * scale;
-          c.height = img.height * scale;
-          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-          localStorage.setItem(storageKey, c.toDataURL('image/jpeg', 0.85));
-          applySavedBranding();
+        const avatarBox = document.getElementById('sirAvatarBox');
+        const testPhoto = new Image();
+        testPhoto.onload = function() { avatarBox.innerHTML = '<img src="' + testPhoto.src + '" alt="Surendra Sir" />'; };
+        testPhoto.src = photoData || 'photo.jpg';
+
+        const slide1 = document.getElementById('bannerSlide1');
+        const testBanner = new Image();
+        testBanner.onload = function() {
+          slide1.style.padding = '0';
+          slide1.innerHTML = '<img src="' + testBanner.src + '" style="width:100%;height:148px;object-fit:cover;display:block;" alt="Banner" />';
         };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function switchUploadTab(mode) {
-      document.getElementById('panelContent').style.display = mode === 'content' ? 'block' : 'none';
-      document.getElementById('panelBrand').style.display = mode === 'brand' ? 'block' : 'none';
-      document.getElementById('upTabContent').classList.toggle('active', mode === 'content');
-      document.getElementById('upTabBrand').classList.toggle('active', mode === 'brand');
-    }
-
-    let idx = 0;
-    const slides = document.getElementById('slides');
-    const dots = document.querySelectorAll('.dot');
-    setInterval(() => {
-      idx = (idx + 1) % 3;
-      slides.style.transform = `translateX(-${idx * 100}%)`;
-      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-    }, 4000);
-
-    const defaultFolders = {
-      testseries: {
-        title: '📝 Test Series Folder (Live CBT)',
-        items: [
-          { name: 'RSEB / RVUNL JEN Full Mock Series (30 Sets)', meta: '140 Qs • 200 Marks • IBPS Pattern', url: 'https://tiny-pudding-dc9865.netlify.app' },
-          { name: 'GATE 2027 Electrical Full-Length Mock Tests', meta: '65 Qs • 100 Marks • Virtual Calculator', url: 'https://tiny-pudding-dc9865.netlify.app' },
-          { name: 'SSC JE & RRB JE CBT-2 Technical Mock Pack', meta: '100 Technical Qs • Negative Marking', url: 'https://tiny-pudding-dc9865.netlify.app' }
-        ]
-      },
-      gate: {
-        title: '📘 GATE Electrical Folder',
-        items: [
-          { name: 'GATE EE Short Notes & Formula Handbook PDF', meta: 'All 10 Technical Subjects • Revision Ready', url: 'https://t.me/electricalshineinstitue' },
-          { name: 'GATE Last 20 Years Topic-Wise PYQ Practice', meta: 'Step-by-Step Numerical Solutions', url: 'https://tiny-pudding-dc9865.netlify.app' }
-        ]
-      },
-      ese: {
-        title: '🏛️ UPSC ESE (IES) Folder',
-        items: [
-          { name: 'ESE Prelims Paper-2 Electrical Objective Bank', meta: 'Statement & Assertion-Reason Qs', url: 'https://tiny-pudding-dc9865.netlify.app' },
-          { name: 'ESE Paper-1 Engineering Aptitude Notes', meta: 'Ethics, Project Mgmt & Material Science', url: 'https://t.me/electricalshineinstitue' }
-        ]
-      },
-      aeje: {
-        title: '⚡ State AE & JEN Folder',
-        items: [
-          { name: 'RSEB / RVUNL JEN 200 Most Important Questions', meta: 'Core Electrical + Machines + Power System', url: 'https://t.me/electricalshineinstitue' },
-          { name: 'RPSC AEN & State AE Technical Practice Set', meta: 'High-Level Objective & Numericals', url: 'https://tiny-pudding-dc9865.netlify.app' }
-        ]
-      },
-      rrbje: {
-        title: '🚆 RRB JE Electrical Folder',
-        items: [
-          { name: 'RRB JE Network Theory Handwritten Notes + PYQs', meta: 'Basic Concepts, KCL/KVL, Theorems', url: 'https://t.me/electricalshineinstitue' },
-          { name: 'RRB JE CBT-2 Full Syllabus Mock Tests', meta: '150 Qs • Technical + Science + Computer', url: 'https://tiny-pudding-dc9865.netlify.app' }
-        ]
-      },
-      sscje: {
-        title: '📋 SSC JE Electrical Folder',
-        items: [
-          { name: 'SSC JE Paper-1 & Paper-2 CBT Mock Series', meta: 'Latest TCS Pattern • Virtual Calculator', url: 'https://tiny-pudding-dc9865.netlify.app' },
-          { name: 'SSC JE Answer Key & Rank Predictor Tool', meta: 'Shift-wise Normalization & Score Check', url: 'https://t.me/electricalshineinstitue' }
-        ]
-      },
-      psus: {
-        title: '🏭 PSUs (CIL, HAL, NMDC, NTPC, PGCIL)',
-        items: [
-          { name: 'CIL MT, HAL MT & NMDC ET Memory-Based Papers', meta: 'Technical + Aptitude & Reasoning Sets', url: 'https://tiny-pudding-dc9865.netlify.app' },
-          { name: 'NTPC, PGCIL, BEL & NLC Executive Trainee Pack', meta: 'PSU-Specific Speed & Accuracy Drills', url: 'https://t.me/electricalshineinstitue' }
-        ]
+        testBanner.src = bannerData || 'banner.jpg';
       }
-    };
+      applySavedBranding();
 
-    const defaultClasses = [
-      { title: 'Network Theory: KCL, KVL & Nodal Analysis Numericals', meta: 'By Surendra Sir • GATE / SSC JE / RRB JE', url: 'https://www.youtube.com/@electricalshineinstitute' },
-      { title: 'Electrical Machines: Transformer & Induction Motor MCQs', meta: 'Live Practice Session • RSEB / PSU Special', url: 'https://www.youtube.com/@electricalshineinstitute' },
-      { title: 'Power Systems: Fault Analysis & Protection Rapid Revision', meta: 'Recorded Class • All AE/JE Exams', url: 'https://www.youtube.com/@electricalshineinstitute' }
-    
+      function handleBrandUpload(input, key) {
+        if (document.getElementById('teacherPin').value.trim() !== '1995') {
+          alert('Pehle upar Teacher PIN (1995) daalein!');
+          input.value = '';
+          return;
+        }
+        const file = input.files && input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          const img = new Image();
+          img.onload = function() {
+            const c = document.createElement('canvas');
+            const maxW = key === 'esi_banner_data' ? 900 : 320;
+            const scale = Math.min(1, maxW / img.width);
+            c.width = img.width * scale;
+            c.height = img.height * scale;
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            localStorage.setItem(key, c.toDataURL('image/jpeg', 0.85));
+            applySavedBranding();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      document.getElementById('fileLogo').addEventListener('change', function() { handleBrandUpload(this, 'esi_logo_data'); });
+      document.getElementById('filePhoto').addEventListener('change', function() { handleBrandUpload(this, 'esi_photo_data'); });
+      document.getElementById('fileBanner').addEventListener('change', function() { handleBrandUpload(this, 'esi_banner_data'); });
+      document.getElementById('btnApplyBrand').addEventListener('click', function() {
+        applySavedBranding();
+        document.getElementById('uploadModal').classList.remove('open');
+      });
+
+      // 3. Banner Auto-Slider
+      let idx = 0;
+      const slides = document.getElementById('slides');
+      const dots = document.querySelectorAll('.dot');
+      setInterval(function() {
+        idx = (idx + 1) % 3;
+        slides.style.transform = 'translateX(-' + (idx * 100) + '%)';
+        dots.forEach(function(d, i) { d.classList.toggle('active', i === idx); });
+      }, 4000);
+
+      // 4. Folders & Classes Data
+      const defaultFolders = {
+        testseries: {
+          title: '📝 Test Series Folder (Live CBT)',
+          items: [
+            { name: 'RSEB / RVUNL JEN Full Mock Series (30 Sets)', meta: '140 Qs • 200 Marks • IBPS Pattern', url: 'https://tiny-pudding-dc9865.netlify.app' },
+            { name: 'GATE 2027 Electrical Full-Length Mock Tests', meta: '65 Qs • 100 Marks • Virtual Calculator', url: 'https://tiny-pudding-dc9865.netlify.app' },
+            { name: 'SSC JE & RRB JE CBT-2 Technical Mock Pack', meta: '100 Technical Qs • Negative Marking', url: 'https://tiny-pudding-dc9865.netlify.app' }
+          ]
+        },
+        gate: {
+          title: '📘 GATE Electrical Folder',
+          items: [
+            { name: 'GATE EE Short Notes & Formula Handbook PDF', meta: 'All 10 Technical Subjects • Revision Ready', url: 'https://t.me/electricalshineinstitue' },
+            { name: 'GATE Last 20 Years Topic-Wise PYQ Practice', meta: 'Step-by-Step Numerical Solutions', url: 'https://tiny-pudding-dc9865.netlify.app' }
+          ]
+        },
+        ese: {
+          title: '🏛️ UPSC ESE (IES) Folder',
+          items: [
+            { name: 'ESE Prelims Paper-2 Electrical Objective Bank', meta: 'Statement & Assertion-Reason Qs', url: 'https://tiny-pudding-dc9865.netlify.app' },
+            { name: 'ESE Paper-1 Engineering Aptitude Notes', meta: 'Ethics, Project Mgmt & Material Science', url: 'https://t.me/electricalshineinstitue' }
+          ]
+        },
+        aeje: {
+          title: '⚡ State AE & JEN Folder',
+          items: [
+            { name: 'RSEB / RVUNL JEN 200 Most Important Questions', meta: 'Core Electrical + Machines + Power System', url: 'https://t.me/electricalshineinstitue' },
+            { name: 'RPSC AEN & State AE Technical Practice Set', meta: 'High-Level Objective & Numericals', url: 'https://tiny-pudding-dc9865.netlify.app' }
+          ]
+        },
+        rrbje: {
+          title: '🚆 RRB JE Electrical Folder',
+          items: [
+            { name: 'RRB JE Network Theory Handwritten Notes + PYQs', meta: 'Basic Concepts, KCL/KVL, Theorems', url: 'https://t.me/electricalshineinstitue' },
+            { name: 'RRB JE CBT-2 Full Syllabus Mock Tests', meta: '150 Qs • Technical + Science + Computer', url: 'https://tiny-pudding-dc9865.netlify.app' }
+          ]
+        },
+        sscje: {
+          title: '📋 SSC JE Electrical Folder',
+          items: [
+            { name: 'SSC JE Paper-1 & Paper-2 CBT Mock Series', meta: 'Latest TCS Pattern • Virtual Calculator', url: 'https://tiny-pudding-dc9865.netlify.app' },
+            { name: 'SSC JE Answer Key & Rank Predictor Tool', meta: 'Shift-wise Normalization & Score Check', url: 'https://t.me/electricalshineinstitue' }
+          ]
+        },
+        psus: {
+          title: '🏭 PSUs (CIL, HAL, NMDC, NTPC, PGCIL)',
+          items: [
+            { name: 'CIL MT, HAL MT & NMDC ET Memory-Based Papers', meta: 'Technical + Aptitude & Reasoning Sets', url: 'https://tiny-pudding-dc9865.netlify.app' },
+            { name: 'NTPC, PGCIL, BEL & NLC Executive Trainee Pack', meta: 'PSU-Specific Speed & Accuracy Drills', url: 'https://t.me/electricalshineinstitue' }
+          ]
+        }
+      };
+
+      const defaultClasses = [
+        { title: 'Network Theory: KCL, KVL & Nodal Analysis Numericals', meta: 'By Surendra Sir • GATE / SSC JE / RRB JE', url: 'https://www.youtube.com/@electricalshineinstitute' },
+        { title: 'Electrical Machines: Transformer & Induction Motor MCQs', meta: 'Live Practice Session • RSEB / PSU Special', url: 'https://www.youtube.com/@electricalshineinstitute' },
+        { title: 'Power Systems: Fault Analysis & Protection Rapid Revision', meta: 'Recorded Class • All AE/JE Exams', url: 'https://www.youtube.com/@electricalshineinstitute' }
+      ];
+
+      let folders = JSON.parse(localStorage.getItem('esi_folders')) || defaultFolders;
+      let classes = JSON.parse(localStorage.getItem('esi_classes')) || defaultClasses;
+
+      function extractYouTubeEmbed(url) {
+        const reg = /(?:youtube\.com\/(?:watch\?v=|live\/|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+        const m = url.match(reg);
+        return m ? 'https://www.youtube.com/embed/' + m[1] + '?autoplay=1' : null;
+      }
+
+      function renderClasses() {
+        const listEl = document.getElementById('classList');
+        listEl.innerHTML = classes.map(function(c, i) {
+          return '<div class="class-card"><div><h5>' + c.title + '</h5><span>' + c.meta + '</span></div><button class="open-pill" data-play="' + i + '">▶ Watch</button></div>';
+        }).join('');
+        listEl.querySelectorAll('[data-play]').forEach(function(btn) {
+          btn.addEventListener('click', function() { playClass(Number(this.getAttribute('data-play'))); });
+        });
+      }
+      renderClasses();
+
+      function playClass(i) {
+        const item = classes[i];
+        if (!item) return;
+        document.getElementById('nowPlayingTitle').textContent = item.title;
+        const embed = extractYouTubeEmbed(item.url);
+        if (embed) {
+          document.getElementById('ytPlayer').src = embed;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          window.open(item.url, '_blank');
+        }
+      }
+
+      // 5. Auth State & Modal Logic
+      let verifiedUser = null;
+      let unverifiedPendingUser = null;
+
+      if (auth) {
+        auth.onAuthStateChanged(function(user) {
+          if (user && user.emailVerified) {
+            verifiedUser = user;
+            unverifiedPendingUser = null;
+          } else {
+            verifiedUser = null;
+          }
+          updateAuthUI();
+        });
+      }
+
+      function updateAuthUI() {
+        const btn = document.getElementById('authBtn');
+        const logoutRow = document.getElementById('logoutRow');
+        if (verifiedUser) {
+          const label = verifiedUser.displayName || (verifiedUser.email ? verifiedUser.email.split('@')[0] : 'Student');
+          btn.textContent = '✓ ' + label.slice(0, 10);
+          btn.style.background = '#bbf7d0';
+          logoutRow.style.display = 'block';
+        } else {
+          btn.textContent = 'Login';
+          btn.style.background = '#f59e0b';
+          logoutRow.style.display = 'none';
+        }
+      }
+
+      function setAuthStatus(msg, ok) {
+        const box = document.getElementById('authStatus');
+        box.textContent = msg;
+        box.className = 'status-msg ' + (ok ? 'status-ok' : 'status-err');
+      }
+
+      function switchAuthMode(mode) {
+        document.getElementById('authStatus').className = 'status-msg';
+        document.getElementById('resendVerifyBtn').style.display = 'none';
+        document.getElementById('formLogin').style.display = mode === 'login' ? 'block' : 'none';
+        document.getElementById('formRegister').style.display = mode === 'register' ? 'block' : 'none';
+        document.getElementById('tabBtnLogin').classList.toggle('active', mode === 'login');
+        document.getElementById('tabBtnReg').classList.toggle('active', mode === 'register');
+      }
+
+      function openLogin() {
+        switchAuthMode('login');
+        document.getElementById('loginModal').classList.add('open');
+      }
+      function closeLogin() {
+        document.getElementById('loginModal').classList.remove('open');
+      }
+
+      document.getElementById('authBtn').addEventListener('click', openLogin);
+      document.getElementById('btnCloseLogin').addEventListener('click', closeLogin);
+      document.getElementById('tabBtnLogin').addEventListener('click', function() { switchAuthMode('login'); });
+      document.getElementById('tabBtnReg').addEventListener('click', function() { switchAuthMode('register'); });
+
+      document.getElementById('btnGoogleLogin').addEventListener('click', function() {
+        if (!auth) { setAuthStatus('Internet connection check karein.', false); return; }
+        const provider = new firebase.auth.GoogleAuthProvider();
+        auth.signInWithPopup(provider)
+          .then(function(res) { verifiedUser = res.user; updateAuthUI(); closeLogin(); })
+          .catch(function() { auth.signInWithRedirect(provider); });
+      });
+
+      document.getElementById('loginSubmitBtn').addEventListener('click', function() {
+        if (!auth) { setAuthStatus('Internet connection check karein.', false); return; }
+        const email = document.getElementById('loginEmail').value.trim();
+        const pass = document.getElementById('loginPass').value.trim();
+        if (!email || !pass) { setAuthStatus('Apna registered Gmail ID aur Password daalein.', false); return; }
+        const btn = this;
+        btn.disabled = true; btn.textContent = 'Checking...';
+
+        auth.signInWithEmailAndPassword(email, pass)
+          .then(function(cred) {
+            if (!cred.user.emailVerified) {
+              unverifiedPendingUser = cred.user;
+              auth.signOut();
+              document.getElementById('resendVerifyBtn').style.display = 'block';
+              setAuthStatus('Gmail verify nahi hua hai! Inbox/Spam mein aaye link par click karke verify karein.', false);
+            } else {
+              verifiedUser = cred.user; updateAuthUI(); closeLogin();
+            }
+          })
+          .catch(function() {
+            setAuthStatus('Account registered nahi hai ya password galat hai. Pehle "New Registration" karein.', false);
+          })
+          .finally(function() { btn.disabled = false; btn.textContent = 'Login to Portal'; });
+      });
+
+      document.getElementById('regSubmitBtn').addEventListener('click', function() {
+        if (!auth) { setAuthStatus('Internet connection check karein.', false); return; }
+        const name = document.getElementById('regName').value.trim();
+        const mob = document.getElementById('regMobile').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const pass = document.getElementById('regPass').value.trim();
+
+        if (name.length < 3) { setAuthStatus('Apna poora naam daalein.', false); return; }
+        if (!/^[6-9]\d{9}$/.test(mob)) { setAuthStatus('Sahi 10-digit mobile number daalein.', false); return; }
+        if (!email.includes('@')) { setAuthStatus('Sahi active Gmail ID daalein.', false); return; }
+        if (pass.length < 6) { setAuthStatus('Password min 6 characters ka rakhein.', false); return; }
+
+        const btn = this;
+        btn.disabled = true; btn.textContent = 'Creating Account...';
+
+        auth.createUserWithEmailAndPassword(email, pass)
+          .then(async function(cred) {
+            await cred.user.updateProfile({ displayName: name + ' (' + mob + ')' });
+            await cred.user.sendEmailVerification();
+            await auth.signOut();
+            switchAuthMode('login');
+            document.getElementById('loginEmail').value = email;
+            setAuthStatus(email + ' par verification link bheja gaya hai. Gmail verify karke login karein.', true);
+          })
+          .catch(function(err) { setAuthStatus('Error: ' + err.message, false); })
+          .finally(function() { btn.disabled = false; btn.textContent = 'Register & Send Gmail Verification'; });
+      });
+
+      document.getElementById('resendVerifyBtn').addEventListener('click', function() {
+        if (!unverifiedPendingUser) return;
+        unverifiedPendingUser.sendEmailVerification()
+          .then(function() { setAuthStatus('Verification link dobara Gmail par bhej diya gaya hai!', true); })
+          .catch(function(e) { setAuthStatus('Error: ' + e.message, false); });
+      });
+
+      document.getElementById('btnLogout').addEventListener('click', function() {
+        if (auth) auth.signOut();
+        verifiedUser = null;
+        updateAuthUI();
+        closeLogin();
+      });
+
+      // 6. Navigation & Folders Event Delegation (100% Reliable Tap)
+      function switchTab(tab) {
+        document.getElementById('subview').classList.remove('open');
+        document.querySelectorAll('.view').forEach(function(v) { v.classList.remove('active'); });
+        document.querySelectorAll('nav.bottom button').forEach(function(b) { b.classList.remove('active'); });
+        const targetView = document.getElementById('tab-' + tab);
+        if (targetView) targetView.classList.add('active');
+        const navBtn = document.getElementById('nav-' + tab);
+        if (navBtn) navBtn.classList.add('active');
+        if (tab === 'board') initBoardSize();
+      }
+
+      function openFolder(key) {
+        if (!verifiedUser) {
+          openLogin();
+          setAuthStatus('Folders aur Test Series kholne ke liye pehle Login ya New Registration karein.', false);
+          return;
+        }
+        const data = folders[key];
+        if (!data) return;
+        document.getElementById('subTitle').textContent = data.title;
+        document.getElementById('subList').innerHTML = data.items.map(function(it) {
+          return '<div class="res-item"><div><h5>' + it.name + '</h5><span>' + it.meta + '</span></div><button class="open-pill" onclick="window.location.href=\'' + it.url + '\'">Open</button></div>';
+        }).join('');
+        document.getElementById('subview').classList.add('open');
+      }
+
+      document.getElementById('btnBackFolder').addEventListener('click', function() {
+        document.getElementById('subview').classList.remove('open');
+      });
+
+      document.querySelectorAll('[data-tab]').forEach(function(el) {
+        el.addEventListener('click', function() { switchTab(this.getAttribute('data-tab')); });
+      });
+      document.querySelectorAll('[data-folder]').forEach(function(el) {
+        el.addEventListener('click', function() { openFolder(this.getAttribute('data-folder')); });
+      });
+
+      // 7. Teacher Upload Modal
+      function openUploadModal() { document.getElementById('uploadModal').classList.add('open'); }
+      function closeUploadModal() { document.getElementById('uploadModal').classList.remove('open'); }
+      document.getElementById('btnOpenUpload').addEventListener('click', openUploadModal);
+      document.getElementById('btnAddClassInline').addEventListener('click', openUploadModal);
+      document.getElementById('btnCloseUpload').addEventListener('click', closeUploadModal);
+
+      document.getElementById('upTabContent').addEventListener('click', function() {
+        document.getElementById('panelContent').style.display = 'block';
+        document.getElementById('panelBrand').style.display = 'none';
+        this.classList.add('active');
+        document.getElementById('upTabBrand').classList.remove('active');
+      });
+      document.getElementById('upTabBrand').addEventListener('click', function() {
+        document.getElementById('panelContent').style.display = 'none';
+        document.getElementById('panelBrand').style.display = 'block';
+        this.classList.add('active');
+        document.getElementById('upTabContent').classList.remove('active');
+      });
+
+      document.getElementById('btnPublish').addEventListener('click', function() {
+        if (document.getElementById('teacherPin').value.trim() !== '1995') {
+          alert('Galat Teacher PIN!');
+          return;
+        }
+        const target = document.getElementById('uploadTarget').value;
+        const title = document.getElementById('uploadTitle').value.trim();
+        const meta = document.getElementById('uploadMeta').value.trim() || 'By Surendra Sir • Electrical Shine Institute';
+        const url = document.getElementById('uploadUrl').value.trim();
+        if (!title || !url) { alert('Title aur Link dono bharna zaroori hai'); return; }
+
+        if (target === 'classes') {
+          classes.unshift({ title: title, meta: meta, url: url });
+          localStorage.setItem('esi_classes', JSON.stringify(classes));
+          renderClasses();
+          closeUploadModal();
+          switchTab('classes');
+          playClass(0);
+        } else {
+          folders[target].items.unshift({ name: title, meta: meta, url: url });
+          localStorage.setItem('esi_folders', JSON.stringify(folders));
+          closeUploadModal();
+          openFolder(target);
+        }
+      });
+
+      // 8. Whiteboard
+      const canvas = document.getElementById('whiteboard');
+      const ctx = canvas.getContext('2d');
+      let drawing = false, penColor = '#0f172a', penSize = 3, isEraser = false, showGrid = false, history = [];
+
+      function initBoardSize() {
+        const rect = canvas.getBoundingClientRect();
+        if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
+          const prev = canvas.toDataURL();
+          canvas.width = Math.floor(rect.width);
+          canvas.height = Math.floor(rect.height);
+          fillWhite();
+          const img = new Image();
+          img.onload = function() { ctx.drawImage(img, 0, 0); };
+          img.src = prev;
+        }
+      }
+      function fillWhite() {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        if (showGrid) {
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 1;
+          for (let x = 0; x < canvas.width; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
+          for (let y = 0; y < canvas.height; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
+        }
+      }
+      function saveState() { if (history.length > 20) history.shift(); history.push(canvas.toDataURL()); }
+      function getPos(e) {
+        const r = canvas.getBoundingClientRect();
+        const t = e.touches ? e.touches[0] : e;
+        return { x: t.clientX - r.left, y: t.clientY - r.top };
+      }
+      function startDraw(e) { e.preventDefault(); saveState(); drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }
+      function moveDraw(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.strokeStyle = isEraser ? '#ffffff' : penColor;
+        ctx.lineWidth = isEraser ? 22 : penSize;
+        ctx.lineTo(p.x, p.y); ctx.stroke();
+      }
+      function endDraw() { drawing = false; }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      canvas.addEventListener('touchend', endDraw);
+
+      document.querySelectorAll('.color-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          isEraser = false;
+          penColor = this.getAttribute('data-color');
+          document.querySelectorAll('.color-btn').forEach(function(b) { b.classList.remove('active'); });
+          document.getElementById('eraserBtn').classList.remove('active');
+          this.classList.add('active');
+        });
+      });
+      document.getElementById('eraserBtn').addEventListener('click', function() {
+        isEraser = true;
+        document.querySelectorAll('.color-btn').forEach(function(b) { b.classList.remove('active'); });
+        this.classList.add('active');
+      });
+      document.getElementById('gridBtn').addEventListener('click', function() { showGrid = !showGrid; saveState(); fillWhite(); });
+      document.getElementById('undoBtn').addEventListener('click', function() {
+        if (!history.length) return;
+        const img = new Image();
+        img.onload = function() { ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(img, 0, 0); };
+        img.src = history.pop();
+      });
+      document.getElementById('clearBtn').addEventListener('click', function() { saveState(); fillWhite(); });
+      document.getElementById('savePngBtn').addEventListener('click', function() {
+        const a = document.createElement('a');
+        a.download = 'Electrical_Shine_Slide_' + Date.now() + '.png';
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+      });
+    })();
+  </script>
+</body>
+</html>
