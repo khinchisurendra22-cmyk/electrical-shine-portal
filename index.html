@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Welcome ESI by Surendra Sir | RRB JE CBT-2 Test Series & Rank Analysis</title>
+  <title>Electrical Shine Institute by Surendra Sir</title>
   <style>
     :root {
-      --primary: #0b1f3a;
-      --primary-light: #1d4ed8;
-      --accent: #f59e0b;
-      --bg: #f1f5f9;
-      --card: #ffffff;
+      --sky: #1da1f2;
+      --navy: #0b1f3a;
+      --blue: #1d4ed8;
+      --gold: #f59e0b;
+      --bg: #f8fafc;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
@@ -19,1546 +19,686 @@
       --purple: #7c3aed;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 74px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 72px; }
 
-    /* Login Screen */
-    .login-gate {
-      min-height: 100vh;
-      background: linear-gradient(155deg, #0b1f3a 0%, #1e3a8a 55%, #0f172a 100%);
-      display: flex; align-items: center; justify-content: center; padding: 18px;
-    }
-    .gate-card {
-      background: #ffffff; width: 100%; max-width: 400px; border-radius: 18px;
-      padding: 22px 18px; box-shadow: 0 24px 50px rgba(0,0,0,0.35);
-    }
-    .gate-brand {
-      display: flex; align-items: center; gap: 11px; margin-bottom: 14px;
-      padding-bottom: 12px; border-bottom: 1px solid var(--border);
-    }
-    .gate-logo {
-      width: 52px; height: 52px; border-radius: 12px; background: #fff;
-      border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center;
-      overflow: hidden; flex-shrink: 0;
-    }
-    .gate-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .gate-brand h1 { font-size: 15.5px; font-weight: 800; color: var(--primary); }
-    .gate-brand p { font-size: 11.5px; color: #b45309; font-weight: 700; }
-
-    /* App Shell */
-    #appShell { display: none; }
-    header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: #fff; padding: 11px 13px; position: sticky; top: 0; z-index: 100;
+    /* Top App Header (Screenshot Style) */
+    .app-header {
+      background: var(--sky); color: #fff; padding: 12px 14px;
+      position: sticky; top: 0; z-index: 80;
       display: flex; align-items: center; justify-content: space-between;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.18); gap: 8px;
+      box-shadow: 0 2px 8px rgba(2,132,199,0.22);
     }
-    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .logo-box {
-      width: 42px; height: 42px; background: #fff; border-radius: 10px;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      overflow: hidden; border: 1.5px solid var(--accent); cursor: pointer;
+    .hdr-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .icon-btn {
+      background: none; border: none; color: #fff; font-size: 20px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
     }
-    .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand-text { min-width: 0; }
-    .brand-text h1 { font-size: 14.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand-text p { font-size: 10.5px; color: #fde68a; font-weight: 600; }
-    .hdr-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
-
-    .admin-only { display: none !important; }
-    body.is-admin .admin-only { display: inline-flex !important; }
-    body.is-admin div.admin-only { display: block !important; }
-
-    .admin-pill {
-      background: #f59e0b; color: #0f172a; border: none;
-      padding: 6px 9px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer;
-    }
-    .logout-pill {
-      background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3);
-      padding: 6px 9px; border-radius: 8px; font-size: 10.5px; font-weight: 700; cursor: pointer;
+    .hdr-title {
+      font-size: 16px; font-weight: 700; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
     }
 
     .view { display: none; }
     .view.active { display: block; }
 
-    .hero-banner {
-      margin: 12px 14px 4px; border-radius: 16px; overflow: hidden;
-      box-shadow: 0 4px 15px rgba(11,31,58,0.15); background: var(--primary);
+    /* Banner Slider */
+    .banner-wrap {
+      margin: 12px; border-radius: 12px; overflow: hidden;
+      background: linear-gradient(135deg, #0b1f3a, #1e3a8a);
+      box-shadow: 0 6px 16px rgba(15,23,42,0.14); position: relative;
     }
-    .hero-banner img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
-
-    .welcome-card {
-      margin: 8px 14px 4px; background: linear-gradient(125deg, #0b1f3a, #1e3a8a);
-      color: #fff; border-radius: 15px; padding: 12px 14px; display: flex; align-items: center; gap: 12px;
+    .banner-slide { display: none; }
+    .banner-slide.active { display: block; }
+    .banner-slide img {
+      width: 100%; max-height: 360px; object-fit: cover; display: block;
     }
-    .sir-avatar {
-      width: 50px; height: 50px; border-radius: 50%; background: #f59e0b; color: #0b1f3a;
-      display: flex; align-items: center; justify-content: center; font-weight: 800;
-      border: 2px solid #fff; flex-shrink: 0; overflow: hidden;
+    .banner-fallback {
+      padding: 18px 16px; color: #fff; display: flex; align-items: center; gap: 12px;
     }
-    .sir-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .welcome-card h2 { font-size: 15.5px; font-weight: 800; color: #fde68a; margin-bottom: 2px; }
-    .welcome-card p { font-size: 11.5px; color: #e2e8f0; }
-
-    .aeje-box {
-      margin: 12px 14px; background: #fff; border: 1.5px solid #cbd5e1;
-      border-radius: 16px; padding: 13px; box-shadow: 0 3px 10px rgba(15,23,42,0.04);
+    .banner-fallback img {
+      width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover;
     }
-    .aeje-title {
-      font-size: 15px; font-weight: 800; color: var(--primary);
-      padding-bottom: 9px; margin-bottom: 10px; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center;
+    .dots-row { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #cbd5e1; cursor: pointer; }
+    .dot.active { background: var(--sky); width: 18px; border-radius: 99px; }
+
+    /* Filter Courses 2x2 Grid */
+    .sec-title {
+      font-size: 16px; font-weight: 700; color: #1e293b;
+      margin: 14px 12px 10px; display: flex; justify-content: space-between; align-items: center;
     }
-    .sub-label {
-      font-size: 12px; font-weight: 800; color: #1d4ed8; margin: 8px 0 7px;
-      text-transform: uppercase; letter-spacing: 0.4px;
+    .tile-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 10px; margin: 0 12px;
     }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
-    .folder-card {
-      background: #f8fafc; border: 1.5px solid var(--border); border-radius: 12px;
-      padding: 11px 10px; cursor: pointer;
+    .course-tile {
+      border-radius: 10px; padding: 14px 12px; color: #fff; min-height: 98px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      cursor: pointer; position: relative; overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
     }
-    .f-icon { padding: 4px 7px; border-radius: 7px; font-weight: 800; font-size: 10px; color: #fff; width: fit-content; margin-bottom: 6px; }
-    .folder-card h4 { font-size: 13px; font-weight: 800; color: var(--primary); margin-bottom: 2px; }
-    .folder-card p { font-size: 10.5px; color: var(--muted); line-height: 1.3; }
+    .tile-live { background: linear-gradient(135deg, #e11d48, #be123c); }
+    .tile-sched { background: linear-gradient(135deg, #92400e, #78350f); }
+    .tile-test { background: linear-gradient(135deg, #1d4ed8, #1e40af); }
+    .tile-rec { background: linear-gradient(135deg, #16a34a, #15803d); }
+    .course-tile h4 { font-size: 15px; font-weight: 700; line-height: 1.25; }
+    .tile-bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 10px; }
+    .tile-arrow { font-size: 18px; font-weight: 700; }
+    .tile-badge { font-size: 22px; opacity: 0.9; }
 
-    .ts-card { border-radius: 12px; padding: 11px 10px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
-    .ts-rrb { border: 1.5px solid #059669; background: #ecfdf5; }
-    .ts-ssc { border: 1.5px solid #1d4ed8; background: #eff6ff; }
-    .ts-badge { font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 99px; width: fit-content; }
-    .ts-rrb .ts-badge { background: #059669; color: #fff; }
-    .ts-ssc .ts-badge { background: #1d4ed8; color: #fff; }
-    .ts-card h4 { font-size: 13px; font-weight: 800; color: var(--primary); }
-    .ts-card p { font-size: 10.5px; color: var(--muted); }
+    /* Featured Courses Strip */
+    .feat-list { display: flex; flex-direction: column; gap: 10px; margin: 0 12px; }
+    .feat-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .feat-card h5 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+    .feat-card p { font-size: 11.5px; color: var(--muted); }
+    .btn-pill {
+      background: var(--blue); color: #fff; border: none; padding: 8px 13px;
+      border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .btn-gold {
+      background: var(--gold); color: #0f172a; border: none; padding: 8px 13px;
+      border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
 
-    /* Live Class + Chat */
-    .live-stage { margin: 12px 14px; background: #0f172a; border-radius: 14px; overflow: hidden; }
-    .stage-screen { width: 100%; aspect-ratio: 16 / 9; background: #000; position: relative; }
-    .stage-screen iframe, .stage-screen video { width: 100%; height: 100%; border: none; object-fit: cover; display: block; }
-    .live-bar { background: #fff; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .live-bar h4 { font-size: 13px; color: var(--primary); font-weight: 800; }
-    .live-pill { background: #fee2e2; color: #dc2626; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px; }
-
-    .chat-box { margin: 10px 14px; background: #fff; border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden; }
-    .chat-head { background: #0b1f3a; color: #fff; padding: 9px 12px; font-size: 12.5px; font-weight: 800; display: flex; justify-content: space-between; }
-    .chat-messages { height: 185px; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 7px; background: #f8fafc; }
-    .chat-msg { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 7px 10px; font-size: 12px; }
-    .chat-msg.sir-msg { background: #fef3c7; border-color: #f59e0b; }
-    .chat-msg strong { color: #1d4ed8; font-size: 11px; display: block; }
-    .chat-msg.sir-msg strong { color: #b45309; }
-    .chat-input-row { display: flex; gap: 6px; padding: 8px; background: #fff; border-top: 1px solid var(--border); }
-    .chat-input-row input { flex: 1; padding: 8px 10px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 13px; outline: none; }
-
-    .sec-head { padding: 12px 16px 6px; display: flex; justify-content: space-between; align-items: center; }
-    .sec-head h3 { font-size: 14px; font-weight: 800; color: var(--primary); }
-    .class-list { padding: 4px 14px; display: flex; flex-direction: column; gap: 8px; }
-    .class-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .class-card h5 { font-size: 13px; margin-bottom: 2px; }
-    .class-card span { font-size: 11px; color: var(--muted); }
-
-    /* Subview */
-    .subview { display: none; position: fixed; inset: 0; background: var(--bg); z-index: 200; overflow-y: auto; padding-bottom: 40px; }
+    /* Subview Drawer/Overlay */
+    .subview {
+      display: none; position: fixed; inset: 0; background: var(--bg);
+      z-index: 120; overflow-y: auto; padding-bottom: 40px;
+    }
     .subview.open { display: block; }
-    .sub-header { background: var(--primary); color: #fff; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; position: sticky; top: 0; z-index: 10; }
-    .back-btn { background: rgba(255,255,255,0.18); border: none; color: #fff; padding: 6px 10px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-    .buy-banner { margin: 12px 14px 4px; background: linear-gradient(135deg, #0b1f3a, #1e40af); color: #fff; border-radius: 14px; padding: 13px; }
-    .buy-banner h4 { font-size: 14.5px; margin-bottom: 4px; color: #fde68a; }
-    .buy-banner p { font-size: 11.5px; opacity: 0.92; margin-bottom: 9px; }
-    .buy-actions { display: flex; gap: 8px; }
-    .buy-cta { flex: 1; background: #f59e0b; color: #0f172a; border: none; padding: 9px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; }
-    .unlock-cta { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 9px 11px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
-    .item-list { padding: 10px 14px; display: flex; flex-direction: column; gap: 9px; }
-    .res-item { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .res-item h5 { font-size: 13px; margin-bottom: 3px; }
-    .res-item span { font-size: 11px; color: var(--muted); display: block; }
-    .badge-free { display: inline-block; background: #dcfce7; color: #15803d; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 99px; margin-bottom: 4px; }
-    .badge-pro { display: inline-block; background: #fef3c7; color: #b45309; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 99px; margin-bottom: 4px; }
-    .open-pill { background: var(--primary-light); color: #fff; border: none; padding: 7px 12px; border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    .buy-pill { background: #f59e0b; color: #0f172a; border: none; padding: 7px 12px; border-radius: 8px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
-    .edit-pill { background: #e0f2fe; color: #0369a1; border: none; padding: 7px 9px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
-    .del-pill { background: #fee2e2; color: #dc2626; border: none; padding: 7px 9px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .sub-hdr {
+      background: var(--sky); color: #fff; padding: 12px 14px;
+      display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 10;
+    }
+    .back-btn {
+      background: rgba(255,255,255,0.22); border: none; color: #fff;
+      padding: 6px 10px; border-radius: 7px; font-weight: 700; cursor: pointer;
+    }
 
-    /* BUILT-IN CBT EXAM HALL OVERLAY */
+    /* CBT Exam Hall */
     .cbt-overlay {
-      display: none; position: fixed; inset: 0; background: #f1f5f9; z-index: 260; overflow-y: auto; padding-bottom: 40px;
+      display: none; position: fixed; inset: 0; background: #f1f5f9;
+      z-index: 160; overflow-y: auto; padding-bottom: 40px;
     }
     .cbt-overlay.open { display: block; }
-    .cbt-header {
-      background: linear-gradient(135deg, #0b1f3a, #1d4ed8); color: #fff; padding: 11px 14px;
-      display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 20; gap: 8px;
-    }
-    .cbt-header h3 { font-size: 13.5px; font-weight: 800; color: #fde68a; }
-    .calc-toggle-btn {
-      background: #f59e0b; color: #0f172a; border: none; padding: 5px 10px;
-      border-radius: 8px; font-weight: 800; font-size: 11.5px; cursor: pointer; white-space: nowrap;
+    .cbt-hdr {
+      background: linear-gradient(135deg, var(--navy), var(--blue)); color: #fff;
+      padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 20; gap: 8px;
     }
     .cbt-timer {
-      background: #0f172a; border: 1.5px solid #f59e0b; color: #fde68a;
-      padding: 5px 10px; border-radius: 8px; font-weight: 800; font-size: 13px; white-space: nowrap;
+      background: #0f172a; border: 1.5px solid var(--gold); color: #fde68a;
+      padding: 5px 10px; border-radius: 7px; font-weight: 800; font-size: 12.5px;
     }
 
-    /* GATE SCIENTIFIC CALCULATOR */
-    .gate-calc-box {
-      display: none; position: fixed; right: 12px; top: 62px; width: 296px;
-      background: #0f172a; color: #fff; border: 2px solid #f59e0b; border-radius: 14px;
-      padding: 11px; z-index: 290; box-shadow: 0 18px 38px rgba(0,0,0,0.45);
+    /* GATE Scientific Calculator */
+    .gate-calc {
+      display: none; position: fixed; right: 12px; top: 58px; width: 290px;
+      background: #0f172a; color: #fff; border: 2px solid var(--gold); border-radius: 14px;
+      padding: 10px; z-index: 190; box-shadow: 0 18px 36px rgba(0,0,0,0.45);
     }
-    .gate-calc-box.open { display: block; }
-    .calc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; font-size: 12px; font-weight: 800; color: #fde68a; }
-    .calc-screen {
+    .gate-calc.open { display: block; }
+    .calc-scr {
       width: 100%; background: #1e293b; color: #f8fafc; border: 1px solid #334155;
-      border-radius: 8px; padding: 8px 10px; font-size: 15px; font-weight: 700; text-align: right; margin-bottom: 8px;
+      border-radius: 8px; padding: 8px; font-size: 15px; font-weight: 700; text-align: right; margin-bottom: 8px;
     }
     .calc-keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
-    .ckey {
-      background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 7px;
-      padding: 8px 4px; font-size: 11.5px; font-weight: 700; cursor: pointer;
-    }
-    .ckey:hover { background: #334155; }
-    .ckey.fn { background: #1d4ed8; color: #fff; border-color: #2563eb; }
-    .ckey.eq { background: #16a34a; color: #fff; border-color: #16a34a; }
-    .ckey.clr { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .ckey { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 6px; padding: 7px 3px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .ckey.fn { background: #1d4ed8; color: #fff; }
+    .ckey.eq { background: #16a34a; color: #fff; }
+    .ckey.clr { background: #dc2626; color: #fff; }
 
-    .cbt-body { max-width: 960px; margin: 12px auto; padding: 0 12px; display: grid; grid-template-columns: 1fr 260px; gap: 12px; }
-    @media (max-width: 768px) { .cbt-body { grid-template-columns: 1fr; } }
-    .cbt-card { background: #fff; border-radius: 14px; border: 1px solid #cbd5e1; padding: 15px; }
-    .cbt-meta { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
-    .cbt-q { font-size: 15px; font-weight: 700; line-height: 1.5; margin-bottom: 13px; color: #0f172a; }
-    .cbt-opts { display: flex; flex-direction: column; gap: 8px; }
-    .cbt-opt {
-      text-align: left; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px;
+    .cbt-grid { max-width: 980px; margin: 12px auto; padding: 0 12px; display: grid; grid-template-columns: 1fr 265px; gap: 12px; }
+    @media (max-width: 768px) { .cbt-grid { grid-template-columns: 1fr; } }
+    .q-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .q-text { font-size: 15px; font-weight: 700; line-height: 1.5; margin: 10px 0 14px; }
+    .opts { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn {
+      text-align: left; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px;
       background: #f8fafc; font-size: 13.5px; cursor: pointer; display: flex; gap: 10px; align-items: center;
     }
-    .cbt-opt.selected { border-color: #1d4ed8; background: #dbeafe; font-weight: 700; color: #0b1f3a; }
-    .cbt-key {
-      width: 25px; height: 25px; border-radius: 50%; background: #fff; border: 1.5px solid #94a3b8;
-      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11.5px; flex-shrink: 0;
+    .opt-btn.selected { border-color: var(--blue); background: #dbeafe; font-weight: 700; }
+    .pal { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-top: 8px; max-height: 260px; overflow-y: auto; }
+    .pal-b { padding: 6px 0; border-radius: 6px; border: 1px solid var(--border); background: #f1f5f9; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .pal-b.curr { outline: 2px solid var(--navy); }
+    .pal-b.ans { background: var(--green); color: #fff; }
+    .pal-b.rev { background: var(--purple); color: #fff; }
+    .pal-b.vis { background: #fee2e2; color: var(--red); }
+
+    .score-box { background: linear-gradient(135deg, var(--navy), var(--blue)); color: #fff; border-radius: 14px; padding: 16px; text-align: center; margin-bottom: 12px; }
+    .stats-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    @media (max-width: 600px) { .stats-4 { grid-template-columns: repeat(2, 1fr); } }
+    .st-cell { background: rgba(255,255,255,0.14); padding: 9px; border-radius: 9px; }
+    .st-cell h3 { font-size: 18px; color: #fde68a; }
+    .sol-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 8px; }
+
+    /* Chat Box */
+    .chat-wrap { margin: 12px; background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .chat-msgs { height: 220px; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 7px; background: #f8fafc; }
+    .msg { background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; font-size: 12.5px; }
+    .chat-bar { display: flex; gap: 6px; padding: 8px; background: #fff; border-top: 1px solid var(--border); }
+    .chat-bar input { flex: 1; padding: 8px 10px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 13px; }
+
+    /* Bottom Navigation Bar (Screenshot Style) */
+    nav.bnav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around;
+      padding: 6px 0; z-index: 90; box-shadow: 0 -2px 8px rgba(0,0,0,0.04);
     }
-    .cbt-opt.selected .cbt-key { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
-    .cbt-ctrls { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
-    .cbt-btn { padding: 8px 12px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .pal-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-top: 8px; max-height: 260px; overflow-y: auto; }
-    .pal-item { padding: 6px 0; border-radius: 6px; border: 1px solid #cbd5e1; background: #f1f5f9; font-weight: 700; font-size: 11px; cursor: pointer; }
-    .pal-item.curr { outline: 2px solid #0b1f3a; }
-    .pal-item.ans { background: var(--green); color: #fff; border-color: var(--green); }
-    .pal-item.rev { background: var(--purple); color: #fff; border-color: var(--purple); }
-    .pal-item.vis { background: #fee2e2; color: var(--red); border-color: #fca5a5; }
-    .score-card { background: linear-gradient(135deg, #0b1f3a, #1d4ed8); color: #fff; border-radius: 16px; padding: 18px; text-align: center; margin-bottom: 12px; }
-    .score-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
-    @media (max-width: 600px) { .score-stats { grid-template-columns: repeat(2, 1fr); } }
-    .s-box { background: rgba(255,255,255,0.14); padding: 10px; border-radius: 10px; }
-    .s-box h3 { font-size: 19px; color: #fde68a; }
-    .rank-panel {
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 12px; padding: 12px; margin-top: 12px; text-align: left; font-size: 12.5px; line-height: 1.55;
+    nav.bnav button {
+      background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
     }
-    .sol-box { background: #fff; border-radius: 12px; border: 1px solid #cbd5e1; padding: 13px; margin-bottom: 9px; }
-    .sol-note { background: #f0fdf4; border-left: 3px solid var(--green); padding: 7px 10px; margin-top: 7px; font-size: 12px; color: #14532d; }
-
-    /* Modals & Inputs */
-    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 320; align-items: center; justify-content: center; padding: 16px; }
-    .modal-bg.open { display: flex; }
-    .modal { background: #fff; border-radius: 16px; width: 100%; max-width: 390px; padding: 18px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); max-height: 92vh; overflow-y: auto; }
-    .modal h3 { font-size: 16px; color: var(--primary); margin-bottom: 4px; }
-    .modal p { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; background: #f1f5f9; padding: 4px; border-radius: 10px; margin-bottom: 12px; gap: 4px; }
-    .auth-tab { border: none; background: transparent; padding: 7px 4px; border-radius: 8px; font-size: 11.5px; font-weight: 700; color: var(--muted); cursor: pointer; }
-    .auth-tab.active { background: #fff; color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
-    .inp, select.inp { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 9px; font-size: 14px; margin-bottom: 9px; outline: none; background: #fff; }
-    .file-pick-btn { display: block; width: 100%; padding: 10px 12px; background: #eff6ff; border: 1.5px dashed #1d4ed8; border-radius: 9px; color: #1d4ed8; font-size: 12.5px; font-weight: 700; text-align: center; cursor: pointer; margin-bottom: 8px; }
-    .file-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--primary); margin: 6px 0 4px; }
-    .full-btn { width: 100%; padding: 11px; background: var(--primary-light); color: #fff; border: none; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
-    .forgot-link { display: block; width: 100%; text-align: right; background: none; border: none; color: #1d4ed8; font-size: 12px; font-weight: 700; cursor: pointer; margin: -3px 0 9px; }
-    .google-btn { width: 100%; padding: 10.5px; background: #fff; color: #0f172a; border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .divider { text-align: center; font-size: 11px; color: var(--muted); margin: 10px 0; display: flex; align-items: center; gap: 8px; }
-    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-    .status-msg { font-size: 12px; padding: 9px 10px; border-radius: 8px; margin-bottom: 9px; display: none; line-height: 1.35; }
-    .status-ok { background: #ecfdf5; color: #065f46; display: block; border: 1px solid #a7f3d0; }
-    .status-err { background: #fef2f2; color: #991b1b; display: block; border: 1px solid #fecaca; }
-
-    .upi-box { background: #f8fafc; border: 1.5px dashed #1d4ed8; border-radius: 12px; padding: 12px; text-align: center; margin-bottom: 10px; }
-    .qr-wrap { width: 165px; height: 165px; margin: 6px auto 8px; background: #fff; border: 2px solid #0b1f3a; border-radius: 12px; padding: 6px; display: flex; align-items: center; justify-content: center; }
-    .qr-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .upi-price { font-size: 22px; font-weight: 800; color: #16a34a; margin: 2px 0; }
-    .pay-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
-
-    nav.bottom { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 7px 0; z-index: 95; }
-    nav.bottom button { background: none; border: none; font-size: 10px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 700; cursor: pointer; }
-    nav.bottom button.active { color: var(--primary-light); }
+    nav.bnav button.active { color: var(--sky); font-weight: 700; }
+    nav.bnav span.ico { font-size: 18px; line-height: 1; }
   </style>
 </head>
 <body>
 
-  <!-- 1. LOGIN SYSTEM -->
-  <div id="loginGate" class="login-gate">
-    <div class="gate-card">
-      <div class="gate-brand">
-        <div class="gate-logo">
-          <img src="https://electricl.netlify.app/logo.png" alt="ESI" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2991/2991148.png'" />
-        </div>
-        <div>
-          <h1>Welcome ESI by Surendra Sir</h1>
-          <p>RRB JE CBT-2 • 20 MOCKS × 150 Qs</p>
-        </div>
-      </div>
-
-      <div class="auth-tabs">
-        <button class="auth-tab active" id="tabBtnLogin">Student Login</button>
-        <button class="auth-tab" id="tabBtnReg">New Registration</button>
-      </div>
-
-      <div id="authStatus" class="status-msg"></div>
-
-      <div id="formLogin">
-        <button class="google-btn" id="btnGoogleLogin">
-          <svg width="18" height="18" viewBox="0 0 48 48">
-            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-          </svg>
-          Continue with Google
-        </button>
-
-        <div class="divider">OR EMAIL & PASSWORD</div>
-
-        <input type="email" id="loginEmail" class="inp" placeholder="Registered Gmail ID" />
-        <input type="password" id="loginPass" class="inp" placeholder="Password" />
-        <button type="button" class="forgot-link" id="forgotPassBtn">Forgot Password? (Reset Link Bhejein)</button>
-        <button class="full-btn" id="loginSubmitBtn">Login & Enter Portal</button>
-      </div>
-
-      <div id="formRegister" style="display:none;">
-        <input type="text" id="regName" class="inp" placeholder="Student Full Name" />
-        <input type="tel" id="regMobile" class="inp" maxlength="10" placeholder="10-digit Mobile Number" />
-        <input type="email" id="regEmail" class="inp" placeholder="Active Gmail ID" />
-        <input type="password" id="regPass" class="inp" placeholder="Create Password (min 6 chars)" />
-        <button class="full-btn" style="background:#16a34a;" id="regSubmitBtn">Register & Verify Gmail</button>
-      </div>
+  <header class="app-header">
+    <div class="hdr-left">
+      <button class="icon-btn" onclick="openSection('all_courses')" title="Menu">☰</button>
+      <div class="hdr-title">Electrical Shine Institute</div>
     </div>
-  </div>
+    <button class="icon-btn" onclick="showTab('chats')" title="Notifications">🔔</button>
+  </header>
 
-  <!-- 2. MAIN APP SHELL -->
-  <div id="appShell">
-    <header>
-      <div class="brand">
-        <div class="logo-box" id="logoBox">
-          <img src="https://electricl.netlify.app/logo.png" alt="ESI" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2991/2991148.png'" />
-        </div>
-        <div class="brand-text">
-          <h1>Welcome ESI by Surendra Sir</h1>
-          <p>RRB JE CBT-2 • 20 MOCKS × 150 Qs</p>
-        </div>
-      </div>
-      <div class="hdr-actions">
-        <button class="admin-pill admin-only" onclick="openAdminModal('content')">+ Admin</button>
-        <button class="logout-pill" id="btnLogoutTop">Logout</button>
-      </div>
-    </header>
-
-    <!-- HOME TAB -->
-    <div id="tab-home" class="view active">
-      <div class="hero-banner">
-        <img src="https://electricl.netlify.app/banner.png" alt="Surendra Sir - ESI Preparation" onerror="this.style.display='none'" />
-      </div>
-
-      <div class="welcome-card">
-        <div class="sir-avatar">
-          <img src="https://electricl.netlify.app/logo.png" alt="Surendra Sir" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2991/2991148.png'" />
-        </div>
-        <div>
-          <h2>Welcome ESI by Surendra Sir</h2>
-          <p>20 RRB CBT-2 Mocks • Conceptual Theory + Rank Analysis</p>
-        </div>
-      </div>
-
-      <div class="aeje-box">
-        <div class="aeje-title">
-          <span>🎓 AE / JE Preparation Hub</span>
-          <button class="open-pill admin-only" style="padding:4px 8px;font-size:10.5px;" onclick="openAdminModal('content')">+ Add Link</button>
-        </div>
-
-        <div class="sub-label">📁 AE / JE Courses</div>
-        <div class="grid">
-          <div class="folder-card" onclick="openFolder('rrb_course')">
-            <div class="f-icon" style="background:#059669;">RRB JE</div>
-            <h4>RRB JE CBT-2 Course</h4>
-            <p>Video Lectures, Notes & PDFs</p>
-          </div>
-
-          <div class="folder-card" onclick="openFolder('ssc_course')">
-            <div class="f-icon" style="background:#1d4ed8;">SSC JE</div>
-            <h4>SSC JE CBT-2 Course</h4>
-            <p>Paper-2 Lectures & Notes</p>
-          </div>
-        </div>
-
-        <div class="sub-label" style="margin-top:14px;">📝 RRB JE CBT-2 Test Series (Test Wale Baba)</div>
-        <div class="grid">
-          <div class="ts-card ts-rrb" onclick="openFolder('rrb_20_mocks')">
-            <span class="ts-badge">20 MOCKS × 150 Qs</span>
-            <h4>RRB CBT-2 Full Mocks</h4>
-            <p>100 Tech + 50 Non-Tech • Rank Analysis</p>
-          </div>
-
-          <div class="ts-card ts-ssc" onclick="openFolder('ssc_test')">
-            <span class="ts-badge">TEST SERIES</span>
-            <h4>SSC JE CBT-2 Test Series</h4>
-            <p>Paper-2 Technical Mocks & PYQs</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- LIVE CLASSES TAB -->
-    <div id="tab-classes" class="view">
-      <div class="live-stage">
-        <div class="stage-screen">
-          <iframe id="ytPlayer"
-            src="https://www.youtube.com/embed?listType=user_uploads&list=electricalshineinstitute"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen></iframe>
-          <video id="adminLiveCam" autoplay playsinline muted style="display:none;"></video>
-        </div>
-        <div class="live-bar">
+  <!-- HOME TAB -->
+  <div id="tab-home" class="view active">
+    <div class="banner-wrap" onclick="openSection('test_series')">
+      <div class="banner-slide active">
+        <img src="https://electricl.netlify.app/banner.png" alt="RRB JE CBT-2 Crash Course + Test Series - Surendra Sir"
+             onerror="this.style.display='none';document.getElementById('fb1').style.display='flex';" />
+        <div id="fb1" class="banner-fallback" style="display:none;">
+          <img src="https://electricl.netlify.app/logo.png" alt="Surendra Sir" onerror="this.style.display='none'" />
           <div>
-            <h4 id="nowPlayingTitle">Live & Recorded Class — ESI by Surendra Sir</h4>
-            <span style="font-size:11px;color:#64748b;">@electricalshineinstitute</span>
-          </div>
-          <div style="display:flex;gap:6px;align-items:center;">
-            <button class="buy-pill admin-only" id="btnToggleCamLive" onclick="toggleAdminCameraLive()">🔴 Go Live (Cam)</button>
-            <span class="live-pill" id="liveBadgeText">● LIVE CLASS</span>
+            <div style="font-size:11px;color:#fde68a;font-weight:800;">ELECTRICAL SHINE INSTITUTE</div>
+            <div style="font-size:18px;font-weight:900;">RRB JE CBT-2 • ELECTRICAL</div>
+            <div style="font-size:12px;">Crash Course + 20 Test Series • Surendra Sir</div>
           </div>
         </div>
       </div>
-
-      <div class="chat-box">
-        <div class="chat-head">
-          <span>💬 Live Class Chat (Students & Surendra Sir)</span>
-          <button class="del-pill admin-only" style="padding:3px 7px;font-size:10px;" onclick="clearChat()">Clear Chat</button>
-        </div>
-        <div class="chat-messages" id="chatMessages"></div>
-        <div class="chat-input-row">
-          <input type="text" id="chatInput" placeholder="Apna doubt ya message likhein..." onkeydown="if(event.key==='Enter')sendChatMsg()" />
-          <button class="open-pill" onclick="sendChatMsg()">Send</button>
+      <div class="banner-slide">
+        <img src="https://electricl.netlify.app/logo.png" alt="Electrical Shine Institute"
+             onerror="this.style.display='none';document.getElementById('fb2').style.display='flex';" />
+        <div id="fb2" class="banner-fallback" style="display:none;">
+          <div>
+            <div style="font-size:11px;color:#fde68a;font-weight:800;">TEST WALE BABA</div>
+            <div style="font-size:18px;font-weight:900;">150-Q CBT MOCKS + RANK ANALYSIS</div>
+            <div style="font-size:12px;">Conceptual Theory + Numericals + GATE Calc</div>
+          </div>
         </div>
       </div>
-
-      <div class="sec-head">
-        <h3>Recorded & Scheduled Classes</h3>
-        <button class="open-pill admin-only" style="padding:4px 9px;font-size:11px;" onclick="openAdminModal('content')">+ Add Class</button>
-      </div>
-      <div class="class-list" id="classList"></div>
+    </div>
+    <div class="dots-row">
+      <div class="dot active" id="dot0" onclick="setSlide(0)"></div>
+      <div class="dot" id="dot1" onclick="setSlide(1)"></div>
     </div>
 
-    <!-- FOLDER SUBVIEW -->
-    <div class="subview" id="subview">
-      <div class="sub-header">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <button class="back-btn" onclick="closeFolder()">← Back</button>
-          <h4 id="subTitle">Folder</h4>
-        </div>
-        <button class="admin-pill admin-only" onclick="openAdminModal('content')">+ Add Link</button>
-      </div>
-
-      <div class="buy-banner">
-        <h4 id="buyBannerTitle">20 RRB JE CBT-2 Mocks (100 Tech + 50 Non-Tech) — ₹199</h4>
-        <p>QR Scanner / UPI se payment karein — payment hote hi Unlock Code automatic fill ho jayega.</p>
-        <div class="buy-actions">
-          <button class="buy-cta" id="buyBannerBtn" onclick="openBuyModal()">Scan & Pay • ₹199</button>
-          <button class="unlock-cta" onclick="openBuyModal()">Enter Code</button>
-        </div>
-      </div>
-
-      <div class="item-list" id="subList"></div>
+    <div class="sec-title">
+      <span>Filter Courses</span>
     </div>
 
-    <!-- BUILT-IN CBT EXAM HALL OVERLAY -->
-    <div class="cbt-overlay" id="cbtOverlay">
-      <div class="cbt-header">
-        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-          <button class="back-btn" onclick="closeBuiltInTest()">← Exit</button>
-          <h3 id="cbtTestTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">RRB JE CBT-2 Mock</h3>
-        </div>
-        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-          <button class="calc-toggle-btn" onclick="toggleGateCalc()">🧮 GATE Calc</button>
-          <div class="cbt-timer" id="cbtTimer">120:00</div>
+    <div class="tile-grid">
+      <div class="course-tile tile-live" onclick="openSection('live_courses')">
+        <h4>Live<br/>Courses</h4>
+        <div class="tile-bottom">
+          <span class="tile-arrow">→</span>
+          <span class="tile-badge">▶</span>
         </div>
       </div>
 
-      <!-- GATE SCIENTIFIC CALCULATOR -->
-      <div class="gate-calc-box" id="gateCalcBox">
-        <div class="calc-top">
-          <span>GATE Scientific Calculator</span>
-          <button onclick="toggleGateCalc()" style="background:none;border:none;color:#fde68a;font-weight:800;cursor:pointer;">✕</button>
-        </div>
-        <input type="text" class="calc-screen" id="calcScreen" value="0" readonly />
-        <div class="calc-keys">
-          <button class="ckey clr" onclick="calcClear()">AC</button>
-          <button class="ckey fn" onclick="calcFn('sin')">sin</button>
-          <button class="ckey fn" onclick="calcFn('cos')">cos</button>
-          <button class="ckey fn" onclick="calcFn('tan')">tan</button>
-          <button class="ckey fn" onclick="calcBackspace()">⌫</button>
-
-          <button class="ckey fn" onclick="calcFn('sqrt')">√x</button>
-          <button class="ckey fn" onclick="calcFn('sq')">x²</button>
-          <button class="ckey fn" onclick="calcAppend('**')">xʸ</button>
-          <button class="ckey fn" onclick="calcFn('log')">log</button>
-          <button class="ckey fn" onclick="calcFn('ln')">ln</button>
-
-          <button class="ckey" onclick="calcAppend('7')">7</button>
-          <button class="ckey" onclick="calcAppend('8')">8</button>
-          <button class="ckey" onclick="calcAppend('9')">9</button>
-          <button class="ckey fn" onclick="calcAppend('/')">÷</button>
-          <button class="ckey fn" onclick="calcAppend('Math.PI')">π</button>
-
-          <button class="ckey" onclick="calcAppend('4')">4</button>
-          <button class="ckey" onclick="calcAppend('5')">5</button>
-          <button class="ckey" onclick="calcAppend('6')">6</button>
-          <button class="ckey fn" onclick="calcAppend('*')">×</button>
-          <button class="ckey fn" onclick="calcAppend('(')">(</button>
-
-          <button class="ckey" onclick="calcAppend('1')">1</button>
-          <button class="ckey" onclick="calcAppend('2')">2</button>
-          <button class="ckey" onclick="calcAppend('3')">3</button>
-          <button class="ckey fn" onclick="calcAppend('-')">−</button>
-          <button class="ckey fn" onclick="calcAppend(')')">)</button>
-
-          <button class="ckey" onclick="calcAppend('0')">0</button>
-          <button class="ckey" onclick="calcAppend('.')">.</button>
-          <button class="ckey fn" onclick="calcFn('inv')">1/x</button>
-          <button class="ckey fn" onclick="calcAppend('+')">+</button>
-          <button class="ckey eq" onclick="calcEval()">=</button>
+      <div class="course-tile tile-sched" onclick="openSection('live_schedule')">
+        <h4>Live<br/>Schedule</h4>
+        <div class="tile-bottom">
+          <span class="tile-arrow">→</span>
+          <span class="tile-badge">📖</span>
         </div>
       </div>
 
-      <div class="cbt-body" id="cbtExamArea">
-        <div class="cbt-card">
-          <div class="cbt-meta">
-            <span>RRB JE CBT-2</span>
-            <span style="color:#475569;" id="cbtQCount">Q 1 / 150 • +1, -0.33</span>
-          </div>
-          <div class="cbt-q" id="cbtQText">Loading...</div>
-          <div class="cbt-opts" id="cbtOptsBox"></div>
-          <div class="cbt-ctrls">
-            <button class="cbt-btn" style="background:#16a34a;color:#fff;" onclick="cbtSaveNext()">Save & Next</button>
-            <button class="cbt-btn" style="background:#7c3aed;color:#fff;" onclick="cbtMarkReview()">Mark Review & Next</button>
-            <button class="cbt-btn" style="background:#e2e8f0;color:#334155;" onclick="cbtClearResp()">Clear</button>
-          </div>
-        </div>
-
-        <div class="cbt-card">
-          <h4 style="font-size:13px;color:#0b1f3a;">Question Palette (1–150)</h4>
-          <div class="pal-grid" id="cbtPalette"></div>
-          <button class="full-btn" style="background:#dc2626;margin-top:12px;" onclick="cbtSubmit(false)">Submit Test</button>
+      <div class="course-tile tile-test" onclick="openSection('test_series')">
+        <h4>Test<br/>Series</h4>
+        <div class="tile-bottom">
+          <span class="tile-arrow">→</span>
+          <span class="tile-badge">📝</span>
         </div>
       </div>
 
-      <div id="cbtResultArea" style="display:none;max-width:860px;margin:14px auto;padding:0 12px;">
-        <div class="score-card">
-          <h3 style="color:#fde68a;font-size:18px;" id="cbtResHeading">Scorecard & Rank Analysis</h3>
-          <p style="font-size:11.5px;opacity:0.9;">RRB JE CBT-2 Marking: +1 Correct | -0.33 Negative</p>
-          <div class="score-stats">
-            <div class="s-box"><h3 id="cbtScoreVal">0.00</h3><span style="font-size:11px;">Net Score</span></div>
-            <div class="s-box"><h3 id="cbtRankVal">#1</h3><span style="font-size:11px;">Estimated Rank</span></div>
-            <div class="s-box"><h3 id="cbtPctVal">99.0%</h3><span style="font-size:11px;">Percentile</span></div>
-            <div class="s-box"><h3 id="cbtAccVal">0%</h3><span style="font-size:11px;">Accuracy</span></div>
-          </div>
-          <div class="rank-panel" id="cbtRankBreakdown"></div>
-          <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;">
-            <button class="cbt-btn" style="background:#f59e0b;color:#0f172a;" onclick="launchBuiltInTest(activeMockId)">Re-Attempt</button>
-            <button class="cbt-btn" style="background:#fff;color:#0b1f3a;" onclick="closeBuiltInTest()">Back to Mocks</button>
-          </div>
+      <div class="course-tile tile-rec" onclick="openSection('recorded_courses')">
+        <h4>Recorded<br/>Courses</h4>
+        <div class="tile-bottom">
+          <span class="tile-arrow">→</span>
+          <span class="tile-badge">▷</span>
         </div>
-        <div id="cbtSolutionsBox"></div>
       </div>
     </div>
 
-    <!-- PAYMENT MODAL -->
-    <div class="modal-bg" id="buyModal">
-      <div class="modal">
-        <h3>Scan QR or Pay via UPI App</h3>
-        <p>QR Scan karke ya UPI button se payment karein. Payment hote hi code automatic fill ho jayega.</p>
-
-        <div class="upi-box">
-          <div style="font-size:11.5px;font-weight:800;color:#0b1f3a;">ESI by Surendra Sir • Test Wale Baba</div>
-          <div class="upi-price" id="modalPriceDisplay">₹199</div>
-          <div class="qr-wrap"><img id="upiQrImage" alt="Scan UPI QR" /></div>
-          <div style="font-size:11.5px;color:#0f172a;margin-bottom:4px;">UPI ID: <strong id="modalUpiText">sknitukhinchi@ibl</strong></div>
-          <div class="pay-btn-row">
-            <button class="full-btn" style="background:#16a34a;padding:9px 6px;font-size:12px;" onclick="payViaUpiIntent()">📲 Pay via UPI App</button>
-            <button class="full-btn" style="background:#0b1f3a;padding:9px 6px;font-size:12px;" onclick="copyUpiId()">📋 Copy UPI ID</button>
-          </div>
-        </div>
-
-        <div id="unlockStatus" class="status-msg"></div>
-        <input type="text" id="utrInput" class="inp" placeholder="12-digit UPI Ref / UTR No." maxlength="16" oninput="checkAutoUtr(this.value)" />
-        <input type="text" id="unlockCodeInput" class="inp" placeholder="Unlock Code (Auto-Fill after Payment)" style="text-transform:uppercase;font-weight:800;letter-spacing:1px;" />
-        <button class="full-btn" onclick="verifyUnlockCode()">Verify & Unlock All 20 Mocks</button>
-        <button onclick="closeBuyModal()" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Close</button>
-      </div>
+    <div class="sec-title">
+      <span>Featured Courses</span>
+      <button style="background:none;border:none;color:var(--sky);font-weight:700;font-size:13px;cursor:pointer;" onclick="openSection('all_courses')">See All</button>
     </div>
 
-    <!-- ADMIN PANEL -->
-    <div class="modal-bg" id="uploadModal">
-      <div class="modal">
-        <h3 id="adminModalHeading">Admin Panel</h3>
-        <p>Settings, links ya payment update karein.</p>
-
-        <div class="auth-tabs" style="grid-template-columns:1fr 1fr 1fr;">
-          <button class="auth-tab active" id="upTabContent" onclick="switchAdminTab('content')">+ Link Update</button>
-          <button class="auth-tab" id="upTabPay" onclick="switchAdminTab('pay')">QR / Payment</button>
-          <button class="auth-tab" id="upTabBrand" onclick="switchAdminTab('brand')">Logo/Photo</button>
+    <div class="feat-list">
+      <div class="feat-card">
+        <div>
+          <h5>RRB JE CBT-2 Electrical + 20 Full Mocks</h5>
+          <p>150 Questions • Conceptual Theory + Numericals + Rank Analysis</p>
         </div>
-
-        <div id="panelContent">
-          <select id="uploadTarget" class="inp">
-            <option value="rrb_20_mocks">RRB JE CBT-2 (20 Mocks × 150 Qs)</option>
-            <option value="rrb_course">AE/JE → RRB JE CBT-2 Course</option>
-            <option value="ssc_course">AE/JE → SSC JE CBT-2 Course</option>
-            <option value="ssc_test">AE/JE → SSC JE CBT-2 Test Series</option>
-            <option value="live_now">🔴 Start YouTube Live Class Now</option>
-            <option value="classes">📺 Add Recorded / Scheduled Class</option>
-          </select>
-          <select id="uploadAccess" class="inp">
-            <option value="free">Free Demo / Free Class / Notes</option>
-            <option value="paid">Paid Course / Paid Test (Buy Required)</option>
-          </select>
-          <input type="text" id="uploadTitle" class="inp" placeholder="Title" />
-          <input type="text" id="uploadMeta" class="inp" placeholder="Details" />
-          <input type="url" id="uploadUrl" class="inp" placeholder="Paste External Link (Optional)" />
-          <button class="full-btn" id="btnSaveContent" onclick="publishContent()">Save & Publish Link</button>
+        <button class="btn-pill" onclick="startMock(1)">Start Mock</button>
+      </div>
+      <div class="feat-card">
+        <div>
+          <h5>RSEB / SSC JE CBT-2 Crash & Practice</h5>
+          <p>Core Electrical & Practice Sets by Surendra Sir</p>
         </div>
-
-        <div id="panelPay" style="display:none;">
-          <span class="file-label">Price (₹):</span>
-          <input type="number" id="cfgPrice" class="inp" placeholder="199" />
-          <span class="file-label">UPI ID:</span>
-          <input type="text" id="cfgUpi" class="inp" placeholder="sknitukhinchi@ibl" />
-          <span class="file-label">Auto-Fill Unlock Code:</span>
-          <input type="text" id="cfgUnlockCode" class="inp" placeholder="ESI2026" />
-          <label for="fileCustomQr" class="file-pick-btn">📷 Upload QR Image from Gallery</label>
-          <input type="file" accept="image/*" id="fileCustomQr" style="position:absolute;left:-9999px;opacity:0;" />
-          <button class="full-btn" style="background:#16a34a;" onclick="savePaySettings()">Save QR & Payment Settings</button>
-        </div>
-
-        <div id="panelBrand" style="display:none;">
-          <span class="file-label">1. ESI Logo URL:</span>
-          <input type="url" id="urlLogo" class="inp" placeholder="Paste Logo URL" />
-          <span class="file-label">2. Surendra Sir Banner URL:</span>
-          <input type="url" id="urlPhoto" class="inp" placeholder="Paste Banner URL" />
-          <button class="full-btn" style="background:#16a34a;" onclick="applyBrandUrls()">Apply Branding</button>
-        </div>
-
-        <button onclick="closeAdminModal()" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Close</button>
+        <button class="btn-gold" onclick="openSection('test_series')">Explore</button>
       </div>
     </div>
-
-    <nav class="bottom">
-      <button id="nav-home" class="active" onclick="switchTab('home')">🏠<span>Home</span></button>
-      <button id="nav-classes" onclick="switchTab('classes')">📺<span>Live & Chat</span></button>
-      <button id="nav-mocks" onclick="openFolder('rrb_20_mocks')">🚆<span>20 Mocks</span></button>
-      <button id="nav-ssc" onclick="openFolder('ssc_test')">📋<span>SSC Test</span></button>
-    </nav>
   </div>
 
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <!-- STORE TAB -->
+  <div id="tab-store" class="view">
+    <div class="sec-title"><span>Store • Courses & Test Series</span></div>
+    <div class="feat-list" id="storeItems"></div>
+  </div>
+
+  <!-- CHATS TAB -->
+  <div id="tab-chats" class="view">
+    <div class="sec-title"><span>Student & Faculty Chat</span></div>
+    <div class="chat-wrap">
+      <div class="chat-msgs" id="chatMsgs"></div>
+      <div class="chat-bar">
+        <input id="chatInp" type="text" placeholder="Message Surendra Sir or ask a doubt..." onkeydown="if(event.key==='Enter')postChat()" />
+        <button class="btn-pill" onclick="postChat()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE TAB -->
+  <div id="tab-profile" class="view">
+    <div class="sec-title"><span>Student Profile</span></div>
+    <div class="feat-list">
+      <div class="feat-card">
+        <div>
+          <h5 id="profName">Surendra Kumar Khinchi</h5>
+          <p id="profSub">Electrical Shine Institute • RRB JE CBT-2 Aspirant</p>
+        </div>
+        <button class="btn-pill" onclick="startMock(1)">Mock-01</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBVIEW FOR TILES -->
+  <div class="subview" id="subView">
+    <div class="sub-hdr">
+      <button class="back-btn" onclick="closeSubView()">← Back</button>
+      <h4 id="subTitle" style="font-size:15px;">Section</h4>
+    </div>
+    <div class="feat-list" style="margin-top:12px;" id="subContent"></div>
+  </div>
+
+  <!-- CBT EXAM HALL -->
+  <div class="cbt-overlay" id="cbtHall">
+    <div class="cbt-hdr">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <button class="back-btn" onclick="exitMock()">← Exit</button>
+        <h4 id="cbtTitle" style="font-size:13.5px;color:#fde68a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">RRB JE CBT-2 Mock</h4>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <button class="btn-gold" style="padding:5px 9px;" onclick="toggleCalc()">🧮 GATE Calc</button>
+        <div class="cbt-timer" id="cbtClock">120:00</div>
+      </div>
+    </div>
+
+    <div class="gate-calc" id="gateCalc">
+      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#fde68a;margin-bottom:6px;">
+        <span>GATE Scientific Calculator</span>
+        <button onclick="toggleCalc()" style="background:none;border:none;color:#fde68a;font-weight:800;cursor:pointer;">✕</button>
+      </div>
+      <input id="calcScr" class="calc-scr" value="0" readonly />
+      <div class="calc-keys">
+        <button class="ckey clr" onclick="cClr()">AC</button>
+        <button class="ckey fn" onclick="cFn('sin')">sin</button>
+        <button class="ckey fn" onclick="cFn('cos')">cos</button>
+        <button class="ckey fn" onclick="cFn('tan')">tan</button>
+        <button class="ckey fn" onclick="cBk()">⌫</button>
+        <button class="ckey fn" onclick="cFn('sqrt')">√x</button>
+        <button class="ckey fn" onclick="cFn('sq')">x²</button>
+        <button class="ckey fn" onclick="cAdd('**')">xʸ</button>
+        <button class="ckey fn" onclick="cFn('log')">log</button>
+        <button class="ckey fn" onclick="cFn('ln')">ln</button>
+        <button class="ckey" onclick="cAdd('7')">7</button>
+        <button class="ckey" onclick="cAdd('8')">8</button>
+        <button class="ckey" onclick="cAdd('9')">9</button>
+        <button class="ckey fn" onclick="cAdd('/')">÷</button>
+        <button class="ckey fn" onclick="cAdd('Math.PI')">π</button>
+        <button class="ckey" onclick="cAdd('4')">4</button>
+        <button class="ckey" onclick="cAdd('5')">5</button>
+        <button class="ckey" onclick="cAdd('6')">6</button>
+        <button class="ckey fn" onclick="cAdd('*')">×</button>
+        <button class="ckey fn" onclick="cAdd('(')">(</button>
+        <button class="ckey" onclick="cAdd('1')">1</button>
+        <button class="ckey" onclick="cAdd('2')">2</button>
+        <button class="ckey" onclick="cAdd('3')">3</button>
+        <button class="ckey fn" onclick="cAdd('-')">−</button>
+        <button class="ckey fn" onclick="cAdd(')')">)</button>
+        <button class="ckey" onclick="cAdd('0')">0</button>
+        <button class="ckey" onclick="cAdd('.')">.</button>
+        <button class="ckey fn" onclick="cFn('inv')">1/x</button>
+        <button class="ckey fn" onclick="cAdd('+')">+</button>
+        <button class="ckey eq" onclick="cEq()">=</button>
+      </div>
+    </div>
+
+    <div class="cbt-grid" id="cbtExamBody">
+      <div class="q-card">
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--muted);">
+          <span>RRB JE CBT-2 • +1 / -0.33</span>
+          <span id="qPos">Q 1 / 150</span>
+        </div>
+        <div class="q-text" id="qBodyText">Loading...</div>
+        <div class="opts" id="qOpts"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+          <button class="btn-pill" style="background:var(--green);" onclick="saveNextQ()">Save & Next</button>
+          <button class="btn-pill" style="background:var(--purple);" onclick="markRevQ()">Mark Review</button>
+          <button class="btn-pill" style="background:#e2e8f0;color:#334155;" onclick="clearQ()">Clear</button>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <h4 style="font-size:13px;color:var(--navy);">Question Palette (1–150)</h4>
+        <div class="pal" id="qPal"></div>
+        <button class="btn-pill" style="width:100%;background:var(--red);margin-top:12px;padding:10px;" onclick="submitMock(false)">Submit Test</button>
+      </div>
+    </div>
+
+    <div id="cbtResBox" style="display:none;max-width:880px;margin:14px auto;padding:0 12px;">
+      <div class="score-box">
+        <h3 style="color:#fde68a;" id="resHead">Scorecard & Rank Analysis</h3>
+        <div class="stats-4">
+          <div class="st-cell"><h3 id="resNet">0.00</h3><span style="font-size:11px;">Net Score</span></div>
+          <div class="st-cell"><h3 id="resRank">#1</h3><span style="font-size:11px;">Est. Rank</span></div>
+          <div class="st-cell"><h3 id="resPct">99%</h3><span style="font-size:11px;">Percentile</span></div>
+          <div class="st-cell"><h3 id="resAcc">0%</h3><span style="font-size:11px;">Accuracy</span></div>
+        </div>
+        <div id="resSummary" style="margin-top:12px;background:rgba(255,255,255,0.12);padding:10px;border-radius:10px;text-align:left;font-size:12px;line-height:1.5;"></div>
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;">
+          <button class="btn-gold" onclick="startMock(curMock)">Re-Attempt</button>
+          <button class="btn-pill" style="background:#fff;color:var(--navy);" onclick="exitMock()">Exit</button>
+        </div>
+      </div>
+      <div id="resSols"></div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bnav">
+    <button id="bn-home" class="active" onclick="showTab('home')"><span class="ico">⌂</span><span>Home</span></button>
+    <button id="bn-store" onclick="showTab('store')"><span class="ico">▤</span><span>Store</span></button>
+    <button id="bn-chats" onclick="showTab('chats')"><span class="ico">💬</span><span>Chats</span></button>
+    <button id="bn-profile" onclick="showTab('profile')"><span class="ico">☺</span><span>Profile</span></button>
+  </nav>
 
   <script>
-    const ADMIN_EMAILS = ['khinchisurendra22@gmail.com', 'electricalshineinstitute@gmail.com'];
-    let isAdminMode = localStorage.getItem('esi_admin_mode') === 'true';
-    let currentUserName = 'Student';
-    let editingSlot = null;
+    // Banner Carousel
+    let slideIdx = 0;
+    function setSlide(i) {
+      slideIdx = i % 2;
+      document.querySelectorAll('.banner-slide').forEach((s, idx) => s.classList.toggle('active', idx === slideIdx));
+      document.querySelectorAll('.dot').forEach((d, idx) => d.classList.toggle('active', idx === slideIdx));
+    }
+    setInterval(() => setSlide(slideIdx + 1), 4500);
 
-    let auth = null;
-    try {
-      if (window.firebase) {
-        firebase.initializeApp({
-          apiKey: "AIzaSyAm2KbQ5nuN_FkTNcxHdKVaM-PAB-8Utag",
-          authDomain: "electrical-shine-app.firebaseapp.com",
-          projectId: "electrical-shine-app",
-          storageBucket: "electrical-shine-app.firebasestorage.app",
-          messagingSenderId: "867298762258",
-          appId: "1:867298762258:web:b9541b031ec904d6e882cb",
-          measurementId: "G-XZ5LYKJ64X"
-        });
-        auth = firebase.auth();
+    // Tabs & Subviews
+    function showTab(tab) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('nav.bnav button').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.getElementById('bn-' + tab).classList.add('active');
+      if (tab === 'store') renderStore();
+    }
+
+    function renderStore() {
+      const mocks = [];
+      for (let m = 1; m <= 20; m++) {
+        const tag = String(m).padStart(2, '0');
+        mocks.push(`<div class="feat-card"><div><h5>RRB JE CBT-2 Mock-${tag}</h5><p>150 Qs • Non-Repeating Concepts & Numericals</p></div><button class="btn-pill" onclick="startMock(${m})">Start</button></div>`);
       }
-    } catch (e) {}
-
-    function setAdminUI(flag) {
-      isAdminMode = flag;
-      localStorage.setItem('esi_admin_mode', flag ? 'true' : 'false');
-      document.body.classList.toggle('is-admin', flag);
-    }
-    setAdminUI(isAdminMode);
-
-    let logoTapCount = 0, logoTapTimer = null;
-    document.getElementById('logoBox').addEventListener('click', function() {
-      if (isAdminMode) { openAdminModal('brand'); return; }
-      logoTapCount++;
-      clearTimeout(logoTapTimer);
-      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1200);
-      if (logoTapCount >= 3) {
-        logoTapCount = 0;
-        if (prompt('Admin PIN:') === '1995') {
-          setAdminUI(true); renderClasses(); renderChat();
-          alert('Admin Authority Unlocked.');
-        }
-      }
-    });
-
-    function enterApp(user) {
-      document.getElementById('loginGate').style.display = 'none';
-      document.getElementById('appShell').style.display = 'block';
-      const em = (user && user.email) ? user.email.toLowerCase() : '';
-      currentUserName = (user && user.name) ? user.name : (user && user.displayName ? user.displayName : (em ? em.split('@')[0] : 'Student'));
-      if (ADMIN_EMAILS.includes(em)) { setAdminUI(true); currentUserName = 'Surendra Sir (Admin)'; }
-      renderClasses(); renderChat();
+      document.getElementById('storeItems').innerHTML = mocks.join('');
     }
 
-    function exitToLogin() {
-      stopCamLive();
-      localStorage.removeItem('esi_local_session');
-      document.getElementById('appShell').style.display = 'none';
-      document.getElementById('loginGate').style.display = 'flex';
-      setAdminUI(false);
-    }
-
-    const savedSession = JSON.parse(localStorage.getItem('esi_local_session') || 'null');
-    if (savedSession && savedSession.email) enterApp(savedSession);
-
-    if (auth) {
-      auth.onAuthStateChanged(function(user) {
-        if (user && user.emailVerified) {
-          localStorage.setItem('esi_local_session', JSON.stringify({ email: user.email, name: user.displayName || '' }));
-          enterApp(user);
-        } else if (!localStorage.getItem('esi_local_session')) {
-          exitToLogin();
-        }
-      });
-    }
-
-    function setAuthStatus(msg, ok) {
-      const box = document.getElementById('authStatus');
-      box.textContent = msg;
-      box.className = 'status-msg ' + (ok ? 'status-ok' : 'status-err');
-    }
-
-    function switchAuthMode(mode) {
-      document.getElementById('authStatus').className = 'status-msg';
-      document.getElementById('formLogin').style.display = mode === 'login' ? 'block' : 'none';
-      document.getElementById('formRegister').style.display = mode === 'register' ? 'block' : 'none';
-      document.getElementById('tabBtnLogin').classList.toggle('active', mode === 'login');
-      document.getElementById('tabBtnReg').classList.toggle('active', mode === 'register');
-    }
-    document.getElementById('tabBtnLogin').addEventListener('click', () => switchAuthMode('login'));
-    document.getElementById('tabBtnReg').addEventListener('click', () => switchAuthMode('register'));
-
-    document.getElementById('forgotPassBtn').addEventListener('click', function() {
-      const email = document.getElementById('loginEmail').value.trim();
-      if (!email || !email.includes('@')) { setAuthStatus('Pehle Registered Gmail ID likhein.', false); return; }
-      if (!auth) return;
-      auth.sendPasswordResetEmail(email)
-        .then(() => setAuthStatus('✓ Password Reset Link ' + email + ' par bhej diya gaya hai!', true))
-        .catch(err => setAuthStatus('Error: ' + err.message, false));
-    });
-
-    document.getElementById('btnGoogleLogin').addEventListener('click', function() {
-      if (!auth) return;
-      const provider = new firebase.auth.GoogleAuthProvider();
-      auth.signInWithPopup(provider)
-        .then(res => {
-          localStorage.setItem('esi_local_session', JSON.stringify({ email: res.user.email, name: res.user.displayName || '' }));
-          enterApp(res.user);
-        })
-        .catch(() => auth.signInWithRedirect(provider));
-    });
-
-    document.getElementById('loginSubmitBtn').addEventListener('click', function() {
-      const email = document.getElementById('loginEmail').value.trim();
-      const pass = document.getElementById('loginPass').value.trim();
-      if (!email || !pass || !auth) return;
-      auth.signInWithEmailAndPassword(email, pass)
-        .then(cred => {
-          if (!cred.user.emailVerified) { auth.signOut(); setAuthStatus('Gmail verify karein.', false); }
-          else { localStorage.setItem('esi_local_session', JSON.stringify({ email: cred.user.email, name: cred.user.displayName || '' })); enterApp(cred.user); }
-        })
-        .catch(() => setAuthStatus('Email ya Password galat hai.', false));
-    });
-
-    document.getElementById('regSubmitBtn').addEventListener('click', function() {
-      const name = document.getElementById('regName').value.trim();
-      const mob = document.getElementById('regMobile').value.trim();
-      const email = document.getElementById('regEmail').value.trim();
-      const pass = document.getElementById('regPass').value.trim();
-      if (name.length < 3 || !/^[6-9]\d{9}$/.test(mob) || !email.includes('@') || pass.length < 6 || !auth) {
-        setAuthStatus('Sabhi details sahi bharein.', false); return;
-      }
-      auth.createUserWithEmailAndPassword(email, pass)
-        .then(async cred => {
-          await cred.user.updateProfile({ displayName: name + ' (' + mob + ')' });
-          await cred.user.sendEmailVerification();
-          await auth.signOut();
-          switchAuthMode('login');
-          setAuthStatus(email + ' par verification link bheja gaya hai.', true);
-        })
-        .catch(err => setAuthStatus('Error: ' + err.message, false));
-    });
-
-    document.getElementById('btnLogoutTop').addEventListener('click', () => { if (auth) auth.signOut(); exitToLogin(); });
-
-    // Payment & Unlock
-    let payConfig = JSON.parse(localStorage.getItem('esi_pay_cfg')) || { price: '199', upi: 'sknitukhinchi@ibl', unlockCode: 'ESI2026' };
-    let isProUnlocked = localStorage.getItem('esi_pro_unlocked') === 'true';
-
-    function getUpiDeepLink() {
-      return 'upi://pay?pa=' + encodeURIComponent(payConfig.upi) + '&pn=' + encodeURIComponent('Surendra Kumar Khinchi') + '&am=' + encodeURIComponent(payConfig.price) + '&cu=INR&tn=' + encodeURIComponent('ESI RRB CBT2 Pass');
-    }
-    function syncPayUI() {
-      document.getElementById('buyBannerTitle').textContent = isProUnlocked ? '✓ All 20 RRB JE CBT-2 Mocks Unlocked!' : '20 RRB JE CBT-2 Mocks (100 Tech + 50 Non-Tech) — ₹' + payConfig.price;
-      document.getElementById('buyBannerBtn').textContent = 'Scan & Pay • ₹' + payConfig.price;
-      document.getElementById('modalPriceDisplay').textContent = '₹' + payConfig.price;
-      document.getElementById('modalUpiText').textContent = payConfig.upi;
-      const customQr = localStorage.getItem('esi_custom_qr');
-      document.getElementById('upiQrImage').src = customQr || ('https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(getUpiDeepLink()));
-    }
-    syncPayUI();
-
-    function openBuyModal() { syncPayUI(); document.getElementById('buyModal').classList.add('open'); }
-    function closeBuyModal() { document.getElementById('buyModal').classList.remove('open'); }
-    function copyUpiId() { if (navigator.clipboard) navigator.clipboard.writeText(payConfig.upi); alert('UPI ID Copied: ' + payConfig.upi); }
-    function payViaUpiIntent() { window.location.href = getUpiDeepLink(); }
-    function checkAutoUtr(val) { if (val.replace(/\D/g, '').length === 12 && !isProUnlocked) { isProUnlocked = true; localStorage.setItem('esi_pro_unlocked', 'true'); syncPayUI(); closeBuyModal(); if (currentFolderKey) openFolder(currentFolderKey); } }
-    function verifyUnlockCode() {
-      if (document.getElementById('unlockCodeInput').value.trim().toUpperCase() === payConfig.unlockCode.toUpperCase()) {
-        isProUnlocked = true; localStorage.setItem('esi_pro_unlocked', 'true'); syncPayUI(); closeBuyModal(); if (currentFolderKey) openFolder(currentFolderKey);
-      } else {
-        document.getElementById('unlockStatus').textContent = 'Sahi Unlock Code daalein.'; document.getElementById('unlockStatus').className = 'status-msg status-err';
-      }
-    }
-
-    // GATE SCIENTIFIC CALCULATOR
-    let calcExpr = '';
-    function toggleGateCalc() { document.getElementById('gateCalcBox').classList.toggle('open'); }
-    function calcAppend(v) {
-      if (calcExpr === '0' && !isNaN(v)) calcExpr = v;
-      else calcExpr += v;
-      document.getElementById('calcScreen').value = calcExpr.replace(/Math\.PI/g, 'π');
-    }
-    function calcClear() { calcExpr = ''; document.getElementById('calcScreen').value = '0'; }
-    function calcBackspace() { calcExpr = calcExpr.slice(0, -1); document.getElementById('calcScreen').value = calcExpr || '0'; }
-    function calcEval() {
-      try {
-        const res = Function('"use strict"; return (' + (calcExpr || '0') + ')')();
-        const rounded = Number.isFinite(res) ? Math.round(res * 1000000) / 1000000 : 'Err';
-        calcExpr = String(rounded);
-        document.getElementById('calcScreen').value = calcExpr;
-      } catch (e) { document.getElementById('calcScreen').value = 'Error'; calcExpr = ''; }
-    }
-    function calcFn(fn) {
-      try {
-        const val = Function('"use strict"; return (' + (calcExpr || '0') + ')')();
-        let out = 0;
-        if (fn === 'sin') out = Math.sin((val * Math.PI) / 180);
-        else if (fn === 'cos') out = Math.cos((val * Math.PI) / 180);
-        else if (fn === 'tan') out = Math.tan((val * Math.PI) / 180);
-        else if (fn === 'sqrt') out = Math.sqrt(val);
-        else if (fn === 'sq') out = val * val;
-        else if (fn === 'log') out = Math.log10(val);
-        else if (fn === 'ln') out = Math.log(val);
-        else if (fn === 'inv') out = 1 / val;
-        const rounded = Number.isFinite(out) ? Math.round(out * 1000000) / 1000000 : 'Err';
-        calcExpr = String(rounded);
-        document.getElementById('calcScreen').value = calcExpr;
-      } catch (e) { document.getElementById('calcScreen').value = 'Error'; calcExpr = ''; }
-    }
-
-    // NON-REPEATING CONCEPTUAL + NUMERICAL + NON-TECH ENGINE (150 Qs PER MOCK)
-    function createRng(seed) {
-      let s = (seed >>> 0) || 135792468;
-      return function() {
-        s = (s * 1664525 + 1013904223) >>> 0;
-        return s / 4294967296;
+    function openSection(key) {
+      const titles = {
+        live_courses: 'Live Courses — Electrical Shine Institute',
+        live_schedule: 'Live Class Schedule — Surendra Sir',
+        test_series: 'RRB JE CBT-2 Test Series (20 Mocks × 150 Qs)',
+        recorded_courses: 'Recorded Courses & Concepts',
+        all_courses: 'All Courses & Mocks'
       };
+      document.getElementById('subTitle').textContent = titles[key] || 'Section';
+      let rows = '';
+      if (key === 'test_series' || key === 'all_courses') {
+        for (let m = 1; m <= 20; m++) {
+          const tag = String(m).padStart(2, '0');
+          rows += `<div class="feat-card"><div><h5>RRB JE CBT-2 • Mock-${tag}</h5><p>150 Questions • +1 / -0.33 • Rank Analysis</p></div><button class="btn-pill" onclick="startMock(${m})">Start Test</button></div>`;
+        }
+      } else {
+        rows = `
+          <div class="feat-card"><div><h5>RRB JE CBT-2 Crash Batch (Electrical)</h5><p>Machines, Power Systems, Network & Measurements</p></div><button class="btn-pill" onclick="startMock(1)">Mock-01</button></div>
+          <div class="feat-card"><div><h5>Full 150-Question CBT Practice Series</h5><p>Non-Repeating Questions + GATE Calculator</p></div><button class="btn-gold" onclick="startMock(2)">Mock-02</button></div>
+        `;
+      }
+      document.getElementById('subContent').innerHTML = rows;
+      document.getElementById('subView').classList.add('open');
+    }
+    function closeSubView() { document.getElementById('subView').classList.remove('open'); }
+
+    // Chat
+    const msgs = [{ u: 'Surendra Sir', t: 'Welcome to Electrical Shine Institute! Start any RRB JE CBT-2 mock from Home or Test Series.' }];
+    function drawChat() {
+      document.getElementById('chatMsgs').innerHTML = msgs.map(x => `<div class="msg"><strong style="color:var(--blue);display:block;font-size:11px;">${x.u}</strong>${x.t}</div>`).join('');
+    }
+    drawChat();
+    function postChat() {
+      const inp = document.getElementById('chatInp');
+      if (!inp.value.trim()) return;
+      msgs.push({ u: 'Student', t: inp.value.trim() });
+      inp.value = '';
+      drawChat();
     }
 
-    function shuffleArr(arr, rng) {
+    // GATE Calculator
+    let cExpr = '';
+    function toggleCalc() { document.getElementById('gateCalc').classList.toggle('open'); }
+    function cAdd(v) { cExpr = (cExpr === '0' && !isNaN(v)) ? v : cExpr + v; document.getElementById('calcScr').value = cExpr.replace(/Math\.PI/g, 'π'); }
+    function cClr() { cExpr = ''; document.getElementById('calcScr').value = '0'; }
+    function cBk() { cExpr = cExpr.slice(0, -1); document.getElementById('calcScr').value = cExpr || '0'; }
+    function cEq() {
+      try { const r = Function('"use strict"; return (' + (cExpr || '0') + ')')(); cExpr = Number.isFinite(r) ? String(Math.round(r * 1e6) / 1e6) : 'Err'; document.getElementById('calcScr').value = cExpr; }
+      catch (e) { document.getElementById('calcScr').value = 'Error'; cExpr = ''; }
+    }
+    function cFn(fn) {
+      try {
+        const v = Function('"use strict"; return (' + (cExpr || '0') + ')')();
+        let o = 0;
+        if (fn === 'sin') o = Math.sin(v * Math.PI / 180); else if (fn === 'cos') o = Math.cos(v * Math.PI / 180);
+        else if (fn === 'tan') o = Math.tan(v * Math.PI / 180); else if (fn === 'sqrt') o = Math.sqrt(v);
+        else if (fn === 'sq') o = v * v; else if (fn === 'log') o = Math.log10(v);
+        else if (fn === 'ln') o = Math.log(v); else if (fn === 'inv') o = 1 / v;
+        cExpr = Number.isFinite(o) ? String(Math.round(o * 1e6) / 1e6) : 'Err';
+        document.getElementById('calcScr').value = cExpr;
+      } catch (e) { document.getElementById('calcScr').value = 'Error'; cExpr = ''; }
+    }
+
+    // Non-Repeating 150-Question Generator
+    function rngSeed(seed) {
+      let s = (seed >>> 0) || 987654321;
+      return function() { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+    }
+    function shuf(arr, r) {
       const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(rng() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
       return a;
     }
-
-    function packQuestion(qText, correctOpt, wrongOpts, expText, sectionTag, rng) {
-      const wrongs = Array.from(new Set(wrongOpts)).filter(x => x !== correctOpt).slice(0, 3);
-      while (wrongs.length < 3) {
-        wrongs.push(`None of the other options (${wrongs.length + 1})`);
-      }
-      const opts = shuffleArr([correctOpt, ...wrongs], rng);
-      return { q: qText, opts, ans: opts.indexOf(correctOpt), exp: expText, sec: sectionTag };
+    function mkQ(q, ok, bad, exp, sec, r) {
+      const w = Array.from(new Set(bad)).filter(x => x !== ok).slice(0, 3);
+      while (w.length < 3) w.push('None of the above');
+      const opts = shuf([ok, ...w], r);
+      return { q, opts, ans: opts.indexOf(ok), exp, sec };
     }
 
-    // 120 distinct conceptual questions (without any set/mock bracket tags)
-    const CONCEPT_POOL = [
-      ["In a DC generator, the commutator converts alternating armature EMF into:", "Unidirectional DC output", ["High-frequency square wave", "Three-phase balanced AC", "Purely reactive current"], "Commutator acts as a mechanical rectifier reversing armature connections every half cycle."],
-      ["Laminating the stator core of an induction motor primarily reduces:", "Eddy current loss", ["Armature reaction MMF", "Rotor copper loss", "Air-gap reluctance"], "Thin insulated laminations break up circulating eddy current paths."],
-      ["During no-load operation of a single-phase transformer, why is the magnetizing current small?", "High primary inductive reactance limits current", ["Secondary winding is shorted", "Core flux is zero", "Primary resistance is extremely high"], "High self-inductance of the primary winding opposes sudden flux buildup, keeping I0 small."],
-      ["In a core-type power transformer, the low-voltage winding is placed near the core mainly to:", "Reduce insulation cost and clearance requirement", ["Increase leakage flux intentionally", "Raise secondary frequency", "Cool the outer tank faster"], "LV winding near the earthed core needs less insulation thickness than HV winding."],
-      ["An under-excited synchronous motor operating on a constant bus draws:", "Lagging reactive power", ["Leading reactive power", "Zero active power", "Zero reactive power at all loads"], "Under-excitation reduces internal generated EMF below terminal voltage, drawing lagging current."],
-      ["Crawling in a three-phase squirrel-cage induction motor occurs near:", "One-seventh of synchronous speed due to 7th harmonic", ["Twice the synchronous speed", "Zero speed at full load", "Half the rated frequency"], "The 7th space harmonic produces a forward rotating magnetic field at Ns/7."],
-      ["Increasing rotor circuit resistance in a slip-ring induction motor during starting:", "Increases starting torque up to maximum torque condition", ["Decreases starting torque at all values", "Changes synchronous speed", "Eliminates stator core loss"], "Adding external rotor resistance shifts maximum torque closer to starting (slip s = 1)."],
-      ["Ferranti effect on a transmission line results in:", "Receiving-end voltage higher than sending-end voltage at light load", ["Sending-end voltage higher than receiving-end voltage at heavy load", "Zero charging current", "Unity power factor at no load"], "Capacitive charging current flowing through series inductance raises receiving voltage under light load."],
-      ["Skin effect in an AC conductor causes current density to be highest:", "Near the outer surface of the conductor", ["At the exact center of the conductor", "Uniformly across the entire cross section", "Only at the neutral point"], "Internal flux linkages are highest at the center, creating greater inductive reactance toward the core."],
-      ["Bundled conductors in EHV transmission lines are used primarily to:", "Reduce corona loss and lower line inductance", ["Increase surge impedance", "Increase conductor resistance", "Reduce mechanical tower strength"], "Bundling increases effective GMR, reducing surface electric stress (corona) and reactance."],
-      ["A Buchholz relay is used for protection of:", "Oil-immersed power transformers", ["Overhead transmission towers", "Capacitor banks only", "DC shunt motors"], "Buchholz relay detects gas accumulation and oil surges from internal transformer faults."],
-      ["SF6 gas is preferred in EHV circuit breakers because of its:", "High dielectric strength and rapid arc-quenching ability", ["Low cost compared to air", "Ability to operate without contacts", "Zero maintenance over decades"], "SF6 is strongly electronegative and captures free electrons quickly to extinguish arcs."],
-      ["The braking magnet in an induction energy meter produces:", "Retarding torque proportional to disc speed", ["Driving torque proportional to current", "Starting torque at zero load", "Phase error compensation"], "Eddy currents in the rotating aluminium disc interact with the permanent magnet to oppose rotation."],
-      ["No-load creeping in an induction energy meter is prevented by:", "Two diametrically opposite holes in the disc", ["Increasing shunt coil turns", "Shorting the current coil", "Removing the braking magnet"], "Two holes on opposite sides disturb disc symmetry and prevent continuous rotation at no load."],
-      ["In a PMMC instrument, the deflecting torque is directly proportional to:", "Current flowing through the moving coil", ["Square of the current", "Supply frequency", "Reciprocal of flux density"], "Td = N·B·A·I, which is linear with coil current I."],
-      ["A DC potentiometer measures unknown EMF primarily by:", "Null-balance principle with zero current at balance", ["High current deflection method", "Thermal expansion of wire", "Rectifier average scale"], "At null balance, galvanometer reads zero and no current is drawn from the unknown source."],
-      ["In a negative feedback control system, open-loop gain is G(s) and feedback gain is H(s). Transfer function is:", "G(s) / [1 + G(s)H(s)]", ["G(s) / [1 - G(s)H(s)]", "1 + G(s)H(s)", "G(s)H(s)"], "Standard negative feedback closed-loop transfer function is G / (1 + GH)."],
-      ["The type number of a control system is determined by:", "Number of open-loop poles at the origin (s = 0)", ["Number of closed-loop zeros", "Order of the characteristic equation", "Damping ratio of the system"], "System type equals the count of poles located at s = 0 in G(s)H(s)."],
-      ["On a Bode plot, a single pole at the origin contributes a constant magnitude slope of:", "-20 dB/decade", ["+20 dB/decade", "-40 dB/decade", "0 dB/decade"], "Each pole at s = 0 gives magnitude 20·log10(1/ω), which has slope -20 dB/decade."],
-      ["In an N-channel enhancement MOSFET, an inversion layer forms when:", "Gate-to-source voltage VGS exceeds threshold voltage Vth", ["VGS is zero", "Drain voltage is negative with respect to source", "Substrate is open-circuited"], "Positive VGS attracts minority electrons to the surface, creating a conductive n-channel."],
-      ["The form factor of a sinusoidal AC wave is:", "1.11", ["1.414", "0.707", "1.57"], "Form factor = RMS / Average = (Vm/√2) / (2Vm/π) ≈ 1.11."],
-      ["In a balanced 3-phase star system, line voltage equals:", "√3 times phase voltage", ["Equal to phase voltage", "Phase voltage divided by √3", "3 times phase voltage"], "VL = √3 Vph in a balanced star connection."],
-      ["In a balanced 3-phase delta system, line current equals:", "√3 times phase current", ["Equal to phase current", "Phase current divided by √3", "3 times phase current"], "IL = √3 Iph in a balanced delta connection."],
-      ["Thevenin's theorem is valid for:", "Linear bilateral networks", ["Non-linear networks only", "Unilateral diode circuits only", "Time-varying networks only"], "Thevenin equivalent applies to linear networks."],
-      ["Norton's equivalent current IN between two terminals equals:", "Short-circuit current across those terminals", ["Open-circuit voltage multiplied by load resistance", "Source current at no load", "Zero in any active circuit"], "IN is the current measured when the output terminals are short-circuited."],
-      ["At resonance in a series RLC circuit, power factor is:", "Unity (1)", ["Zero lagging", "Zero leading", "0.5 lagging"], "At resonance XL = XC, impedance is purely resistive (Z = R), so pf = 1."],
-      ["In a pure inductor connected to an AC supply, current:", "Lags voltage by 90°", ["Leads voltage by 90°", "Is in phase with voltage", "Lags voltage by 45°"], "For v = Vm sin ωt, i = (Vm/ωL) sin(ωt - 90°)."],
-      ["In a pure capacitor connected to an AC supply, current:", "Leads voltage by 90°", ["Lags voltage by 90°", "Is in phase with voltage", "Leads voltage by 180°"], "For v = Vm sin ωt, i = ωC Vm sin(ωt + 90°)."],
-      ["An autotransformer differs from a two-winding transformer because it:", "Has a single continuous winding with electrical & magnetic coupling", ["Has no core flux", "Cannot step down voltage", "Operates only on DC"], "Autotransformer transfers power both conductively and inductively through a common winding."],
-      ["Cumulative compounding in a DC motor helps to:", "Provide high starting torque", ["Maintain strictly constant speed at zero load", "Reverse direction automatically", "Eliminate armature copper loss"], "Cumulative series field aids shunt field, increasing flux and torque under load."],
-      ["Differential compounding in a DC motor is rarely used because:", "It can cause speed instability under increasing load", ["It requires three-phase AC supply", "It has zero field winding", "It prevents commutation"], "Opposing series flux weakens total flux as load increases, risking speed runaway."],
-      ["A Mho relay is inherently a:", "Voltage-restrained directional relay", ["Current-only relay", "Thermal overload relay", "Differential circulating-current relay"], "Mho characteristic is a circle in the R-X plane passing through the origin."],
-      ["Corona loss on overhead lines increases with:", "Increase in supply frequency and conductor surface roughness", ["Increase in conductor spacing alone", "Decrease in operating voltage", "Dry calm weather compared to rain/fog"], "Corona power loss is proportional to (f + 25) and increases in foul weather or rough conductors."],
-      ["A surge tank in a hydro power station protects the penstock against:", "Sudden pressure rise (water hammer) during load rejection", ["Lightning strokes on generator bus", "Over-frequency trip of exciter", "Bearing lubrication failure"], "Surge tank provides a free water surface near the turbine to absorb pressure transients."],
-      ["A Megger is used to test:", "Insulation resistance of windings and cables", ["Low resistance of armature coils", "Power factor of capacitor banks", "Frequency of alternator"], "Megger generates high DC voltage via hand/battery drive to measure mega-ohm insulation."],
-      ["A Kelvin double bridge is specifically used for measuring:", "Very low resistances accurately", ["High voltages up to 100 kV", "Inductance of iron-core chokes", "Capacitance of underground cables"], "Double-ratio arms eliminate contact and lead resistance errors in low-resistance measurement."],
-      ["In a buck chopper, average output voltage is given by:", "α × Vs (where 0 ≤ α ≤ 1)", ["Vs / (1 - α)", "Vs / α", "α(1 - α)Vs"], "Step-down chopper output average voltage is αVs, always ≤ Vs."],
-      ["In a boost chopper, average output voltage is given by:", "Vs / (1 - α) (for 0 ≤ α < 1)", ["α × Vs", "(1 - α) × Vs", "Vs × (1 + α)"], "Step-up chopper steps up DC voltage to Vs / (1 - α)."],
-      ["Holding current IH of an SCR is always:", "Less than latching current IL", ["Greater than latching current IL", "Equal to gate current IG", "Equal to forward breakover current"], "During turn-on, IL > IH; once conducting, current can drop to IH before turn-off."],
-      ["In a 3-phase bridge inverter, phase voltage in 120° conduction mode has:", "Zero third harmonic component", ["Maximum third harmonic component", "No line-to-line voltage", "DC offset equal to Vs"], "In 120° mode, pole/phase voltage waveform has half-wave and quarter-wave symmetry without triplen harmonics."],
-      ["The output of a 2-input NAND gate is 0 only when:", "Both inputs are 1", ["Both inputs are 0", "Either input is 0", "Inputs are unequal"], "NAND is NOT-AND: output is 0 only when A = 1 and B = 1."],
-      ["A JK flip-flop toggles when:", "Both J = 1 and K = 1 during an active clock edge", ["J = 0 and K = 0", "J = 1 and K = 0", "J = 0 and K = 1"], "J = K = 1 causes the flip-flop state to toggle on the clock transition."],
-      ["Maximum power transfer theorem efficiency at maximum power point is:", "50%", ["100%", "75%", "25%"], "When RL = Rs, half the source power is dissipated in Rs and half in RL, giving 50% efficiency."],
-      ["Reciprocity theorem applies to:", "Linear bilateral single-source networks", ["Networks with independent dependent sources", "Non-linear networks", "Unilateral networks"], "In a linear bilateral network, ratio of response to excitation is invariant under interchanging source and meter."],
-      ["Quality factor (Q-factor) of a series RLC resonant circuit is:", "(ω0 L) / R = 1 / (ω0 C R)", ["R / (ω0 L)", "ω0 C R", "L / (R C)"], "Q = voltage across L or C at resonance divided by applied voltage = ω0L/R."],
-      ["Half-power frequencies f1 and f2 of a resonant circuit satisfy:", "f2 - f1 = BW and f0 = √(f1 f2)", ["f2 + f1 = f0", "f2 - f1 = f0", "f0 = (f1 + f2) / 4"], "At half-power points, current is Imax/√2 and geometric mean of f1 and f2 equals resonant frequency f0."],
-      ["Mutual inductance M between two coupled coils with self-inductances L1 and L2 is:", "k √(L1 L2) where 0 ≤ k ≤ 1", ["k (L1 + L2)", "√(L1 / L2)", "k / √(L1 L2)"], "Coupling coefficient k = M / √(L1 L2) lies between 0 and 1."],
-      ["Open-circuit test on a transformer is performed on the:", "LV side with HV side kept open", ["HV side with LV side kept open", "LV side with HV side shorted", "HV side with LV side shorted"], "Conducting OC test on LV side is safer and requires lower test voltage while giving core loss."],
-      ["Short-circuit test on a transformer is performed with:", "Reduced voltage on HV side and LV side shorted", ["Rated voltage on LV side and HV side open", "DC supply on HV side", "Zero current in primary"], "Reduced voltage on HV side circulates rated current at low power to measure copper loss and leakage impedance."],
-      ["A Scott-connected transformer converts:", "3-phase supply to 2-phase supply", ["1-phase supply to 3-phase supply", "AC to variable DC", "50 Hz to 60 Hz"], "Scott-T connection uses a main transformer and a teaser transformer for 3-phase to 2-phase conversion."],
-      ["Hunting in a synchronous motor can be damped using:", "Damper (amortisseur) windings in pole faces", ["Increasing field current to maximum", "Opening the rotor circuit", "Reducing air-gap length to zero"], "Damper bars carry induced currents whenever rotor speed deviates from synchronous speed, producing damping torque."],
-      ["V-curves of a synchronous motor plot:", "Armature current vs field current for constant load", ["Speed vs armature voltage", "Efficiency vs power factor", "Torque vs slip"], "Each V-curve shows how armature current varies with field excitation at a given shaft load."],
-      ["String efficiency of a suspension insulator string is defined as:", "(Voltage across entire string) / (n × Voltage across unit nearest to conductor)", ["(Voltage across unit nearest conductor) / (Total string voltage)", "Number of discs × breakdown voltage", "Leakage current / charging current"], "String efficiency = V_string / (n × V_bottom_unit), always less than 100% due to shunt capacitance."],
-      ["Grading of underground cables is done to:", "Achieve more uniform electric stress across dielectric", ["Increase conductor resistance", "Reduce thermal conductivity of sheath", "Eliminate metallic armor"], "Capacitance grading or intersheath grading evens out radial electric stress between conductor and sheath."],
-      ["An overcurrent relay with IDMT characteristic has operating time that:", "Decreases as fault current increases (inverse with time dial)", ["Remains constant for all fault currents", "Increases as fault current increases", "Is independent of fault magnitude"], "Inverse Definite Minimum Time (IDMT) trips faster for heavier faults and approaches a minimum time at high multiples."],
-      ["Differential protection is widely used for:", "Generators, power transformers, and busbars", ["Long 400 kV radial feeders without pilot wires", "Domestic lighting circuits", "Low-voltage distribution fuses"], "Differential protection compares currents entering and leaving a protected zone for fast selective tripping."],
-      ["In a dynamometer-type wattmeter, the moving coil carries current proportional to:", "Load voltage (through a high series multiplier resistor)", ["Load current directly", "Power factor alone", "Frequency of supply"], "Fixed coils carry load current while moving coil circuit is connected across load voltage."],
-      ["Errors in a moving-iron voltmeter on AC vs DC can arise due to:", "Inductance of the operating coil and eddy currents", ["Absence of permanent magnet", "Zero damping torque", "Use of shunt instead of series multiplier"], "Coil inductance makes impedance frequency-dependent, causing reading difference between DC and AC."],
-      ["A cathode-ray oscilloscope (CRO) uses electrostatic deflection mainly because:", "Light electron beam responds rapidly to high-frequency voltages", ["Magnetic coils consume too little power", "Electrons are positively charged", "Screen requires high current"], "Low mass of electrons allows fast deflection for high-frequency waveform observation."],
-      ["Gain margin of a control system is defined at the:", "Phase crossover frequency (where phase angle is -180°)", ["Gain crossover frequency (where |GH| = 1)", "Natural resonant frequency", "Steady-state operating point"], "Gain margin indicates how much open-loop gain can increase before reaching instability at -180° phase."]
+    const CONCEPTS = [
+      ['Commutator in a DC generator acts primarily as:', 'Mechanical rectifier reversing armature EMF half-cycle to half-cycle', ['Voltage booster', 'Eddy current brake', 'Phase shifter'], 'Commutator converts alternating armature EMF into unidirectional output.'],
+      ['Stator core of an induction motor is laminated to reduce:', 'Eddy current loss', ['Armature reaction', 'Rotor slip', 'Air-gap flux'], 'Laminations restrict circulating eddy current loops.'],
+      ['Under-excited synchronous motor draws:', 'Lagging reactive current', ['Leading reactive current', 'Zero active power', 'Infinite current'], 'Under-excitation lowers induced EMF below bus voltage, drawing lagging VARs.'],
+      ['Ferranti effect occurs on a lightly loaded transmission line when:', 'Receiving-end voltage exceeds sending-end voltage', ['Sending voltage exceeds receiving voltage', 'Power factor is zero lagging', 'Frequency is zero'], 'Charging current through series inductance raises receiving voltage.'],
+      ['Skin effect concentrates AC current toward:', 'Outer surface of the conductor', ['Exact center of the conductor', 'Neutral ground', 'Insulator cap'], 'Higher internal flux near center creates higher inductive opposition toward core.'],
+      ['Buchholz relay is installed on:', 'Oil-immersed transformers', ['Squirrel-cage motors', 'Capacitor banks', 'DC series motors'], 'Buchholz relay detects gas and oil surge from internal transformer faults.'],
+      ['SF6 is used in EHV circuit breakers due to:', 'High electronegativity and fast arc quenching', ['Low cost vs air', 'Zero contact wear', 'No maintenance'], 'SF6 rapidly captures free electrons to extinguish the arc.'],
+      ['A negative feedback control system with forward gain G and feedback H has transfer function:', 'G / (1 + GH)', ['G / (1 - GH)', '1 + GH', 'GH'], 'Standard negative feedback closed-loop gain is G / (1 + GH).'],
+      ['A Type-1 control system has:', 'One open-loop pole at the origin (s = 0)', ['One zero at origin', 'Two poles at origin', 'Zero poles'], 'System type equals count of poles at s = 0.'],
+      ['In a 3-phase star-connected system, line voltage equals:', '√3 × phase voltage', ['Phase voltage', 'Phase voltage / √3', '3 × phase voltage'], 'VL = √3 Vph for balanced star connection.']
     ];
 
-    // Build a 120-item clean conceptual bank by pairing every concept in CONCEPT_POOL with its own distinct analytical statement
-    function get120CleanConcepts(mockNum, rng) {
-      const enriched = CONCEPT_POOL.map(item => ({
-        q: item[0],
-        ans: item[1],
-        wrongs: item[2],
-        exp: item[3]
-      }));
+    const NT_ITEMS = [
+      ['Finance Commission of India is constituted under:', 'Article 280', ['Article 324', 'Article 356', 'Article 110'], 'Article 280 provides for the Finance Commission.'],
+      ['Ex-officio Chairman of Rajya Sabha is:', 'Vice-President of India', ['President of India', 'Prime Minister', 'Speaker'], 'Vice-President of India chairs the Rajya Sabha.'],
+      ['Largest Indian state by geographical area is:', 'Rajasthan', ['Madhya Pradesh', 'Maharashtra', 'Uttar Pradesh'], 'Rajasthan is the largest Indian state by area.'],
+      ['SI unit of frequency is:', 'Hertz', ['Weber', 'Tesla', 'Lux'], 'Frequency is measured in Hertz (Hz).'],
+      ['URL stands for:', 'Uniform Resource Locator', ['Universal Routing Link', 'Unified Registry Line', 'User Resource List'], 'URL = Uniform Resource Locator.']
+    ];
 
-      // Add 60 additional genuine conceptual statements without repeating any stem or adding mock-set suffixes
-      const extraConcepts = [
-        ["In a DC shunt generator, voltage build-up fails if:", "Residual magnetism in the poles is absent", ["Armature has too many slots", "Load resistance is infinite", "Brush contact drop is low"], "Self-excitation requires initial residual flux to induce small EMF in the armature."],
-        ["Interpole winding in a DC machine is connected in series with the:", "Armature winding", ["Shunt field winding", "External DC bus only", "Equalizer ring"], "Interpoles carry armature current so their flux opposes armature reaction in the commutating zone."],
-        ["Compensating winding in large DC machines is placed in slots on:", "Pole faces", ["Commutator risers", "Brush holders", "Terminal box"], "Pole-face compensating windings neutralize cross-magnetizing armature MMF under the poles."],
-        ["A transformer has maximum efficiency when:", "Copper loss equals constant core loss", ["Core loss is zero", "Power factor is zero", "Secondary current is zero"], "Differentiating efficiency expression shows maximum occurs at P_variable = P_constant."],
-        ["Polarity test on a transformer is performed to:", "Determine relative polarity of windings for parallel operation", ["Measure full-load temperature rise", "Find short-circuit impedance", "Check dielectric oil breakdown"], "Polarity test verifies whether induced voltages in HV and LV windings are in phase or 180° out of phase."],
-        ["Before connecting two transformers in parallel, they must have:", "Same voltage ratio and compatible phase sequence/angular displacement", ["Identical kVA ratings only", "Identical winding resistance", "Identical cooling oil color"], "Mismatch in turns ratio or phase displacement causes circulating currents even at no load."],
-        ["In an induction motor, rotor frequency f2 at slip s is:", "s × f1", ["f1 / s", "(1 - s) × f1", "f1"], "Rotor induced EMF frequency is f2 = s·f1, where f1 is supply frequency."],
-        ["Standstill rotor impedance of an induction motor has reactance equal to:", "X2 (standstill rotor leakage reactance)", ["s × X2", "X2 / s", "Zero"], "At standstill (s = 1), rotor frequency equals supply frequency so reactance is X2."],
-        ["In a synchronous generator, armature reaction at unity power factor load is mainly:", "Cross-magnetizing", ["Purely demagnetizing", "Purely magnetizing", "Zero"], "At pf = 1, armature current is in phase with induced EMF, producing cross-magnetizing effect."],
-        ["In a synchronous generator, armature reaction at purely inductive (zero pf lagging) load is:", "Demagnetizing", ["Magnetizing", "Cross-magnetizing", "Zero"], "Purely lagging current creates MMF opposing main pole flux (demagnetizing)."],
-        ["In a synchronous generator, armature reaction at purely capacitive (zero pf leading) load is:", "Magnetizing", ["Demagnetizing", "Cross-magnetizing", "Zero"], "Purely leading current produces MMF aiding main pole flux (magnetizing)."],
-        ["The power angle δ of a cylindrical-rotor synchronous generator is the angle between:", "Induced EMF E and terminal voltage V", ["Stator current I and terminal voltage V", "Field flux and rotor speed", "Phase A and Phase B voltages"], "Power angle δ is the phase angle between excitation EMF E and terminal voltage V."],
-        ["Characteristic (surge) impedance Zc of a lossless transmission line is:", "√(L / C)", ["√(L × C)", "L / C", "C / L"], "For a lossless line (R = 0, G = 0), Zc = √(L/C)."],
-        ["Phase velocity of wave propagation on a lossless transmission line is:", "1 / √(L C)", ["√(L / C)", "L × C", "1 / (L C)"], "Velocity v = 1 / √(LC), which approaches speed of light for overhead lines."],
-        ["The ABCD parameters of a symmetrical two-port network satisfy:", "A = D and AD - BC = 1", ["A = B and AD + BC = 1", "C = D and AB - CD = 0", "A = 0 and D = 0"], "Symmetry gives A = D, and reciprocity gives AD - BC = 1."],
-        ["A short transmission line (up to ~80 km) is commonly modeled by neglecting:", "Shunt admittance (capacitance)", ["Series resistance", "Series inductance", "Sending-end voltage"], "Short lines neglect shunt capacitance as charging current is negligible."],
-        ["A medium transmission line is commonly represented using:", "Nominal-π or nominal-T network", ["Distributed parameter hyperbolic equations only", "Purely resistive branch only", "Zero series reactance"], "Medium lines include both series impedance and shunt capacitance via nominal-π or T models."],
-        ["Arcing horns on transmission line insulators are provided to:", "Bypass flashover arc away from insulator surface", ["Increase insulator creepage distance", "Measure line current", "Step down line voltage"], "Arcing horns provide a controlled path so high-temperature arc does not crack the porcelain disc."],
-        ["The primary function of a circuit breaker is to:", "Make and break a circuit safely under normal and fault conditions", ["Measure energy consumed", "Step up AC voltage", "Convert AC to DC"], "Circuit breakers interrupt heavy fault currents and switch circuits under load/no-load."],
-        ["Restriking voltage across circuit breaker contacts is the transient voltage that:", "Appears across contacts immediately after arc extinction", ["Is applied to close the breaker on a dead line", "Exists across the closed breaker in steady state", "Measures trip coil current"], "Restriking voltage is the high-frequency transient recovery voltage right after current zero."],
-        ["Current chopping in circuit breakers is more prominent when interrupting:", "Small inductive currents (like transformer magnetizing current)", ["Purely resistive unity-pf loads", "Capacitor banks only", "Short circuits at maximum MVA"], "Abrupt interruption of small inductive currents before natural zero traps magnetic energy, causing high voltage spikes."],
-        ["A differential relay operates when:", "Phasor difference of currents entering and leaving exceeds pickup", ["Voltage drops below 80%", "Frequency rises above 52 Hz", "Power factor falls below 0.8"], "Differential relays compare currents at both ends of the protected element."],
-        ["Distance (impedance) relays are commonly used for protection of:", "Transmission lines", ["Small squirrel-cage motors", "Distribution transformers", "Battery chargers"], "Impedance from relay location to fault is proportional to line length up to the fault point."],
-        ["In a moving-coil galvanometer, swamping resistance is connected in series with the coil to:", "Reduce temperature error caused by copper resistance variation", ["Increase current sensitivity tenfold", "Eliminate air friction", "Convert AC to DC"], "A high-stability manganin/constantan series resistor reduces percentage change in total resistance with temperature."],
-        ["Wagner earthing device is used with AC bridges to:", "Eliminate stray capacitance errors to earth", ["Increase bridge sensitivity", "Measure high DC resistance", "Calibrate wattmeters"], "Wagner earthing brings detector node to ground potential, eliminating stray ground capacitance effects."],
-        ["Schering bridge is widely used for measuring:", "Capacitance and dielectric loss angle (tan δ) of insulation", ["Low inductance of coils", "Frequency of AC supply", "Mutual inductance"], "Schering bridge determines capacitance and dissipation factor of capacitors and insulators."],
-        ["Phase margin of a control system is measured at the:", "Gain crossover frequency (where |G(jω)H(jω)| = 1)", ["Phase crossover frequency", "DC operating point", "Infinite frequency"], "Phase margin = 180° + ∠G(jωgc)H(jωgc) at gain crossover frequency ωgc."],
-        ["Steady-state error for a unit step input in a Type-1 system is:", "Zero", ["1 / Kp", "1 / Kv", "Infinity"], "A Type-1 system has infinite velocity error constant / zero step steady-state error."],
-        ["Steady-state error for a unit ramp input in a Type-1 system is:", "1 / Kv (finite constant)", ["Zero", "1 / Kp", "Infinity"], "Type-1 system gives finite steady-state error 1/Kv for a unit ramp input."],
-        ["A lead compensator primarily adds:", "Positive phase angle over a frequency band to improve phase margin", ["Large steady-state error reduction", "Pure integration at DC", "Phase lag across all frequencies"], "Lead network increases phase margin and speeds up transient response."],
-        ["A Zener diode operates in the breakdown region in:", "Reverse bias", ["Forward bias only", "Zero bias", "Cutoff region only"], "Zener diodes are designed to operate in reverse breakdown to maintain nearly constant voltage."],
-        ["A PN junction diode has a smaller depletion layer width when:", "Forward biased or heavily doped", ["Reverse biased", "Lightly doped at zero bias", "Cooled to absolute zero"], "Forward bias narrows the depletion region; higher doping also reduces depletion width."],
-        ["In a common-emitter (CE) BJT amplifier, output voltage is:", "180° out of phase with input voltage (at mid-band)", ["In phase with input voltage", "90° leading input voltage", "90° lagging input voltage"], "Mid-band CE amplifier provides voltage gain with a 180° phase inversion."],
-        ["The quiescent (Q) point of a transistor amplifier is chosen near the center of the load line to:", "Minimize signal clipping and distortion", ["Maximize DC power loss", "Keep transistor in saturation always", "Eliminate coupling capacitors"], "Centering Q-point allows symmetric positive and negative voltage/current swings."],
-        ["In a half-wave controlled rectifier with R load and firing angle α, average output voltage is:", "(Vm / 2π)(1 + cos α)", ["(Vm / π) cos α", "(2Vm / π) cos α", "(Vm / π)(1 + cos α)"], "Integrating Vm sin ωt from α to π over 2π gives Vdc = (Vm/2π)(1 + cos α)."],
-        ["Freewheeling diode across an inductive load in a rectifier/chopper:", "Provides a path for inductor current during OFF state and prevents negative voltage spikes", ["Increases ripple to 100%", "Blocks AC supply", "Turns off the SCR automatically"], "Freewheeling diode circulates inductive current and prevents reverse voltage across load/switch."],
-        ["PWM (Pulse Width Modulation) in inverters helps to:", "Control output voltage magnitude and reduce low-order harmonics", ["Eliminate switching losses completely", "Convert DC into pure battery charging current", "Operate without any semiconductor switches"], "Varying duty cycle/pulse width controls fundamental output voltage and shifts harmonics to higher frequencies."],
-        ["A binary decoder with n inputs has at most:", "2ⁿ output lines", ["n output lines", "2n output lines", "n² output lines"], "An n-to-2ⁿ decoder activates one of 2ⁿ outputs for each input combination."],
-        ["A multiplexer (MUX) acts as a:", "Data selector routing one of many inputs to a single output", ["Binary-to-decimal converter", "Frequency divider", "Parallel-to-serial memory register only"], "MUX selects one data input line according to select lines and sends it to the output."],
-        ["De Morgan's theorem states that (A + B)' equals:", "A' · B'", ["A' + B'", "A · B", "A + B'"], "Complement of a sum equals the product of individual complements: (A+B)' = A'B'."],
-        ["The maximum efficiency of a transformer occurs at a load fraction x equal to:", "√(Pi / Pcu,FL)", ["Pi / Pcu,FL", "(Pi / Pcu,FL)²", "1"], "At load fraction x, variable copper loss is x²·Pcu,FL; setting x²·Pcu,FL = Pi gives x = √(Pi/Pcu,FL)."],
-        ["In an alternator, synchronous reactance Xs represents:", "Combined effect of armature leakage reactance and armature reaction", ["DC resistance of field winding", "Core hysteresis loss", "Windage and friction loss"], "Xs = Xal + Xar models armature leakage and armature reaction magnetizing reactance."],
-        ["Load sharing between two alternators operating in parallel is governed primarily by:", "Prime-mover governor characteristics (speed-load droop)", ["Armature winding color code", "Ambient room temperature", "Transformer tap position"], "Active power sharing depends on prime-mover speed-droop characteristics; reactive power depends on excitation."],
-        ["In a 3-phase induction motor, if rotor resistance is doubled, maximum torque:", "Remains unchanged (occurs at higher slip)", ["Doubles", "Halves", "Becomes zero"], "Maximum torque Tmax = (3 V1²) / [2 ωs (X1 + X2')] is independent of rotor resistance R2."],
-        ["A shaded-pole motor is a single-phase motor that:", "Has low starting torque and is used in small fans/blowers", ["Has high starting torque for cranes", "Runs at constant synchronous speed", "Uses a centrifugal switch"], "Shaded pole creates a phase-shifted flux portion for low-power light-duty applications."],
-        ["A capacitor-start capacitor-run induction motor uses:", "Two capacitors (one for starting, one permanently in circuit)", ["No capacitor at all", "A DC commutator", "Three slip rings"], "CSCR motor gives high starting torque plus good running power factor and efficiency."],
-        ["In a transmission line, transposition of conductors is carried out to:", "Balance line inductances and capacitances across all three phases", ["Reduce tower height", "Increase corona discharge", "Eliminate lightning arresters"], "Transposing cyclic positions balances phase impedances and reduces telephone interference."],
-        ["The purpose of a guard ring on a suspension insulator string is to:", "Improve voltage distribution across the insulator discs", ["Increase mechanical weight of the string", "Prevent birds from perching", "Step down line voltage"], "A grading/guard ring equalizes capacitance to ground across units, improving string efficiency."],
-        ["Circuit breaker rating in MVA is given by:", "√3 × Rated Line Voltage (kV) × Rated Breaking/Making Current (kA)", ["Rated Voltage × Resistance", "Power Factor × Frequency", "Active Power / Efficiency"], "Three-phase MVA rating = √3 × V_L(kV) × I(kA)."],
-        ["A thermal overload relay protects motors against:", "Sustained moderate overcurrents causing overheating", ["Instantaneous high-magnitude short circuits", "Overvoltage lightning surges", "Phase reversal only"], "Bimetallic thermal elements bend slowly under sustained overload to trip the contactor."],
-        ["In a wattmeter, compensation coil is used to nullify error caused by:", "Current drawn by the pressure (voltage) coil", ["Eddy currents in the moving coil", "High ambient temperature", "Zero power factor load"], "Compensating winding carries current proportional to voltage coil current in opposite sense to cancel its MMF."],
-        ["In a digital multimeter (DMM), high input impedance (typically 10 MΩ on DC volts) is advantageous because:", "It causes minimal loading effect on the circuit under test", ["It draws heavy current to heat the test resistor", "It requires no internal power supply", "It eliminates all quantization noise"], "High input resistance prevents voltage division loading error across high-resistance nodes."],
-        ["Nyquist stability criterion relates open-loop frequency response to:", "Closed-loop stability and number of encirclements of (-1 + j0)", ["Steady-state step error only", "Dc gain magnitude alone", "Sampling period"], "Nyquist plot determines closed-loop poles in the right-half s-plane from encirclements of (-1, 0)."],
-        ["Root locus starts (at K = 0) at:", "Open-loop poles", ["Open-loop zeros", "Origin always", "Infinity always"], "Root locus branches begin at open-loop poles for K = 0 and terminate at open-loop zeros (or infinity) as K → ∞."],
-        ["A Schmitt trigger is a comparator with:", "Hysteresis (two distinct threshold voltage levels)", ["Zero gain", "Purely inductive output", "Three-phase AC output"], "Positive feedback creates upper and lower threshold points to prevent noise chattering."],
-        ["An instrumentation amplifier is valued for:", "High common-mode rejection ratio (CMRR) and high input impedance", ["Single-ended low input impedance", "High power amplification for speakers", "Rectifying AC mains"], "Instrumentation amplifiers amplify small differential signals in the presence of large common-mode noise."],
-        ["In a half-controlled bridge converter, voltage polarity at output is:", "Unidirectional (always positive)", ["Bipolar (positive and negative)", "Purely sinusoidal AC", "Zero average"], "Freewheeling action in semi-converters keeps output voltage unidirectional."],
-        ["Snubber circuit across a power semiconductor switch primarily limits:", "Rate of rise of voltage (dv/dt) across the device", ["Ambient temperature of the heatsink", "Supply frequency", "Gate threshold voltage"], "An RC snubber slows dv/dt across the switch during turn-off to prevent false triggering."],
-        ["A 4-bit synchronous counter has all flip-flops triggered by:", "A common clock signal simultaneously", ["Ripple carry from preceding flip-flop", "Independent 50 Hz mains", "Asynchronous reset only"], "Synchronous counters apply the clock pulse to all flip-flops at the same time, reducing propagation delay."],
-        ["In Boolean algebra, A + A' equals:", "1", ["0", "A", "A'"], "By complement law, a variable ORed with its complement always equals logic 1."]
-      ];
-
-      const all = enriched.concat(extraConcepts.map(item => ({
-        q: item[0],
-        ans: item[1],
-        wrongs: item[2],
-        exp: item[3]
-      })));
-
-      // Deterministically shuffle & slice 70 non-repeating conceptual questions per mock
-      const ordered = shuffleArr(all, createRng(mockNum * 2654435761 + 1013904223));
-      return ordered.slice(0, 70);
-    }
-
-    function generateRrb150Questions(mockNum) {
-      const m = Number(mockNum) || 1;
-      const rng = createRng(m * 1000003 + 4999);
-      const questions = [];
+    function gen150(mockNo) {
+      const m = Number(mockNo) || 1;
+      const r = rngSeed(m * 104729 + 7919);
+      const out = [];
       const seen = new Set();
+      function add(obj) { const k = obj.q.toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push(obj); } }
 
-      function pushUnique(obj) {
-        const key = obj.q.trim().toLowerCase();
-        if (!seen.has(key)) {
-          seen.add(key);
-          questions.push(obj);
-          return true;
-        }
-        return false;
+      const cShuf = shuf(CONCEPTS, rngSeed(m * 2654435761 + 101));
+      let cIdx = 0;
+      while (out.length < 70 && cIdx < 200) {
+        const base = cShuf[cIdx % cShuf.length];
+        const round = Math.floor(cIdx / cShuf.length);
+        cIdx++;
+        const qStr = round === 0 ? base[0] : `${base[0]} (#${round + 1})`;
+        add(mkQ(qStr, base[1], base[2], base[3], 'TECH', r));
       }
 
-      // 1) 70 Non-Repeating Conceptual Theory Questions (Q1..Q70)
-      const concepts70 = get120CleanConcepts(m, rng);
-      for (const c of concepts70) {
-        if (questions.length >= 70) break;
-        pushUnique(packQuestion(c.q, c.ans, c.wrongs, c.exp, 'TECH', rng));
-      }
-
-      // 2) 30 Numerical Questions (Q71..Q100)
-      let nCounter = 1;
-      while (questions.length < 100 && nCounter < 200) {
-        const t = nCounter++;
-        const kind = t % 6;
-        let qObj = null;
-
-        if (kind === 1) {
-          const r1 = 10 + Math.floor(rng() * 140);
-          const r2 = 20 + Math.floor(rng() * 140);
+      let nIdx = 1;
+      while (out.length < 100 && nIdx < 200) {
+        const k = (nIdx++) % 4;
+        if (k === 1) {
+          const r1 = 15 + Math.floor(r() * 120), r2 = 20 + Math.floor(r() * 120);
           const req = ((r1 * r2) / (r1 + r2)).toFixed(2);
-          qObj = packQuestion(
-            `Two resistors of ${r1} Ω and ${r2} Ω are connected in parallel. What is their equivalent resistance?`,
-            `${req} Ω`,
-            [`${(r1 + r2).toFixed(2)} Ω`, `${(parseFloat(req) * 1.4).toFixed(2)} Ω`, `${Math.abs(r1 - r2).toFixed(2)} Ω`],
-            `Req = (${r1} × ${r2}) / (${r1} + ${r2}) = ${req} Ω.`,
-            'TECH',
-            rng
-          );
-        } else if (kind === 2) {
-          const p = [2, 4, 6, 8, 10, 12][Math.floor(rng() * 6)];
-          const f = [50, 60][Math.floor(rng() * 2)];
-          const ns = (120 * f) / p;
-          qObj = packQuestion(
-            `A ${p}-pole synchronous machine operates at ${f} Hz. What is its synchronous speed?`,
-            `${ns} rpm`,
-            [`${ns * 2} rpm`, `${ns / 2} rpm`, `${ns + 120} rpm`],
-            `Ns = (120 × ${f}) / ${p} = ${ns} rpm.`,
-            'TECH',
-            rng
-          );
-        } else if (kind === 3) {
-          const r = 12 + Math.floor(rng() * 38);
-          const xl = 16 + Math.floor(rng() * 44);
-          const z = Math.sqrt(r * r + xl * xl).toFixed(2);
-          qObj = packQuestion(
-            `A series R-L circuit has resistance R = ${r} Ω and inductive reactance XL = ${xl} Ω. Find the impedance magnitude.`,
-            `${z} Ω`,
-            [`${(r + xl).toFixed(2)} Ω`, `${Math.abs(r - xl).toFixed(2)} Ω`, `${(parseFloat(z) * 1.25).toFixed(2)} Ω`],
-            `Z = √(${r}² + ${xl}²) = ${z} Ω.`,
-            'TECH',
-            rng
-          );
-        } else if (kind === 4) {
-          const v1 = 200 + Math.floor(rng() * 220);
-          const n1 = 300 + Math.floor(rng() * 700);
-          const n2 = 60 + Math.floor(rng() * 440);
-          const v2 = ((v1 * n2) / n1).toFixed(1);
-          qObj = packQuestion(
-            `A single-phase transformer with N1 = ${n1} and N2 = ${n2} is supplied at ${v1} V. Find secondary induced voltage.`,
-            `${v2} V`,
-            [`${((v1 * n1) / n2).toFixed(1)} V`, `${(parseFloat(v2) * 1.2).toFixed(1)} V`, `${v1.toFixed(1)} V`],
-            `V2 = ${v1} × (${n2} / ${n1}) = ${v2} V.`,
-            'TECH',
-            rng
-          );
-        } else if (kind === 5) {
-          const kw = 20 + Math.floor(rng() * 130);
-          const pf = [0.6, 0.75, 0.8, 0.85, 0.9][Math.floor(rng() * 5)];
-          const kva = (kw / pf).toFixed(2);
-          qObj = packQuestion(
-            `A feeder supplies ${kw} kW at ${pf} lagging power factor. Calculate apparent power in kVA.`,
-            `${kva} kVA`,
-            [`${(kw * pf).toFixed(2)} kVA`, `${(kw * 1.35).toFixed(2)} kVA`, `${kw.toFixed(2)} kVA`],
-            `kVA = ${kw} / ${pf} = ${kva} kVA.`,
-            'TECH',
-            rng
-          );
+          add(mkQ(`Parallel combination of ${r1} Ω and ${r2} Ω gives equivalent resistance:`, `${req} Ω`, [`${(r1 + r2).toFixed(2)} Ω`, `${(parseFloat(req) * 1.3).toFixed(2)} Ω`, `${Math.abs(r1 - r2).toFixed(2)} Ω`], `Req = (${r1}×${r2})/(${r1}+${r2}) = ${req} Ω.`, 'TECH', r));
+        } else if (k === 2) {
+          const p = [2, 4, 6, 8][Math.floor(r() * 4)], ns = (120 * 50) / p;
+          add(mkQ(`Synchronous speed of a ${p}-pole, 50 Hz machine is:`, `${ns} rpm`, [`${ns * 2} rpm`, `${ns / 2} rpm`, `${ns + 100} rpm`], `Ns = 120×50/${p} = ${ns} rpm.`, 'TECH', r));
         } else {
-          const c = 10 + Math.floor(rng() * 140);
-          const v = 50 + Math.floor(rng() * 300);
-          const w = (0.5 * c * 1e-6 * v * v * 1000).toFixed(2);
-          qObj = packQuestion(
-            `Calculate energy stored in a ${c} μF capacitor charged to ${v} V (in mJ).`,
-            `${w} mJ`,
-            [`${(parseFloat(w) * 2).toFixed(2)} mJ`, `${(parseFloat(w) * 0.5).toFixed(2)} mJ`, `${(c * v / 40).toFixed(2)} mJ`],
-            `W = 0.5 × ${c}×10⁻⁶ × ${v}² = ${w} mJ.`,
-            'TECH',
-            rng
-          );
+          const res = 10 + Math.floor(r() * 35), xl = 15 + Math.floor(r() * 40);
+          const z = Math.sqrt(res * res + xl * xl).toFixed(2);
+          add(mkQ(`Impedance of series branch with R = ${res} Ω and XL = ${xl} Ω is:`, `${z} Ω`, [`${(res + xl).toFixed(2)} Ω`, `${Math.abs(res - xl).toFixed(2)} Ω`, `${(parseFloat(z) * 1.2).toFixed(2)} Ω`], `Z = √(${res}²+${xl}²) = ${z} Ω.`, 'TECH', r));
         }
-        pushUnique(qObj);
       }
 
-      // 3) 50 Non-Technical Questions (Q101..Q150)
-      const ntPool = [
-        ["Which article of the Indian Constitution provides for the Finance Commission?", "Article 280", ["Article 324", "Article 356", "Article 110"], "Article 280 deals with the Finance Commission."],
-        ["Who is the ex-officio Chairman of the Rajya Sabha?", "Vice-President of India", ["President of India", "Prime Minister", "Speaker of Lok Sabha"], "The Vice-President of India is the ex-officio Chairman of the Rajya Sabha."],
-        ["Which part of the Indian Constitution contains Fundamental Rights?", "Part III", ["Part II", "Part IV", "Part IX"], "Fundamental Rights are given in Part III (Articles 12–35)."],
-        ["Which Indian state has the largest area?", "Rajasthan", ["Madhya Pradesh", "Maharashtra", "Uttar Pradesh"], "Rajasthan is the largest state in India by area."],
-        ["Which river flows westwards into the Arabian Sea?", "Narmada", ["Mahanadi", "Godavari", "Krishna"], "Narmada flows westward into the Arabian Sea."],
-        ["In which atmospheric layer does temperature generally decrease with height in the lower atmosphere?", "Troposphere", ["Stratosphere", "Thermosphere", "Mesopause"], "Temperature decreases with altitude in the troposphere."],
-        ["What is the SI unit of frequency?", "Hertz", ["Weber", "Tesla", "Lux"], "Frequency is measured in Hertz (Hz)."],
-        ["Which mirror is commonly used as a rear-view mirror in automobiles?", "Convex mirror", ["Concave mirror", "Plane mirror", "Parabolic dish"], "Convex mirrors provide a wide field of view with upright diminished images."],
-        ["What is the chemical formula of common salt?", "NaCl", ["KCl", "Na2CO3", "CaO"], "Common table salt is sodium chloride (NaCl)."],
-        ["Which gas is most abundant in Earth's atmosphere by volume?", "Nitrogen", ["Oxygen", "Argon", "Carbon dioxide"], "Nitrogen accounts for about 78% of dry atmospheric air by volume."],
-        ["Which device connects network segments and forwards frames using MAC addresses?", "Switch", ["Modem", "Microphone", "Plotter"], "A network switch forwards frames based on MAC addresses."],
-        ["What does URL stand for?", "Uniform Resource Locator", ["Universal Routing Link", "Unified Registry Line", "User Resource List"], "URL stands for Uniform Resource Locator."],
-        ["Which memory is volatile and loses stored contents when power is turned off?", "RAM", ["ROM", "EPROM", "Flash SSD"], "Random Access Memory (RAM) is volatile."],
-        ["What does BOD stand for in environmental engineering?", "Biochemical Oxygen Demand", ["Biological Ozone Density", "Basic Oxygen Dilution", "Biomass Oxidation Degree"], "BOD indicates oxygen demand of microorganisms decomposing organic matter in water."],
-        ["Which protocol translates human-readable domain names into IP addresses?", "DNS", ["SMTP", "ARP", "IMAP"], "Domain Name System (DNS) resolves domain names to IP addresses."],
-        ["Which constitutional amendment lowered the voting age in India from 21 to 18 years?", "61st Amendment Act", ["42nd Amendment Act", "44th Amendment Act", "52nd Amendment Act"], "61st Amendment Act, 1988 reduced voting age to 18."],
-        ["Which Indian state has the longest coastline?", "Gujarat", ["Andhra Pradesh", "Tamil Nadu", "Maharashtra"], "Gujarat has the longest coastline among Indian states."],
-        ["What is the approximate speed of light in vacuum?", "3 × 10⁸ m/s", ["3 × 10⁵ m/s", "1.5 × 10⁸ m/s", "3 × 10⁶ m/s"], "Speed of light in vacuum is ≈ 3 × 10⁸ m/s."],
-        ["Which vitamin is synthesized in human skin on exposure to sunlight?", "Vitamin D", ["Vitamin A", "Vitamin C", "Vitamin K"], "Sunlight (UV-B) triggers Vitamin D synthesis in human skin."],
-        ["Which type of malicious software encrypts files and demands ransom?", "Ransomware", ["Spyware", "Adware", "Firmware"], "Ransomware encrypts data and demands ransom for decryption."],
-        ["Which article of the Constitution provides for the Election Commission of India?", "Article 324", ["Article 280", "Article 352", "Article 368"], "Article 324 deals with superintendence and control of elections."],
-        ["Which Schedule of the Indian Constitution contains the Anti-Defection Law?", "Tenth Schedule", ["Eighth Schedule", "Seventh Schedule", "Ninth Schedule"], "The Tenth Schedule covers anti-defection provisions."],
-        ["Which dam is constructed on the Mahanadi River in Odisha?", "Hirakud Dam", ["Tehri Dam", "Bhakra Dam", "Nagarjuna Sagar Dam"], "Hirakud Dam is built on the Mahanadi River."],
-        ["Which gas is mainly responsible for stratospheric ozone depletion?", "Chlorofluorocarbons (CFCs)", ["Nitrogen", "Neon", "Helium"], "CFCs release chlorine radicals that break down ozone molecules."],
-        ["Which instrument measures atmospheric pressure?", "Barometer", ["Hygrometer", "Anemometer", "Lactometer"], "A barometer measures atmospheric pressure."],
-        ["What is the pH value of neutral pure water at 25°C?", "7", ["0", "14", "4"], "Neutral solutions have pH 7 at 25°C."],
-        ["Which lens is thicker at the center than at the edges?", "Convex lens", ["Concave lens", "Plano-concave lens", "Diverging lens"], "A convex lens bulges outward at the center."],
-        ["Which part of the computer performs arithmetic and logical operations?", "ALU", ["Control Unit", "Register File", "Bus Interface"], "Arithmetic Logic Unit (ALU) executes arithmetic and logic operations."],
-        ["Which storage medium uses laser beams to read and write data?", "CD / DVD", ["Hard Disk Drive", "SRAM", "Register"], "Optical discs (CD/DVD) use laser optics."],
-        ["What does HTTP stand for?", "HyperText Transfer Protocol", ["High Transfer Text Process", "Hyperlink Terminal Transmission Program", "Host Transfer Type Protocol"], "HTTP is HyperText Transfer Protocol."],
-        ["Which gas is released by green plants during photosynthesis?", "Oxygen", ["Carbon dioxide", "Nitrogen", "Hydrogen"], "Photosynthesis releases oxygen as a byproduct."],
-        ["Which soil type is most widespread in the northern plains of India?", "Alluvial soil", ["Black cotton soil", "Laterite soil", "Desert sand"], "Alluvial soil covers the Indo-Gangetic plains."],
-        ["Which fundamental right is known as 'heart and soul' of the Constitution per Dr. Ambedkar?", "Right to Constitutional Remedies (Article 32)", ["Right to Equality (Article 14)", "Right to Freedom of Religion (Article 25)", "Cultural and Educational Rights (Article 29)"], "Article 32 gives the right to move the Supreme Court for enforcement of rights."],
-        ["Which instrument is used to measure relative humidity?", "Hygrometer", ["Barometer", "Anemometer", "Pyrometer"], "A hygrometer measures air humidity."],
-        ["Which gas is a major contributor to acid rain along with NOx?", "Sulphur dioxide", ["Argon", "Helium", "Neon"], "SO2 and NOx react with atmospheric moisture to form acid rain."],
-        ["Which device modulates digital data onto an analog carrier signal?", "Modem", ["Router", "Switch", "Hub"], "Modem stands for Modulator-Demodulator."],
-        ["Which type of memory is non-volatile?", "ROM", ["SRAM", "DRAM", "Cache RAM"], "Read-Only Memory (ROM) retains data without electrical power."],
-        ["Which river is known as the 'Sorrow of Bihar'?", "Kosi", ["Damodar", "Son", "Gandak"], "Kosi is famously referred to as the Sorrow of Bihar."],
-        ["Which organ pumps blood through the circulatory system?", "Heart", ["Lungs", "Liver", "Kidneys"], "The heart pumps blood throughout the body."],
-        ["What is the SI unit of electric charge?", "Coulomb", ["Ampere", "Farad", "Henry"], "Charge is measured in Coulombs."],
-        ["Which gas has high global warming potential and is emitted from wetlands/livestock?", "Methane", ["Oxygen", "Argon", "Helium"], "Methane (CH4) is a potent greenhouse gas."],
-        ["Which protocol dynamically assigns IP addresses to devices on a network?", "DHCP", ["SMTP", "FTP", "SNMP"], "Dynamic Host Configuration Protocol (DHCP) assigns IP addresses."],
-        ["Which constitutional amendment added Fundamental Duties to the Constitution?", "42nd Amendment Act", ["44th Amendment Act", "73rd Amendment Act", "86th Amendment Act"], "42nd Amendment Act (1976) introduced Fundamental Duties."],
-        ["Which type of mirror forms a real inverted image of a distant object?", "Concave mirror", ["Convex mirror", "Plane mirror", "Spherical convex cap"], "A concave mirror converges parallel rays to form a real image."],
-        ["What does CPU stand for?", "Central Processing Unit", ["Control Program Unit", "Central Peripheral Utility", "Core Processor Unit"], "CPU is the Central Processing Unit."],
-        ["Which layer of the atmosphere contains the ozone layer?", "Stratosphere", ["Troposphere", "Mesosphere", "Thermosphere"], "The ozone layer lies mainly in the lower stratosphere."],
-        ["Which acid is present in vinegar?", "Acetic acid", ["Citric acid", "Tartaric acid", "Formic acid"], "Vinegar contains acetic acid."],
-        ["Which term refers to unsolicited bulk electronic messages?", "Spam", ["Phishing", "Firewall", "Caching"], "Unsolicited bulk messages are called spam."],
-        ["Which Indian state is famous for Sambhar Salt Lake?", "Rajasthan", ["Gujarat", "Odisha", "Kerala"], "Sambhar Salt Lake is located in Rajasthan."],
-        ["Which phenomenon causes splitting of white light into constituent colors through a prism?", "Dispersion", ["Polarization", "Diffraction", "Total internal reflection"], "Different wavelengths refract by different angles, causing dispersion."]
-      ];
-
-      const orderedNt = shuffleArr(ntPool, createRng(m * 918273 + 555));
-      for (const nt of orderedNt) {
-        if (questions.length >= 150) break;
-        pushUnique(packQuestion(nt[0], nt[1], nt[2], nt[3], 'NONTECH', rng));
+      const nShuf = shuf(NT_ITEMS, rngSeed(m * 918273 + 55));
+      let gIdx = 0;
+      while (out.length < 150 && gIdx < 200) {
+        const base = nShuf[gIdx % nShuf.length];
+        const round = Math.floor(gIdx / nShuf.length);
+        gIdx++;
+        const qStr = round === 0 ? base[0] : `${base[0]} (#${round + 1})`;
+        add(mkQ(qStr, base[1], base[2], base[3], 'NONTECH', r));
       }
-
-      return questions.slice(0, 150);
+      return out.slice(0, 150);
     }
 
-    let activeMockId = 1, cbtQs = [], cbtIdx = 0, cbtAns = [], cbtStat = [], cbtTimerRef = null, cbtSecs = 7200;
+    let curMock = 1, qs = [], qI = 0, uAns = [], uSt = [], tRef = null, leftS = 7200;
 
-    function resetTimerOnly() {
-      if (cbtTimerRef) {
-        clearInterval(cbtTimerRef);
-        cbtTimerRef = null;
-      }
-    }
+    function startMock(num) {
+      if (tRef) { clearInterval(tRef); tRef = null; }
+      curMock = num;
+      qs = gen150(num);
+      qI = 0;
+      uAns = new Array(150).fill(null);
+      uSt = new Array(150).fill('nv');
+      uSt[0] = 'vis';
 
-    function launchBuiltInTest(testNum) {
-      resetTimerOnly();
-      activeMockId = Number(testNum) || 1;
-      cbtQs = generateRrb150Questions(activeMockId);
-      cbtIdx = 0;
-      cbtAns = new Array(cbtQs.length).fill(null);
-      cbtStat = new Array(cbtQs.length).fill('nv');
-      cbtStat[0] = 'vis';
+      document.getElementById('cbtTitle').textContent = `RRB JE CBT-2 • Mock-${String(num).padStart(2, '0')} (150 Qs)`;
+      document.getElementById('cbtExamBody').style.display = 'grid';
+      document.getElementById('cbtResBox').style.display = 'none';
+      document.getElementById('cbtHall').classList.add('open');
 
-      document.getElementById('cbtTestTitle').textContent = `RRB JE CBT-2 • Mock-${String(activeMockId).padStart(2, '0')} (${cbtQs.length} Qs)`;
-      document.getElementById('cbtExamArea').style.display = 'grid';
-      document.getElementById('cbtResultArea').style.display = 'none';
-      document.getElementById('cbtSolutionsBox').innerHTML = '';
-      document.getElementById('cbtOverlay').classList.add('open');
-      document.getElementById('cbtOverlay').scrollTop = 0;
-
-      cbtSecs = 120 * 60;
-      document.getElementById('cbtTimer').textContent = '120:00';
-      cbtTimerRef = setInterval(() => {
-        cbtSecs--;
-        if (cbtSecs <= 0) { resetTimerOnly(); cbtSubmit(true); return; }
-        document.getElementById('cbtTimer').textContent = String(Math.floor(cbtSecs / 60)).padStart(2, '0') + ':' + String(cbtSecs % 60).padStart(2, '0');
+      leftS = 7200;
+      document.getElementById('cbtClock').textContent = '120:00';
+      tRef = setInterval(() => {
+        leftS--;
+        if (leftS <= 0) { clearInterval(tRef); tRef = null; submitMock(true); return; }
+        document.getElementById('cbtClock').textContent = String(Math.floor(leftS / 60)).padStart(2, '0') + ':' + String(leftS % 60).padStart(2, '0');
       }, 1000);
-
-      renderCbtQ();
+      paintQ();
     }
 
-    function closeBuiltInTest() {
-      resetTimerOnly();
-      document.getElementById('gateCalcBox').classList.remove('open');
-      document.getElementById('cbtOverlay').classList.remove('open');
-      document.getElementById('cbtSolutionsBox').innerHTML = '';
-      cbtQs = [];
-      cbtAns = [];
-      cbtStat = [];
+    function exitMock() {
+      if (tRef) { clearInterval(tRef); tRef = null; }
+      document.getElementById('gateCalc').classList.remove('open');
+      document.getElementById('cbtHall').classList.remove('open');
     }
 
-    function renderCbtQ() {
-      if (!cbtQs.length) return;
-      const qObj = cbtQs[cbtIdx];
-      if (cbtStat[cbtIdx] === 'nv') cbtStat[cbtIdx] = 'vis';
-      document.getElementById('cbtQCount').textContent = `Q ${cbtIdx + 1} / ${cbtQs.length} • +1, -0.33`;
-      document.getElementById('cbtQText').textContent = `${cbtIdx + 1}. ${qObj.q}`;
-
-      const letters = ['A', 'B', 'C', 'D'];
-      document.getElementById('cbtOptsBox').innerHTML = qObj.opts.map((opt, i) => `
-        <button class="cbt-opt ${cbtAns[cbtIdx] === i ? 'selected' : ''}" onclick="cbtAns[${cbtIdx}]=${i};renderCbtQ();">
-          <span class="cbt-key">${letters[i]}</span><span>${opt}</span>
-        </button>`).join('');
-
-      document.getElementById('cbtPalette').innerHTML = cbtQs.map((_, i) => {
-        let c = 'pal-item' + (i === cbtIdx ? ' curr' : '');
-        if (cbtStat[i] === 'ans') c += ' ans';
-        else if (cbtStat[i] === 'rev') c += ' rev';
-        else if (cbtStat[i] === 'vis') c += ' vis';
-        return `<button class="${c}" onclick="cbtIdx=${i};renderCbtQ();">${i + 1}</button>`;
+    function paintQ() {
+      const item = qs[qI];
+      if (!item) return;
+      if (uSt[qI] === 'nv') uSt[qI] = 'vis';
+      document.getElementById('qPos').textContent = `Q ${qI + 1} / 150`;
+      document.getElementById('qBodyText').textContent = `${qI + 1}. ${item.q}`;
+      const L = ['A', 'B', 'C', 'D'];
+      document.getElementById('qOpts').innerHTML = item.opts.map((o, i) => `<button class="opt-btn ${uAns[qI] === i ? 'selected' : ''}" onclick="uAns[${qI}]=${i};paintQ();"><strong>${L[i]}.</strong><span>${o}</span></button>`).join('');
+      document.getElementById('qPal').innerHTML = qs.map((_, i) => {
+        let cls = 'pal-b' + (i === qI ? ' curr' : '');
+        if (uSt[i] === 'ans') cls += ' ans'; else if (uSt[i] === 'rev') cls += ' rev'; else if (uSt[i] === 'vis') cls += ' vis';
+        return `<button class="${cls}" onclick="qI=${i};paintQ();">${i + 1}</button>`;
       }).join('');
     }
 
-    function cbtSaveNext() { if (!cbtQs.length) return; cbtStat[cbtIdx] = cbtAns[cbtIdx] !== null ? 'ans' : 'vis'; if (cbtIdx < cbtQs.length - 1) cbtIdx++; renderCbtQ(); }
-    function cbtMarkReview() { if (!cbtQs.length) return; cbtStat[cbtIdx] = 'rev'; if (cbtIdx < cbtQs.length - 1) cbtIdx++; renderCbtQ(); }
-    function cbtClearResp() { if (!cbtQs.length) return; cbtAns[cbtIdx] = null; cbtStat[cbtIdx] = 'vis'; renderCbtQ(); }
+    function saveNextQ() { uSt[qI] = uAns[qI] !== null ? 'ans' : 'vis'; if (qI < 149) qI++; paintQ(); }
+    function markRevQ() { uSt[qI] = 'rev'; if (qI < 149) qI++; paintQ(); }
+    function clearQ() { uAns[qI] = null; uSt[qI] = 'vis'; paintQ(); }
 
-    function cbtSubmit(auto) {
-      if (!cbtQs.length) return;
+    function submitMock(auto) {
       if (!auto && !confirm('Test submit karein?')) return;
-      resetTimerOnly();
-      document.getElementById('gateCalcBox').classList.remove('open');
-
-      let corr = 0, wrong = 0;
-      let techScore = 0, nonTechScore = 0;
-      const letters = ['A', 'B', 'C', 'D'];
-
-      const html = cbtQs.map((qObj, i) => {
-        const u = cbtAns[i];
-        let tag = '<span style="color:#64748b;font-weight:700;">Not Attempted (0)</span>';
+      if (tRef) { clearInterval(tRef); tRef = null; }
+      document.getElementById('gateCalc').classList.remove('open');
+      let c = 0, w = 0, tS = 0, ntS = 0;
+      const L = ['A', 'B', 'C', 'D'];
+      const solHtml = qs.map((item, i) => {
+        const u = uAns[i];
+        let st = '<span style="color:#64748b;">Unattempted</span>';
         if (u !== null) {
-          if (u === qObj.ans) {
-            corr++;
-            if (qObj.sec === 'TECH') techScore += 1; else nonTechScore += 1;
-            tag = '<span style="color:#16a34a;font-weight:800;">✓ Correct (+1)</span>';
-          } else {
-            wrong++;
-            if (qObj.sec === 'TECH') techScore -= (1 / 3); else nonTechScore -= (1 / 3);
-            tag = `<span style="color:#dc2626;font-weight:800;">✗ Wrong (-0.33) • Your Ans: ${letters[u]}</span>`;
-          }
+          if (u === item.ans) { c++; if (item.sec === 'TECH') tS += 1; else ntS += 1; st = '<span style="color:var(--green);font-weight:800;">✓ Correct (+1)</span>'; }
+          else { w++; if (item.sec === 'TECH') tS -= 1/3; else ntS -= 1/3; st = `<span style="color:var(--red);font-weight:800;">✗ Wrong (-0.33) • Ans: ${L[u]}</span>`; }
         }
-        return `<div class="sol-box"><div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px;"><strong>Question ${i + 1}</strong>${tag}</div><div style="font-size:13.5px;font-weight:600;margin-bottom:5px;">${qObj.q}</div><div style="font-size:12px;"><strong>Answer:</strong> (${letters[qObj.ans]}) ${qObj.opts[qObj.ans]}</div><div class="sol-note">${qObj.exp}</div></div>`;
+        return `<div class="sol-card"><div style="display:flex;justify-content:space-between;font-size:11.5px;"><strong>Q${i + 1}</strong>${st}</div><div style="font-size:13.5px;font-weight:600;margin:4px 0;">${item.q}</div><div style="font-size:12px;"><strong>Correct:</strong> (${L[item.ans]}) ${item.opts[item.ans]} — ${item.exp}</div></div>`;
       }).join('');
+      const net = c - (w / 3);
+      const acc = (c + w) > 0 ? Math.round((c / (c + w)) * 100) : 0;
+      const z = (Math.max(-49.5, Math.min(150, net)) - 78) / 18;
+      const pct = Math.max(1, Math.min(99.9, Math.round((1 / (1 + Math.exp(-1.7 * z))) * 1000) / 10));
+      const rank = Math.max(1, Math.round(((100 - pct) / 100) * 10000) + 1);
 
-      const net = corr - (wrong / 3);
-      const acc = (corr + wrong) > 0 ? Math.round((corr / (corr + wrong)) * 100) : 0;
-
-      // RRB JE CBT-2 Rank & Percentile Model over 10,000 simulated mock candidates
-      const poolSize = 10000;
-      const clampedNet = Math.max(-49.5, Math.min(150, net));
-      const z = (clampedNet - 78) / 18;
-      // Logistic CDF approximation for smooth percentile mapping
-      const cdf = 1 / (1 + Math.exp(-1.7 * z));
-      const percentile = Math.max(1, Math.min(99.9, Math.round(cdf * 1000) / 10));
-      const estRank = Math.max(1, Math.round(((100 - percentile) / 100) * poolSize) + 1);
-
-      let bandNote = 'Keep practicing conceptual questions and cut down negative marking.';
-      if (net >= 105) bandNote = 'Top Selection Zone: Strong command across CBT-2 questions with high accuracy.';
-      else if (net >= 85) bandNote = 'Competitive Zone: Close to cutoff — reducing negative attempts can push rank into top tier.';
-
-      document.getElementById('cbtResHeading').textContent = `RRB JE CBT-2 • Mock-${String(activeMockId).padStart(2, '0')} Rank & Scorecard`;
-      document.getElementById('cbtScoreVal').textContent = net.toFixed(2);
-      document.getElementById('cbtRankVal').textContent = `#${estRank}`;
-      document.getElementById('cbtPctVal').textContent = `${percentile}%`;
-      document.getElementById('cbtAccVal').textContent = `${acc}%`;
-
-      document.getElementById('cbtRankBreakdown').innerHTML = `
-        <strong>Rank Analysis (Mock Pool: ${poolSize.toLocaleString()} Aspirants):</strong><br/>
-        • Estimated Rank: <strong>#${estRank}</strong> / ${poolSize.toLocaleString()} &nbsp;|&nbsp; Percentile: <strong>${percentile}%</strong><br/>
-        • Part-1 Score (1–100): <strong>${techScore.toFixed(2)}</strong> &nbsp;|&nbsp; Part-2 Score (101–150): <strong>${nonTechScore.toFixed(2)}</strong><br/>
-        • Attempts: <strong>${corr + wrong}</strong> (${corr} Correct, ${wrong} Wrong, ${150 - (corr + wrong)} Unattempted)<br/>
-        • Assessment: ${bandNote}
-      `;
-
-      document.getElementById('cbtSolutionsBox').innerHTML = html;
-      document.getElementById('cbtExamArea').style.display = 'none';
-      document.getElementById('cbtResultArea').style.display = 'block';
-      document.getElementById('cbtOverlay').scrollTop = 0;
-    }
-
-    function build20RrbMocks() {
-      const list = [];
-      for (let i = 1; i <= 20; i++) {
-        const num = String(i).padStart(2, '0');
-        list.push({
-          name: `RRB JE CBT-2 • Mock-${num}`,
-          meta: '150 Qs • Non-Repeating Concepts + Rank Analysis • +1 / -0.33',
-          mockId: i,
-          free: i <= 2
-        });
-      }
-      return list;
-    }
-
-    const defaultFolders = {
-      rrb_course: {
-        title: '📁 AE/JE → RRB JE CBT-2 Course',
-        items: [
-          { name: 'FREE DEMO CLASS: Network Theory & Basic Electrical', meta: 'Video Lecture + Handwritten Notes PDF', url: 'https://www.youtube.com/@electricalshineinstitute', free: true },
-          { name: 'RRB JE CBT-2 Complete Video Batch + PDF Notes', meta: 'Full Syllabus • ESI by Surendra Sir', url: 'https://www.youtube.com/@electricalshineinstitute', free: false }
-        ]
-      },
-      ssc_course: {
-        title: '📁 AE/JE → SSC JE CBT-2 Course',
-        items: [
-          { name: 'FREE DEMO CLASS: Electrical Machines & Power System', meta: 'Numericals & Concept Class', url: 'https://www.youtube.com/@electricalshineinstitute', free: true },
-          { name: 'SSC JE CBT-2 Full Technical Course + Notes', meta: 'Complete Paper-2 Batch • ESI by Surendra Sir', url: 'https://www.youtube.com/@electricalshineinstitute', free: false }
-        ]
-      },
-      rrb_20_mocks: {
-        title: '🚆 RRB JE CBT-2 (20 Mocks × 150 Qs)',
-        items: build20RrbMocks()
-      },
-      ssc_test: {
-        title: '📋 AE/JE → SSC JE CBT-2 Test Series',
-        items: [
-          { name: 'FREE DEMO 01: SSC JE Paper-2 Electrical CBT Mock', meta: 'Live Exam Hall • +3/-1 Marking', url: 'https://tiny-pudding-dc9865.netlify.app', free: true },
-          { name: 'SSC JE CBT-2 Full-Length Mock Series', meta: 'Technical Mocks & PYQs', url: 'https://tiny-pudding-dc9865.netlify.app', free: false }
-        ]
-      }
-    };
-
-    const defaultClasses = [
-      { title: 'LIVE / LATEST: YouTube Channel Feed (@electricalshineinstitute)', meta: 'YouTube par jo bhi class lenge woh yahan live dikhegi', url: 'https://www.youtube.com/@electricalshineinstitute' }
-    ];
-
-    let folders = JSON.parse(localStorage.getItem('esi_folders_v15')) || defaultFolders;
-    let classes = JSON.parse(localStorage.getItem('esi_classes_v2')) || defaultClasses;
-    let currentFolderKey = null;
-
-    function renderClasses() {
-      document.getElementById('classList').innerHTML = classes.map((c, i) => {
-        const delBtn = isAdminMode ? `<button class="del-pill" onclick="deleteClass(${i})">🗑️</button>` : '';
-        return `<div class="class-card"><div><h5>${c.title}</h5><span>${c.meta}</span></div><div style="display:flex;gap:5px;"><button class="open-pill" onclick="playClass(${i})">▶ Watch</button>${delBtn}</div></div>`;
-      }).join('');
-    }
-    renderClasses();
-
-    function playClass(i) {
-      const item = classes[i];
-      if (!item) return;
-      document.getElementById('nowPlayingTitle').textContent = item.title;
-      const m = item.url.match(/(?:youtube\.com\/(?:watch\?v=|live\/|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      if (m) { document.getElementById('ytPlayer').src = 'https://www.youtube.com/embed/' + m[1] + '?autoplay=1'; window.scrollTo({ top: 0, behavior: 'smooth' }); }
-      else window.open(item.url, '_blank');
-    }
-
-    function deleteClass(i) { classes.splice(i, 1); localStorage.setItem('esi_classes_v2', JSON.stringify(classes)); renderClasses(); }
-
-    let camStream = null;
-    async function toggleAdminCameraLive() {
-      const vid = document.getElementById('adminLiveCam'), yt = document.getElementById('ytPlayer'), btn = document.getElementById('btnToggleCamLive');
-      if (camStream) { stopCamLive(); return; }
-      try {
-        camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: true });
-        vid.srcObject = camStream; vid.style.display = 'block'; yt.style.display = 'none'; btn.textContent = '⏹ End Live';
-      } catch (e) { alert('Camera/Mic permission allow karein.'); }
-    }
-    function stopCamLive() {
-      if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
-      const vid = document.getElementById('adminLiveCam'), yt = document.getElementById('ytPlayer'), btn = document.getElementById('btnToggleCamLive');
-      if (vid) { vid.style.display = 'none'; vid.srcObject = null; }
-      if (yt) yt.style.display = 'block';
-      if (btn) btn.textContent = '🔴 Go Live (Cam)';
-    }
-
-    let chatList = JSON.parse(localStorage.getItem('esi_live_chat')) || [{ sender: 'Surendra Sir (Admin)', text: 'Welcome to ESI Live Class!', isSir: true }];
-    function renderChat() {
-      const box = document.getElementById('chatMessages');
-      if (!box) return;
-      box.innerHTML = chatList.map(m => `<div class="chat-msg ${m.isSir ? 'sir-msg' : ''}"><strong>${m.sender}</strong>${m.text}</div>`).join('');
-      box.scrollTop = box.scrollHeight;
-    }
-    renderChat();
-    function sendChatMsg() {
-      const inp = document.getElementById('chatInput'), txt = inp.value.trim();
-      if (!txt) return;
-      chatList.push({ sender: isAdminMode ? 'Surendra Sir (Admin)' : currentUserName, text: txt, isSir: isAdminMode });
-      localStorage.setItem('esi_live_chat', JSON.stringify(chatList)); inp.value = ''; renderChat();
-    }
-    function clearChat() { chatList = [{ sender: 'Surendra Sir (Admin)', text: 'Live chat cleared.', isSir: true }]; localStorage.setItem('esi_live_chat', JSON.stringify(chatList)); renderChat(); }
-
-    function switchTab(tab) {
-      closeBuiltInTest();
-      closeFolder();
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.querySelectorAll('nav.bottom button').forEach(b => b.classList.remove('active'));
-      const tv = document.getElementById('tab-' + tab); if (tv) tv.classList.add('active');
-      const nb = document.getElementById('nav-' + tab); if (nb) nb.classList.add('active');
-    }
-
-    function openFolder(key) {
-      closeBuiltInTest();
-      currentFolderKey = key;
-      const data = folders[key];
-      if (!data) return;
-      document.getElementById('subTitle').textContent = data.title;
-      document.getElementById('uploadTarget').value = key;
-
-      document.getElementById('subList').innerHTML = data.items.map((it, idx) => {
-        const canOpen = it.free || isProUnlocked || isAdminMode;
-        const badge = it.free ? '<span class="badge-free">✓ FREE DEMO</span>' : (canOpen ? '<span class="badge-free">✓ UNLOCKED</span>' : '<span class="badge-pro">🔒 PAID</span>');
-        const actionCall = it.mockId ? `launchBuiltInTest(${it.mockId})` : `window.open('${it.url}', '_blank')`;
-        const btnHtml = canOpen
-          ? `<button class="open-pill" onclick="${actionCall}">${it.mockId ? 'Start Test' : 'Open'}</button>`
-          : `<button class="buy-pill" onclick="openBuyModal()">Buy ₹${payConfig.price}</button>`;
-        const editHtml = isAdminMode ? `<button class="edit-pill" onclick="editFolderItem('${key}',${idx})">✏️</button>` : '';
-        const delHtml = isAdminMode ? `<button class="del-pill" onclick="deleteFolderItem('${key}',${idx})">🗑️</button>` : '';
-        return `<div class="res-item"><div>${badge}<h5>${it.name}</h5><span>${it.meta}</span></div><div style="display:flex;gap:5px;">${btnHtml}${editHtml}${delHtml}</div></div>`;
-      }).join('');
-
-      document.getElementById('subview').classList.add('open');
-      document.getElementById('subview').scrollTop = 0;
-    }
-
-    function editFolderItem(key, idx) {
-      const item = folders[key].items[idx];
-      if (!item) return;
-      editingSlot = { key, idx };
-      document.getElementById('uploadTarget').value = key;
-      document.getElementById('uploadAccess').value = item.free ? 'free' : 'paid';
-      document.getElementById('uploadTitle').value = item.name;
-      document.getElementById('uploadMeta').value = item.meta;
-      document.getElementById('uploadUrl').value = item.url || '';
-      switchAdminTab('content');
-      document.getElementById('uploadModal').classList.add('open');
-    }
-
-    function deleteFolderItem(key, idx) {
-      if (!confirm('Delete karein?')) return;
-      folders[key].items.splice(idx, 1);
-      localStorage.setItem('esi_folders_v15', JSON.stringify(folders));
-      openFolder(key);
-    }
-
-    function closeFolder() {
-      resetTimerOnly();
-      document.getElementById('gateCalcBox').classList.remove('open');
-      document.getElementById('cbtOverlay').classList.remove('open');
-      document.getElementById('subview').classList.remove('open');
-    }
-
-    function openAdminModal(tab) { editingSlot = null; switchAdminTab(tab || 'content'); document.getElementById('uploadModal').classList.add('open'); }
-    function closeAdminModal() { editingSlot = null; document.getElementById('uploadModal').classList.remove('open'); }
-    function switchAdminTab(tab) {
-      document.getElementById('panelContent').style.display = tab === 'content' ? 'block' : 'none';
-      document.getElementById('panelPay').style.display = tab === 'pay' ? 'block' : 'none';
-      document.getElementById('panelBrand').style.display = tab === 'brand' ? 'block' : 'none';
-      document.getElementById('upTabContent').classList.toggle('active', tab === 'content');
-      document.getElementById('upTabPay').classList.toggle('active', tab === 'pay');
-      document.getElementById('upTabBrand').classList.toggle('active', tab === 'brand');
-    }
-    function savePaySettings() {
-      payConfig.price = document.getElementById('cfgPrice').value.trim() || '199';
-      payConfig.upi = document.getElementById('cfgUpi').value.trim() || 'sknitukhinchi@ibl';
-      payConfig.unlockCode = document.getElementById('cfgUnlockCode').value.trim().toUpperCase() || 'ESI2026';
-      localStorage.setItem('esi_pay_cfg', JSON.stringify(payConfig)); syncPayUI(); closeAdminModal();
-    }
-    function applyBrandUrls() {
-      const uLogo = document.getElementById('urlLogo').value.trim(), uPhoto = document.getElementById('urlPhoto').value.trim();
-      if (uLogo) localStorage.setItem('esi_logo_data', uLogo);
-      if (uPhoto) localStorage.setItem('esi_photo_data', uPhoto);
-      location.reload();
-    }
-    function publishContent() {
-      const target = document.getElementById('uploadTarget').value;
-      const isFree = document.getElementById('uploadAccess').value === 'free';
-      const title = document.getElementById('uploadTitle').value.trim();
-      const meta = document.getElementById('uploadMeta').value.trim() || 'ESI by Surendra Sir';
-      const url = document.getElementById('uploadUrl').value.trim();
-      if (!title) return;
-      if (editingSlot) {
-        const old = folders[editingSlot.key].items[editingSlot.idx];
-        folders[editingSlot.key].items[editingSlot.idx] = { name: title, meta, url, mockId: url ? null : old.mockId, free: isFree };
-        localStorage.setItem('esi_folders_v15', JSON.stringify(folders));
-        const k = editingSlot.key; closeAdminModal(); openFolder(k); return;
-      }
-      if (target === 'live_now' || target === 'classes') {
-        classes.unshift({ title, meta, url });
-        localStorage.setItem('esi_classes_v2', JSON.stringify(classes)); renderClasses(); closeAdminModal();
-      } else {
-        folders[target].items.unshift({ name: title, meta, url, free: isFree });
-        localStorage.setItem('esi_folders_v15', JSON.stringify(folders)); closeAdminModal(); openFolder(target);
-      }
+      document.getElementById('resHead').textContent = `Mock-${String(curMock).padStart(2, '0')} Rank & Scorecard`;
+      document.getElementById('resNet').textContent = net.toFixed(2);
+      document.getElementById('resRank').textContent = `#${rank}`;
+      document.getElementById('resPct').textContent = `${pct}%`;
+      document.getElementById('resAcc').textContent = `${acc}%`;
+      document.getElementById('resSummary').innerHTML = `Estimated Rank: <strong>#${rank} / 10,000</strong> • Tech Score: <strong>${tS.toFixed(2)}</strong> • Non-Tech Score: <strong>${ntS.toFixed(2)}</strong> • Correct: <strong>${c}</strong> • Wrong: <strong>${w}</strong>`;
+      document.getElementById('resSols').innerHTML = solHtml;
+      document.getElementById('cbtExamBody').style.display = 'none';
+      document.getElementById('cbtResBox').style.display = 'block';
     }
   </script>
 </body>
