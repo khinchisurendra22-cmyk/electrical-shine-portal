@@ -179,12 +179,13 @@
     .social-strip {
       margin: 14px 12px 6px; background: #fff; border: 1px solid var(--border);
       border-radius: 13px; padding: 12px; display: flex; justify-content: space-between;
-      align-items: center; flex-wrap: wrap; gap: 10px;
+      align-items: center; flex-wrap: wrap; gap: 10px; position: relative; z-index: 10;
     }
-    .soc-btns { display: flex; gap: 10px; }
+    .soc-btns { display: flex; gap: 10px; position: relative; z-index: 12; }
     .soc-ico {
-      width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center;
+      width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center;
       justify-content: center; color: #fff; text-decoration: none; font-size: 18px; font-weight: 800;
+      cursor: pointer; touch-action: manipulation;
     }
 
     /* FOLDER EXPLORER SUBVIEW */
@@ -419,11 +420,11 @@
       <div class="social-strip">
         <div>
           <strong style="font-size:13.5px;color:var(--primary);display:block;">YouTube & Telegram</strong>
-          <span style="font-size:11px;color:var(--muted);" id="tgLinkDisplay">https://t.me/electricalshineinstitue</span>
+          <span style="font-size:11px;color:var(--muted);" id="tgLinkDisplay">https://t.me/electricalshineinstitute</span>
         </div>
         <div class="soc-btns">
-          <a class="soc-ico" id="ytAnchor" style="background:#e11d48;" href="https://www.youtube.com/@electricalshineinstitute" target="_blank" rel="noopener" title="YouTube">▶</a>
-          <a class="soc-ico" id="tgAnchor" style="background:#0284c7;" href="https://t.me/electricalshineinstitue" target="_blank" rel="noopener" title="Telegram">✈</a>
+          <a class="soc-ico" id="ytAnchor" style="background:#e11d48;" href="https://www.youtube.com/@electricalshineinstitute" target="_blank" rel="noopener noreferrer" title="YouTube">▶</a>
+          <a class="soc-ico" id="tgAnchor" style="background:#0284c7;" href="https://t.me/electricalshineinstitute" target="_blank" rel="noopener noreferrer" title="Telegram" onclick="return openSocialLink(event, 'tg')">✈</a>
         </div>
       </div>
     </div>
@@ -463,7 +464,7 @@
         <input type="url" id="cfgLogoUrl" class="inp" placeholder="Logo Image URL" />
         <input type="url" id="cfgBannerUrl" class="inp" placeholder="Banner Image URL" />
         <input type="url" id="cfgYtUrl" class="inp" placeholder="YouTube Channel URL" />
-        <input type="url" id="cfgTgUrl" class="inp" placeholder="Telegram Link (https://t.me/electricalshineinstitue)" />
+        <input type="url" id="cfgTgUrl" class="inp" placeholder="Telegram Link (https://t.me/electricalshineinstitute)" />
         <button class="btn btn-full btn-blue" onclick="saveBrandConfig()">Save / Update Logo & Banner</button>
       </div>
 
@@ -678,10 +679,9 @@
 
   <script>
     const ADMIN_EMAILS = ['khinchisurendra22@gmail.com', 'electricalshineinstitute@gmail.com'];
-    const STORAGE_VER = 'esi_v7_';
+    const STORAGE_VER = 'esi_v8_';
 
-    // Remove older storage keys so PSU and Buy options always load cleanly
-    ['esi_v3_','esi_v4_','esi_v5_','esi_v6_'].forEach(prefix => {
+    ['esi_v3_','esi_v4_','esi_v5_','esi_v6_','esi_v7_'].forEach(prefix => {
       ['users','session','brand','folders','courses','orders','attempts'].forEach(k => localStorage.removeItem(prefix + k));
     });
 
@@ -694,7 +694,7 @@
       logo: 'https://raw.githubusercontent.com/khinchisurendra22-cmyk/electrical-shine-portal/main/logo.png',
       banner: 'https://electricl.netlify.app/banner.png',
       yt: 'https://www.youtube.com/@electricalshineinstitute',
-      tg: 'https://t.me/electricalshineinstitue'
+      tg: 'https://t.me/electricalshineinstitute'
     };
 
     const FOLDER_LIST = ['GATE', 'ESE', 'PSU', 'AE', 'JE', 'RRB JE', 'SSC JE'];
@@ -708,7 +708,6 @@
       'SSC JE': '#4f46e5'
     };
 
-    // All 7 folders start empty — Admin adds everything
     let folderContent = JSON.parse(localStorage.getItem(STORAGE_VER + 'folders')) || {
       'GATE': { lectures: [], pdfs: [], pyqs: [], mocks: [] },
       'ESE': { lectures: [], pdfs: [], pyqs: [], mocks: [] },
@@ -746,8 +745,21 @@
     function normalizeUrl(raw) {
       let u = String(raw || '').trim();
       if (!u) return '';
+      if (/^@[\w.]+$/.test(u)) return 'https://t.me/' + u.slice(1);
       if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
       return u;
+    }
+
+    function openSocialLink(ev, kind) {
+      const targetUrl = kind === 'tg'
+        ? normalizeUrl(brandConfig.tg || 'https://t.me/electricalshineinstitute')
+        : normalizeUrl(brandConfig.yt || 'https://www.youtube.com/@electricalshineinstitute');
+      if (ev && ev.target) ev.target.setAttribute('href', targetUrl);
+      const opened = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      if (!opened) {
+        window.location.href = targetUrl;
+      }
+      return false;
     }
 
     function applyBrandVisuals() {
@@ -761,12 +773,14 @@
         bImg.src = brandConfig.banner;
         bImg.style.display = 'block';
       }
+      const ytUrl = normalizeUrl(brandConfig.yt || 'https://www.youtube.com/@electricalshineinstitute');
+      const tgUrl = normalizeUrl(brandConfig.tg || 'https://t.me/electricalshineinstitute');
       const ytA = document.getElementById('ytAnchor');
-      if (ytA) ytA.href = brandConfig.yt || 'https://www.youtube.com/@electricalshineinstitute';
+      if (ytA) ytA.href = ytUrl;
       const tgA = document.getElementById('tgAnchor');
-      if (tgA) tgA.href = brandConfig.tg || 'https://t.me/electricalshineinstitue';
+      if (tgA) tgA.href = tgUrl;
       const tgD = document.getElementById('tgLinkDisplay');
-      if (tgD) tgD.textContent = brandConfig.tg || 'https://t.me/electricalshineinstitue';
+      if (tgD) tgD.textContent = tgUrl;
     }
 
     // AUTH
@@ -925,7 +939,7 @@
               </div>
             </div>
             <div class="c-actions">
-              <a class="btn btn-outline" href="${safeYt}" target="_blank" rel="noopener">▶ YouTube</a>
+              <a class="btn btn-outline" href="${safeYt}" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
               <button class="btn btn-blue" onclick="openCheckout('${c.id}')">Buy</button>
             </div>
           </div>
@@ -1142,7 +1156,7 @@
         logo: normalizeUrl(document.getElementById('cfgLogoUrl').value) || 'https://raw.githubusercontent.com/khinchisurendra22-cmyk/electrical-shine-portal/main/logo.png',
         banner: normalizeUrl(document.getElementById('cfgBannerUrl').value) || 'https://electricl.netlify.app/banner.png',
         yt: normalizeUrl(document.getElementById('cfgYtUrl').value) || 'https://www.youtube.com/@electricalshineinstitute',
-        tg: normalizeUrl(document.getElementById('cfgTgUrl').value) || 'https://t.me/electricalshineinstitue'
+        tg: normalizeUrl(document.getElementById('cfgTgUrl').value) || 'https://t.me/electricalshineinstitute'
       };
       persistAll();
       applyBrandVisuals();
