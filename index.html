@@ -167,7 +167,6 @@
     .tag { font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px; }
     .tag-exam { background: #dbeafe; color: #1e40af; }
     .tag-val { background: #f1f5f9; color: #475569; }
-    .tag-own { background: #dcfce7; color: #15803d; }
     .c-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 7px; line-height: 1.35; }
     .price-row { display: flex; align-items: baseline; gap: 7px; margin-bottom: 9px; }
     .p-now { font-size: 16px; font-weight: 800; color: var(--text); }
@@ -543,7 +542,7 @@
           <button class="back-btn" onclick="closeExamFolder()">← Back</button>
           <h4 id="expFolderTitle" style="font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Folder</h4>
         </div>
-        <button class="btn pill-btn btn-gold" id="expBuyBtn" onclick="buyActiveFolderCourse()">Unlock</button>
+        <button class="btn pill-btn btn-gold" id="expBuyBtn" onclick="buyActiveFolderCourse()">Buy</button>
       </div>
 
       <div class="sub-tabs">
@@ -679,12 +678,12 @@
 
   <script>
     const ADMIN_EMAILS = ['khinchisurendra22@gmail.com', 'electricalshineinstitute@gmail.com'];
-    const STORAGE_VER = 'esi_v6_';
+    const STORAGE_VER = 'esi_v7_';
 
-    // Clean out older conflicting keys on load
-    ['esi_v3_users','esi_v3_session','esi_v3_brand','esi_v3_folders','esi_v3_courses','esi_v3_orders','esi_v3_attempts',
-     'esi_v4_users','esi_v4_session','esi_v4_brand','esi_v4_folders','esi_v4_courses','esi_v4_orders','esi_v4_attempts',
-     'esi_v5_users','esi_v5_session','esi_v5_brand','esi_v5_folders','esi_v5_courses','esi_v5_orders','esi_v5_attempts'].forEach(k => localStorage.removeItem(k));
+    // Remove older storage keys so PSU and Buy options always load cleanly
+    ['esi_v3_','esi_v4_','esi_v5_','esi_v6_'].forEach(prefix => {
+      ['users','session','brand','folders','courses','orders','attempts'].forEach(k => localStorage.removeItem(prefix + k));
+    });
 
     let users = JSON.parse(localStorage.getItem(STORAGE_VER + 'users')) || [
       { name: 'Surendra Sir (Admin)', mobile: '9999999999', email: 'khinchisurendra22@gmail.com', target: 'GATE', pass: 'esiadmin123' }
@@ -709,7 +708,7 @@
       'SSC JE': '#4f46e5'
     };
 
-    // Every folder starts completely empty — Admin adds everything
+    // All 7 folders start empty — Admin adds everything
     let folderContent = JSON.parse(localStorage.getItem(STORAGE_VER + 'folders')) || {
       'GATE': { lectures: [], pdfs: [], pyqs: [], mocks: [] },
       'ESE': { lectures: [], pdfs: [], pyqs: [], mocks: [] },
@@ -906,7 +905,6 @@
 
     function courseCardHtml(c) {
       const off = c.mrp > c.price ? Math.round(((c.mrp - c.price) / c.mrp) * 100) : 0;
-      const owned = orders.some(o => o.email === currentUser.email && (o.courseId === c.id || o.exam === c.exam)) || isAdmin();
       const safeYt = normalizeUrl(c.yt || brandConfig.yt || 'https://www.youtube.com/@electricalshineinstitute');
       return `
         <div class="course-card">
@@ -918,7 +916,6 @@
               <div class="tag-row">
                 <span class="tag tag-exam">${c.exam}</span>
                 <span class="tag tag-val">${c.validity || '12 Months'}</span>
-                ${owned ? '<span class="tag tag-own">BOUGHT</span>' : ''}
               </div>
               <div class="c-title">${c.title}</div>
               <div class="price-row">
@@ -929,7 +926,7 @@
             </div>
             <div class="c-actions">
               <a class="btn btn-outline" href="${safeYt}" target="_blank" rel="noopener">▶ YouTube</a>
-              <button class="btn btn-blue" onclick="openCheckout('${c.id}')">${owned ? 'Bought ✓' : 'Buy Now'}</button>
+              <button class="btn btn-blue" onclick="openCheckout('${c.id}')">Buy</button>
             </div>
           </div>
         </div>`;
@@ -969,9 +966,8 @@
       activeFolderKey = examKey;
       activeSubTab = 'lectures';
       document.getElementById('expFolderTitle').textContent = `📁 ${examKey}`;
-      const unlocked = hasAccessToExam(examKey);
       const pkg = courses.find(c => c.exam === examKey);
-      document.getElementById('expBuyBtn').textContent = unlocked ? '✓ Unlocked' : `Buy ₹${pkg ? pkg.price : 199}`;
+      document.getElementById('expBuyBtn').textContent = `Buy ₹${pkg ? pkg.price : 199}`;
       setFolderSubTab('lectures');
       document.getElementById('folderExplorer').classList.add('open');
     }
@@ -1001,11 +997,11 @@
 
       listEl.innerHTML = items.map((it, idx) => {
         const canOpen = it.free || unlocked;
-        const badge = it.free ? '<span class="b-free">FREE</span>' : (canOpen ? '<span class="b-free">UNLOCKED</span>' : '<span class="b-lock">LOCKED</span>');
+        const badge = it.free ? '<span class="b-free">FREE</span>' : (canOpen ? '<span class="b-free">OPEN</span>' : '<span class="b-lock">PAID</span>');
         const safeUrl = normalizeUrl(it.url || brandConfig.yt || 'https://www.youtube.com/@electricalshineinstitute');
         let btnHtml = '';
         if (!canOpen) {
-          btnHtml = `<button type="button" class="btn btn-gold res-act-btn" data-action="unlock">Unlock</button>`;
+          btnHtml = `<button type="button" class="btn btn-gold res-act-btn" data-action="buy">Buy</button>`;
         } else if (tab === 'mocks' || it.mockId) {
           btnHtml = `<button type="button" class="btn btn-navy res-act-btn" data-action="mock" data-mock="${it.mockId || (idx + 1)}">Start Mock</button>`;
         } else {
@@ -1027,7 +1023,7 @@
       const btn = e.target.closest('.res-act-btn');
       if (!btn) return;
       const act = btn.getAttribute('data-action');
-      if (act === 'unlock') {
+      if (act === 'buy') {
         buyActiveFolderCourse();
       } else if (act === 'mock') {
         const mNum = parseInt(btn.getAttribute('data-mock'), 10) || 1;
@@ -1100,7 +1096,7 @@
             <div class="course-card">
               <div class="c-body">
                 <div>
-                  <div class="tag-row"><span class="tag tag-own">ACTIVE</span><span class="tag tag-exam">${o.exam}</span></div>
+                  <div class="tag-row"><span class="tag tag-exam">${o.exam}</span></div>
                   <div class="c-title">${o.courseTitle}</div>
                   <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">₹${o.amount} • UTR: ${o.utr} • ${o.timestamp}</p>
                 </div>
