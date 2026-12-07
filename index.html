@@ -8,7 +8,6 @@
     :root {
       --primary: #0b1f3a;
       --blue: #1d4ed8;
-      --sky: #0284c7;
       --gold: #f59e0b;
       --bg: #f1f5f9;
       --card: #ffffff;
@@ -59,6 +58,7 @@
     .btn {
       border: none; border-radius: 9px; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      touch-action: manipulation; text-decoration: none;
     }
     .btn-full { width: 100%; padding: 11px; font-size: 13.5px; }
     .btn-blue { background: var(--blue); color: #fff; }
@@ -103,7 +103,7 @@
     .view { display: none; }
     .view.active { display: block; }
 
-    /* Search & Quick Exam Filter Pills */
+    /* Search & Quick Folder Filter Pills */
     .search-wrap { padding: 10px 12px 4px; }
     .search-inp {
       width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid var(--border);
@@ -135,7 +135,7 @@
     .sec-hdr h3 { font-size: 15px; font-weight: 800; color: var(--primary); }
     .link-btn { background: none; border: none; color: var(--blue); font-size: 12.5px; font-weight: 700; cursor: pointer; }
 
-    /* 6 Exam Folders Grid */
+    /* Folders Grid (GATE, ESE, PSU, AE, JE, RRB JE, SSC JE) */
     .folder-grid {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; padding: 0 12px;
     }
@@ -147,10 +147,10 @@
     }
     .ef-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .ef-badge { padding: 3px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 800; color: #fff; }
-    .exam-folder h4 { font-size: 13.5px; font-weight: 800; color: var(--primary); margin-bottom: 3px; }
+    .exam-folder h4 { font-size: 14px; font-weight: 800; color: var(--primary); margin-bottom: 3px; }
     .exam-folder p { font-size: 11px; color: var(--muted); line-height: 1.35; }
 
-    /* Featured Courses Grid */
+    /* Courses Grid */
     .course-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
       gap: 11px; padding: 0 12px;
@@ -191,13 +191,13 @@
     /* FOLDER EXPLORER SUBVIEW */
     .subview {
       display: none; position: fixed; inset: 0; background: var(--bg);
-      z-index: 130; overflow-y: auto; padding-bottom: 40px;
+      z-index: 130; overflow-y: auto; padding-bottom: 50px;
     }
     .subview.open { display: block; }
     .sub-hdr {
-      background: var(--primary); color: #fff; padding: 12px 14px;
+      background: var(--primary); color: #fff; padding: 11px 14px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      position: sticky; top: 0; z-index: 10;
+      position: sticky; top: 0; z-index: 20;
     }
     .back-btn {
       background: rgba(255,255,255,0.18); border: none; color: #fff;
@@ -206,7 +206,7 @@
     .sub-tabs {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
       padding: 8px 12px; background: #fff; border-bottom: 1px solid var(--border);
-      position: sticky; top: 48px; z-index: 9;
+      position: sticky; top: 48px; z-index: 19;
     }
     .st-tab {
       border: 1px solid var(--border); background: #f8fafc; padding: 7px 4px;
@@ -214,13 +214,15 @@
     }
     .st-tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 
-    .res-list { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .res-list { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; position: relative; z-index: 5; }
     .res-card {
       background: #fff; border: 1px solid var(--border); border-radius: 11px;
       padding: 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-    .res-card h5 { font-size: 13px; color: var(--primary); margin-bottom: 2px; }
-    .res-card span { font-size: 11px; color: var(--muted); display: block; }
+    .res-info { flex: 1; min-width: 0; }
+    .res-card h5 { font-size: 13px; color: var(--primary); margin-bottom: 2px; word-break: break-word; }
+    .res-card span { font-size: 11px; color: var(--muted); display: block; word-break: break-all; }
+    .res-act-btn { flex-shrink: 0; padding: 8px 13px; border-radius: 8px; font-size: 12px; }
     .b-free { background: #dcfce7; color: #15803d; font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 99px; display: inline-block; margin-bottom: 3px; }
     .b-lock { background: #fef3c7; color: #b45309; font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 99px; display: inline-block; margin-bottom: 3px; }
 
@@ -327,7 +329,7 @@
   <div id="authGate" class="auth-gate">
     <div class="auth-card">
       <div class="auth-brand">
-        <img class="brand-logo-img" src="https://electricl.netlify.app/logo.png" alt="ESI" onerror="this.style.display='none'" />
+        <img class="brand-logo-img" src="https://raw.githubusercontent.com/khinchisurendra22-cmyk/electrical-shine-portal/main/logo.png" alt="ESI" onerror="this.src='https://electricl.netlify.app/logo.png'" />
         <div>
           <h1>Electrical Shine Institute</h1>
           <p>by Surendra Sir • www.electricalshine.in</p>
@@ -352,12 +354,13 @@
         <input type="tel" id="rMobile" class="inp" maxlength="10" placeholder="10-Digit Mobile Number" />
         <input type="email" id="rEmail" class="inp" placeholder="Active Email ID" />
         <select id="rTarget" class="inp">
-          <option value="RRB JE">Target Exam: RRB JE</option>
-          <option value="GATE">Target Exam: GATE</option>
-          <option value="ESE">Target Exam: ESE</option>
-          <option value="AE">Target Exam: AE</option>
-          <option value="JE">Target Exam: JE</option>
-          <option value="PASU">Target Exam: PASU</option>
+          <option value="GATE">Target: GATE</option>
+          <option value="ESE">Target: ESE</option>
+          <option value="PSU">Target: PSU</option>
+          <option value="AE">Target: AE</option>
+          <option value="JE">Target: JE</option>
+          <option value="RRB JE">Target: RRB JE</option>
+          <option value="SSC JE">Target: SSC JE</option>
         </select>
         <input type="password" id="rPass" class="inp" placeholder="Create Password (min 6 chars)" />
         <button class="btn btn-full btn-green" onclick="handleRegister()">Register & Start Learning</button>
@@ -369,7 +372,7 @@
   <div id="appShell">
     <header class="top-bar">
       <div class="brand-left">
-        <img class="brand-logo-img" src="https://electricl.netlify.app/logo.png" alt="ESI" onerror="this.style.display='none'" />
+        <img class="brand-logo-img" src="https://raw.githubusercontent.com/khinchisurendra22-cmyk/electrical-shine-portal/main/logo.png" alt="ESI" onerror="this.src='https://electricl.netlify.app/logo.png'" />
         <div class="brand-txt">
           <h1>Electrical Shine Institute</h1>
           <p id="hdrUserSub">by Surendra Sir • www.electricalshine.in</p>
@@ -384,39 +387,36 @@
     <!-- VIEW 1: HOME -->
     <div id="view-home" class="view active">
       <div class="search-wrap">
-        <input type="text" class="search-inp" id="searchBox" placeholder="Search GATE, ESE, RRB JE, PASU, AE, JE courses..." oninput="renderHomeCourses()" />
+        <input type="text" class="search-inp" id="searchBox" placeholder="Search GATE, ESE, PSU, AE, JE, RRB JE, SSC JE..." oninput="renderHomeCourses()" />
       </div>
 
       <div class="pill-strip">
         <button class="exam-pill active" onclick="filterExam('ALL', this)">All</button>
         <button class="exam-pill" onclick="filterExam('GATE', this)">GATE</button>
         <button class="exam-pill" onclick="filterExam('ESE', this)">ESE</button>
-        <button class="exam-pill" onclick="filterExam('RRB JE', this)">RRB JE</button>
-        <button class="exam-pill" onclick="filterExam('PASU', this)">PASU</button>
+        <button class="exam-pill" onclick="filterExam('PSU', this)">PSU</button>
         <button class="exam-pill" onclick="filterExam('AE', this)">AE</button>
         <button class="exam-pill" onclick="filterExam('JE', this)">JE</button>
+        <button class="exam-pill" onclick="filterExam('RRB JE', this)">RRB JE</button>
+        <button class="exam-pill" onclick="filterExam('SSC JE', this)">SSC JE</button>
       </div>
 
-      <!-- Hero Banner -->
       <div class="hero-box">
         <img id="heroBannerImg" src="https://electricl.netlify.app/banner.png" alt="Electrical Shine Institute Banner" onerror="this.style.display='none'" />
       </div>
 
-      <!-- 6 Empty Exam Folders -->
       <div class="sec-hdr">
-        <h3>📁 Exam Folders (Empty — Admin Adds Content)</h3>
-        <button class="link-btn" onclick="switchView('folders')">All 6 →</button>
+        <h3>📁 Folders</h3>
+        <button class="link-btn" onclick="switchView('folders')">All 7 →</button>
       </div>
       <div class="folder-grid" id="homeFolderGrid"></div>
 
-      <!-- Featured Courses -->
       <div class="sec-hdr" style="margin-top:6px;">
         <h3>🎓 Courses</h3>
-        <button class="link-btn" onclick="launchMock(1, 'RRB JE')">150-Q Mock</button>
+        <button class="link-btn" onclick="launchMock(1, 'GATE')">150-Q Mock</button>
       </div>
       <div class="course-grid" id="homeCourseGrid"></div>
 
-      <!-- YouTube & Telegram Community -->
       <div class="social-strip">
         <div>
           <strong style="font-size:13.5px;color:var(--primary);display:block;">YouTube & Telegram</strong>
@@ -431,7 +431,7 @@
 
     <!-- VIEW 2: ALL FOLDERS -->
     <div id="view-folders" class="view">
-      <div class="sec-hdr"><h3>📁 GATE • ESE • RRB JE • PASU • AE • JE</h3></div>
+      <div class="sec-hdr"><h3>📁 GATE • ESE • PSU • AE • JE • RRB JE • SSC JE</h3></div>
       <div class="folder-grid" id="allFolderGrid"></div>
     </div>
 
@@ -458,21 +458,19 @@
     <div id="view-admin" class="view">
       <div class="sec-hdr"><h3>⚙️ Admin Panel</h3></div>
 
-      <!-- A. Logo, Banner & Telegram Settings -->
       <div class="panel-card">
-        <h4 style="font-size:14px;color:var(--primary);margin-bottom:8px;">1. Logo, Banner & Telegram Link Update</h4>
+        <h4 style="font-size:14px;color:var(--primary);margin-bottom:8px;">1. Logo, Banner & Links (Add / Edit)</h4>
         <div id="brandSaveStatus" class="status-banner"></div>
         <input type="url" id="cfgLogoUrl" class="inp" placeholder="Logo Image URL" />
         <input type="url" id="cfgBannerUrl" class="inp" placeholder="Banner Image URL" />
         <input type="url" id="cfgYtUrl" class="inp" placeholder="YouTube Channel URL" />
-        <input type="url" id="cfgTgUrl" class="inp" placeholder="Telegram Link (e.g. https://t.me/electricalshineinstitue)" />
-        <button class="btn btn-full btn-blue" onclick="saveBrandConfig()">Save Logo, Banner & Links</button>
+        <input type="url" id="cfgTgUrl" class="inp" placeholder="Telegram Link (https://t.me/electricalshineinstitue)" />
+        <button class="btn btn-full btn-blue" onclick="saveBrandConfig()">Save / Update Logo & Banner</button>
       </div>
 
-      <!-- B. Add / Update Course -->
       <div class="panel-card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <h4 style="font-size:14px;color:var(--primary);" id="courseFormHeading">2. Add Course</h4>
+          <h4 style="font-size:14px;color:var(--primary);" id="courseFormHeading">2. Add / Edit Course</h4>
           <button class="btn btn-outline sm-btn" id="cancelEditBtn" style="display:none;" onclick="resetCourseForm()">Cancel Edit</button>
         </div>
         <div id="courseSaveStatus" class="status-banner"></div>
@@ -481,10 +479,11 @@
         <select id="cExam" class="inp">
           <option value="GATE">GATE</option>
           <option value="ESE">ESE</option>
-          <option value="RRB JE">RRB JE</option>
-          <option value="PASU">PASU</option>
+          <option value="PSU">PSU</option>
           <option value="AE">AE</option>
           <option value="JE">JE</option>
+          <option value="RRB JE">RRB JE</option>
+          <option value="SSC JE">SSC JE</option>
         </select>
         <input type="url" id="cImg" class="inp" placeholder="Course Photo URL" />
         <input type="url" id="cYt" class="inp" placeholder="Course YouTube Link" />
@@ -497,17 +496,23 @@
         <div id="adminCourseList" style="margin-top:10px;"></div>
       </div>
 
-      <!-- C. Add Content Into Empty Folders -->
       <div class="panel-card">
-        <h4 style="font-size:14px;color:var(--primary);margin-bottom:8px;">3. Add Item Inside Exam Folder</h4>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h4 style="font-size:14px;color:var(--primary);" id="folderItemHeading">3. Add / Edit Item in Folder</h4>
+          <button class="btn btn-outline sm-btn" id="cancelFolderEditBtn" style="display:none;" onclick="resetFolderItemForm()">Cancel Edit</button>
+        </div>
         <div id="folderItemStatus" class="status-banner"></div>
+        <input type="hidden" id="editFolderKey" />
+        <input type="hidden" id="editFolderSub" />
+        <input type="hidden" id="editFolderIdx" />
         <select id="fKey" class="inp">
           <option value="GATE">GATE</option>
           <option value="ESE">ESE</option>
-          <option value="RRB JE">RRB JE</option>
-          <option value="PASU">PASU</option>
+          <option value="PSU">PSU</option>
           <option value="AE">AE</option>
           <option value="JE">JE</option>
+          <option value="RRB JE">RRB JE</option>
+          <option value="SSC JE">SSC JE</option>
         </select>
         <select id="fSub" class="inp">
           <option value="lectures">Lectures</option>
@@ -520,18 +525,18 @@
           <option value="paid">Paid / Locked</option>
         </select>
         <input type="text" id="fTitle" class="inp" placeholder="Item Title" />
-        <input type="url" id="fUrl" class="inp" placeholder="YouTube / PDF Link (optional for Mock)" />
-        <button class="btn btn-full btn-navy" onclick="addFolderEntry()">Add to Folder</button>
+        <input type="url" id="fUrl" class="inp" placeholder="YouTube / PDF Link (https://...)" />
+        <button class="btn btn-full btn-navy" id="folderItemSubmitBtn" onclick="saveFolderEntry()">Add to Folder</button>
+        <div id="adminFolderItemsList" style="margin-top:10px;"></div>
       </div>
 
-      <!-- D. Student Purchase Log -->
       <div class="panel-card">
         <h4 style="font-size:14px;color:var(--primary);">4. Student Purchase Details</h4>
         <div id="adminOrdersBox"></div>
       </div>
     </div>
 
-    <!-- EXAM FOLDER EXPLORER OVERLAY -->
+    <!-- FOLDER EXPLORER OVERLAY -->
     <div class="subview" id="folderExplorer">
       <div class="sub-hdr">
         <div style="display:flex;align-items:center;gap:9px;min-width:0;">
@@ -557,7 +562,7 @@
         <h3 style="font-size:16px;color:var(--primary);margin-bottom:3px;" id="chkTitle">Course Checkout</h3>
         <p style="font-size:11.5px;color:var(--muted);" id="chkMeta"></p>
         <div class="qr-wrap">
-          <div style="font-size:12px;font-weight:800;color:var(--primary);">Amount: <span id="chkPrice" style="color:var(--green);">₹149</span></div>
+          <div style="font-size:12px;font-weight:800;color:var(--primary);">Amount: <span id="chkPrice" style="color:var(--green);">₹199</span></div>
           <img id="chkQr" alt="UPI QR" />
           <div style="font-size:11.5px;">UPI: <strong>surendrakhinchi@ybl</strong></div>
         </div>
@@ -674,67 +679,89 @@
 
   <script>
     const ADMIN_EMAILS = ['khinchisurendra22@gmail.com', 'electricalshineinstitute@gmail.com'];
+    const STORAGE_VER = 'esi_v6_';
 
-    let users = JSON.parse(localStorage.getItem('esi_v3_users')) || [
+    // Clean out older conflicting keys on load
+    ['esi_v3_users','esi_v3_session','esi_v3_brand','esi_v3_folders','esi_v3_courses','esi_v3_orders','esi_v3_attempts',
+     'esi_v4_users','esi_v4_session','esi_v4_brand','esi_v4_folders','esi_v4_courses','esi_v4_orders','esi_v4_attempts',
+     'esi_v5_users','esi_v5_session','esi_v5_brand','esi_v5_folders','esi_v5_courses','esi_v5_orders','esi_v5_attempts'].forEach(k => localStorage.removeItem(k));
+
+    let users = JSON.parse(localStorage.getItem(STORAGE_VER + 'users')) || [
       { name: 'Surendra Sir (Admin)', mobile: '9999999999', email: 'khinchisurendra22@gmail.com', target: 'GATE', pass: 'esiadmin123' }
     ];
-    let currentUser = JSON.parse(localStorage.getItem('esi_v3_session')) || null;
+    let currentUser = JSON.parse(localStorage.getItem(STORAGE_VER + 'session')) || null;
 
-    let brandConfig = JSON.parse(localStorage.getItem('esi_v3_brand')) || {
-      logo: 'https://electricl.netlify.app/logo.png',
+    let brandConfig = JSON.parse(localStorage.getItem(STORAGE_VER + 'brand')) || {
+      logo: 'https://raw.githubusercontent.com/khinchisurendra22-cmyk/electrical-shine-portal/main/logo.png',
       banner: 'https://electricl.netlify.app/banner.png',
       yt: 'https://www.youtube.com/@electricalshineinstitute',
       tg: 'https://t.me/electricalshineinstitue'
     };
 
-    const EXAM_META = {
-      'GATE': { color: '#1d4ed8', desc: 'Empty Folder • Admin adds content' },
-      'ESE': { color: '#7c3aed', desc: 'Empty Folder • Admin adds content' },
-      'RRB JE': { color: '#059669', desc: 'Empty Folder • Admin adds content' },
-      'PASU': { color: '#d97706', desc: 'Empty Folder • Admin adds content' },
-      'AE': { color: '#dc2626', desc: 'Empty Folder • Admin adds content' },
-      'JE': { color: '#0284c7', desc: 'Empty Folder • Admin adds content' }
+    const FOLDER_LIST = ['GATE', 'ESE', 'PSU', 'AE', 'JE', 'RRB JE', 'SSC JE'];
+    const FOLDER_COLORS = {
+      'GATE': '#1d4ed8',
+      'ESE': '#7c3aed',
+      'PSU': '#d97706',
+      'AE': '#dc2626',
+      'JE': '#0284c7',
+      'RRB JE': '#059669',
+      'SSC JE': '#4f46e5'
     };
 
-    // Folders start completely empty so Admin adds everything
-    let folderContent = JSON.parse(localStorage.getItem('esi_v3_folders')) || {
+    // Every folder starts completely empty — Admin adds everything
+    let folderContent = JSON.parse(localStorage.getItem(STORAGE_VER + 'folders')) || {
       'GATE': { lectures: [], pdfs: [], pyqs: [], mocks: [] },
       'ESE': { lectures: [], pdfs: [], pyqs: [], mocks: [] },
-      'RRB JE': { lectures: [], pdfs: [], pyqs: [], mocks: [] },
-      'PASU': { lectures: [], pdfs: [], pyqs: [], mocks: [] },
+      'PSU': { lectures: [], pdfs: [], pyqs: [], mocks: [] },
       'AE': { lectures: [], pdfs: [], pyqs: [], mocks: [] },
-      'JE': { lectures: [], pdfs: [], pyqs: [], mocks: [] }
+      'JE': { lectures: [], pdfs: [], pyqs: [], mocks: [] },
+      'RRB JE': { lectures: [], pdfs: [], pyqs: [], mocks: [] },
+      'SSC JE': { lectures: [], pdfs: [], pyqs: [], mocks: [] }
     };
 
-    let courses = JSON.parse(localStorage.getItem('esi_v3_courses')) || [
-      { id: 'c-1', exam: 'RRB JE', title: 'RRB JE CBT-2 Electrical Batch', price: 149, mrp: 499, validity: '12 Months', img: 'https://electricl.netlify.app/banner.png', yt: 'https://www.youtube.com/@electricalshineinstitute', mockId: 1 },
-      { id: 'c-2', exam: 'GATE', title: 'GATE Electrical Complete Course', price: 499, mrp: 1499, validity: '12 Months', img: 'https://electricl.netlify.app/banner.png', yt: 'https://www.youtube.com/@electricalshineinstitute', mockId: 2 },
-      { id: 'c-3', exam: 'ESE', title: 'ESE Prelims + EE Technical', price: 599, mrp: 1799, validity: '12 Months', img: 'https://electricl.netlify.app/banner.png', yt: 'https://www.youtube.com/@electricalshineinstitute', mockId: 2 },
-      { id: 'c-4', exam: 'PASU', title: 'PASU (Pashu Parichar) Batch', price: 149, mrp: 499, validity: '12 Months', img: 'https://electricl.netlify.app/logo.png', yt: 'https://www.youtube.com/@electricalshineinstitute', mockId: 3 },
-      { id: 'c-5', exam: 'AE', title: 'AE Electrical Technical Batch', price: 399, mrp: 999, validity: '12 Months', img: 'https://electricl.netlify.app/banner.png', yt: 'https://www.youtube.com/@electricalshineinstitute', mockId: 4 },
-      { id: 'c-6', exam: 'JE', title: 'RSEB / SSC JE Batch', price: 249, mrp: 699, validity: '12 Months', img: 'https://electricl.netlify.app/banner.png', yt: 'https://www.youtube.com/@electricalshineinstitute', mockId: 5 }
+    let courses = JSON.parse(localStorage.getItem(STORAGE_VER + 'courses')) || [
+      { id: 'c-gate', exam: 'GATE', title: 'GATE', price: 499, mrp: 1499, validity: '12 Months', img: 'https://electricl.netlify.app/banner.png', yt: 'https://www.youtube.com/@electricalshineinstitute', mockId: 1 },
+      { id: 'c-ese', exam: 'ESE', title: 'ESE', price: 599, mrp: 1799, validity: '12 Months', img: 'https://electricl.netlify.app/banner.png', yt: 'https://www.youtube.com/@electricalshineinstitute', mockId: 2 },
+      { id: 'c-psu', exam: 'PSU', title: 'PSU', price: 349, mrp: 999, validity: '12 Months', img: 'https://electricl.netlify.app/banner.png', yt: 'https://www.youtube.com/@electricalshineinstitute', mockId: 3 },
+      { id: 'c-ae', exam: 'AE', title: 'AE', price: 399, mrp: 999, validity: '12 Months', img: 'https://electricl.netlify.app/banner.png', yt: 'https://www.youtube.com/@electricalshineinstitute', mockId: 4 },
+      { id: 'c-je', exam: 'JE', title: 'JE', price: 249, mrp: 699, validity: '12 Months', img: 'https://electricl.netlify.app/banner.png', yt: 'https://www.youtube.com/@electricalshineinstitute', mockId: 5 },
+      { id: 'c-rrbje', exam: 'RRB JE', title: 'RRB JE', price: 149, mrp: 499, validity: '12 Months', img: 'https://electricl.netlify.app/banner.png', yt: 'https://www.youtube.com/@electricalshineinstitute', mockId: 6 },
+      { id: 'c-sscje', exam: 'SSC JE', title: 'SSC JE', price: 199, mrp: 599, validity: '12 Months', img: 'https://electricl.netlify.app/banner.png', yt: 'https://www.youtube.com/@electricalshineinstitute', mockId: 7 }
     ];
 
-    let orders = JSON.parse(localStorage.getItem('esi_v3_orders')) || [];
-    let attempts = JSON.parse(localStorage.getItem('esi_v3_attempts')) || [];
+    let orders = JSON.parse(localStorage.getItem(STORAGE_VER + 'orders')) || [];
+    let attempts = JSON.parse(localStorage.getItem(STORAGE_VER + 'attempts')) || [];
 
     function persistAll() {
-      localStorage.setItem('esi_v3_users', JSON.stringify(users));
-      localStorage.setItem('esi_v3_brand', JSON.stringify(brandConfig));
-      localStorage.setItem('esi_v3_folders', JSON.stringify(folderContent));
-      localStorage.setItem('esi_v3_courses', JSON.stringify(courses));
-      localStorage.setItem('esi_v3_orders', JSON.stringify(orders));
-      localStorage.setItem('esi_v3_attempts', JSON.stringify(attempts));
-      if (currentUser) localStorage.setItem('esi_v3_session', JSON.stringify(currentUser));
-      else localStorage.removeItem('esi_v3_session');
+      localStorage.setItem(STORAGE_VER + 'users', JSON.stringify(users));
+      localStorage.setItem(STORAGE_VER + 'brand', JSON.stringify(brandConfig));
+      localStorage.setItem(STORAGE_VER + 'folders', JSON.stringify(folderContent));
+      localStorage.setItem(STORAGE_VER + 'courses', JSON.stringify(courses));
+      localStorage.setItem(STORAGE_VER + 'orders', JSON.stringify(orders));
+      localStorage.setItem(STORAGE_VER + 'attempts', JSON.stringify(attempts));
+      if (currentUser) localStorage.setItem(STORAGE_VER + 'session', JSON.stringify(currentUser));
+      else localStorage.removeItem(STORAGE_VER + 'session');
+    }
+
+    function normalizeUrl(raw) {
+      let u = String(raw || '').trim();
+      if (!u) return '';
+      if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+      return u;
     }
 
     function applyBrandVisuals() {
+      const logoSrc = brandConfig.logo || 'https://raw.githubusercontent.com/khinchisurendra22-cmyk/electrical-shine-portal/main/logo.png';
       document.querySelectorAll('.brand-logo-img').forEach(img => {
-        if (brandConfig.logo) { img.src = brandConfig.logo; img.style.display = ''; }
+        img.src = logoSrc;
+        img.style.display = '';
       });
       const bImg = document.getElementById('heroBannerImg');
-      if (bImg && brandConfig.banner) { bImg.src = brandConfig.banner; bImg.style.display = 'block'; }
+      if (bImg && brandConfig.banner) {
+        bImg.src = brandConfig.banner;
+        bImg.style.display = 'block';
+      }
       const ytA = document.getElementById('ytAnchor');
       if (ytA) ytA.href = brandConfig.yt || 'https://www.youtube.com/@electricalshineinstitute';
       const tgA = document.getElementById('tgAnchor');
@@ -789,8 +816,8 @@
         return;
       }
       currentUser = found
-        ? { name: found.name, mobile: found.mobile, email: found.email, target: found.target || 'RRB JE' }
-        : { name: email.split('@')[0], mobile: '-', email, target: 'RRB JE' };
+        ? { name: found.name, mobile: found.mobile, email: found.email, target: found.target || 'GATE' }
+        : { name: email.split('@')[0], mobile: '-', email, target: 'GATE' };
       if (!found) users.push({ ...currentUser, pass });
       persistAll();
       bootApp();
@@ -798,7 +825,7 @@
 
     function handleLogout() {
       currentUser = null;
-      localStorage.removeItem('esi_v3_session');
+      localStorage.removeItem(STORAGE_VER + 'session');
       document.body.classList.remove('is-admin');
       document.getElementById('appShell').style.display = 'none';
       document.getElementById('authGate').style.display = 'flex';
@@ -858,18 +885,18 @@
     }
 
     function renderFolders() {
-      const html = Object.keys(EXAM_META).map(k => {
-        const m = EXAM_META[k];
+      const html = FOLDER_LIST.map(k => {
         const totalItems = countFolderItems(k);
+        const col = FOLDER_COLORS[k] || '#1d4ed8';
         return `
           <div class="exam-folder" onclick="openExamFolder('${k}')">
             <div>
               <div class="ef-top">
-                <span class="ef-badge" style="background:${m.color};">${k}</span>
+                <span class="ef-badge" style="background:${col};">${k}</span>
                 <span style="font-size:10.5px;font-weight:700;color:var(--muted);">${totalItems} items</span>
               </div>
-              <h4>${k} Folder</h4>
-              <p>${totalItems === 0 ? 'Empty — Admin will add' : m.desc}</p>
+              <h4>${k}</h4>
+              <p>${totalItems === 0 ? 'Admin add karega' : `${totalItems} items`}</p>
             </div>
           </div>`;
       }).join('');
@@ -880,6 +907,7 @@
     function courseCardHtml(c) {
       const off = c.mrp > c.price ? Math.round(((c.mrp - c.price) / c.mrp) * 100) : 0;
       const owned = orders.some(o => o.email === currentUser.email && (o.courseId === c.id || o.exam === c.exam)) || isAdmin();
+      const safeYt = normalizeUrl(c.yt || brandConfig.yt || 'https://www.youtube.com/@electricalshineinstitute');
       return `
         <div class="course-card">
           <div class="c-thumb">
@@ -900,7 +928,7 @@
               </div>
             </div>
             <div class="c-actions">
-              <button class="btn btn-outline" onclick="window.open('${c.yt || brandConfig.yt}','_blank')">▶ YouTube</button>
+              <a class="btn btn-outline" href="${safeYt}" target="_blank" rel="noopener">▶ YouTube</a>
               <button class="btn btn-blue" onclick="openCheckout('${c.id}')">${owned ? 'Bought ✓' : 'Buy Now'}</button>
             </div>
           </div>
@@ -923,7 +951,7 @@
           <div class="c-body">
             <div>
               <div class="tag-row"><span class="tag tag-exam">${c.exam}</span><span class="tag tag-val">150 Qs • +1/-0.33</span></div>
-              <div class="c-title">${c.exam} CBT Mock Test</div>
+              <div class="c-title">${c.title} CBT Mock Test</div>
             </div>
             <div class="c-actions">
               <button class="btn btn-navy" onclick="launchMock(${c.mockId || 1}, '${c.exam}')">Start Mock</button>
@@ -933,17 +961,17 @@
         </div>`).join('');
     }
 
-    // FOLDER EXPLORER (EMPTY UNTIL ADMIN ADDS)
-    let activeFolderKey = 'RRB JE';
+    // FOLDER EXPLORER WITH SAFE DATA-ATTRIBUTE CLICK HANDLERS
+    let activeFolderKey = 'GATE';
     let activeSubTab = 'lectures';
 
     function openExamFolder(examKey) {
       activeFolderKey = examKey;
       activeSubTab = 'lectures';
-      document.getElementById('expFolderTitle').textContent = `📁 ${examKey} Folder`;
+      document.getElementById('expFolderTitle').textContent = `📁 ${examKey}`;
       const unlocked = hasAccessToExam(examKey);
       const pkg = courses.find(c => c.exam === examKey);
-      document.getElementById('expBuyBtn').textContent = unlocked ? '✓ Unlocked' : `Buy ₹${pkg ? pkg.price : 149}`;
+      document.getElementById('expBuyBtn').textContent = unlocked ? '✓ Unlocked' : `Buy ₹${pkg ? pkg.price : 199}`;
       setFolderSubTab('lectures');
       document.getElementById('folderExplorer').classList.add('open');
     }
@@ -964,18 +992,54 @@
       });
       const items = (folderContent[activeFolderKey] && folderContent[activeFolderKey][tab]) || [];
       const unlocked = hasAccessToExam(activeFolderKey);
+      const listEl = document.getElementById('expItemsList');
 
-      document.getElementById('expItemsList').innerHTML = items.length ? items.map(it => {
+      if (!items.length) {
+        listEl.innerHTML = `<div class="res-card"><div class="res-info"><span>${activeFolderKey} → ${tab} empty hai. Admin add karega.</span></div></div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map((it, idx) => {
         const canOpen = it.free || unlocked;
         const badge = it.free ? '<span class="b-free">FREE</span>' : (canOpen ? '<span class="b-free">UNLOCKED</span>' : '<span class="b-lock">LOCKED</span>');
-        const btn = canOpen
-          ? (it.mockId
-              ? `<button class="btn btn-navy sm-btn" onclick="launchMock(${it.mockId}, '${activeFolderKey}')">Start</button>`
-              : `<button class="btn btn-blue sm-btn" onclick="window.open('${it.url}','_blank')">Open</button>`)
-          : `<button class="btn btn-gold sm-btn" onclick="buyActiveFolderCourse()">Unlock</button>`;
-        return `<div class="res-card"><div>${badge}<h5>${it.title}</h5><span>${activeFolderKey} • ${tab}</span></div>${btn}</div>`;
-      }).join('') : `<div class="res-card"><span>${activeFolderKey} → ${tab} folder abhi khali hai. Admin Panel se item add karein.</span></div>`;
+        const safeUrl = normalizeUrl(it.url || brandConfig.yt || 'https://www.youtube.com/@electricalshineinstitute');
+        let btnHtml = '';
+        if (!canOpen) {
+          btnHtml = `<button type="button" class="btn btn-gold res-act-btn" data-action="unlock">Unlock</button>`;
+        } else if (tab === 'mocks' || it.mockId) {
+          btnHtml = `<button type="button" class="btn btn-navy res-act-btn" data-action="mock" data-mock="${it.mockId || (idx + 1)}">Start Mock</button>`;
+        } else {
+          btnHtml = `<button type="button" class="btn btn-blue res-act-btn" data-action="open" data-url="${safeUrl.replace(/"/g, '&quot;')}">Open</button>`;
+        }
+        return `
+          <div class="res-card">
+            <div class="res-info">
+              ${badge}
+              <h5>${it.title}</h5>
+              <span>${it.url || 'CBT Mock Engine'}</span>
+            </div>
+            ${btnHtml}
+          </div>`;
+      }).join('');
     }
+
+    document.getElementById('expItemsList').addEventListener('click', function(e) {
+      const btn = e.target.closest('.res-act-btn');
+      if (!btn) return;
+      const act = btn.getAttribute('data-action');
+      if (act === 'unlock') {
+        buyActiveFolderCourse();
+      } else if (act === 'mock') {
+        const mNum = parseInt(btn.getAttribute('data-mock'), 10) || 1;
+        launchMock(mNum, activeFolderKey);
+      } else if (act === 'open') {
+        const url = btn.getAttribute('data-url');
+        if (url) {
+          const win = window.open(url, '_blank', 'noopener,noreferrer');
+          if (!win) window.location.href = url;
+        }
+      }
+    });
 
     // CHECKOUT & PURCHASE LOG
     let checkoutCourse = null;
@@ -1024,6 +1088,7 @@
       closeCheckout();
       renderHomeCourses();
       renderMyCourses();
+      if (document.getElementById('folderExplorer').classList.contains('open')) openExamFolder(activeFolderKey);
       if (isAdmin()) renderAdminOrders();
       alert(`Purchase saved for ${currentUser.email}!`);
     }
@@ -1058,7 +1123,7 @@
       `;
     }
 
-    // ADMIN PANEL FUNCTIONS (CONFIG + COURSE EDIT/UPDATE + EMPTY FOLDER ITEMS + ORDERS)
+    // ADMIN PANEL (ADD + EDIT FOR BRAND, COURSES, AND FOLDER ITEMS)
     function showBannerMsg(id, msg, ok) {
       const el = document.getElementById(id);
       if (!el) return;
@@ -1072,29 +1137,30 @@
       document.getElementById('cfgYtUrl').value = brandConfig.yt || '';
       document.getElementById('cfgTgUrl').value = brandConfig.tg || '';
       renderAdminCourseList();
+      renderAdminFolderItemsList();
       renderAdminOrders();
     }
 
     function saveBrandConfig() {
       brandConfig = {
-        logo: document.getElementById('cfgLogoUrl').value.trim() || 'https://electricl.netlify.app/logo.png',
-        banner: document.getElementById('cfgBannerUrl').value.trim() || 'https://electricl.netlify.app/banner.png',
-        yt: document.getElementById('cfgYtUrl').value.trim() || 'https://www.youtube.com/@electricalshineinstitute',
-        tg: document.getElementById('cfgTgUrl').value.trim() || 'https://t.me/electricalshineinstitue'
+        logo: normalizeUrl(document.getElementById('cfgLogoUrl').value) || 'https://raw.githubusercontent.com/khinchisurendra22-cmyk/electrical-shine-portal/main/logo.png',
+        banner: normalizeUrl(document.getElementById('cfgBannerUrl').value) || 'https://electricl.netlify.app/banner.png',
+        yt: normalizeUrl(document.getElementById('cfgYtUrl').value) || 'https://www.youtube.com/@electricalshineinstitute',
+        tg: normalizeUrl(document.getElementById('cfgTgUrl').value) || 'https://t.me/electricalshineinstitue'
       };
       persistAll();
       applyBrandVisuals();
       renderHomeCourses();
-      showBannerMsg('brandSaveStatus', 'Logo, Banner aur Telegram Link update ho gaye!', true);
+      showBannerMsg('brandSaveStatus', 'Logo, Banner aur Links update ho gaye!', true);
     }
 
     function saveCourseData() {
       const title = document.getElementById('cTitle').value.trim();
       const exam = document.getElementById('cExam').value;
-      const img = document.getElementById('cImg').value.trim() || brandConfig.banner;
-      const yt = document.getElementById('cYt').value.trim() || brandConfig.yt;
-      const price = parseInt(document.getElementById('cPrice').value, 10) || 149;
-      const mrp = parseInt(document.getElementById('cMrp').value, 10) || 499;
+      const img = normalizeUrl(document.getElementById('cImg').value) || brandConfig.banner;
+      const yt = normalizeUrl(document.getElementById('cYt').value) || brandConfig.yt;
+      const price = parseInt(document.getElementById('cPrice').value, 10) || 199;
+      const mrp = parseInt(document.getElementById('cMrp').value, 10) || 699;
       const validity = document.getElementById('cVal').value.trim() || '12 Months';
       const editId = document.getElementById('editCourseId').value.trim();
 
@@ -1135,8 +1201,8 @@
       document.getElementById('cPrice').value = c.price;
       document.getElementById('cMrp').value = c.mrp;
       document.getElementById('cVal').value = c.validity || '12 Months';
-      document.getElementById('courseFormHeading').textContent = '2. Update Course';
-      document.getElementById('courseSubmitBtn').textContent = 'Update Course';
+      document.getElementById('courseFormHeading').textContent = '2. Edit Course';
+      document.getElementById('courseSubmitBtn').textContent = 'Save Course Changes';
       document.getElementById('cancelEditBtn').style.display = 'inline-flex';
       document.getElementById('courseFormHeading').scrollIntoView({ behavior: 'smooth' });
     }
@@ -1149,7 +1215,7 @@
       document.getElementById('cPrice').value = '';
       document.getElementById('cMrp').value = '';
       document.getElementById('cVal').value = '';
-      document.getElementById('courseFormHeading').textContent = '2. Add Course';
+      document.getElementById('courseFormHeading').textContent = '2. Add / Edit Course';
       document.getElementById('courseSubmitBtn').textContent = 'Add Course';
       document.getElementById('cancelEditBtn').style.display = 'none';
     }
@@ -1176,24 +1242,105 @@
         </div>`).join('');
     }
 
-    function addFolderEntry() {
+    function saveFolderEntry() {
       const k = document.getElementById('fKey').value;
       const sub = document.getElementById('fSub').value;
       const free = document.getElementById('fAccess').value === 'free';
       const title = document.getElementById('fTitle').value.trim();
-      const url = document.getElementById('fUrl').value.trim();
+      const rawUrl = document.getElementById('fUrl').value.trim();
+      const editKey = document.getElementById('editFolderKey').value;
+      const editSub = document.getElementById('editFolderSub').value;
+      const editIdxRaw = document.getElementById('editFolderIdx').value;
+
       if (!title) {
         showBannerMsg('folderItemStatus', 'Item title likhein.', false);
         return;
       }
       if (!folderContent[k]) folderContent[k] = { lectures: [], pdfs: [], pyqs: [], mocks: [] };
-      const entry = sub === 'mocks' && !url ? { title, mockId: 1, free } : { title, url: url || brandConfig.yt, free };
-      folderContent[k][sub].push(entry);
+
+      const entry = sub === 'mocks' && !rawUrl
+        ? { title, mockId: (folderContent[k][sub].length + 1), free }
+        : { title, url: normalizeUrl(rawUrl) || brandConfig.yt, free };
+
+      if (editKey && editSub && editIdxRaw !== '') {
+        const idx = parseInt(editIdxRaw, 10);
+        if (editKey === k && editSub === sub && folderContent[k][sub][idx]) {
+          folderContent[k][sub][idx] = { ...folderContent[k][sub][idx], ...entry };
+        } else {
+          if (folderContent[editKey] && folderContent[editKey][editSub]) {
+            folderContent[editKey][editSub].splice(idx, 1);
+          }
+          folderContent[k][sub].push(entry);
+        }
+        showBannerMsg('folderItemStatus', `Item "${title}" update ho gaya!`, true);
+      } else {
+        folderContent[k][sub].push(entry);
+        showBannerMsg('folderItemStatus', `${k} → ${sub} mein "${title}" add ho gaya!`, true);
+      }
+
+      persistAll();
+      resetFolderItemForm();
+      renderFolders();
+      renderAdminFolderItemsList();
+    }
+
+    function startEditFolderItem(k, sub, idx) {
+      const it = folderContent[k] && folderContent[k][sub] && folderContent[k][sub][idx];
+      if (!it) return;
+      document.getElementById('editFolderKey').value = k;
+      document.getElementById('editFolderSub').value = sub;
+      document.getElementById('editFolderIdx').value = String(idx);
+      document.getElementById('fKey').value = k;
+      document.getElementById('fSub').value = sub;
+      document.getElementById('fAccess').value = it.free ? 'free' : 'paid';
+      document.getElementById('fTitle').value = it.title || '';
+      document.getElementById('fUrl').value = it.url || '';
+      document.getElementById('folderItemHeading').textContent = '3. Edit Folder Item';
+      document.getElementById('folderItemSubmitBtn').textContent = 'Save Item Changes';
+      document.getElementById('cancelFolderEditBtn').style.display = 'inline-flex';
+      document.getElementById('folderItemHeading').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetFolderItemForm() {
+      document.getElementById('editFolderKey').value = '';
+      document.getElementById('editFolderSub').value = '';
+      document.getElementById('editFolderIdx').value = '';
       document.getElementById('fTitle').value = '';
       document.getElementById('fUrl').value = '';
-      persistAll();
-      renderFolders();
-      showBannerMsg('folderItemStatus', `${k} → ${sub} mein "${title}" add ho gaya!`, true);
+      document.getElementById('folderItemHeading').textContent = '3. Add / Edit Item in Folder';
+      document.getElementById('folderItemSubmitBtn').textContent = 'Add to Folder';
+      document.getElementById('cancelFolderEditBtn').style.display = 'none';
+    }
+
+    function deleteFolderItem(k, sub, idx) {
+      if (folderContent[k] && folderContent[k][sub]) {
+        folderContent[k][sub].splice(idx, 1);
+        persistAll();
+        renderFolders();
+        renderAdminFolderItemsList();
+      }
+    }
+
+    function renderAdminFolderItemsList() {
+      const rows = [];
+      FOLDER_LIST.forEach(k => {
+        ['lectures', 'pdfs', 'pyqs', 'mocks'].forEach(sub => {
+          ((folderContent[k] && folderContent[k][sub]) || []).forEach((it, idx) => {
+            rows.push(`
+              <div class="row-item">
+                <div>
+                  <strong>${it.title}</strong>
+                  <small>${k} / ${sub} • ${it.free ? 'FREE' : 'PAID'} • ${it.url || 'CBT Mock'}</small>
+                </div>
+                <div style="display:flex;gap:5px;">
+                  <button class="btn btn-blue sm-btn" onclick="startEditFolderItem('${k}','${sub}',${idx})">Edit</button>
+                  <button class="btn btn-red sm-btn" onclick="deleteFolderItem('${k}','${sub}',${idx})">Del</button>
+                </div>
+              </div>`);
+          });
+        });
+      });
+      document.getElementById('adminFolderItemsList').innerHTML = rows.join('');
     }
 
     function renderAdminOrders() {
@@ -1288,12 +1435,12 @@
       return out.slice(0, 150);
     }
 
-    let curMockNum = 1, curExamLabel = 'RRB JE', qs = [], qI = 0, uAns = [], uSt = [], tRef = null, leftS = 7200;
+    let curMockNum = 1, curExamLabel = 'GATE', qs = [], qI = 0, uAns = [], uSt = [], tRef = null, leftS = 7200;
 
     function launchMock(num, examLabel) {
       if (tRef) { clearInterval(tRef); tRef = null; }
       curMockNum = num || 1;
-      curExamLabel = examLabel || 'RRB JE';
+      curExamLabel = examLabel || 'GATE';
       qs = gen150(curMockNum);
       qI = 0;
       uAns = new Array(150).fill(null);
