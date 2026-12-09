@@ -62,6 +62,12 @@
     }
     .inp:focus { border-color: var(--blue); }
 
+    .link-btn {
+      background: none; border: none; color: var(--blue); font-size: 12px; font-weight: 700;
+      cursor: pointer; padding: 2px 0;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
     .btn {
       border: none; border-radius: 9px; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -335,7 +341,7 @@
 </head>
 <body>
 
-  <!-- STUDENT LOGIN & REGISTRATION -->
+  <!-- STUDENT LOGIN, REGISTRATION & FORGOT PASSWORD -->
   <div id="authGate" class="auth-gate">
     <div class="auth-box">
       <div class="brand-hdr">
@@ -347,7 +353,7 @@
       </div>
 
       <div class="seg-bar">
-        <button type="button" class="seg-btn active" id="authTabLogin" onclick="setAuthTab('login')">Student Login</button>
+        <button type="button" class="seg-btn active" id="authTabLogin" onclick="setAuthTab('login')">Login</button>
         <button type="button" class="seg-btn" id="authTabReg" onclick="setAuthTab('reg')">New Registration</button>
       </div>
 
@@ -356,6 +362,9 @@
       <div id="loginBox">
         <input type="email" id="loginEmail" class="inp" placeholder="Email ID (e.g. student@gmail.com)" />
         <input type="password" id="loginPass" class="inp" placeholder="Password" />
+        <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+          <button type="button" class="link-btn" onclick="openForgotModal('student')">Forgot Password?</button>
+        </div>
         <button type="button" class="btn btn-full btn-blue" onclick="loginUser()">Login to Platform</button>
       </div>
 
@@ -375,6 +384,38 @@
         <input type="password" id="regPass" class="inp" placeholder="Create Password (min 6 chars)" />
         <button type="button" class="btn btn-full btn-green" onclick="registerUser()">Register & Enter Dashboard</button>
       </div>
+    </div>
+  </div>
+
+  <!-- FORGOT PASSWORD MODAL (STUDENT & ADMIN) -->
+  <div class="modal-bg" id="forgotModal">
+    <div class="modal-card">
+      <h3 style="font-size:16px;color:var(--navy);margin-bottom:4px;">Reset Password</h3>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Apna registered Email verify karke naya password set karein.</p>
+      <div id="fpBanner" class="banner"></div>
+
+      <div class="seg-bar">
+        <button type="button" class="seg-btn active" id="fpModeStudent" onclick="setForgotMode('student')">Student Reset</button>
+        <button type="button" class="seg-btn" id="fpModeAdmin" onclick="setForgotMode('admin')">Admin Reset</button>
+      </div>
+
+      <div id="fpStudentFields">
+        <input type="email" id="fpStuEmail" class="inp" placeholder="Registered Email ID" />
+        <input type="tel" id="fpStuMobile" class="inp" maxlength="10" placeholder="Registered 10-Digit Mobile Number" />
+        <input type="password" id="fpStuNewPass" class="inp" placeholder="New Password (min 6 chars)" />
+        <input type="password" id="fpStuConfPass" class="inp" placeholder="Confirm New Password" />
+        <button type="button" class="btn btn-full btn-blue" onclick="resetStudentPassword()">Reset Student Password</button>
+      </div>
+
+      <div id="fpAdminFields" style="display:none;">
+        <input type="email" id="fpAdmEmail" class="inp" placeholder="Admin Email ID" />
+        <input type="password" id="fpAdmKey" class="inp" placeholder="Admin Recovery Key" />
+        <input type="password" id="fpAdmNewPass" class="inp" placeholder="New Admin Password (min 6 chars)" />
+        <input type="password" id="fpAdmConfPass" class="inp" placeholder="Confirm New Admin Password" />
+        <button type="button" class="btn btn-full btn-gold" onclick="resetAdminPassword()">Reset Admin Password</button>
+      </div>
+
+      <button type="button" onclick="closeModal('forgotModal')" style="width:100%;margin-top:10px;background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;">Back to Login</button>
     </div>
   </div>
 
@@ -663,15 +704,16 @@
 
   <script>
     // =========================================================================
-    // 1. CLOUD-READY DATA LAYER & CHANGEABLE ADMIN PASSWORD
+    // 1. CLOUD-READY DATA LAYER, FORGOT PASSWORD & CHANGEABLE ADMIN PASSWORD
     // =========================================================================
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister()));
     }
 
     const ADMIN_EMAILS = ['khinchisurendra22@gmail.com', 'electricalshineinstitute@gmail.com'];
+    const ADMIN_RECOVERY_KEY = 'ESI-2026-SURE';
     const EXAMS = ['GATE', 'ESE', 'AE', 'JE', 'PSU', 'RRB JE', 'SSC JE'];
-    const DB_PREFIX = 'esi_secure_v6_';
+    const DB_PREFIX = 'esi_secure_v7_';
 
     const Store = {
       get(key, fallback) {
@@ -927,6 +969,11 @@
 
     window.addEventListener('popstate', () => {
       if (!db.session) return;
+      if (document.getElementById('forgotModal').classList.contains('open')) {
+        closeModal('forgotModal');
+        pushHistory('fp');
+        return;
+      }
       if (document.getElementById('adminEditModal').classList.contains('open')) {
         closeModal('adminEditModal');
         pushHistory('edit');
@@ -1000,7 +1047,7 @@
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
     // =========================================================================
-    // 4. AUTHENTICATION (HIDDEN ADMIN LOGIN + STUDENT LOGIN/REG)
+    // 4. AUTHENTICATION, FORGOT PASSWORD & HIDDEN ADMIN LOGIN
     // =========================================================================
     function setAuthTab(mode) {
       document.getElementById('loginBox').style.display = mode === 'login' ? 'block' : 'none';
@@ -1016,13 +1063,98 @@
       b.className = 'banner err';
     }
 
+    function openForgotModal(mode = 'student') {
+      document.getElementById('fpBanner').className = 'banner';
+      const preEmail = document.getElementById('loginEmail').value.trim().toLowerCase();
+      if (ADMIN_EMAILS.includes(preEmail)) {
+        document.getElementById('fpAdmEmail').value = preEmail;
+        setForgotMode('admin');
+      } else {
+        document.getElementById('fpStuEmail').value = preEmail;
+        setForgotMode(mode);
+      }
+      document.getElementById('forgotModal').classList.add('open');
+    }
+
+    function setForgotMode(mode) {
+      document.getElementById('fpStudentFields').style.display = mode === 'student' ? 'block' : 'none';
+      document.getElementById('fpAdminFields').style.display = mode === 'admin' ? 'block' : 'none';
+      document.getElementById('fpModeStudent').classList.toggle('active', mode === 'student');
+      document.getElementById('fpModeAdmin').classList.toggle('active', mode === 'admin');
+      document.getElementById('fpBanner').className = 'banner';
+    }
+
+    function resetStudentPassword() {
+      const email = document.getElementById('fpStuEmail').value.trim().toLowerCase();
+      const mobile = document.getElementById('fpStuMobile').value.trim();
+      const pass1 = document.getElementById('fpStuNewPass').value.trim();
+      const pass2 = document.getElementById('fpStuConfPass').value.trim();
+      const b = document.getElementById('fpBanner');
+
+      if (ADMIN_EMAILS.includes(email)) {
+        b.textContent = 'Is email ke liye "Admin Reset" tab use karein.';
+        b.className = 'banner err';
+        return;
+      }
+
+      const user = db.users.find(u => u.email === email && u.mobile === mobile);
+      if (!user) {
+        b.textContent = 'Registered Email aur 10-digit Mobile match nahi hua.';
+        b.className = 'banner err';
+        return;
+      }
+      if (pass1.length < 6 || pass1 !== pass2) {
+        b.textContent = 'New Password kam se kam 6 characters ka ho aur dono match karein.';
+        b.className = 'banner err';
+        return;
+      }
+
+      user.pass = pass1;
+      persist();
+      document.getElementById('loginEmail').value = email;
+      document.getElementById('loginPass').value = '';
+      b.textContent = 'Password reset ho gaya! Ab naye password se login karein.';
+      b.className = 'banner ok';
+    }
+
+    function resetAdminPassword() {
+      const email = document.getElementById('fpAdmEmail').value.trim().toLowerCase();
+      const key = document.getElementById('fpAdmKey').value.trim();
+      const pass1 = document.getElementById('fpAdmNewPass').value.trim();
+      const pass2 = document.getElementById('fpAdmConfPass').value.trim();
+      const b = document.getElementById('fpBanner');
+
+      if (!ADMIN_EMAILS.includes(email)) {
+        b.textContent = 'Admin account email valid nahi hai.';
+        b.className = 'banner err';
+        return;
+      }
+      if (key !== ADMIN_RECOVERY_KEY) {
+        b.textContent = 'Admin Recovery Key galat hai.';
+        b.className = 'banner err';
+        return;
+      }
+      if (pass1.length < 6 || pass1 !== pass2) {
+        b.textContent = 'New Admin Password kam se kam 6 characters ka ho aur dono match karein.';
+        b.className = 'banner err';
+        return;
+      }
+
+      db.adminPass = pass1;
+      persist();
+      document.getElementById('loginEmail').value = email;
+      document.getElementById('loginPass').value = '';
+      b.textContent = 'Admin Password reset ho gaya! Ab naye password se login karein.';
+      b.className = 'banner ok';
+    }
+
     function loginUser() {
       const email = document.getElementById('loginEmail').value.trim().toLowerCase();
       const pass = document.getElementById('loginPass').value.trim();
       if (!email.includes('@') || !pass) return authErr('Valid Email ID aur Password daalein.');
 
       if (ADMIN_EMAILS.includes(email)) {
-        if (pass !== db.adminPass) return authErr('Admin password galat hai.');
+        if (pass !== db.adminPass) return authErr('Admin password galat hai. Forgot Password se reset kar sakte hain.');
         db.session = { name: 'Surendra Sir', mobile: '9999999999', email, exam: 'ADMIN', role: 'admin' };
         persist();
         startApp();
@@ -1030,7 +1162,7 @@
       }
 
       const existing = db.users.find(u => u.email === email);
-      if (existing && existing.pass !== pass) return authErr('Password galat hai.');
+      if (existing && existing.pass !== pass) return authErr('Password galat hai. Forgot Password par click karein.');
       if (existing) {
         db.session = { name: existing.name, mobile: existing.mobile, email: existing.email, exam: existing.exam || 'RRB JE', role: 'student' };
       } else {
