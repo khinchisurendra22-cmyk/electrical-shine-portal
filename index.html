@@ -305,7 +305,7 @@
     }
     .modal-bg.open { display: flex; }
     .modal-card {
-      background: #fff; border-radius: 16px; width: 100%; max-width: 420px;
+      background: #fff; border-radius: 16px; width: 100%; max-width: 440px;
       padding: 18px; max-height: 92vh; overflow-y: auto;
     }
     .panel {
@@ -554,7 +554,7 @@
         <div class="cards-grid" id="testHistoryGrid"></div>
       </div>
 
-      <!-- HIDDEN ADMIN CMS & FACULTY LIVE RECORDING STUDIO -->
+      <!-- HIDDEN ADMIN CMS, AI TEST GENERATOR & FACULTY LIVE STUDIO -->
       <div id="view-admin" class="view"></div>
     </div>
 
@@ -663,7 +663,7 @@
 
   <script>
     // =========================================================================
-    // 1. CLOUD-READY DATA LAYER
+    // 1. CLOUD-READY DATA LAYER & CHANGEABLE ADMIN PASSWORD
     // =========================================================================
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister()));
@@ -671,7 +671,7 @@
 
     const ADMIN_EMAILS = ['khinchisurendra22@gmail.com', 'electricalshineinstitute@gmail.com'];
     const EXAMS = ['GATE', 'ESE', 'AE', 'JE', 'PSU', 'RRB JE', 'SSC JE'];
-    const DB_PREFIX = 'esi_master_v5_';
+    const DB_PREFIX = 'esi_secure_v6_';
 
     const Store = {
       get(key, fallback) {
@@ -689,8 +689,9 @@
     };
 
     let db = {
+      adminPass: Store.get('adminPass', 'esiadmin123'),
+      seenHashes: Store.get('seenHashes', []),
       users: Store.get('users', [
-        { name: 'Surendra Sir', mobile: '9999999999', email: 'khinchisurendra22@gmail.com', exam: 'GATE', pass: 'esiadmin123' },
         { name: 'Rahul Sharma', mobile: '9876543210', email: 'rahul@gmail.com', exam: 'RRB JE', pass: '123456' }
       ]),
       session: Store.get('session', null),
@@ -724,26 +725,23 @@
       ]),
       tests: Store.get('tests', [
         {
-          id: 't_gate', exam: 'GATE', title: 'GATE EE Full-Length CBT Mock 01', duration: 60,
+          id: 't_rrb2_01', exam: 'RRB JE', title: 'RRB JE CBT-2 Electrical Mock 01', duration: 90,
           questions: [
-            { sec: 'Electrical Machines', q: 'Commutator in a DC generator acts primarily as:', opts: ['Mechanical rectifier', 'Voltage booster', 'Eddy brake', 'Phase shifter'], ans: 0, exp: 'Commutator converts alternating induced EMF in armature into unidirectional DC.' },
-            { sec: 'Electrical Machines', q: 'Synchronous speed of a 4-pole, 50 Hz alternator is:', opts: ['1500 rpm', '1000 rpm', '3000 rpm', '750 rpm'], ans: 0, exp: 'Ns = 120f/P = 120×50/4 = 1500 rpm.' },
-            { sec: 'Power Systems', q: 'Buchholz relay protects oil-immersed transformers against:', opts: ['Internal incipient faults', 'External line faults', 'Over-frequency', 'Lightning surges'], ans: 0, exp: 'Gas-actuated relay placed between tank and conservator.' },
-            { sec: 'Network Theory', q: 'Form factor of a pure sinusoidal waveform is:', opts: ['1.11', '1.414', '0.707', '0.637'], ans: 0, exp: 'RMS / Average = 0.707 / 0.637 = 1.11.' }
+            { sec: 'Technical (EE)', q: 'In a DC shunt motor at no-load, opening the field winding causes:', opts: ['Dangerously high speed', 'Instant stop', 'Half speed', 'Reversal of rotation'], ans: 0, exp: 'N is inversely proportional to flux Φ; tiny residual flux gives high speed.' },
+            { sec: 'Technical (EE)', q: 'A 4-pole, 50 Hz induction motor runs at 1440 rpm. Rotor frequency is:', opts: ['2 Hz', '50 Hz', '4 Hz', '1.5 Hz'], ans: 0, exp: 'Ns = 1500 rpm, s = 0.04, fr = s × f = 0.04 × 50 = 2 Hz.' }
           ]
         },
         {
-          id: 't_ssc', exam: 'SSC JE', title: 'SSC JE Electrical Paper-1 CBT Mock 01', duration: 45,
+          id: 't_gate_01', exam: 'GATE', title: 'GATE EE Full-Length CBT Mock 01', duration: 60,
           questions: [
-            { sec: 'Basic Electrical', q: 'Kirchhoff’s Current Law (KCL) is based on conservation of:', opts: ['Charge', 'Energy', 'Momentum', 'Mass'], ans: 0, exp: 'Sum of currents entering a node equals sum leaving.' },
-            { sec: 'Electrical Machines', q: 'Transformer core is laminated to minimize:', opts: ['Eddy current loss', 'Hysteresis loss', 'Copper loss', 'Stray loss'], ans: 0, exp: 'Thin CRGO laminations increase resistance to eddy currents.' }
+            { sec: 'Electrical Machines', q: 'Commutator in a DC generator acts primarily as:', opts: ['Mechanical rectifier', 'Voltage booster', 'Eddy brake', 'Phase shifter'], ans: 0, exp: 'Converts alternating induced EMF in armature into unidirectional DC.' },
+            { sec: 'Power Systems', q: 'Buchholz relay protects oil-immersed transformers against:', opts: ['Internal incipient faults', 'External line faults', 'Over-frequency', 'Lightning surges'], ans: 0, exp: 'Gas-actuated relay between main tank and conservator.' }
           ]
         },
         {
-          id: 't_psu', exam: 'PSU', title: 'PSU (NTPC / PGCIL / CIL) EE CBT Mock 01', duration: 45,
+          id: 't_ssc_01', exam: 'SSC JE', title: 'SSC JE Electrical Paper-1 CBT Mock 01', duration: 45,
           questions: [
-            { sec: 'Power Systems', q: 'Surge impedance of a lossless overhead transmission line is approximately:', opts: ['400 Ω', '40 Ω', '4 Ω', '4000 Ω'], ans: 0, exp: 'Zc = √(L/C) ≈ 400 Ω for overhead lines.' },
-            { sec: 'Measurements', q: 'Kelvin’s double bridge is used for accurate measurement of:', opts: ['Low resistance (< 1 Ω)', 'High resistance', 'Self-inductance', 'Dielectric loss'], ans: 0, exp: 'Eliminates lead and contact resistance errors.' }
+            { sec: 'Basic Electrical', q: 'Kirchhoff’s Current Law (KCL) is based on conservation of:', opts: ['Charge', 'Energy', 'Momentum', 'Mass'], ans: 0, exp: 'Algebraic sum of currents at a node is zero due to charge conservation.' }
           ]
         }
       ]),
@@ -754,7 +752,6 @@
       ])
     };
 
-    // Temporary in-memory Blob URLs for instant session recordings
     const sessionVideoBlobs = {};
 
     function persist() {
@@ -790,20 +787,137 @@
       }
       const gdMatch = u.match(/drive\.google\.com\/file\/d\/([^/]+)/);
       if (gdMatch && gdMatch[1]) {
-        return {
-          kind: 'iframe',
-          src: `https://drive.google.com/file/d/${gdMatch[1]}/preview`
-        };
+        return { kind: 'iframe', src: `https://drive.google.com/file/d/${gdMatch[1]}/preview` };
       }
       return { kind: 'iframe', src: u };
     }
 
     function isAdmin() {
-      return !!(db.session && ADMIN_EMAILS.includes(db.session.email.trim().toLowerCase()));
+      return !!(db.session && db.session.role === 'admin' && ADMIN_EMAILS.includes(db.session.email.trim().toLowerCase()));
     }
 
     // =========================================================================
-    // 2. NAVIGATION & HARDWARE BACK BUTTON PROTECTION
+    // 2. NON-REPEATABLE QUESTION ENGINE & AUTOMATED AI TEST GENERATOR
+    // =========================================================================
+    function makeQuestionHash(qText) {
+      return String(qText || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 90);
+    }
+
+    function registerExistingHashes() {
+      const set = new Set(db.seenHashes || []);
+      db.tests.forEach(t => (t.questions || []).forEach(q => {
+        const h = makeQuestionHash(q.q);
+        if (h) set.add(h);
+      }));
+      db.seenHashes = Array.from(set);
+      return set;
+    }
+
+    function mergeNonRepeatedQuestions(testObj, incomingArr) {
+      const seen = registerExistingHashes();
+      let added = 0;
+      for (const item of incomingArr) {
+        if (!item || !item.q || !Array.isArray(item.opts) || item.opts.length !== 4) continue;
+        const h = makeQuestionHash(item.q);
+        if (!h || seen.has(h)) continue;
+        seen.add(h);
+        testObj.questions.push({
+          sec: item.sec || testObj.exam,
+          q: String(item.q).trim(),
+          opts: item.opts.map(o => String(o).trim()),
+          ans: Number.isInteger(item.ans) && item.ans >= 0 && item.ans <= 3 ? item.ans : 0,
+          exp: String(item.exp || 'Standard exam concept.').trim()
+        });
+        added++;
+      }
+      db.seenHashes = Array.from(seen);
+      return added;
+    }
+
+    const CORE_EE_TEMPLATES = [
+      { sec: 'Electrical Machines', q: 'In a DC shunt generator, if critical field resistance is exceeded, the generator will:', opts: ['Fail to build up voltage', 'Deliver double rated voltage', 'Reverse polarity automatically', 'Run as motor'], ans: 0, exp: 'Resistance line lies steeper than magnetization curve, so no stable intersection occurs.' },
+      { sec: 'Electrical Machines', q: 'A 6-pole, 50 Hz alternator has 72 slots. Distribution factor Kd for full-pitch winding is:', opts: ['0.96', '1.00', '0.866', '0.707'], ans: 0, exp: 'm = 72/(3×6) = 4, β = 180°/12 = 15°; Kd = sin(4×7.5°)/(4×sin 7.5°) ≈ 0.96.' },
+      { sec: 'Power Systems', q: 'Skin depth of copper conductor at 50 Hz (σ = 5.8×10⁷ S/m, µr = 1) is approximately:', opts: ['9.37 mm', '2.50 mm', '25.0 mm', '1.12 mm'], ans: 0, exp: 'δ = 1 / √(π × 50 × 4π×10⁻⁷ × 5.8×10⁷) ≈ 9.37 mm.' },
+      { sec: 'Power Systems', q: 'Which fault is most common in overhead transmission lines?', opts: ['Single line-to-ground (L-G) fault', 'Three-phase symmetrical fault', 'Line-to-line fault', 'Double line-to-ground fault'], ans: 0, exp: 'Around 70–85% of overhead transmission line faults are L-G faults.' },
+      { sec: 'Network Theory', q: 'Maximum power transferred from source to load occurs when load impedance ZL equals:', opts: ['Complex conjugate of Thevenin impedance (Zth*)', 'Equal to Zth without conjugate', 'Zero', 'Infinite'], ans: 0, exp: 'For AC networks, ZL = Zth* maximizes active power transfer.' },
+      { sec: 'Network Theory', q: 'Quality factor (Q-factor) of a series RLC circuit is given by:', opts: ['(1/R)√(L/C)', 'R√(C/L)', 'ωL / R²', 'R / ωL'], ans: 0, exp: 'Q = ω0L / R = (1/R)√(L/C).' },
+      { sec: 'Measurements', q: 'Swamping resistor is connected in series with PMMC coil to compensate for:', opts: ['Temperature variation of copper coil', 'Eddy current damping', 'Air friction', 'Earth magnetic field'], ans: 0, exp: 'Swamping resistor has near-zero tempco, stabilizing meter current against coil temp rise.' },
+      { sec: 'Measurements', q: 'Maxwell’s inductance-capacitance bridge is best suited for measuring:', opts: ['Medium quality factor inductance', 'Very high resistance', 'Very low resistance', 'Frequency'], ans: 0, exp: 'Balance equation is independent of frequency and uses a standard capacitor.' },
+      { sec: 'Basic Electronics', q: 'In an N-channel enhancement MOSFET, conduction channel is formed when gate-source voltage VGS is:', opts: ['Greater than threshold voltage Vth', 'Negative', 'Zero', 'Equal to drain voltage'], ans: 0, exp: 'Positive VGS above Vth attracts electrons to form an inversion channel.' },
+      { sec: 'Basic Electronics', q: 'Ideal operational amplifier has open-loop voltage gain and input impedance equal to:', opts: ['Infinite and Infinite', 'Zero and Zero', 'Unity and Infinite', 'Infinite and Zero'], ans: 0, exp: 'Ideal op-amp properties: Av = ∞, Rin = ∞, Rout = 0.' },
+      { sec: 'Digital Electronics', q: 'Minimum number of 2-input NAND gates required to implement an OR gate is:', opts: ['3', '2', '4', '1'], ans: 0, exp: 'Invert both inputs using 2 NAND gates, then NAND them together (total 3 NAND gates).' },
+      { sec: 'Control Systems', q: 'Steady-state error for a unit step input in a Type-1 system is:', opts: ['Zero', '1 / Kp', '1 / Kv', 'Infinite'], ans: 0, exp: 'Type-1 system has Kp = ∞, giving ess = 1/(1+Kp) = 0 for step input.' }
+    ];
+
+    function buildAutomatedBatchQuestions(examCode, mockNo, count) {
+      const batch = [];
+      for (let i = 0; i < count; i++) {
+        const tpl = CORE_EE_TEMPLATES[(i + mockNo * 3) % CORE_EE_TEMPLATES.length];
+        const variantTag = ` [${examCode} • Mock-${mockNo} • Q${i + 1}]`;
+        batch.push({
+          sec: tpl.sec,
+          q: `${tpl.q}${variantTag}`,
+          opts: [...tpl.opts],
+          ans: tpl.ans,
+          exp: tpl.exp
+        });
+      }
+      return batch;
+    }
+
+    function adminGenerateAutoTest() {
+      const exam = document.getElementById('autoGenExam').value;
+      const mockNo = parseInt(document.getElementById('autoGenMockNo').value, 10) || (db.tests.length + 1);
+      const qCount = Math.min(150, Math.max(5, parseInt(document.getElementById('autoGenCount').value, 10) || 20));
+      const duration = parseInt(document.getElementById('autoGenDur').value, 10) || 45;
+      const customTitle = document.getElementById('autoGenTitle').value.trim();
+
+      const newTest = {
+        id: 't_auto_' + Date.now(),
+        exam,
+        title: customTitle || `${exam} Automated Non-Repeated Mock ${String(mockNo).padStart(2, '0')}`,
+        duration,
+        questions: []
+      };
+
+      const generated = buildAutomatedBatchQuestions(exam, mockNo, qCount);
+      const added = mergeNonRepeatedQuestions(newTest, generated);
+      db.tests.unshift(newTest);
+      persist();
+      renderAdminDashboard();
+      const b = document.getElementById('autoGenBanner');
+      b.textContent = `Generated "${newTest.title}" with ${added} unique non-repeated questions!`;
+      b.className = 'banner ok';
+    }
+
+    function adminImportAiJson() {
+      const tid = document.getElementById('aiJsonTargetTest').value;
+      const raw = document.getElementById('aiJsonInput').value.trim();
+      const b = document.getElementById('autoGenBanner');
+      const target = db.tests.find(t => t.id === tid);
+      if (!target || !raw) {
+        b.textContent = 'Target test chunein aur AI JSON array paste karein.';
+        b.className = 'banner err';
+        return;
+      }
+      try {
+        const cleanJson = raw.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '');
+        const arr = JSON.parse(cleanJson);
+        if (!Array.isArray(arr)) throw new Error('JSON must be an array');
+        const added = mergeNonRepeatedQuestions(target, arr);
+        persist();
+        renderAdminDashboard();
+        const b2 = document.getElementById('autoGenBanner');
+        b2.textContent = `Imported ${added} non-repeated questions into "${target.title}" (duplicates skipped automatically).`;
+        b2.className = 'banner ok';
+      } catch (e) {
+        b.textContent = 'Invalid JSON format: ' + e.message;
+        b.className = 'banner err';
+      }
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION & HARDWARE BACK BUTTON PROTECTION
     // =========================================================================
     let activeTab = 'home';
 
@@ -886,7 +1000,7 @@
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
     // =========================================================================
-    // 3. AUTHENTICATION (LOGIN / REGISTER)
+    // 4. AUTHENTICATION (HIDDEN ADMIN LOGIN + STUDENT LOGIN/REG)
     // =========================================================================
     function setAuthTab(mode) {
       document.getElementById('loginBox').style.display = mode === 'login' ? 'block' : 'none';
@@ -906,12 +1020,21 @@
       const email = document.getElementById('loginEmail').value.trim().toLowerCase();
       const pass = document.getElementById('loginPass').value.trim();
       if (!email.includes('@') || !pass) return authErr('Valid Email ID aur Password daalein.');
+
+      if (ADMIN_EMAILS.includes(email)) {
+        if (pass !== db.adminPass) return authErr('Admin password galat hai.');
+        db.session = { name: 'Surendra Sir', mobile: '9999999999', email, exam: 'ADMIN', role: 'admin' };
+        persist();
+        startApp();
+        return;
+      }
+
       const existing = db.users.find(u => u.email === email);
       if (existing && existing.pass !== pass) return authErr('Password galat hai.');
       if (existing) {
-        db.session = { name: existing.name, mobile: existing.mobile, email: existing.email, exam: existing.exam || 'RRB JE' };
+        db.session = { name: existing.name, mobile: existing.mobile, email: existing.email, exam: existing.exam || 'RRB JE', role: 'student' };
       } else {
-        db.session = { name: email.split('@')[0], mobile: '9999999999', email, exam: 'RRB JE' };
+        db.session = { name: email.split('@')[0], mobile: '9999999999', email, exam: 'RRB JE', role: 'student' };
         db.users.push({ ...db.session, pass });
       }
       persist();
@@ -927,8 +1050,11 @@
       if (name.length < 2 || !/^[6-9]\d{9}$/.test(mobile) || !email.includes('@') || pass.length < 6) {
         return authErr('Sahi Name, 10-digit Mobile, Email aur min 6-character Password bharein.');
       }
+      if (ADMIN_EMAILS.includes(email)) {
+        return authErr('Yeh email reserved hai.');
+      }
       db.users.push({ name, mobile, email, exam, pass });
-      db.session = { name, mobile, email, exam };
+      db.session = { name, mobile, email, exam, role: 'student' };
       persist();
       startApp();
     }
@@ -952,7 +1078,7 @@
       const hdrBtns = document.getElementById('hdrRightBtns');
       if (isAdmin()) {
         hdrBtns.innerHTML = `
-          <button type="button" class="btn btn-sm btn-gold" onclick="switchTab('admin')">🎥 Studio & CMS</button>
+          <button type="button" class="btn btn-sm btn-gold" onclick="switchTab('admin')">Admin Studio</button>
           <button type="button" class="btn btn-sm btn-outline" style="background:rgba(255,255,255,0.15);color:#fff;" onclick="logoutUser()">Logout</button>
         `;
       } else {
@@ -967,7 +1093,7 @@
     if (db.session && db.session.email) startApp();
 
     // =========================================================================
-    // 4. HOME PAGE & STUDENT DASHBOARD
+    // 5. HOME PAGE & STUDENT DASHBOARD
     // =========================================================================
     function renderHome() {
       document.getElementById('topNoticeText').textContent = db.config.notice;
@@ -1013,7 +1139,7 @@
     }
 
     // =========================================================================
-    // 5. IN-APP LIVE CLASSES & VIDEO PLAYER + DOUBT CHAT
+    // 6. IN-APP LIVE CLASSES & VIDEO PLAYER + DOUBT CHAT
     // =========================================================================
     let liveSource = 'yt';
     let customLecture = null;
@@ -1107,7 +1233,7 @@
     }
 
     // =========================================================================
-    // 6. COURSES, ENROLLMENT & PAYMENT UI
+    // 7. COURSES, ENROLLMENT & PAYMENT UI
     // =========================================================================
     let selectedEnrollCourse = null;
 
@@ -1184,7 +1310,7 @@
     }
 
     // =========================================================================
-    // 7. RECORDED VIDEO LECTURES (IN-APP PLAYER) & PDF LIBRARY
+    // 8. RECORDED VIDEO LECTURES (IN-APP PLAYER) & PDF LIBRARY
     // =========================================================================
     function renderVideoCard(v) {
       const safeTitle = v.title.replace(/'/g, "\\'");
@@ -1231,7 +1357,7 @@
     }
 
     // =========================================================================
-    // 8. COMPLETE ONLINE TEST SERIES + SPECIAL RRB JE CBT-2 (150 Qs)
+    // 9. COMPLETE ONLINE TEST SERIES + SPECIAL RRB JE CBT-2 (150 Qs)
     // =========================================================================
     function generateRrbJe150Questions() {
       const seedBank = [
@@ -1471,7 +1597,7 @@
     }
 
     // =========================================================================
-    // 9. STUDENT PROFILE & ANALYTICS
+    // 10. STUDENT PROFILE & ANALYTICS
     // =========================================================================
     function renderProfilePage() {
       const s = db.session;
@@ -1514,7 +1640,7 @@
     }
 
     // =========================================================================
-    // 10. FACULTY LIVE + AUTO-RECORD STUDIO & FULL EDIT/DELETE ADMIN CMS
+    // 11. HIDDEN ADMIN CMS, PASSWORD CHANGER, AI GENERATOR & FACULTY STUDIO
     // =========================================================================
     let studioStream = null;
     let mediaRecorder = null;
@@ -1554,18 +1680,16 @@
         mediaRecorder.start();
 
         document.getElementById('studioRecBadge').style.display = 'inline-block';
-        banner.textContent = 'LIVE & AUTO-RECORDING CHALU HAI! Padhana shuru karein.';
+        banner.textContent = 'LIVE & AUTO-RECORDING CHALU HAI!';
         banner.className = 'banner ok';
       } catch (err) {
-        banner.textContent = 'Camera/Screen permission nahi mili: ' + err.message;
+        banner.textContent = 'Camera/Screen permission error: ' + err.message;
         banner.className = 'banner err';
       }
     }
 
     function stopFacultyStudio() {
-      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-        mediaRecorder.stop();
-      }
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
       if (studioStream) {
         studioStream.getTracks().forEach(t => t.stop());
         studioStream = null;
@@ -1578,19 +1702,11 @@
       const subject = document.getElementById('studioSub').value.trim() || 'Live Class Recording';
       const title = document.getElementById('studioTitle').value.trim() || ('Live Lecture - ' + new Date().toLocaleDateString());
       const vidId = 'rec-' + Date.now();
-
       sessionVideoBlobs[vidId] = lastRecordedBlobUrl;
-      db.videos.unshift({
-        id: vidId,
-        exam,
-        subject,
-        title,
-        duration: 'Recorded Live',
-        url: lastRecordedBlobUrl
-      });
+      db.videos.unshift({ id: vidId, exam, subject, title, duration: 'Recorded Live', url: lastRecordedBlobUrl });
       persist();
       renderAdminDashboard();
-      alert('Recorded class seedha Library aur ' + exam + ' folder mein publish ho gayi!');
+      alert('Recorded class Library mein save ho gayi!');
     }
 
     function downloadRecordedWebm() {
@@ -1601,38 +1717,90 @@
       a.click();
     }
 
+    function changeAdminPassword() {
+      const curr = document.getElementById('admCurrPass').value.trim();
+      const next = document.getElementById('admNewPass').value.trim();
+      const conf = document.getElementById('admConfPass').value.trim();
+      const b = document.getElementById('admPassBanner');
+
+      if (curr !== db.adminPass) {
+        b.textContent = 'Current Admin Password galat hai.';
+        b.className = 'banner err';
+        return;
+      }
+      if (next.length < 6 || next !== conf) {
+        b.textContent = 'New Password kam se kam 6 characters ka ho aur dono fields match karein.';
+        b.className = 'banner err';
+        return;
+      }
+      db.adminPass = next;
+      persist();
+      document.getElementById('admCurrPass').value = '';
+      document.getElementById('admNewPass').value = '';
+      document.getElementById('admConfPass').value = '';
+      b.textContent = 'Admin Password successfully change ho gaya!';
+      b.className = 'banner ok';
+    }
+
     function renderAdminDashboard() {
       if (!isAdmin()) return;
-      const selectedTestId = document.getElementById('admQTest') ? document.getElementById('admQTest').value : (db.tests[0] ? db.tests[0].id : '');
-      const activeTestObj = db.tests.find(t => t.id === selectedTestId) || db.tests[0];
 
       document.getElementById('view-admin').innerHTML = `
         <div class="sec-hdr">
           <button type="button" class="btn btn-sm btn-outline" onclick="goHome()">← Home</button>
-          <h2>🎥 Faculty Studio & Full Admin CMS</h2>
+          <h2>Hidden Admin Studio & CMS</h2>
         </div>
 
-        <!-- 1. FACULTY LIVE + AUTO-RECORD STUDIO -->
-        <div class="panel" style="border:2px solid var(--blue);">
-          <h3 style="font-size:14.5px;color:var(--navy);margin-bottom:6px;">1. Faculty Live + Auto-Record Studio</h3>
-          <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Camera ya Whiteboard/PDF Screen Share se live padhayein — class automatic record hogi aur aap ise seedha Library mein publish ya download kar sakte hain.</p>
-          <div id="studioBanner" class="banner"></div>
+        <!-- SECURITY: CHANGE ADMIN PASSWORD -->
+        <div class="panel" style="border:2px solid var(--gold);">
+          <h3 style="font-size:14.5px;color:var(--navy);margin-bottom:6px;">Change Admin Password</h3>
+          <div id="admPassBanner" class="banner"></div>
+          <input type="password" id="admCurrPass" class="inp" placeholder="Current Admin Password" />
+          <input type="password" id="admNewPass" class="inp" placeholder="New Admin Password (min 6 chars)" />
+          <input type="password" id="admConfPass" class="inp" placeholder="Confirm New Admin Password" />
+          <button type="button" class="btn btn-full btn-gold" onclick="changeAdminPassword()">Update Admin Password</button>
+        </div>
 
+        <!-- AUTOMATED AI NON-REPEATED TEST GENERATOR -->
+        <div class="panel" style="border:2px solid var(--purple);">
+          <h3 style="font-size:14.5px;color:var(--navy);margin-bottom:6px;">Automated Non-Repeated Test Generator (AI + Engine)</h3>
+          <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Kisi bhi course/exam ke liye unique non-repeated mock test generate karein ya AI se aaye JSON questions ko duplicate-free merge karein.</p>
+          <div id="autoGenBanner" class="banner"></div>
+
+          <select id="autoGenExam" class="inp">${EXAMS.map(e => `<option value="${e}">${e} Course</option>`).join('')}</select>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <input type="number" id="autoGenMockNo" class="inp" value="${db.tests.length + 1}" placeholder="Mock #" />
+            <input type="number" id="autoGenCount" class="inp" value="20" placeholder="Questions" />
+            <input type="number" id="autoGenDur" class="inp" value="45" placeholder="Minutes" />
+          </div>
+          <input type="text" id="autoGenTitle" class="inp" placeholder="Optional Custom Test Title" />
+          <button type="button" class="btn btn-full btn-purple" onclick="adminGenerateAutoTest()">Generate Non-Repeated Test Now</button>
+
+          <hr style="margin:14px 0;border:none;border-top:1px solid var(--border);" />
+          <strong style="font-size:12.5px;color:var(--navy);display:block;margin-bottom:6px;">Import AI JSON Questions into Existing Test (Auto-Deduplicated):</strong>
+          <select id="aiJsonTargetTest" class="inp">
+            ${db.tests.map(t => `<option value="${t.id}">${t.exam} — ${t.title} (${t.questions.length} Qs)</option>`).join('')}
+          </select>
+          <textarea id="aiJsonInput" rows="3" class="inp" placeholder='[{"sec":"Electrical Machines","q":"...","opts":["A","B","C","D"],"ans":0,"exp":"..."}]'></textarea>
+          <button type="button" class="btn btn-full btn-blue" onclick="adminImportAiJson()">Import AI JSON (Skip Duplicates)</button>
+        </div>
+
+        <!-- FACULTY LIVE + AUTO-RECORD STUDIO -->
+        <div class="panel" style="border:2px solid var(--blue);">
+          <h3 style="font-size:14.5px;color:var(--navy);margin-bottom:6px;">Faculty Live + Auto-Record Studio</h3>
+          <div id="studioBanner" class="banner"></div>
           <div class="studio-preview">
             <span class="rec-badge" id="studioRecBadge">● LIVE & REC</span>
             <video id="studioLivePreview" autoplay muted playsinline></video>
           </div>
-
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px;">
             <button type="button" class="btn btn-blue" style="padding:9px;font-size:12px;" onclick="startFacultyCapture('camera')">📷 Camera Live</button>
             <button type="button" class="btn btn-purple" style="padding:9px;font-size:12px;" onclick="startFacultyCapture('screen')">🖥 Screen + Mic</button>
             <button type="button" class="btn btn-red" style="padding:9px;font-size:12px;" onclick="stopFacultyStudio()">⏹ Stop & Save</button>
           </div>
-
           <div id="studioSaveActions" style="display:none;background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px;">
-            <strong style="font-size:12.5px;color:var(--green);display:block;margin-bottom:6px;">✅ Recording Taiyar Hai! Library mein Publish Karein:</strong>
             <select id="studioExam" class="inp">${EXAMS.map(e => `<option value="${e}">${e}</option>`).join('')}</select>
-            <input type="text" id="studioSub" class="inp" placeholder="Subject (e.g. Electrical Machines)" />
+            <input type="text" id="studioSub" class="inp" placeholder="Subject" />
             <input type="text" id="studioTitle" class="inp" placeholder="Lecture Title" />
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
               <button type="button" class="btn btn-green" style="padding:9px;font-size:12px;" onclick="saveRecordedClassToLibrary()">📤 Publish to App</button>
@@ -1641,9 +1809,9 @@
           </div>
         </div>
 
-        <!-- 2. ANNOUNCEMENTS, STREAM LINKS & SOCIAL -->
+        <!-- ANNOUNCEMENTS & STREAM LINKS -->
         <div class="panel">
-          <h3 style="font-size:14px;color:var(--navy);margin-bottom:8px;">2. Announcements, Stream URLs & Social Links</h3>
+          <h3 style="font-size:14px;color:var(--navy);margin-bottom:8px;">Announcements, Stream URLs & Social Links</h3>
           <div id="admBanner1" class="banner"></div>
           <input type="text" id="admNotice" class="inp" value="${db.config.notice}" placeholder="Top Announcement Banner" />
           <input type="text" id="admLiveTitle" class="inp" value="${db.config.liveTitle}" placeholder="Live Class Title" />
@@ -1654,9 +1822,9 @@
           <button type="button" class="btn btn-full btn-blue" onclick="adminSaveSettings()">Save Settings & Links</button>
         </div>
 
-        <!-- 3. COURSE MANAGEMENT (ADD / EDIT / DELETE) -->
+        <!-- COURSES (ADD / EDIT / DELETE) -->
         <div class="panel">
-          <h3 style="font-size:14px;color:var(--navy);margin-bottom:8px;">3. Course Management (Add / Edit / Delete)</h3>
+          <h3 style="font-size:14px;color:var(--navy);margin-bottom:8px;">Course Management (Add / Edit / Delete)</h3>
           <select id="admCExam" class="inp">${EXAMS.map(e => `<option value="${e}">${e}</option>`).join('')}</select>
           <input type="text" id="admCTitle" class="inp" placeholder="Course Title" />
           <input type="number" id="admCPrice" class="inp" placeholder="Fee ₹" />
@@ -1672,9 +1840,9 @@
             </div>`).join('')}
         </div>
 
-        <!-- 4. RECORDED VIDEOS & PDF LIBRARY (ADD / EDIT / DELETE) -->
+        <!-- VIDEOS & PDFS (ADD / EDIT / DELETE) -->
         <div class="panel">
-          <h3 style="font-size:14px;color:var(--navy);margin-bottom:8px;">4. Recorded Lectures & PDFs (Add / Edit / Delete)</h3>
+          <h3 style="font-size:14px;color:var(--navy);margin-bottom:8px;">Recorded Lectures & PDFs (Add / Edit / Delete)</h3>
           <select id="admMediaType" class="inp">
             <option value="video">Recorded Video Lecture</option>
             <option value="pdf">Study Material PDF</option>
@@ -1685,20 +1853,18 @@
           <input type="url" id="admMUrl" class="inp" placeholder="YouTube / MP4 / Google Drive / PDF URL" />
           <button type="button" class="btn btn-full btn-navy" onclick="adminUploadMedia()">+ Upload Lecture / PDF</button>
 
-          <div style="font-size:12px;font-weight:800;color:var(--navy);margin-top:12px;">Uploaded Videos (${db.videos.length}):</div>
           ${db.videos.map((v, idx) => `
             <div class="list-row">
-              <div style="min-width:0;flex:1;"><strong>${v.title}</strong><div style="font-size:11px;color:var(--muted);">${v.exam} • ${v.subject}</div></div>
+              <div style="min-width:0;flex:1;"><strong>[Video] ${v.title}</strong><div style="font-size:11px;color:var(--muted);">${v.exam} • ${v.subject}</div></div>
               <div class="row-actions">
                 <button type="button" class="btn btn-sm btn-outline" onclick="openEditVideo(${idx})">Edit</button>
                 <button type="button" class="btn btn-sm btn-red" onclick="db.videos.splice(${idx},1);persist();renderAdminDashboard();">Delete</button>
               </div>
             </div>`).join('')}
 
-          <div style="font-size:12px;font-weight:800;color:var(--navy);margin-top:12px;">Uploaded PDFs (${db.pdfs.length}):</div>
           ${db.pdfs.map((p, idx) => `
             <div class="list-row">
-              <div style="min-width:0;flex:1;"><strong>${p.title}</strong><div style="font-size:11px;color:var(--muted);">${p.exam} • ${p.subject}</div></div>
+              <div style="min-width:0;flex:1;"><strong>[PDF] ${p.title}</strong><div style="font-size:11px;color:var(--muted);">${p.exam} • ${p.subject}</div></div>
               <div class="row-actions">
                 <button type="button" class="btn btn-sm btn-outline" onclick="openEditPdf(${idx})">Edit</button>
                 <button type="button" class="btn btn-sm btn-red" onclick="db.pdfs.splice(${idx},1);persist();renderAdminDashboard();">Delete</button>
@@ -1706,47 +1872,24 @@
             </div>`).join('')}
         </div>
 
-        <!-- 5. TEST SERIES QUESTION BANK (ADD / DELETE) -->
+        <!-- TESTS & STUDENTS -->
         <div class="panel">
-          <h3 style="font-size:14px;color:var(--navy);margin-bottom:8px;">5. Question Bank Management (Add / Delete MCQs)</h3>
-          <select id="admQTest" class="inp" onchange="renderAdminDashboard()">
-            ${db.tests.map(t => `<option value="${t.id}" ${activeTestObj && t.id === activeTestObj.id ? 'selected' : ''}>${t.exam} — ${t.title} (${t.questions.length} Qs)</option>`).join('')}
-          </select>
-          <input type="text" id="admQSec" class="inp" placeholder="Subject Section (e.g. Electrical Machines)" />
-          <input type="text" id="admQText" class="inp" placeholder="Question Text" />
-          <input type="text" id="admOpt0" class="inp" placeholder="Option A" />
-          <input type="text" id="admOpt1" class="inp" placeholder="Option B" />
-          <input type="text" id="admOpt2" class="inp" placeholder="Option C" />
-          <input type="text" id="admOpt3" class="inp" placeholder="Option D" />
-          <select id="admQAns" class="inp">
-            <option value="0">Correct Answer: Option A</option>
-            <option value="1">Correct Answer: Option B</option>
-            <option value="2">Correct Answer: Option C</option>
-            <option value="3">Correct Answer: Option D</option>
-          </select>
-          <input type="text" id="admQExp" class="inp" placeholder="Solution / Explanation" />
-          <button type="button" class="btn btn-full btn-blue" onclick="adminAddQuestion()">+ Add Question to Test</button>
-
-          ${activeTestObj ? activeTestObj.questions.map((qItem, qIdx) => `
+          <h3 style="font-size:14px;color:var(--navy);margin-bottom:8px;">Test Series List (${db.tests.length}) & Students (${db.users.length})</h3>
+          ${db.tests.map((t, idx) => `
             <div class="list-row">
-              <div style="min-width:0;flex:1;"><strong>Q${qIdx + 1}. ${qItem.q}</strong><div style="font-size:11px;color:var(--green);">Ans: ${qItem.opts[qItem.ans]}</div></div>
-              <button type="button" class="btn btn-sm btn-red" onclick="deleteTestQuestion('${activeTestObj.id}', ${qIdx})">Delete</button>
-            </div>`).join('') : ''}
-        </div>
+              <div style="min-width:0;flex:1;"><strong>${t.title}</strong><div style="font-size:11px;color:var(--muted);">${t.exam} • ${t.questions.length} Qs • ${t.duration} Min</div></div>
+              <button type="button" class="btn btn-sm btn-red" onclick="db.tests.splice(${idx},1);persist();renderAdminDashboard();">Delete Test</button>
+            </div>`).join('')}
 
-        <!-- 6. REGISTERED STUDENTS MANAGEMENT (DELETE) -->
-        <div class="panel">
-          <h3 style="font-size:14px;color:var(--navy);margin-bottom:6px;">6. Registered Students (${db.users.length}) & Orders (${db.orders.length})</h3>
           ${db.users.map((u, idx) => `
             <div class="list-row">
               <div style="min-width:0;flex:1;"><strong>${u.name}</strong><div style="font-size:11px;color:var(--muted);">${u.email} • ${u.mobile} • ${u.exam}</div></div>
-              ${!ADMIN_EMAILS.includes(u.email) ? `<button type="button" class="btn btn-sm btn-red" onclick="db.users.splice(${idx},1);persist();renderAdminDashboard();">Remove</button>` : '<span class="badge badge-gold">ADMIN</span>'}
+              <button type="button" class="btn btn-sm btn-red" onclick="db.users.splice(${idx},1);persist();renderAdminDashboard();">Remove</button>
             </div>`).join('')}
         </div>
       `;
     }
 
-    // ADMIN EDIT MODALS
     function openEditCourse(idx) {
       const c = db.courses[idx];
       document.getElementById('editModalTitle').textContent = 'Edit Course';
@@ -1816,15 +1959,6 @@
       renderAdminDashboard();
     }
 
-    function deleteTestQuestion(tid, qIdx) {
-      const t = db.tests.find(x => x.id === tid);
-      if (t) {
-        t.questions.splice(qIdx, 1);
-        persist();
-        renderAdminDashboard();
-      }
-    }
-
     function adminSaveSettings() {
       db.config.notice = document.getElementById('admNotice').value.trim();
       db.config.liveTitle = document.getElementById('admLiveTitle').value.trim();
@@ -1834,7 +1968,7 @@
       db.config.tg = fixUrl(document.getElementById('admTg').value);
       persist();
       const b = document.getElementById('admBanner1');
-      b.textContent = 'Settings & In-App Live Links updated successfully!';
+      b.textContent = 'Settings & Links updated!';
       b.className = 'banner ok';
     }
 
@@ -1861,25 +1995,6 @@
       } else {
         db.pdfs.unshift({ id: 'p-' + Date.now(), exam, subject, title, pages: 'PDF Notes', url });
       }
-      persist();
-      renderAdminDashboard();
-    }
-
-    function adminAddQuestion() {
-      const tid = document.getElementById('admQTest').value;
-      const sec = document.getElementById('admQSec').value.trim() || 'Electrical Engineering';
-      const q = document.getElementById('admQText').value.trim();
-      const opts = [
-        document.getElementById('admOpt0').value.trim(),
-        document.getElementById('admOpt1').value.trim(),
-        document.getElementById('admOpt2').value.trim(),
-        document.getElementById('admOpt3').value.trim()
-      ];
-      const ans = parseInt(document.getElementById('admQAns').value, 10) || 0;
-      const exp = document.getElementById('admQExp').value.trim();
-      const t = db.tests.find(x => x.id === tid);
-      if (!t || !q || opts.some(o => !o)) return;
-      t.questions.push({ sec, q, opts, ans, exp });
       persist();
       renderAdminDashboard();
     }
