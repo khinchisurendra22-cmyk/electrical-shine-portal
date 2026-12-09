@@ -185,22 +185,28 @@
     }
     .chip.active { background: var(--navy); color: #fde68a; border-color: var(--navy); }
 
-    /* LIVE CLASS & CHAT */
+    /* IN-APP LIVE CLASS & VIDEO PLAYER */
     .live-shell {
       margin: 10px 12px; background: #0f172a; color: #fff; border-radius: 14px; overflow: hidden;
     }
     .live-top {
-      padding: 10px 13px; background: #1e293b; display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 13px; background: #1e293b; display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-    .live-dot { background: #dc2626; padding: 3px 8px; border-radius: 99px; font-size: 10px; font-weight: 800; }
+    .live-dot { background: #dc2626; padding: 3px 8px; border-radius: 99px; font-size: 10px; font-weight: 800; flex-shrink: 0; }
     .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px 12px; background: #0b1f3a; }
     .mode-btn {
       border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #cbd5e1;
       padding: 7px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .mode-btn.active { background: var(--blue); color: #fff; border-color: #60a5fa; }
-    .video-box { position: relative; width: 100%; padding-top: 56.25%; background: #000; }
-    .video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .video-box { position: relative; width: 100%; padding-top: 56.25%; background: #000; overflow: hidden; }
+    .video-box iframe, .video-box video { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .wm-tag {
+      position: absolute; top: 10px; right: 10px; z-index: 12;
+      background: rgba(15,23,42,0.58); color: rgba(255,255,255,0.75);
+      font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+      pointer-events: none; user-select: none;
+    }
 
     .chat-box {
       margin: 0 12px 12px; background: #fff; border: 1px solid var(--border);
@@ -434,28 +440,35 @@
         <div class="cards-grid" id="homeFeaturedCourses"></div>
       </div>
 
-      <!-- LIVE CLASSES & DOUBT ROOM -->
+      <!-- IN-APP LIVE CLASSES & VIDEO PLAYER -->
       <div id="view-live" class="view">
         <div class="sec-hdr">
           <button type="button" class="btn btn-sm btn-outline" onclick="goHome()">← Home</button>
-          <h2>📡 Live Classes & Doubt Room</h2>
+          <h2>📡 In-App Live & Video Classroom</h2>
         </div>
 
         <div class="live-shell">
           <div class="live-top">
             <strong style="font-size:13.5px;color:#fde68a;" id="liveStreamTitle">EE Live Concept & Numerical Class</strong>
-            <span class="live-dot">● LIVE</span>
+            <span class="live-dot">● IN-APP PLAYER</span>
           </div>
           <div class="mode-tabs">
-            <button type="button" class="mode-btn active" id="btnModeYt" onclick="setLiveSource('yt')">▶ YouTube Live Stream</button>
-            <button type="button" class="mode-btn" id="btnModeApp" onclick="setLiveSource('app')">📡 In-App Live Room</button>
+            <button type="button" class="mode-btn active" id="btnModeYt" onclick="setLiveSource('yt')">▶ Live Class Stream</button>
+            <button type="button" class="mode-btn" id="btnModeApp" onclick="setLiveSource('app')">🎬 Selected Lecture / Room</button>
           </div>
-          <div class="video-box">
+          <div class="video-box" id="inAppPlayerContainer">
+            <div class="wm-tag" id="playerWatermark">ESI • Student</div>
             <iframe id="livePlayerFrame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+            <video id="nativeVideoPlayer" controls playsinline style="display:none;background:#000;"></video>
           </div>
-          <div style="padding:9px 12px;background:#0b1f3a;display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:11px;color:#cbd5e1;" id="liveSourceLabel">YouTube Live Mode</span>
-            <a id="liveDirectLink" href="https://www.youtube.com/@electricalshineinstitute" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-gold">Open Full Screen ↗</a>
+          <div style="padding:9px 12px;background:#0b1f3a;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:11px;color:#cbd5e1;" id="liveSourceLabel">In-App Player Active (No external redirect)</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-sm btn-outline" style="background:rgba(255,255,255,0.14);color:#fff;" onclick="setPlaybackRate(1)">1x</button>
+              <button type="button" class="btn btn-sm btn-outline" style="background:rgba(255,255,255,0.14);color:#fff;" onclick="setPlaybackRate(1.5)">1.5x</button>
+              <button type="button" class="btn btn-sm btn-outline" style="background:rgba(255,255,255,0.14);color:#fff;" onclick="setPlaybackRate(2)">2x</button>
+              <button type="button" class="btn btn-sm btn-gold" onclick="requestPlayerFullscreen()">⛶ Fullscreen</button>
+            </div>
           </div>
         </div>
 
@@ -576,19 +589,19 @@
           <button type="button" class="op" onclick="calcFn('sqrt')">√</button>
           <button type="button" class="op" onclick="calcFn('log')">log</button>
           <button type="button" class="op" onclick="calcOp('/')">÷</button>
-          <button type="button" class="calcNum" onclick="calcNum('7')">7</button>
-          <button type="button" class="calcNum" onclick="calcNum('8')">8</button>
-          <button type="button" class="calcNum" onclick="calcNum('9')">9</button>
+          <button type="button" onclick="calcNum('7')">7</button>
+          <button type="button" onclick="calcNum('8')">8</button>
+          <button type="button" onclick="calcNum('9')">9</button>
           <button type="button" class="op" onclick="calcOp('*')">×</button>
-          <button type="button" class="calcNum" onclick="calcNum('4')">4</button>
-          <button type="button" class="calcNum" onclick="calcNum('5')">5</button>
-          <button type="button" class="calcNum" onclick="calcNum('6')">6</button>
+          <button type="button" onclick="calcNum('4')">4</button>
+          <button type="button" onclick="calcNum('5')">5</button>
+          <button type="button" onclick="calcNum('6')">6</button>
           <button type="button" class="op" onclick="calcOp('-')">−</button>
-          <button type="button" class="calcNum" onclick="calcNum('1')">1</button>
-          <button type="button" class="calcNum" onclick="calcNum('2')">2</button>
-          <button type="button" class="calcNum" onclick="calcNum('3')">3</button>
+          <button type="button" onclick="calcNum('1')">1</button>
+          <button type="button" onclick="calcNum('2')">2</button>
+          <button type="button" onclick="calcNum('3')">3</button>
           <button type="button" class="op" onclick="calcOp('+')">+</button>
-          <button type="button" class="calcNum" onclick="calcNum('0')">0</button>
+          <button type="button" onclick="calcNum('0')">0</button>
           <button type="button" class="calcNum" onclick="calcNum('.')">.</button>
           <button type="button" class="op" onclick="calcFn('pi')">π</button>
           <button type="button" class="eq" onclick="calcEval()">=</button>
@@ -604,7 +617,7 @@
         <h3 id="enModalTitle" style="font-size:16px;color:var(--navy);margin-bottom:4px;">Course Enrollment</h3>
         <p id="enModalSub" style="font-size:12px;color:var(--muted);margin-bottom:10px;"></p>
         <div id="enModalBanner" class="banner"></div>
-        <a id="enDemoBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-full btn-outline" style="margin-bottom:9px;">▶ Watch Free Demo Class</a>
+        <button type="button" id="enDemoBtn" class="btn btn-full btn-outline" style="margin-bottom:9px;">▶ Play Free Demo in App Player</button>
         <div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:9px;font-size:12px;">
           <strong>UPI ID:</strong> surendrakhinchi@ybl<br/>
           <span style="color:var(--muted);">Payment ke baad 12-digit UTR number daalein — course turant unlock ho jayega.</span>
@@ -636,7 +649,7 @@
 
     const ADMIN_EMAILS = ['khinchisurendra22@gmail.com', 'electricalshineinstitute@gmail.com'];
     const EXAMS = ['GATE', 'ESE', 'AE', 'JE', 'PSU', 'RRB JE', 'SSC JE'];
-    const DB_PREFIX = 'esi_full_v3_';
+    const DB_PREFIX = 'esi_full_v4_';
 
     const Store = {
       get(key, fallback) {
@@ -653,7 +666,6 @@
       }
     };
 
-    // DEMO & SEED DATA
     let db = {
       users: Store.get('users', [
         { name: 'Surendra Sir', mobile: '9999999999', email: 'khinchisurendra22@gmail.com', exam: 'GATE', pass: 'esiadmin123' },
@@ -665,23 +677,23 @@
         yt: 'https://www.youtube.com/@electricalshineinstitute',
         tg: 'https://t.me/electricalshineinstitute',
         liveTitle: 'Electrical Machines & Power Systems Live Class — Surendra Sir',
-        ytLiveUrl: 'https://www.youtube.com/embed/live_stream?channel=UC_x5XG1OV2P6uZZ5FSM9Ttw',
-        appLiveUrl: 'https://www.electricalshine.in'
+        ytLiveUrl: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
+        appLiveUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'
       }),
       courses: Store.get('courses', [
-        { id: 'c1', exam: 'RRB JE', title: 'RRB JE CBT-2 Electrical Complete Target Batch', price: 199, validity: '12 Months', demoUrl: 'https://www.youtube.com/@electricalshineinstitute' },
-        { id: 'c2', exam: 'SSC JE', title: 'SSC JE Electrical Paper-1 & Paper-2 Master Course', price: 249, validity: '12 Months', demoUrl: 'https://www.youtube.com/@electricalshineinstitute' },
-        { id: 'c3', exam: 'GATE', title: 'GATE Electrical Core + Test Series Batch', price: 499, validity: '18 Months', demoUrl: 'https://www.youtube.com/@electricalshineinstitute' },
-        { id: 'c4', exam: 'ESE', title: 'UPSC ESE Electrical Prelims + Mains Batch', price: 599, validity: '18 Months', demoUrl: 'https://www.youtube.com/@electricalshineinstitute' },
-        { id: 'c5', exam: 'AE', title: 'State AE Electrical Complete Foundation', price: 399, validity: '12 Months', demoUrl: 'https://www.youtube.com/@electricalshineinstitute' },
-        { id: 'c6', exam: 'JE', title: 'RSEB / State JEN Electrical Special Batch', price: 299, validity: '12 Months', demoUrl: 'https://www.youtube.com/@electricalshineinstitute' },
-        { id: 'c7', exam: 'PSU', title: 'PSU (NTPC / PGCIL / CIL / HAL) EE Crash Batch', price: 349, validity: '12 Months', demoUrl: 'https://www.youtube.com/@electricalshineinstitute' }
+        { id: 'c1', exam: 'RRB JE', title: 'RRB JE CBT-2 Electrical Complete Target Batch', price: 199, validity: '12 Months', demoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
+        { id: 'c2', exam: 'SSC JE', title: 'SSC JE Electrical Paper-1 & Paper-2 Master Course', price: 249, validity: '12 Months', demoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
+        { id: 'c3', exam: 'GATE', title: 'GATE Electrical Core + Test Series Batch', price: 499, validity: '18 Months', demoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
+        { id: 'c4', exam: 'ESE', title: 'UPSC ESE Electrical Prelims + Mains Batch', price: 599, validity: '18 Months', demoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
+        { id: 'c5', exam: 'AE', title: 'State AE Electrical Complete Foundation', price: 399, validity: '12 Months', demoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
+        { id: 'c6', exam: 'JE', title: 'RSEB / State JEN Electrical Special Batch', price: 299, validity: '12 Months', demoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
+        { id: 'c7', exam: 'PSU', title: 'PSU (NTPC / PGCIL / CIL / HAL) EE Crash Batch', price: 349, validity: '12 Months', demoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' }
       ]),
       videos: Store.get('videos', [
-        { id: 'v1', exam: 'RRB JE', subject: 'Electrical Machines', title: 'DC Machine Armature Reaction & Commutation', duration: '54 Min', url: 'https://www.youtube.com/@electricalshineinstitute' },
-        { id: 'v2', exam: 'GATE', subject: 'Network Theory', title: 'Thevenin, Norton & Maximum Power Transfer PYQs', duration: '62 Min', url: 'https://www.youtube.com/@electricalshineinstitute' },
-        { id: 'v3', exam: 'SSC JE', subject: 'Power Systems', title: 'Transmission Line ABCD Parameters & Ferranti Effect', duration: '48 Min', url: 'https://www.youtube.com/@electricalshineinstitute' },
-        { id: 'v4', exam: 'PSU', subject: 'Measurements', title: 'Two-Wattmeter Method & Bridge Measurements', duration: '45 Min', url: 'https://www.youtube.com/@electricalshineinstitute' }
+        { id: 'v1', exam: 'RRB JE', subject: 'Electrical Machines', title: 'DC Machine Armature Reaction & Commutation', duration: '54 Min', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
+        { id: 'v2', exam: 'GATE', subject: 'Network Theory', title: 'Thevenin, Norton & Maximum Power Transfer PYQs', duration: '62 Min', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4' },
+        { id: 'v3', exam: 'SSC JE', subject: 'Power Systems', title: 'Transmission Line ABCD Parameters & Ferranti Effect', duration: '48 Min', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4' },
+        { id: 'v4', exam: 'PSU', subject: 'Measurements', title: 'Two-Wattmeter Method & Bridge Measurements', duration: '45 Min', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4' }
       ]),
       pdfs: Store.get('pdfs', [
         { id: 'p1', exam: 'RRB JE', subject: 'Formula Handbook', title: 'Complete Electrical Engineering Short Notes PDF', pages: '120 Pages', url: 'https://www.electricalshine.in' },
@@ -716,7 +728,7 @@
       orders: Store.get('orders', []),
       attempts: Store.get('attempts', []),
       chat: Store.get('chat', [
-        { sender: 'Surendra Sir (Teacher)', isTeacher: true, text: 'Welcome to Electrical Shine Institute Live Class! Apna doubt yahan poochhein.', time: '10:00 AM' }
+        { sender: 'Surendra Sir (Teacher)', isTeacher: true, text: 'Welcome to Electrical Shine Institute In-App Classroom! Apna doubt yahan poochhein.', time: '10:00 AM' }
       ])
     };
 
@@ -733,9 +745,32 @@
 
     function fixUrl(u) {
       let s = String(u || '').trim();
-      if (!s) return 'https://www.youtube.com/@electricalshineinstitute';
+      if (!s) return 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
       if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
       return s;
+    }
+
+    // SMART IN-APP VIDEO PARSER (SUPPORTS YOUTUBE, GOOGLE DRIVE & DIRECT MP4/M3U8)
+    function parseInAppVideo(rawUrl) {
+      const u = fixUrl(rawUrl);
+      if (/\.(mp4|webm|ogg|m3u8)(\?.*)?$/i.test(u)) {
+        return { kind: 'native', src: u };
+      }
+      const ytMatch = u.match(/(?:youtube\.com\/(?:watch\?v=|live\/|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch && ytMatch[1]) {
+        return {
+          kind: 'iframe',
+          src: `https://www.youtube-nocookie.com/embed/${ytMatch[1]}?autoplay=1&rel=0&modestbranding=1&playsinline=1`
+        };
+      }
+      const gdMatch = u.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+      if (gdMatch && gdMatch[1]) {
+        return {
+          kind: 'iframe',
+          src: `https://drive.google.com/file/d/${gdMatch[1]}/preview`
+        };
+      }
+      return { kind: 'iframe', src: u };
     }
 
     function isAdmin() {
@@ -776,6 +811,13 @@
       pushHistory('home');
     });
 
+    function stopInAppPlayers() {
+      const frame = document.getElementById('livePlayerFrame');
+      const vid = document.getElementById('nativeVideoPlayer');
+      if (frame) frame.src = '';
+      if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); }
+    }
+
     function goHome() {
       closeModal('enrollModal');
       closeOverlay('folderOverlay');
@@ -788,6 +830,7 @@
 
     function switchTab(tab, push = true) {
       if (tab === 'admin' && !isAdmin()) return;
+      if (activeTab === 'live' && tab !== 'live') stopInAppPlayers();
       activeTab = tab;
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.querySelectorAll('nav.bnav button').forEach(b => b.classList.remove('active'));
@@ -860,6 +903,7 @@
     }
 
     function logoutUser() {
+      stopInAppPlayers();
       db.session = null;
       persist();
       document.getElementById('view-admin').innerHTML = '';
@@ -871,8 +915,8 @@
       document.getElementById('authGate').style.display = 'none';
       document.getElementById('appShell').style.display = 'block';
       document.getElementById('hdrUserMeta').textContent = `${db.session.name} • ${db.session.exam}`;
+      document.getElementById('playerWatermark').textContent = `${db.session.name} (${db.session.email})`;
 
-      // HIDDEN ADMIN BUTTON: ONLY SHOWN TO ADMIN EMAILS
       const hdrBtns = document.getElementById('hdrRightBtns');
       if (isAdmin()) {
         hdrBtns.innerHTML = `
@@ -937,26 +981,61 @@
     }
 
     // =========================================================================
-    // 5. LIVE CLASSES & REAL-TIME CHAT
+    // 5. IN-APP LIVE CLASSES & VIDEO PLAYER + DOUBT CHAT
     // =========================================================================
     let liveSource = 'yt';
+    let customLecture = null;
+
+    function playLectureInApp(title, url) {
+      closeOverlay('folderOverlay');
+      closeModal('enrollModal');
+      customLecture = { title, url };
+      switchTab('live');
+      setLiveSource('app');
+    }
+
     function setLiveSource(src) {
       liveSource = src;
       document.getElementById('btnModeYt').classList.toggle('active', src === 'yt');
       document.getElementById('btnModeApp').classList.toggle('active', src === 'app');
-      document.getElementById('liveStreamTitle').textContent = db.config.liveTitle;
+
+      const title = (src === 'app' && customLecture) ? customLecture.title : db.config.liveTitle;
+      const rawUrl = (src === 'app' && customLecture) ? customLecture.url : (src === 'yt' ? db.config.ytLiveUrl : db.config.appLiveUrl);
+      document.getElementById('liveStreamTitle').textContent = title;
+
+      const parsed = parseInAppVideo(rawUrl);
       const frame = document.getElementById('livePlayerFrame');
-      const link = document.getElementById('liveDirectLink');
+      const vid = document.getElementById('nativeVideoPlayer');
       const lbl = document.getElementById('liveSourceLabel');
-      if (src === 'yt') {
-        frame.src = fixUrl(db.config.ytLiveUrl);
-        link.href = fixUrl(db.config.yt);
-        lbl.textContent = 'YouTube Live Stream Active';
+
+      if (parsed.kind === 'native') {
+        frame.style.display = 'none';
+        frame.src = '';
+        vid.style.display = 'block';
+        vid.src = parsed.src;
+        vid.play().catch(() => {});
+        lbl.textContent = 'In-App Native HD Player (Speed Control Enabled)';
       } else {
-        frame.src = fixUrl(db.config.appLiveUrl);
-        link.href = fixUrl(db.config.appLiveUrl);
-        lbl.textContent = 'In-App Live Classroom Active';
+        vid.pause();
+        vid.style.display = 'none';
+        vid.removeAttribute('src');
+        frame.style.display = 'block';
+        frame.src = parsed.src;
+        lbl.textContent = 'In-App Embedded Player Active';
       }
+    }
+
+    function setPlaybackRate(rate) {
+      const vid = document.getElementById('nativeVideoPlayer');
+      if (vid && vid.style.display !== 'none') {
+        vid.playbackRate = rate;
+      }
+    }
+
+    function requestPlayerFullscreen() {
+      const box = document.getElementById('inAppPlayerContainer');
+      if (box.requestFullscreen) box.requestFullscreen();
+      else if (box.webkitRequestFullscreen) box.webkitRequestFullscreen();
     }
 
     function renderLiveChat() {
@@ -1003,6 +1082,8 @@
 
     function renderCourseCard(c) {
       const owned = db.orders.some(o => o.email === db.session.email && o.courseId === c.id);
+      const safeTitle = c.title.replace(/'/g, "\\'");
+      const safeDemo = fixUrl(c.demoUrl).replace(/'/g, "\\'");
       return `
         <div class="item-card">
           <div>
@@ -1014,7 +1095,7 @@
             <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">Validity: ${c.validity || '12 Months'} • Live + Recorded + PDFs</div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <a href="${fixUrl(c.demoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:9px;font-size:12px;">▶ Free Demo</a>
+            <button type="button" class="btn btn-outline" style="padding:9px;font-size:12px;" onclick="playLectureInApp('Demo: ${safeTitle}', '${safeDemo}')">▶ Free Demo</button>
             ${owned
               ? `<button type="button" class="btn btn-green" style="padding:9px;font-size:12px;" onclick="openExamFolder('${c.exam}')">✅ Open Batch</button>`
               : `<button type="button" class="btn btn-blue" style="padding:9px;font-size:12px;" onclick="openEnrollModal('${c.id}')">Enroll Now</button>`}
@@ -1037,7 +1118,7 @@
       selectedEnrollCourse = c;
       document.getElementById('enModalTitle').textContent = c.title;
       document.getElementById('enModalSub').textContent = `${c.exam} Batch • Fee: ₹${c.price} (${c.validity || '12 Months'})`;
-      document.getElementById('enDemoBtn').href = fixUrl(c.demoUrl);
+      document.getElementById('enDemoBtn').onclick = () => playLectureInApp('Demo: ' + c.title, c.demoUrl);
       document.getElementById('enUtrInp').value = '';
       document.getElementById('enModalBanner').className = 'banner';
       document.getElementById('enrollModal').classList.add('open');
@@ -1072,9 +1153,11 @@
     }
 
     // =========================================================================
-    // 7. RECORDED VIDEO LECTURES & PDF LIBRARY
+    // 7. RECORDED VIDEO LECTURES (IN-APP PLAYER) & PDF LIBRARY
     // =========================================================================
     function renderVideoCard(v) {
+      const safeTitle = v.title.replace(/'/g, "\\'");
+      const safeUrl = fixUrl(v.url).replace(/'/g, "\\'");
       return `
         <div class="item-card">
           <div>
@@ -1085,7 +1168,7 @@
             <div style="font-size:14px;font-weight:800;">${v.title}</div>
             <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">Subject: ${v.subject}</div>
           </div>
-          <a href="${fixUrl(v.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-full btn-blue" style="padding:9px;font-size:12.5px;">▶ Watch Recorded Lecture</a>
+          <button type="button" class="btn btn-full btn-blue" style="padding:9px;font-size:12.5px;" onclick="playLectureInApp('${safeTitle}', '${safeUrl}')">▶ Play in App Player</button>
         </div>
       `;
     }
@@ -1420,12 +1503,12 @@
         </div>
 
         <div class="panel">
-          <h3 style="font-size:14px;color:var(--navy);margin-bottom:8px;">1. Announcements, Live Stream & Social Links</h3>
+          <h3 style="font-size:14px;color:var(--navy);margin-bottom:8px;">1. Announcements, In-App Live Stream & Social Links</h3>
           <div id="admBanner1" class="banner"></div>
           <input type="text" id="admNotice" class="inp" value="${db.config.notice}" placeholder="Top Announcement Banner" />
           <input type="text" id="admLiveTitle" class="inp" value="${db.config.liveTitle}" placeholder="Live Class Title" />
-          <input type="url" id="admYtLive" class="inp" value="${db.config.ytLiveUrl}" placeholder="YouTube Live Embed URL" />
-          <input type="url" id="admAppLive" class="inp" value="${db.config.appLiveUrl}" placeholder="In-App Live Room URL" />
+          <input type="url" id="admYtLive" class="inp" value="${db.config.ytLiveUrl}" placeholder="YouTube Live Link (e.g. youtube.com/watch?v=... or youtube.com/live/...)" />
+          <input type="url" id="admAppLive" class="inp" value="${db.config.appLiveUrl}" placeholder="Direct MP4 / Google Drive / Stream URL" />
           <input type="url" id="admYt" class="inp" value="${db.config.yt}" placeholder="YouTube Channel URL" />
           <input type="url" id="admTg" class="inp" value="${db.config.tg}" placeholder="Telegram Channel URL" />
           <button type="button" class="btn btn-full btn-blue" onclick="adminSaveSettings()">Save Announcements & Live Links</button>
@@ -1437,7 +1520,7 @@
           <select id="admCExam" class="inp">${EXAMS.map(e => `<option value="${e}">${e}</option>`).join('')}</select>
           <input type="text" id="admCTitle" class="inp" placeholder="Course Title" />
           <input type="number" id="admCPrice" class="inp" placeholder="Fee ₹" />
-          <input type="url" id="admCDemo" class="inp" placeholder="Free Demo Video URL" />
+          <input type="url" id="admCDemo" class="inp" placeholder="Free Demo Video URL (YouTube / MP4 / Drive)" />
           <button type="button" class="btn btn-full btn-green" onclick="adminAddCourse()">+ Add New Course</button>
           ${db.courses.map((c, idx) => `
             <div class="list-row">
@@ -1449,13 +1532,13 @@
         <div class="panel">
           <h3 style="font-size:14px;color:var(--navy);margin-bottom:8px;">3. Recorded Video & PDF Upload Management</h3>
           <select id="admMediaType" class="inp">
-            <option value="video">Recorded Video Lecture</option>
+            <option value="video">Recorded Video Lecture (Plays In-App)</option>
             <option value="pdf">Study Material PDF</option>
           </select>
           <select id="admMExam" class="inp">${EXAMS.map(e => `<option value="${e}">${e}</option>`).join('')}</select>
           <input type="text" id="admMSub" class="inp" placeholder="Subject / Topic (e.g. Power Systems)" />
           <input type="text" id="admMTitle" class="inp" placeholder="Lecture or PDF Title" />
-          <input type="url" id="admMUrl" class="inp" placeholder="YouTube / Google Drive / PDF URL" />
+          <input type="url" id="admMUrl" class="inp" placeholder="YouTube / MP4 / Google Drive / PDF URL" />
           <button type="button" class="btn btn-full btn-navy" onclick="adminUploadMedia()">Upload Lecture / PDF</button>
         </div>
 
@@ -1497,7 +1580,7 @@
       db.config.tg = fixUrl(document.getElementById('admTg').value);
       persist();
       const b = document.getElementById('admBanner1');
-      b.textContent = 'Settings & Live Links updated successfully!';
+      b.textContent = 'Settings & In-App Live Links updated successfully!';
       b.className = 'banner ok';
     }
 
