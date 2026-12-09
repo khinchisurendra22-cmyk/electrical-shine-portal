@@ -27,7 +27,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 74px; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 76px; }
     @media (min-width: 900px) { body { padding-bottom: 24px; } }
 
     /* TOP HEADER */
@@ -54,7 +54,7 @@
     }
     .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.3px; line-height: 1.2; }
     .brand-sub { font-size: 11px; color: #cbd5e1; }
-    .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .top-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     /* DESKTOP NAV BAR */
     .desktop-nav {
@@ -106,6 +106,8 @@
     .btn-green { background: var(--green); color: #fff; }
     .btn-red { background: var(--red); color: #fff; }
     .btn-purple { background: var(--purple); color: #fff; }
+    .btn-tg { background: #0088cc; color: #fff; }
+    .btn-yt { background: #ff0000; color: #fff; }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
     .btn-ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
     .btn-sm { padding: 5px 10px; font-size: 11.5px; }
@@ -137,7 +139,7 @@
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
 
     /* HERO & LIVE PULSE */
     .hero-banner {
@@ -149,6 +151,9 @@
       background: linear-gradient(90deg, #991b1b, #dc2626);
       color: #fff; border-radius: 12px; padding: 12px 16px; margin-bottom: 14px;
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .live-strip.scheduled {
+      background: linear-gradient(90deg, #1e3a8a, #1d4ed8);
     }
     .pulse-dot {
       display: inline-block; width: 10px; height: 10px; border-radius: 50%;
@@ -166,6 +171,15 @@
     .quick-tile:hover { border-color: var(--blue); background: var(--blue-light); transform: translateY(-2px); }
     .quick-tile .q-ico { font-size: 24px; margin-bottom: 4px; }
     .quick-tile .q-lbl { font-size: 12px; font-weight: 700; color: var(--navy); }
+
+    /* VIDEO EMBED */
+    .video-frame-wrap {
+      position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
+      border-radius: 10px; background: #000; margin-bottom: 10px;
+    }
+    .video-frame-wrap iframe {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
+    }
 
     /* FORMS */
     .form-group { margin-bottom: 10px; }
@@ -185,7 +199,7 @@
     .progress-track { width: 100%; height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
     .progress-fill { height: 100%; background: var(--green); border-radius: 99px; }
 
-    /* CBT EXAM CONSOLE (FULLSCREEN OVERLAY) */
+    /* CBT EXAM CONSOLE */
     #cbtOverlay {
       display: none; position: fixed; inset: 0; background: #f1f5f9;
       z-index: 500; overflow-y: auto;
@@ -266,7 +280,7 @@
       z-index: 600; align-items: center; justify-content: center; padding: 12px;
     }
     .modal-card {
-      background: #fff; border-radius: 14px; width: 100%; max-width: 720px;
+      background: #fff; border-radius: 14px; width: 100%; max-width: 740px;
       max-height: 90vh; overflow-y: auto; padding: 18px; box-shadow: 0 20px 40px rgba(0,0,0,0.3);
     }
     .modal-top {
@@ -274,7 +288,6 @@
       border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 12px;
     }
 
-    /* TABLES & TABS */
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
     th { background: #f1f5f9; color: var(--navy); }
@@ -295,7 +308,6 @@
 </head>
 <body>
 
-  <!-- TOAST NOTIFICATION -->
   <div id="toastBox" class="toast"></div>
 
   <!-- TOP HEADER -->
@@ -308,10 +320,11 @@
       </div>
     </div>
     <div class="top-right">
+      <a id="topYtLink" href="https://www.youtube.com/@electricalshineinstitute" target="_blank" class="btn btn-yt btn-sm">▶ YouTube</a>
+      <a id="topTgLink" href="https://t.me/electricalshineinstitue" target="_blank" class="btn btn-tg btn-sm">✈ Telegram</a>
       <button class="btn btn-red btn-sm" onclick="navTo('live')">🔴 Live Class</button>
-      <button class="btn btn-ghost btn-sm" onclick="openNotificationsModal()">🔔 <span id="notifBadge">3</span></button>
-      <button class="btn btn-gold btn-sm" onclick="openAuthOrProfile()" id="userTopBtn">👤 Login / Register</button>
-      <button class="btn btn-ghost btn-sm" onclick="openAdminGate()">⚙️ Admin</button>
+      <button class="btn btn-gold btn-sm" onclick="openAuthOrProfile()" id="userTopBtn">👤 Student</button>
+      <button class="btn btn-ghost btn-sm" onclick="openAdminGate()">⚙️ Teacher / Admin</button>
     </div>
   </header>
 
@@ -340,7 +353,10 @@
           <div style="font-size:13px;font-weight:800;"><span class="pulse-dot"></span><span id="homeLiveBadge">LIVE CLASS IN PROGRESS</span></div>
           <div id="homeLiveTitle" style="font-size:12.5px;margin-top:2px;">Power Systems & Protection — RRB JE CBT-2 Special Class</div>
         </div>
-        <button class="btn btn-gold" onclick="joinActiveLiveClass()">▶ Join Live Class Now</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-gold" onclick="joinActiveLiveClass()">▶ Join Live Class Now</button>
+          <button class="btn btn-ghost btn-sm" onclick="openAdminGate()">Teacher: Start / Manage Live</button>
+        </div>
       </div>
 
       <!-- Hero Welcome Banner -->
@@ -349,7 +365,7 @@
           <span class="badge b-gold" id="welcomeRoleTag">ASPIRANT PORTAL</span>
           <h1 style="font-size:21px;margin:6px 0;" id="welcomeHeading">Welcome to Electrical Shine Institute!</h1>
           <p style="font-size:13px;color:#e2e8f0;line-height:1.45;">
-            India’s dedicated Electrical Engineering preparation ecosystem for <strong>RRB JE, SSC JE, RSEB JEN, GATE, ESE & PSUs</strong>. Attempt verified CBT mocks, watch HD lectures, and download crisp formula notes.
+            India’s dedicated Electrical Engineering preparation ecosystem for <strong>RRB JE, SSC JE, RSEB JEN, GATE, ESE & PSUs</strong>. Attend live classes, attempt verified CBT mocks, and download crisp formula notes.
           </p>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
             <button class="btn btn-gold" onclick="navTo('tests')">⚡ Start RRB JE CBT-2 Mock</button>
@@ -367,22 +383,31 @@
         </div>
       </div>
 
-      <!-- Quick Access Tiles (1-Click Navigation) -->
+      <!-- Telegram & YouTube Official Community Bar (Always Prominent) -->
+      <div class="card" style="background:linear-gradient(135deg,#f8fafc,#eff6ff);border-color:#bfdbfe;">
+        <div class="sec-head">
+          <h2>🌐 Official YouTube & Telegram Channels (Electrical Shine Institute)</h2>
+          <span class="badge b-blue">Daily Free PDFs & Live Updates</span>
+        </div>
+        <div class="grid-4" id="socialLinksGrid"></div>
+      </div>
+
+      <!-- Quick Access Tiles -->
       <div class="card">
         <div class="sec-head"><h2>⚡ Quick Learning Hub</h2><span style="font-size:12px;color:var(--muted);">1-Click Access</span></div>
         <div class="quick-grid">
           <div class="quick-tile" onclick="navTo('tests')"><div class="q-ico">🎯</div><div class="q-lbl">RRB JE CBT-2</div></div>
+          <div class="quick-tile" onclick="navTo('live')"><div class="q-ico">🔴</div><div class="q-lbl">Live Classes</div></div>
           <div class="quick-tile" onclick="navTo('courses')"><div class="q-ico">🎓</div><div class="q-lbl">My Courses</div></div>
           <div class="quick-tile" onclick="navTo('lectures')"><div class="q-ico">🎬</div><div class="q-lbl">Recorded Classes</div></div>
           <div class="quick-tile" onclick="navTo('materials')"><div class="q-ico">📑</div><div class="q-lbl">PDF Notes</div></div>
           <div class="quick-tile" onclick="openErrorBook()"><div class="q-ico">📕</div><div class="q-lbl">Error Book</div></div>
           <div class="quick-tile" onclick="startQuickQuiz()"><div class="q-ico">⏱️</div><div class="q-lbl">Daily Quiz</div></div>
-          <div class="quick-tile" onclick="navTo('analytics')"><div class="q-ico">📈</div><div class="q-lbl">Analytics</div></div>
           <div class="quick-tile" onclick="navTo('analytics')"><div class="q-ico">💬</div><div class="q-lbl">Ask Doubt</div></div>
         </div>
       </div>
 
-      <!-- Continue Watching & Latest Announcements -->
+      <!-- Continue Watching & Announcements -->
       <div class="grid-2">
         <div class="card">
           <div class="sec-head"><h2>▶️ Continue Watching</h2><button class="btn btn-outline btn-sm" onclick="navTo('lectures')">All Lectures</button></div>
@@ -393,16 +418,10 @@
           <div id="homeAnnouncementsBox"></div>
         </div>
       </div>
-
-      <!-- Telegram & YouTube Community Integration -->
-      <div class="card" style="background:linear-gradient(135deg,#f8fafc,#eff6ff);">
-        <div class="sec-head"><h2>🌐 Official Telegram & YouTube Community</h2><span class="badge b-blue">Free Daily Updates</span></div>
-        <div class="grid-4" id="socialLinksGrid"></div>
-      </div>
     </section>
 
     <!-- =========================================================
-         SCREEN 2: COURSES MANAGEMENT (CATALOG & MY COURSES)
+         SCREEN 2: COURSES MANAGEMENT
          ========================================================= -->
     <section id="screen-courses" class="screen">
       <div class="card">
@@ -427,11 +446,14 @@
       <div class="card">
         <div class="sec-head">
           <h2>🔴 Live Classes & Interactive Doubt Room</h2>
-          <div class="pill-tabs" style="margin:0;">
-            <button class="pill active" onclick="renderLiveClasses('all', this)">All Classes</button>
-            <button class="pill" onclick="renderLiveClasses('live', this)">🔴 Live Now</button>
-            <button class="pill" onclick="renderLiveClasses('upcoming', this)">🗓️ Upcoming</button>
-            <button class="pill" onclick="renderLiveClasses('completed', this)">📼 Recordings</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button class="btn btn-red btn-sm" onclick="openAdminGate()">➕ Teacher: Schedule / Start Live Class</button>
+            <div class="pill-tabs" style="margin:0;">
+              <button class="pill active" onclick="renderLiveClasses('all', this)">All</button>
+              <button class="pill" onclick="renderLiveClasses('live', this)">🔴 Live Now</button>
+              <button class="pill" onclick="renderLiveClasses('upcoming', this)">🗓️ Upcoming</button>
+              <button class="pill" onclick="renderLiveClasses('completed', this)">📼 Recordings</button>
+            </div>
           </div>
         </div>
         <div class="grid-2" id="liveClassesGrid"></div>
@@ -486,7 +508,6 @@
          SCREEN 6: ONLINE TEST SERIES & SPECIAL RRB JE CBT-2
          ========================================================= -->
     <section id="screen-tests" class="screen">
-      <!-- Special RRB JE CBT-2 Banner -->
       <div class="card" style="border-left:5px solid var(--gold);background:linear-gradient(135deg,#fff,#fefce8);">
         <div class="sec-head">
           <div>
@@ -516,7 +537,6 @@
         <div class="grid-3" id="testsGrid"></div>
       </div>
 
-      <!-- All-India Leaderboard Card -->
       <div class="card">
         <div class="sec-head"><h2>🏆 Live All-India Student Leaderboard</h2><span class="badge b-green">Real-Time Rank</span></div>
         <div style="overflow-x:auto;" id="mainLeaderboardBox"></div>
@@ -586,43 +606,44 @@
         </div>
 
         <div class="card">
-          <div class="sec-head"><h2>🧾 Course Enrollments & Payment Receipts</h2></div>
+          <div class="sec-head"><h2>🧾 Course Enrollments & Official Community Links</h2></div>
+          <div id="profileSocialBox" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;"></div>
           <div id="invoicesBox"></div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         SCREEN 9: COMPLETE ADMIN & FACULTY STUDIO
+         SCREEN 9: COMPLETE TEACHER & ADMIN STUDIO (PIN: 2026)
          ========================================================= -->
     <section id="screen-admin" class="screen">
       <div class="card" style="background:var(--navy);color:#fff;">
         <div class="sec-head" style="margin:0;">
           <div>
             <span class="badge b-gold">FACULTY & ADMIN CONTROL CENTER</span>
-            <h2 style="color:#fff;margin-top:4px;">Electrical Shine Institute — Admin Dashboard</h2>
+            <h2 style="color:#fff;margin-top:4px;">Electrical Shine Institute — Teacher & Admin Studio</h2>
           </div>
-          <button class="btn btn-gold btn-sm" onclick="navTo('home')">← Exit Admin View</button>
+          <button class="btn btn-gold btn-sm" onclick="exitAdminView()">← Exit Admin View</button>
         </div>
       </div>
 
       <div class="pill-tabs">
-        <button class="pill active" onclick="switchAdminTab('adm-overview', this)">📊 Overview</button>
+        <button class="pill active" onclick="switchAdminTab('adm-live', this)">🔴 Live Class Studio</button>
+        <button class="pill" onclick="switchAdminTab('adm-links', this)">🔗 YouTube & Telegram Links</button>
+        <button class="pill" onclick="switchAdminTab('adm-overview', this)">📊 Institute Overview</button>
         <button class="pill" onclick="switchAdminTab('adm-courses', this)">🎓 Courses & Videos</button>
-        <button class="pill" onclick="switchAdminTab('adm-live', this)">🔴 Live Class Control</button>
         <button class="pill" onclick="switchAdminTab('adm-pdfs', this)">📄 Upload PDFs</button>
-        <button class="pill" onclick="switchAdminTab('adm-qbank', this)">🧠 Question Bank & Bulk Import</button>
+        <button class="pill" onclick="switchAdminTab('adm-qbank', this)">🧠 Question Bank</button>
         <button class="pill" onclick="switchAdminTab('adm-students', this)">👥 Students & Doubts</button>
-        <button class="pill" onclick="switchAdminTab('adm-settings', this)">📢 Announcements & Links</button>
       </div>
 
-      <div id="adm-overview" class="admin-pane card"></div>
+      <div id="adm-live" class="admin-pane card"></div>
+      <div id="adm-links" class="admin-pane card" style="display:none;"></div>
+      <div id="adm-overview" class="admin-pane card" style="display:none;"></div>
       <div id="adm-courses" class="admin-pane card" style="display:none;"></div>
-      <div id="adm-live" class="admin-pane card" style="display:none;"></div>
       <div id="adm-pdfs" class="admin-pane card" style="display:none;"></div>
       <div id="adm-qbank" class="admin-pane card" style="display:none;"></div>
       <div id="adm-students" class="admin-pane card" style="display:none;"></div>
-      <div id="adm-settings" class="admin-pane card" style="display:none;"></div>
     </section>
 
   </main>
@@ -637,7 +658,7 @@
   </nav>
 
   <!-- =========================================================
-       CBT EXAM CONSOLE OVERLAY (TCS iON STYLE)
+       CBT EXAM CONSOLE OVERLAY
        ========================================================= -->
   <div id="cbtOverlay">
     <div class="cbt-top">
@@ -707,8 +728,8 @@
       <button class="fn" onclick="calcFn('sqrt')">√x</button>
       <button class="fn" onclick="calcFn('sq')">x²</button>
       <button class="fn" onclick="calcFn('inv')">1/x</button>
-      <button onclick="calcAdd('(')">(</button>
-      <button onclick="calcAdd(')')">)</button>
+      <button class="calcAdd('(')">(</button>
+      <button class="calcAdd(')')">)</button>
       <button onclick="calcAdd('7')">7</button>
       <button onclick="calcAdd('8')">8</button>
       <button onclick="calcAdd('9')">9</button>
@@ -745,9 +766,10 @@
 
 <script>
 /* ============================================================================
-   1. CENTRALIZED BACKEND-READY DATA STORE (FIREBASE / SUPABASE SCHEMA READY)
+   1. CENTRALIZED BACKEND-READY DATA STORE
    ============================================================================ */
-const DB_KEY = 'ESI_PLATFORM_V1';
+const DB_KEY = 'ESI_PLATFORM_V2';
+let isFacultyMode = false;
 
 const DEFAULT_DB = {
   config: {
@@ -756,7 +778,7 @@ const DEFAULT_DB = {
     upiId: 'surendrakhinchi@ybl',
     telegramChannel: 'https://t.me/electricalshineinstitue',
     telegramGroup: 'https://t.me/electricalshineinstitue',
-    youtubeChannel: 'https://youtube.com/@electricalshineinstitute',
+    youtubeChannel: 'https://www.youtube.com/@electricalshineinstitute',
     whatsappSupport: 'https://wa.me/919829000000',
     adminPin: '2026'
   },
@@ -775,17 +797,13 @@ const DEFAULT_DB = {
   },
   bookmarkedPdfs: ['PDF-1'],
   errorBook: [],
-  coupons: {
-    'ESI20': 20,
-    'RRBJE50': 50
-  },
+  coupons: { 'ESI20': 20, 'RRBJE50': 50 },
   orders: [
     { id: 'INV-2026-001', courseTitle: 'Electrical Engineering Free Foundation Starter', amount: 0, method: 'Free Enrollment', date: '2026-12-01' }
   ],
   announcements: [
     { id: 'ANN-1', title: 'RRB JE CBT-2 Special Live Test Series Live Now!', body: 'Attempt full 150-question bilingual mocks with scientific calculator and All-India Rank.', date: 'Today' },
-    { id: 'ANN-2', title: 'New Power Systems Protection Handwritten PDF Uploaded', body: 'Download the latest Circuit Breakers & Relays revision formula sheet from PDF Library.', date: 'Yesterday' },
-    { id: 'ANN-3', title: 'Daily 8:00 PM Live Doubt & PYQ Session on App & YouTube', body: 'Join directly from the Live Classes tab with real-time chat.', date: '2 days ago' }
+    { id: 'ANN-2', title: 'New Power Systems Protection Handwritten PDF Uploaded', body: 'Download the latest Circuit Breakers & Relays revision formula sheet from PDF Library.', date: 'Yesterday' }
   ],
   courses: [
     {
@@ -810,7 +828,7 @@ const DEFAULT_DB = {
       isFree: false,
       color: 'linear-gradient(135deg,#1e3a8a,#0284c7)',
       desc: 'Targeted batch for SSC JE Paper-1 & Paper-2 and Rajasthan RVUNL/RSEB JEN Electrical with numerical practice.',
-      syllabus: ['Network Theorems & AC Fundamentals', 'Transformers & 3-Phase Induction Motors', 'Transmission, Distribution & Estimation', 'Utilization & IE Rules', 'Rajasthan & India Technical GK']
+      syllabus: ['Network Theorems & AC Fundamentals', 'Transformers & 3-Phase Induction Motors', 'Transmission, Distribution & Estimation', 'Utilization & IE Rules']
     },
     {
       id: 'CRS-GATE-ESE',
@@ -842,10 +860,11 @@ const DEFAULT_DB = {
       id: 'LIVE-1',
       title: 'Power Systems & Switchgear — RRB JE CBT-2 Numericals',
       instructor: 'Surendra Sir',
+      subject: 'Power Systems',
       time: 'Live Now • 8:00 PM IST',
       status: 'live',
       courseId: 'CRS-FREE-1',
-      videoId: 'dQw4w9WgXcQ',
+      streamUrl: 'https://www.youtube.com/@electricalshineinstitute',
       chat: [
         { user: 'Rakesh (Jaipur)', msg: 'Good evening Sir! Voice and board both are crystal clear.' },
         { user: 'Priya (Delhi)', msg: 'Sir please explain Buchholz relay vs Differential relay.' },
@@ -856,29 +875,31 @@ const DEFAULT_DB = {
       id: 'LIVE-2',
       title: '3-Phase Induction Motor Torque-Slip & Starting Methods',
       instructor: 'Surendra Sir',
+      subject: 'Electrical Machines',
       time: 'Tomorrow • 7:30 PM IST',
       status: 'upcoming',
       courseId: 'CRS-RRB-CBT2',
-      videoId: '',
+      streamUrl: '',
       chat: []
     },
     {
       id: 'LIVE-3',
       title: 'DC Machines Armature Reaction & Commutation (Recorded)',
       instructor: 'Surendra Sir',
+      subject: 'Electrical Machines',
       time: 'Completed • 1h 45m',
       status: 'completed',
       courseId: 'CRS-FREE-1',
-      videoId: 'dQw4w9WgXcQ',
+      streamUrl: 'https://www.youtube.com/@electricalshineinstitute',
       chat: []
     }
   ],
   lectures: [
-    { id: 'LEC-1', courseId: 'CRS-FREE-1', subject: 'Electrical Machines', chapter: 'Transformers', title: '01. Single-Phase Transformer Phasor Diagram & Losses', duration: '30:00', isDemo: true, pdfId: 'PDF-1', comments: ['Very clear explanation of core losses Sir!'] },
-    { id: 'LEC-2', courseId: 'CRS-RRB-CBT2', subject: 'Power Systems', chapter: 'Fault Analysis', title: '02. Symmetrical Components & Per-Unit Reactance Diagrams', duration: '42:15', isDemo: false, pdfId: 'PDF-2', comments: [] },
-    { id: 'LEC-3', courseId: 'CRS-RRB-CBT2', subject: 'Network Theory', chapter: 'Theorems', title: '03. Thevenin, Norton & Maximum Power Transfer PYQs', duration: '36:40', isDemo: false, pdfId: 'PDF-1', comments: [] },
-    { id: 'LEC-4', courseId: 'CRS-SSC-JE', subject: 'Electrical Measurements', chapter: 'Wattmeters', title: '04. Two-Wattmeter Method & Power Factor Measurement', duration: '28:50', isDemo: true, pdfId: 'PDF-3', comments: [] },
-    { id: 'LEC-5', courseId: 'CRS-GATE-ESE', subject: 'Power Electronics', chapter: 'Converters', title: '05. Single-Phase & Three-Phase Controlled Rectifiers', duration: '51:10', isDemo: false, pdfId: 'PDF-2', comments: [] }
+    { id: 'LEC-1', courseId: 'CRS-FREE-1', subject: 'Electrical Machines', chapter: 'Transformers', title: '01. Single-Phase Transformer Phasor Diagram & Losses', duration: '30:00', isDemo: true, videoUrl: '', pdfId: 'PDF-1', comments: ['Very clear explanation of core losses Sir!'] },
+    { id: 'LEC-2', courseId: 'CRS-RRB-CBT2', subject: 'Power Systems', chapter: 'Fault Analysis', title: '02. Symmetrical Components & Per-Unit Reactance Diagrams', duration: '42:15', isDemo: false, videoUrl: '', pdfId: 'PDF-2', comments: [] },
+    { id: 'LEC-3', courseId: 'CRS-RRB-CBT2', subject: 'Network Theory', chapter: 'Theorems', title: '03. Thevenin, Norton & Maximum Power Transfer PYQs', duration: '36:40', isDemo: false, videoUrl: '', pdfId: 'PDF-1', comments: [] },
+    { id: 'LEC-4', courseId: 'CRS-SSC-JE', subject: 'Electrical Measurements', chapter: 'Wattmeters', title: '04. Two-Wattmeter Method & Power Factor Measurement', duration: '28:50', isDemo: true, videoUrl: '', pdfId: 'PDF-3', comments: [] },
+    { id: 'LEC-5', courseId: 'CRS-GATE-ESE', subject: 'Power Electronics', chapter: 'Converters', title: '05. Single-Phase & Three-Phase Controlled Rectifiers', duration: '51:10', isDemo: false, videoUrl: '', pdfId: 'PDF-2', comments: [] }
   ],
   materials: [
     {
@@ -922,7 +943,15 @@ function showToast(msg) {
   el.textContent = msg;
   el.style.display = 'block';
   clearTimeout(window._toastT);
-  window._toastT = setTimeout(() => { el.style.display = 'none'; }, 3000);
+  window._toastT = setTimeout(() => { el.style.display = 'none'; }, 3200);
+}
+
+function extractYouTubeId(input) {
+  if (!input) return '';
+  const clean = input.trim();
+  if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return clean;
+  const match = clean.match(/(?:youtube\.com\/(?:watch\?v=|live\/|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  return match ? match[1] : '';
 }
 
 /* ============================================================================
@@ -949,16 +978,36 @@ function navTo(tab) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+function syncSocialButtons() {
+  const cfg = store.config;
+  document.getElementById('topYtLink').href = cfg.youtubeChannel;
+  document.getElementById('topTgLink').href = cfg.telegramChannel;
+
+  const html = `
+    <a href="${cfg.youtubeChannel}" target="_blank" class="btn btn-yt">▶️ YouTube Channel (@electricalshineinstitute)</a>
+    <a href="${cfg.telegramChannel}" target="_blank" class="btn btn-tg">✈️ Telegram Channel (@electricalshineinstitue)</a>
+    <a href="${cfg.telegramGroup}" target="_blank" class="btn btn-primary">💬 Telegram Doubt Group</a>
+    <a href="${cfg.whatsappSupport}" target="_blank" class="btn btn-green">📱 WhatsApp Faculty Support</a>
+  `;
+  const grid = document.getElementById('socialLinksGrid');
+  if (grid) grid.innerHTML = html;
+  const profBox = document.getElementById('profileSocialBox');
+  if (profBox) profBox.innerHTML = html;
+}
+
 function renderHome() {
+  syncSocialButtons();
   const u = store.currentUser;
-  document.getElementById('userTopBtn').textContent = u.isGuest ? '👤 Login / Register' : `👤 ${u.name.split(' ')[0]}`;
+  document.getElementById('userTopBtn').textContent = u.isGuest ? '👤 Login' : `👤 ${u.name.split(' ')[0]}`;
   document.getElementById('welcomeHeading').textContent = `Welcome back, ${u.name}!`;
   document.getElementById('welcomeRoleTag').textContent = `${u.targetExam.toUpperCase()} • ${u.isGuest ? 'FREE DEMO ACCESS' : 'VERIFIED STUDENT'}`;
 
   // Live class strip
   const live = store.liveClasses.find(c => c.status === 'live') || store.liveClasses[0];
+  const strip = document.getElementById('homeLiveStrip');
   if (live) {
-    document.getElementById('homeLiveBadge').textContent = live.status === 'live' ? 'LIVE CLASS ACTIVE NOW' : 'UPCOMING LIVE CLASS';
+    strip.classList.toggle('scheduled', live.status !== 'live');
+    document.getElementById('homeLiveBadge').textContent = live.status === 'live' ? 'LIVE CLASS ACTIVE NOW' : 'UPCOMING / RECORDED CLASS';
     document.getElementById('homeLiveTitle').textContent = `${live.title} (${live.time})`;
   }
 
@@ -999,29 +1048,10 @@ function renderHome() {
       <div style="font-size:12px;color:var(--muted);margin-top:2px;">${a.body}</div>
     </div>
   `).join('');
-
-  // Social Links
-  const cfg = store.config;
-  document.getElementById('socialLinksGrid').innerHTML = `
-    <a href="${cfg.telegramChannel}" target="_blank" class="btn btn-primary" style="background:#0088cc;">✈️ Telegram Channel</a>
-    <a href="${cfg.telegramGroup}" target="_blank" class="btn btn-outline">💬 Telegram Doubt Group</a>
-    <a href="${cfg.youtubeChannel}" target="_blank" class="btn btn-red">▶️ YouTube Channel</a>
-    <button class="btn btn-green" onclick="sharePlatform()">🔗 Share App with Friends</button>
-  `;
-}
-
-function sharePlatform() {
-  const txt = `Join Electrical Shine Institute (${store.config.website}) for RRB JE, SSC JE, RSEB JEN & GATE Electrical Live Classes, PDF Notes & CBT Mock Tests!`;
-  if (navigator.share) {
-    navigator.share({ title: 'Electrical Shine Institute', text: txt, url: window.location.href });
-  } else {
-    navigator.clipboard?.writeText(txt);
-    showToast('Institute link copied! Share with your friends on WhatsApp/Telegram.');
-  }
 }
 
 /* ============================================================================
-   3. AUTHENTICATION (LOGIN / REGISTRATION / OTP / PASSWORD RESET)
+   3. AUTHENTICATION
    ============================================================================ */
 function openAuthOrProfile() {
   if (!store.currentUser.isGuest) {
@@ -1250,7 +1280,7 @@ function confirmPayment(cid) {
 }
 
 /* ============================================================================
-   5. LIVE CLASSES & RECORDED VIDEO PLAYER
+   5. LIVE CLASSES (EMBEDDED YOUTUBE LIVE PLAYER + FACULTY CHAT) & RECORDED
    ============================================================================ */
 function renderLiveClasses(filter = 'all', btn) {
   if (btn) {
@@ -1269,10 +1299,12 @@ function renderLiveClasses(filter = 'all', btn) {
           <span style="font-size:12px;color:var(--muted);">${lc.time}</span>
         </div>
         <h3 style="font-size:15px;color:var(--navy);margin-bottom:4px;">${lc.title}</h3>
-        <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Faculty: <strong>${lc.instructor}</strong></div>
-        ${lc.status === 'upcoming'
-          ? `<button class="btn btn-outline" onclick="showToast('Reminder set! You will be notified 10 mins before class.')">🔔 Set Class Reminder</button>`
-          : `<button class="btn ${lc.status === 'live' ? 'btn-red' : 'btn-primary'}" onclick="openLiveClassroom('${lc.id}')">${lc.status === 'live' ? '🔴 Join Live Classroom' : '▶ Watch Recording'}</button>`}
+        <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Faculty: <strong>${lc.instructor}</strong> • Subject: ${lc.subject || 'Electrical'}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${lc.status === 'upcoming'
+            ? `<button class="btn btn-outline" onclick="showToast('Reminder set! You will be notified 10 mins before class.')">🔔 Set Class Reminder</button>`
+            : `<button class="btn ${lc.status === 'live' ? 'btn-red' : 'btn-primary'}" onclick="openLiveClassroom('${lc.id}')">${lc.status === 'live' ? '🔴 Join Live Classroom' : '▶ Watch Recording'}</button>`}
+        </div>
       </div>
     `;
   }).join('');
@@ -1286,21 +1318,34 @@ function joinActiveLiveClass() {
 function openLiveClassroom(id) {
   const lc = store.liveClasses.find(c => c.id === id);
   window._activeLiveId = id;
+  const ytId = extractYouTubeId(lc.streamUrl);
+  const fallbackUrl = lc.streamUrl || store.config.youtubeChannel;
+
+  const playerBlock = ytId
+    ? `<div class="video-frame-wrap"><iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>`
+    : `<div style="background:#0f172a;color:#fff;border-radius:10px;padding:18px;text-align:center;margin-bottom:12px;">
+         <div style="font-size:12px;color:#38bdf8;font-weight:700;">LIVE CLASSROOM • ATTENDANCE RECORDED ✓</div>
+         <div style="font-size:16px;font-weight:800;margin:8px 0;">${lc.title}</div>
+         <p style="font-size:12px;color:#cbd5e1;margin-bottom:12px;">Faculty Stream Link (${lc.instructor}):</p>
+         <a href="${fallbackUrl}" target="_blank" class="btn btn-yt">▶ Open Live Stream in YouTube Player</a>
+       </div>`;
+
   document.getElementById('modalTitle').textContent = `🔴 Live Classroom — ${lc.title}`;
   document.getElementById('modalBody').innerHTML = `
-    <div style="background:#0f172a;color:#fff;border-radius:10px;padding:18px;text-align:center;margin-bottom:12px;">
-      <div style="font-size:12px;color:#38bdf8;font-weight:700;">IN-APP HD STREAMING PLAYER • AUTO ATTENDANCE MARKED ✓</div>
-      <div style="font-size:16px;font-weight:800;margin:8px 0;">${lc.title}</div>
-      <div style="font-size:12px;color:#cbd5e1;margin-bottom:12px;">Instructor: ${lc.instructor} • Interactive Whiteboard & Screen Share Active</div>
-      <a href="${store.config.youtubeChannel}" target="_blank" class="btn btn-red btn-sm">▶ Open Backup Stream on YouTube</a>
+    ${playerBlock}
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <span class="badge b-green">✓ Attendance Marked</span>
+      <a href="${fallbackUrl}" target="_blank" class="btn btn-outline btn-sm">Open External Stream Link ↗</a>
     </div>
 
-    <div style="font-weight:800;font-size:13px;color:var(--navy);margin-bottom:6px;">💬 Live Class Doubt Chat</div>
-    <div id="liveChatFeed" style="max-height:180px;overflow-y:auto;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin-bottom:8px;">
+    <div style="font-weight:800;font-size:13px;color:var(--navy);margin-bottom:6px;">
+      💬 Live Class Doubt Chat ${isFacultyMode ? '<span class="badge b-gold">Faculty Reply Mode Active</span>' : ''}
+    </div>
+    <div id="liveChatFeed" style="max-height:170px;overflow-y:auto;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin-bottom:8px;">
       ${lc.chat.map(m => `<div style="font-size:12.5px;margin-bottom:6px;"><strong>${m.user}:</strong> ${m.msg}</div>`).join('')}
     </div>
     <div style="display:flex;gap:8px;">
-      <input id="liveChatInput" class="input" placeholder="Ask a live doubt to Sir..." />
+      <input id="liveChatInput" class="input" placeholder="${isFacultyMode ? 'Send announcement / answer as Surendra Sir...' : 'Ask a live doubt to Sir...'}" />
       <button class="btn btn-primary" onclick="sendLiveChat()">Send</button>
     </div>
   `;
@@ -1311,7 +1356,8 @@ function sendLiveChat() {
   const txt = document.getElementById('liveChatInput').value.trim();
   if (!txt) return;
   const lc = store.liveClasses.find(c => c.id === window._activeLiveId);
-  lc.chat.push({ user: store.currentUser.name, msg: txt });
+  const sender = isFacultyMode ? 'Surendra Sir (Faculty)' : store.currentUser.name;
+  lc.chat.push({ user: sender, msg: txt });
   saveStore();
   openLiveClassroom(lc.id);
 }
@@ -1345,20 +1391,26 @@ function renderLectures() {
 function openLecturePlayer(lid) {
   const l = store.lectures.find(x => x.id === lid);
   window._activeLecId = lid;
+  const ytId = extractYouTubeId(l.videoUrl);
+
+  const playerUi = ytId
+    ? `<div class="video-frame-wrap"><iframe src="https://www.youtube.com/embed/${ytId}?rel=0" allowfullscreen></iframe></div>`
+    : `<div style="padding:24px 12px;text-align:center;background:#1e293b;border-radius:8px;margin-bottom:10px;color:#fff;">
+         <div style="font-size:28px;">🎬</div>
+         <div style="font-weight:700;margin-top:6px;">HD Recorded Lecture (${l.duration})</div>
+         <div style="font-size:11.5px;color:#94a3b8;margin-top:4px;">Add YouTube Video ID in Admin Panel to embed directly</div>
+       </div>`;
+
   document.getElementById('modalTitle').textContent = l.title;
   document.getElementById('modalBody').innerHTML = `
-    <div style="background:#0f172a;color:#fff;border-radius:10px;padding:18px;margin-bottom:12px;">
+    <div style="background:#0f172a;color:#fff;border-radius:10px;padding:14px;margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <span class="badge b-gold">${l.subject} • ${l.chapter}</span>
-        <select id="playSpeedSel" onchange="showToast('Playback speed set to ' + this.value)" style="width:auto;padding:4px 8px;font-size:12px;">
+        <select onchange="showToast('Playback speed set to ' + this.value)" style="width:auto;padding:4px 8px;font-size:12px;">
           <option>1.0x Normal</option><option>0.75x</option><option>1.25x</option><option>1.5x</option><option>2.0x</option>
         </select>
       </div>
-      <div style="padding:26px 12px;text-align:center;background:#1e293b;border-radius:8px;margin-bottom:10px;">
-        <div style="font-size:28px;">🎬</div>
-        <div style="font-weight:700;margin-top:6px;">HD Recorded Lecture Stream (${l.duration})</div>
-        <div style="font-size:11.5px;color:#94a3b8;margin-top:4px;">Adaptive Low-Data Streaming • Progress Auto-Saved</div>
-      </div>
+      ${playerUi}
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn btn-green btn-sm" onclick="markLectureComplete('${l.id}')">✓ Mark Lecture Completed</button>
         <button class="btn btn-gold btn-sm" onclick="openPdfReader('${l.pdfId}')">📄 Open Attached Lecture Notes</button>
@@ -1466,9 +1518,7 @@ const TECH_BANK = [
   { sub: 'Network Theory', qEn: 'A series RLC circuit has R = 10 Ω, L = 0.1 H, and C = 100 μF. Find the resonant frequency in rad/s and the Quality Factor (Q) at resonance.', qHi: 'एक श्रेणी RLC परिपथ में R = 10 Ω, L = 0.1 H और C = 100 μF है। अनुनाद आवृत्ति (rad/s) और क्वालिटी फैक्टर (Q) ज्ञात करें।', oEn: ['ω₀ = 316.2 rad/s, Q = 3.16', 'ω₀ = 100 rad/s, Q = 10', 'ω₀ = 316.2 rad/s, Q = 31.6', 'ω₀ = 500 rad/s, Q = 5.0'], oHi: ['ω₀ = 316.2 rad/s, Q = 3.16', 'ω₀ = 100 rad/s, Q = 10', 'ω₀ = 316.2 rad/s, Q = 31.6', 'ω₀ = 500 rad/s, Q = 5.0'], a: 0, exp: 'ω₀ = 1/√(LC) = 1/√(0.1 × 100×10⁻⁶) = 316.23 rad/s. Q = (ω₀L)/R = (316.23 × 0.1)/10 = 3.16.' },
   { sub: 'Electrical Measurements', qEn: 'In the two-wattmeter method of 3-phase balanced power measurement, when the load power factor is 0.5 lagging, one wattmeter reads zero and the other reads:', qHi: 'तीन-फेज संतुलित शक्ति मापन की दो-वाटमीटर विधि में जब लोड पावर फैक्टर 0.5 पश्चगामी हो, तो एक वाटमीटर शून्य पढ़ता है और दूसरा क्या पढ़ेगा?', oEn: ['Total 3-phase active power', 'Half of total active power', 'Total reactive power', 'Negative of total power'], oHi: ['कुल तीन-फेज सक्रिय शक्ति', 'कुल सक्रिय शक्ति का आधा', 'कुल प्रतिघाती शक्ति', 'कुल शक्ति का ऋणात्मक'], a: 0, exp: 'At cosφ = 0.5 (φ = 60°), W2 = VL IL cos(30°+60°) = 0 and W1 = VL IL cos(30°−60°) = √3 VL IL cos60° = Total active power.' },
   { sub: 'Electrical Machines', qEn: 'A 3-phase, 4-pole, 50 Hz induction motor runs at 1440 rpm at full load. Calculate the frequency of rotor induced EMF.', qHi: 'एक 3-फेज, 4-पोल, 50 Hz प्रेरण मोटर पूर्ण भार पर 1440 rpm पर चलती है। रोटर प्रेरित EMF की आवृत्ति ज्ञात करें।', oEn: ['2 Hz', '4 Hz', '50 Hz', '1.5 Hz'], oHi: ['2 Hz', '4 Hz', '50 Hz', '1.5 Hz'], a: 0, exp: 'Ns = 120×50/4 = 1500 rpm. Slip s = (1500 − 1440)/1500 = 0.04. Rotor frequency fr = s·f = 0.04 × 50 = 2 Hz.' },
-  { sub: 'Power Electronics', qEn: 'In a single-phase full-wave controlled bridge rectifier feeding a highly inductive continuous load at firing angle α = 60° with Vm = 325 V, the average output DC voltage is:', qHi: 'एकल-फेज पूर्ण-तरंग नियंत्रित ब्रिज रेक्टिफायर में α = 60° और Vm = 325 V पर औसत आउटपुट DC वोल्टेज क्या होगा?', oEn: ['103.45 V', '206.90 V', '179.18 V', '0 V'], oHi: ['103.45 V', '206.90 V', '179.18 V', '0 V'], a: 0, exp: 'Vdc = (2Vm / π) cosα = (2 × 325 / 3.1416) × cos60° = 206.9 × 0.5 = 103.45 V.' },
-  { sub: 'Power Systems', qEn: 'For a lossless overhead transmission line with inductance L = 1.0 mH/km and capacitance C = 0.01 μF/km, the Surge Impedance Loading (SIL) at 400 kV is:', qHi: 'L = 1.0 mH/km और C = 0.01 μF/km वाली हानिरहित संचरण लाइन के लिए 400 kV पर सर्ज प्रतिबाधा लोडिंग (SIL) कितनी होगी?', oEn: ['506 MW', '400 MW', '316 MW', '640 MW'], oHi: ['506 MW', '400 MW', '316 MW', '640 MW'], a: 0, exp: 'Zc = √(L/C) = √(10⁻³ / 10⁻⁸) = √10⁵ = 316.23 Ω. SIL = V² / Zc = 400² / 316.23 = 505.96 MW ≈ 506 MW.' },
-  { sub: 'Basic Electronics', qEn: 'How many 2-input NAND gates are required to implement a 2-input XOR gate?', qHi: 'एक 2-इनपुट XOR गेट बनाने के लिए न्यूनतम कितने 2-इनपुट NAND गेट की आवश्यकता होती है?', oEn: ['4', '3', '5', '2'], oHi: ['4', '3', '5', '2'], a: 0, exp: 'A minimum of 4 two-input NAND gates are required to construct an XOR gate.' }
+  { sub: 'Power Electronics', qEn: 'In a single-phase full-wave controlled bridge rectifier feeding a highly inductive continuous load at firing angle α = 60° with Vm = 325 V, the average output DC voltage is:', qHi: 'एकल-फेज पूर्ण-तरंग नियंत्रित ब्रिज रेक्टिफायर में α = 60° और Vm = 325 V पर औसत आउटपुट DC वोल्टेज क्या होगा?', oEn: ['103.45 V', '206.90 V', '179.18 V', '0 V'], oHi: ['103.45 V', '206.90 V', '179.18 V', '0 V'], a: 0, exp: 'Vdc = (2Vm / π) cosα = (2 × 325 / 3.1416) × cos60° = 206.9 × 0.5 = 103.45 V.' }
 ];
 
 const NONTECH_BANK = [
@@ -1493,12 +1543,10 @@ function buildTestQuestions(testObj) {
   const techCount = total === 150 ? 100 : Math.ceil(total * 0.7);
 
   for (let i = 0; i < total; i++) {
-    // Include admin custom questions first if available
     if (i < store.customQuestionBank.length) {
       qs.push({ ...store.customQuestionBank[i], sec: i < techCount ? 0 : 1 });
       continue;
     }
-
     if (i < techCount) {
       const base = TECH_BANK[i % TECH_BANK.length];
       const variant = Math.floor(i / TECH_BANK.length);
@@ -1609,7 +1657,7 @@ function openErrorBook() {
 }
 
 function startWeakTopicTest() {
-  const weakQs = TECH_BANK.slice(0, 6).map((q, i) => ({ sec: 0, ...q }));
+  const weakQs = TECH_BANK.slice(0, 6).map((q) => ({ sec: 0, ...q }));
   launchCustomQuestionSet('Weak-Topic Adaptive Practice Test', weakQs);
 }
 
@@ -1688,12 +1736,10 @@ function renderCbtQuestion(idx) {
     </div>
   `).join('');
 
-  // Sections
   document.getElementById('cbtSectionTabs').innerHTML = CBT.sections.map(s => `
     <button class="cbt-sec-btn ${q.sec === s.id ? 'active' : ''}" onclick="renderCbtQuestion(${s.start})">${s.name}</button>
   `).join('');
 
-  // Palette & Counters
   const cnt = [0, 0, 0, 0];
   CBT.status.forEach(st => { if (st >= 3) cnt[3]++; else cnt[st]++; });
   document.getElementById('stCnt0').textContent = cnt[0];
@@ -1754,7 +1800,6 @@ function finalizeCbtSubmission() {
       subStats[s].corr++;
     } else {
       if (ua !== null) wrong++;
-      // Add wrong or skipped question to Personal Error Book
       if (!store.errorBook.some(eb => eb.qEn === q.qEn)) {
         store.errorBook.push(q);
       }
@@ -1784,7 +1829,6 @@ function finalizeCbtSubmission() {
   });
   saveStore();
 
-  // Show detailed scorecard modal
   const rank = [...store.leaderboard].sort((a, b) => b.score - a.score).findIndex(r => r.name.includes('(You)') && r.score === net) + 1;
   document.getElementById('modalTitle').textContent = `📊 Scorecard — ${CBT.title}`;
   document.getElementById('modalBody').innerHTML = `
@@ -1867,7 +1911,7 @@ function renderAnalytics() {
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${pct < 50 ? 'var(--red)' : 'var(--green)'};"></div></div>
         </div>
       `;
-    }).join('') + `<div style="background:#eff6ff;padding:10px;border-radius:8px;font-size:12px;margin-top:10px;"><strong>AI Study Recommendation:</strong> Revise Formula Sheets for subjects below 60% accuracy and retake your Personal Error Book daily.</div>`;
+    }).join('') + `<div style="background:#eff6ff;padding:10px;border-radius:8px;font-size:12px;margin-top:10px;"><strong>Study Recommendation:</strong> Revise Formula Sheets for subjects below 60% accuracy and retake your Personal Error Book daily.</div>`;
   }
 
   document.getElementById('doubtsListBox').innerHTML = store.doubts.map(d => `
@@ -1897,6 +1941,7 @@ function submitStudentDoubt() {
 }
 
 function renderProfile() {
+  syncSocialButtons();
   const u = store.currentUser;
   document.getElementById('profName').value = u.name;
   document.getElementById('profPhone').value = u.phone;
@@ -1923,15 +1968,26 @@ function saveStudentProfile() {
 }
 
 /* ============================================================================
-   11. COMPLETE ADMIN DASHBOARD (PIN: 2026)
+   11. COMPLETE TEACHER & ADMIN STUDIO (PIN: 2026)
    ============================================================================ */
 function openAdminGate() {
-  const pin = prompt('Enter Faculty / Admin PIN (Default: 2026):');
-  if (pin === store.config.adminPin) {
+  if (isFacultyMode) {
     navTo('admin');
+    return;
+  }
+  const pin = prompt('Enter Teacher / Admin PIN (Default: 2026):');
+  if (pin === store.config.adminPin) {
+    isFacultyMode = true;
+    navTo('admin');
+    showToast('Faculty & Admin Mode Unlocked!');
   } else if (pin !== null) {
     showToast('Incorrect Admin PIN!');
   }
+}
+
+function exitAdminView() {
+  isFacultyMode = false;
+  navTo('home');
 }
 
 function switchAdminTab(paneId, btn) {
@@ -1942,17 +1998,64 @@ function switchAdminTab(paneId, btn) {
 }
 
 function renderAdminDashboard() {
+  const activeLive = store.liveClasses[0];
+
+  // TAB 1: TEACHER LIVE CLASS STUDIO
+  document.getElementById('adm-live').innerHTML = `
+    <h3 style="margin-bottom:8px;color:var(--red);">🔴 Teacher Live Class Studio (Start / Schedule / Embed Stream)</h3>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">
+      Paste your YouTube Live URL, Unlisted Stream link, or 11-character Video ID below and click <strong>Go Live Now</strong>. Students will watch directly inside the app and chat with you live.
+    </p>
+    <div class="grid-2">
+      <div>
+        <div class="form-group"><label>Live Class Topic / Title</label><input id="admLiveTopic" class="input" value="${activeLive.title}" /></div>
+        <div class="form-group"><label>Subject</label><input id="admLiveSub" class="input" value="${activeLive.subject || 'Power Systems'}" /></div>
+        <div class="form-group"><label>YouTube Live URL or Video ID</label><input id="admLiveUrl" class="input" value="${activeLive.streamUrl || ''}" placeholder="https://www.youtube.com/live/xxxxxxxxxxx" /></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <button class="btn btn-red" onclick="adminStartLiveNow()">🔴 Go Live Now (Push to Students)</button>
+          <button class="btn btn-green" onclick="adminEndAndSaveRecording()">⏹ End Class & Save to Recorded</button>
+          <button class="btn btn-outline" onclick="openLiveClassroom('${activeLive.id}')">👁️ Open Teacher Classroom & Chat</button>
+        </div>
+      </div>
+      <div style="background:#f8fafc;padding:12px;border-radius:10px;border:1px solid #cbd5e1;">
+        <h4 style="font-size:13.5px;margin-bottom:8px;color:var(--navy);">🗓️ Schedule Upcoming Live Class</h4>
+        <div class="form-group"><label>Upcoming Class Title</label><input id="admUpTitle" class="input" placeholder="e.g., Synchronous Machine Numericals" /></div>
+        <div class="form-group"><label>Date & Time</label><input id="admUpTime" class="input" placeholder="e.g., Tomorrow • 8:00 PM IST" /></div>
+        <button class="btn btn-primary" onclick="adminScheduleUpcoming()">+ Add Upcoming Class</button>
+      </div>
+    </div>
+  `;
+
+  // TAB 2: YOUTUBE & TELEGRAM LINKS MANAGER
+  document.getElementById('adm-links').innerHTML = `
+    <h3 style="margin-bottom:8px;color:var(--navy);">🔗 Manage YouTube, Telegram & WhatsApp Links</h3>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">All links updated here immediately reflect in the Top Header, Home Page, and Student Profile.</p>
+    <div class="grid-2">
+      <div class="form-group"><label>▶️ YouTube Channel URL</label><input id="admYtUrl" class="input" value="${store.config.youtubeChannel}" /></div>
+      <div class="form-group"><label>✈️ Telegram Channel URL</label><input id="admTgUrl" class="input" value="${store.config.telegramChannel}" /></div>
+      <div class="form-group"><label>💬 Telegram Discussion Group URL</label><input id="admTgGrpUrl" class="input" value="${store.config.telegramGroup}" /></div>
+      <div class="form-group"><label>📱 WhatsApp Faculty Support URL</label><input id="admWaUrl" class="input" value="${store.config.whatsappSupport}" /></div>
+    </div>
+    <button class="btn btn-green" onclick="adminSaveLinks()">💾 Save & Update All Links Live</button>
+  `;
+
+  // TAB 3: OVERVIEW & ANNOUNCEMENTS
   const rev = store.orders.reduce((s, o) => s + Number(o.amount || 0), 0);
   document.getElementById('adm-overview').innerHTML = `
     <h3 style="margin-bottom:10px;color:var(--navy);">Institute Performance Snapshot</h3>
-    <div class="grid-4">
+    <div class="grid-4" style="margin-bottom:14px;">
       <div class="card" style="margin:0;background:#eff6ff;"><div style="font-size:11px;">TOTAL STUDENTS</div><strong style="font-size:22px;">${store.studentsList.length}</strong></div>
       <div class="card" style="margin:0;background:#dcfce7;"><div style="font-size:11px;">TOTAL REVENUE</div><strong style="font-size:22px;">₹${rev}</strong></div>
       <div class="card" style="margin:0;background:#fef3c7;"><div style="font-size:11px;">ACTIVE COURSES</div><strong style="font-size:22px;">${store.courses.length}</strong></div>
       <div class="card" style="margin:0;background:#fee2e2;"><div style="font-size:11px;">PENDING DOUBTS</div><strong style="font-size:22px;">${store.doubts.filter(d => d.status !== 'Resolved').length}</strong></div>
     </div>
+    <h4 style="font-size:14px;margin-bottom:8px;">📢 Broadcast New Announcement</h4>
+    <div class="form-group"><label>Announcement Title</label><input id="admAnnTitle" class="input" placeholder="e.g., RRB JE CBT-2 Admit Card Update" /></div>
+    <div class="form-group"><label>Announcement Details</label><input id="admAnnBody" class="input" placeholder="Details..." /></div>
+    <button class="btn btn-primary" onclick="adminAddAnnouncement()">Publish Announcement</button>
   `;
 
+  // TAB 4: COURSES & RECORDED VIDEOS
   document.getElementById('adm-courses').innerHTML = `
     <div class="grid-2">
       <div>
@@ -1965,20 +2068,13 @@ function renderAdminDashboard() {
         <h3 style="margin-bottom:8px;">🎬 Upload Recorded Video Lecture</h3>
         <div class="form-group"><label>Lecture Title</label><input id="admLecTitle" class="input" placeholder="e.g., Synchronous Motor V-Curves" /></div>
         <div class="form-group"><label>Subject</label><input id="admLecSub" class="input" value="Electrical Machines" /></div>
+        <div class="form-group"><label>YouTube Video URL / ID</label><input id="admLecUrl" class="input" placeholder="https://youtu.be/..." /></div>
         <button class="btn btn-green" onclick="adminAddLecture()">Upload Lecture</button>
       </div>
     </div>
   `;
 
-  document.getElementById('adm-live').innerHTML = `
-    <h3 style="margin-bottom:8px;">🔴 Start / Schedule Live Class</h3>
-    <div class="form-group"><label>Live Class Topic</label><input id="admLiveTopic" class="input" value="${store.liveClasses[0].title}" /></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button class="btn btn-red" onclick="adminToggleLive('live')">🔴 Go Live Now</button>
-      <button class="btn btn-outline" onclick="adminToggleLive('completed')">⏹ End Class & Save Recording</button>
-    </div>
-  `;
-
+  // TAB 5: PDF UPLOADER
   document.getElementById('adm-pdfs').innerHTML = `
     <h3 style="margin-bottom:8px;">📄 Upload Study Material / PDF</h3>
     <div class="form-group"><label>PDF Title</label><input id="admPdfTitle" class="input" placeholder="e.g., Control Systems Bode Plot Tricks" /></div>
@@ -1987,6 +2083,7 @@ function renderAdminDashboard() {
     <button class="btn btn-primary" onclick="adminAddPdf()">Publish PDF to Library</button>
   `;
 
+  // TAB 6: QUESTION BANK
   document.getElementById('adm-qbank').innerHTML = `
     <h3 style="margin-bottom:8px;">🧠 Add Bilingual Question to RRB JE CBT-2 Bank</h3>
     <div class="form-group"><label>Question (English)</label><input id="admQEn" class="input" placeholder="Enter question in English..." /></div>
@@ -2001,6 +2098,7 @@ function renderAdminDashboard() {
     <button class="btn btn-green" onclick="adminAddQuestion()">Add to Verified Question Bank</button>
   `;
 
+  // TAB 7: DOUBTS
   document.getElementById('adm-students').innerHTML = `
     <h3 style="margin-bottom:8px;">💬 Student Doubts Resolution Desk</h3>
     ${store.doubts.map((d, idx) => `
@@ -2013,17 +2111,75 @@ function renderAdminDashboard() {
       </div>
     `).join('')}
   `;
+}
 
-  document.getElementById('adm-settings').innerHTML = `
-    <h3 style="margin-bottom:8px;">📢 Broadcast Announcement & Social Links</h3>
-    <div class="form-group"><label>New Announcement Title</label><input id="admAnnTitle" class="input" placeholder="e.g., RRB JE CBT-2 Admit Card Update" /></div>
-    <div class="form-group"><label>Announcement Details</label><input id="admAnnBody" class="input" placeholder="Details..." /></div>
-    <button class="btn btn-primary" onclick="adminAddAnnouncement()">Publish Announcement</button>
-    <hr style="margin:12px 0;" />
-    <div class="form-group"><label>Telegram Channel URL</label><input id="admTgUrl" class="input" value="${store.config.telegramChannel}" /></div>
-    <div class="form-group"><label>YouTube Channel URL</label><input id="admYtUrl" class="input" value="${store.config.youtubeChannel}" /></div>
-    <button class="btn btn-green" onclick="adminSaveLinks()">Save Social Links</button>
-  `;
+function adminStartLiveNow() {
+  const title = document.getElementById('admLiveTopic').value.trim();
+  const subject = document.getElementById('admLiveSub').value.trim();
+  const streamUrl = document.getElementById('admLiveUrl').value.trim();
+  if (!title) return;
+
+  store.liveClasses[0] = {
+    ...store.liveClasses[0],
+    title,
+    subject,
+    streamUrl,
+    time: 'Live Now • Started by Surendra Sir',
+    status: 'live'
+  };
+  saveStore();
+  renderHome();
+  showToast('🔴 Live Class is now ACTIVE for all students!');
+}
+
+function adminEndAndSaveRecording() {
+  const lc = store.liveClasses[0];
+  lc.status = 'completed';
+  lc.time = 'Completed • Recording Available';
+  store.lectures.unshift({
+    id: 'LEC-' + Date.now(),
+    courseId: 'CRS-FREE-1',
+    subject: lc.subject || 'Electrical Engineering',
+    chapter: 'Live Recording',
+    title: `[Live Recording] ${lc.title}`,
+    duration: '60:00',
+    isDemo: true,
+    videoUrl: lc.streamUrl || '',
+    pdfId: 'PDF-1',
+    comments: []
+  });
+  saveStore();
+  renderHome();
+  showToast('Live class ended & saved to Recorded Lectures!');
+}
+
+function adminScheduleUpcoming() {
+  const title = document.getElementById('admUpTitle').value.trim();
+  const time = document.getElementById('admUpTime').value.trim() || 'Upcoming • 8:00 PM IST';
+  if (!title) return;
+  store.liveClasses.push({
+    id: 'LIVE-' + Date.now(),
+    title,
+    instructor: 'Surendra Sir',
+    subject: 'Electrical Engineering',
+    time,
+    status: 'upcoming',
+    courseId: 'CRS-FREE-1',
+    streamUrl: '',
+    chat: []
+  });
+  saveStore();
+  showToast('Upcoming live class scheduled!');
+}
+
+function adminSaveLinks() {
+  store.config.youtubeChannel = document.getElementById('admYtUrl').value.trim() || store.config.youtubeChannel;
+  store.config.telegramChannel = document.getElementById('admTgUrl').value.trim() || store.config.telegramChannel;
+  store.config.telegramGroup = document.getElementById('admTgGrpUrl').value.trim() || store.config.telegramGroup;
+  store.config.whatsappSupport = document.getElementById('admWaUrl').value.trim() || store.config.whatsappSupport;
+  saveStore();
+  syncSocialButtons();
+  showToast('YouTube, Telegram & WhatsApp links updated everywhere!');
 }
 
 function adminAddCourse() {
@@ -2041,15 +2197,10 @@ function adminAddCourse() {
 function adminAddLecture() {
   const title = document.getElementById('admLecTitle').value.trim();
   const subject = document.getElementById('admLecSub').value.trim();
+  const videoUrl = document.getElementById('admLecUrl').value.trim();
   if (!title) return;
-  store.lectures.unshift({ id: 'LEC-' + Date.now(), courseId: 'CRS-FREE-1', subject, chapter: 'Latest', title, duration: '35:00', isDemo: true, pdfId: 'PDF-1', comments: [] });
+  store.lectures.unshift({ id: 'LEC-' + Date.now(), courseId: 'CRS-FREE-1', subject, chapter: 'Latest', title, duration: '35:00', isDemo: true, videoUrl, pdfId: 'PDF-1', comments: [] });
   saveStore(); showToast('Recorded lecture uploaded!');
-}
-
-function adminToggleLive(status) {
-  store.liveClasses[0].title = document.getElementById('admLiveTopic').value.trim();
-  store.liveClasses[0].status = status;
-  saveStore(); showToast(`Live class status updated to: ${status.toUpperCase()}`);
 }
 
 function adminAddPdf() {
@@ -2088,24 +2239,7 @@ function adminAddAnnouncement() {
   const body = document.getElementById('admAnnBody').value.trim();
   if (!title) return;
   store.announcements.unshift({ id: 'ANN-' + Date.now(), title, body, date: 'Just now' });
-  saveStore(); showToast('Announcement broadcasted!');
-}
-
-function adminSaveLinks() {
-  store.config.telegramChannel = document.getElementById('admTgUrl').value.trim();
-  store.config.youtubeChannel = document.getElementById('admYtUrl').value.trim();
-  saveStore(); showToast('Telegram & YouTube links updated!');
-}
-
-function openNotificationsModal() {
-  document.getElementById('modalTitle').textContent = '🔔 Notifications & Institute Updates';
-  document.getElementById('modalBody').innerHTML = store.announcements.map(a => `
-    <div style="border-bottom:1px solid #e2e8f0;padding:10px 0;">
-      <strong>${a.title}</strong> <span style="font-size:11px;color:var(--muted);">(${a.date})</span>
-      <p style="font-size:12.5px;color:var(--muted);margin-top:3px;">${a.body}</p>
-    </div>
-  `).join('');
-  document.getElementById('universalModal').style.display = 'flex';
+  saveStore(); renderHome(); showToast('Announcement broadcasted!');
 }
 
 function closeModal() { document.getElementById('universalModal').style.display = 'none'; }
