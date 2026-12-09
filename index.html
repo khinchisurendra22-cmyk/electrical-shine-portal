@@ -713,7 +713,7 @@
     const ADMIN_EMAILS = ['khinchisurendra22@gmail.com', 'electricalshineinstitute@gmail.com'];
     const ADMIN_RECOVERY_KEY = 'ESI-2026-SURE';
     const EXAMS = ['GATE', 'ESE', 'AE', 'JE', 'PSU', 'RRB JE', 'SSC JE'];
-    const DB_PREFIX = 'esi_secure_v7_';
+    const DB_PREFIX = 'esi_secure_v8_';
 
     const Store = {
       get(key, fallback) {
@@ -758,12 +758,19 @@
         { id: 'v1', exam: 'RRB JE', subject: 'Electrical Machines', title: 'DC Machine Armature Reaction & Commutation', duration: '54 Min', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
         { id: 'v2', exam: 'GATE', subject: 'Network Theory', title: 'Thevenin, Norton & Maximum Power Transfer PYQs', duration: '62 Min', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4' },
         { id: 'v3', exam: 'SSC JE', subject: 'Power Systems', title: 'Transmission Line ABCD Parameters & Ferranti Effect', duration: '48 Min', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4' },
-        { id: 'v4', exam: 'PSU', subject: 'Measurements', title: 'Two-Wattmeter Method & Bridge Measurements', duration: '45 Min', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4' }
+        { id: 'v4', exam: 'PSU', subject: 'Measurements', title: 'Two-Wattmeter Method & Bridge Measurements', duration: '45 Min', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4' },
+        { id: 'v5', exam: 'ESE', subject: 'Power Electronics', title: 'Thyristor Commutation & Controlled Rectifiers', duration: '58 Min', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
+        { id: 'v6', exam: 'AE', subject: 'Control Systems', title: 'Root Locus, Nyquist & Bode Plot Concepts', duration: '52 Min', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4' },
+        { id: 'v7', exam: 'JE', subject: 'Basic Electrical', title: 'KCL, KVL, Mesh & Nodal Analysis Practice', duration: '46 Min', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4' }
       ]),
       pdfs: Store.get('pdfs', [
         { id: 'p1', exam: 'RRB JE', subject: 'Formula Handbook', title: 'Complete Electrical Engineering Short Notes PDF', pages: '120 Pages', url: 'https://www.electricalshine.in' },
         { id: 'p2', exam: 'GATE', subject: 'Machines PYQ', title: 'GATE 2010–2026 Electrical Machines Solved PDF', pages: '95 Pages', url: 'https://www.electricalshine.in' },
-        { id: 'p3', exam: 'JE', subject: 'RSEB / SSC JE', title: '200 Most Expected EE Numericals & Theory PDF', pages: '68 Pages', url: 'https://www.electricalshine.in' }
+        { id: 'p3', exam: 'JE', subject: 'RSEB / SSC JE', title: '200 Most Expected EE Numericals & Theory PDF', pages: '68 Pages', url: 'https://www.electricalshine.in' },
+        { id: 'p4', exam: 'SSC JE', subject: 'Paper-1 & 2 Notes', title: 'SSC JE Electrical Quick Revision PDF', pages: '84 Pages', url: 'https://www.electricalshine.in' },
+        { id: 'p5', exam: 'ESE', subject: 'Prelims & Mains', title: 'ESE Electrical Standard Formulae & Concept PDF', pages: '110 Pages', url: 'https://www.electricalshine.in' },
+        { id: 'p6', exam: 'AE', subject: 'Core EE', title: 'State AE Electrical Practice Set PDF', pages: '75 Pages', url: 'https://www.electricalshine.in' },
+        { id: 'p7', exam: 'PSU', subject: 'Technical MCQs', title: 'PSU Electrical High-Yield Question Bank PDF', pages: '64 Pages', url: 'https://www.electricalshine.in' }
       ]),
       tests: Store.get('tests', [
         {
@@ -1782,8 +1789,18 @@
     async function startFacultyCapture(mode) {
       stopFacultyStudio();
       const banner = document.getElementById('studioBanner');
+
+      if (!window.isSecureContext) {
+        banner.textContent = 'Camera/Screen ke liye HTTPS link zaroori hai.';
+        banner.className = 'banner err';
+        return;
+      }
+
       try {
         if (mode === 'screen') {
+          if (!navigator.mediaDevices || typeof navigator.mediaDevices.getDisplayMedia !== 'function') {
+            throw new Error('Is browser mein Screen Share support nahi hai. Camera Live ya Library link use karein.');
+          }
           const screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
           try {
             const micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -1792,30 +1809,43 @@
             studioStream = screenStream;
           }
         } else {
-          studioStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+          if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+            throw new Error('Is browser mein Camera access available nahi hai.');
+          }
+          studioStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: 'user' } },
+            audio: { echoCancellation: true, noiseSuppression: true }
+          });
         }
 
         const prevVid = document.getElementById('studioLivePreview');
         prevVid.srcObject = studioStream;
 
-        recordedChunks = [];
-        mediaRecorder = new MediaRecorder(studioStream);
-        mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
-        mediaRecorder.onstop = () => {
-          const blob = new Blob(recordedChunks, { type: 'video/webm' });
-          lastRecordedBlobUrl = URL.createObjectURL(blob);
-          const recBadge = document.getElementById('studioRecBadge');
-          if (recBadge) recBadge.style.display = 'none';
-          const saveRow = document.getElementById('studioSaveActions');
-          if (saveRow) saveRow.style.display = 'block';
-        };
-        mediaRecorder.start();
+        if (typeof MediaRecorder !== 'undefined') {
+          recordedChunks = [];
+          mediaRecorder = new MediaRecorder(studioStream);
+          mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(recordedChunks, { type: 'video/webm' });
+            lastRecordedBlobUrl = URL.createObjectURL(blob);
+            const recBadge = document.getElementById('studioRecBadge');
+            if (recBadge) recBadge.style.display = 'none';
+            const saveRow = document.getElementById('studioSaveActions');
+            if (saveRow) saveRow.style.display = 'block';
+          };
+          mediaRecorder.start();
+        }
 
         document.getElementById('studioRecBadge').style.display = 'inline-block';
         banner.textContent = 'LIVE & AUTO-RECORDING CHALU HAI!';
         banner.className = 'banner ok';
       } catch (err) {
-        banner.textContent = 'Camera/Screen permission error: ' + err.message;
+        const rawMsg = String((err && err.message) || '');
+        if (err && (err.name === 'NotAllowedError' || rawMsg.toLowerCase().includes('permission'))) {
+          banner.textContent = 'Permission denied: App/Browser settings mein Camera & Microphone Allow karein.';
+        } else {
+          banner.textContent = rawMsg || 'Studio start nahi ho saka.';
+        }
         banner.className = 'banner err';
       }
     }
