@@ -180,6 +180,7 @@
     }
     .badge-gold { background: var(--gold-light); color: #92400e; }
     .badge-green { background: #dcfce7; color: #166534; }
+    .badge-purple { background: #ede9fe; color: #5b21b6; }
 
     .chip-row {
       display: flex; gap: 6px; overflow-x: auto; padding: 0 12px 10px; scrollbar-width: none;
@@ -324,6 +325,10 @@
       align-items: center; gap: 8px; flex-wrap: wrap;
     }
     .row-actions { display: flex; gap: 5px; flex-shrink: 0; }
+    .pattern-box {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 9px;
+      padding: 9px 11px; font-size: 11.5px; color: var(--text); margin-bottom: 10px; line-height: 1.45;
+    }
 
     /* BOTTOM NAVIGATION */
     nav.bnav {
@@ -439,7 +444,7 @@
       <div id="view-home" class="view active">
         <div class="notice-bar">
           <span>📢</span>
-          <span id="topNoticeText">RRB JE CBT-2 Special 150-Question Full Mock Test Live!</span>
+          <span id="topNoticeText">RRB JE CBT-2 Special 150-Question Full Mock Test Live! (-1/3 Negative Marking & Scientific Calculator)</span>
         </div>
 
         <div class="hero-card">
@@ -692,7 +697,7 @@
     </div>
 
     <!-- BOTTOM NAVIGATION BAR -->
-    <nav class="bnav">
+    nav.bnav">
       <button type="button" id="nav-home" class="active" onclick="switchTab('home')"><span class="ico">🏠</span><span>Home</span></button>
       <button type="button" id="nav-live" onclick="switchTab('live')"><span class="ico">📡</span><span>Live</span></button>
       <button type="button" id="nav-courses" onclick="switchTab('courses')"><span class="ico">🎓</span><span>Courses</span></button>
@@ -713,7 +718,38 @@
     const ADMIN_EMAILS = ['khinchisurendra22@gmail.com', 'electricalshineinstitute@gmail.com'];
     const ADMIN_RECOVERY_KEY = 'ESI-2026-SURE';
     const EXAMS = ['GATE', 'ESE', 'AE', 'JE', 'PSU', 'RRB JE', 'SSC JE'];
-    const DB_PREFIX = 'esi_secure_v8_';
+    const DB_PREFIX = 'esi_secure_v9_';
+
+    const EXAM_PATTERNS = {
+      'RRB JE': {
+        level: 'Moderate / Direct CBT-2 Pattern',
+        pattern: 'Core EE fundamentals + Physics/Chemistry + Computers + Environment + General Awareness; direct formula & standard CBT-2 questions.'
+      },
+      'GATE': {
+        level: 'High Analytical & Conceptual Level',
+        pattern: 'Deep concept coupling, circuit/machine/system state reasoning, stability, phasor/frequency conditions & analytical problem-solving.'
+      },
+      'SSC JE': {
+        level: 'Moderate-High Core Technical Pattern',
+        pattern: 'Standard Electrical Machines, Power Systems, Network Theory & Measurements with practical operating & fault conditions.'
+      },
+      'ESE': {
+        level: 'High Conceptual & Statement Rigor',
+        pattern: 'Theory depth, principle statements, design/efficiency trade-offs, power electronics & control/measurement nuances.'
+      },
+      'AE': {
+        level: 'Competitive AE Numerical & Concept Pattern',
+        pattern: 'Application-oriented numericals, transformer/alternator/transmission/protection parameters & multi-step theory.'
+      },
+      'JE': {
+        level: 'State JEN (RSEB / RVUNL) Standard Pattern',
+        pattern: 'Core Electrical Engineering concepts, generation/transmission/distribution, fault analysis & standard objective theory.'
+      },
+      'PSU': {
+        level: 'High-Speed PSU CBT Pattern',
+        pattern: 'Time-bound concept + numerical questions focused on PGCIL, NTPC, CIL, HAL & Maharatna/Navratna EE syllabus.'
+      }
+    };
 
     const Store = {
       get(key, fallback) {
@@ -781,10 +817,10 @@
           ]
         },
         {
-          id: 't_gate_01', exam: 'GATE', title: 'GATE EE Full-Length CBT Mock 01', duration: 60,
+          id: 't_gate_01', exam: 'GATE', title: 'GATE EE Analytical CBT Mock 01', duration: 60,
           questions: [
-            { sec: 'Electrical Machines', q: 'Commutator in a DC generator acts primarily as:', opts: ['Mechanical rectifier', 'Voltage booster', 'Eddy brake', 'Phase shifter'], ans: 0, exp: 'Converts alternating induced EMF in armature into unidirectional DC.' },
-            { sec: 'Power Systems', q: 'Buchholz relay protects oil-immersed transformers against:', opts: ['Internal incipient faults', 'External line faults', 'Over-frequency', 'Lightning surges'], ans: 0, exp: 'Gas-actuated relay between main tank and conservator.' }
+            { sec: 'Network Theory', q: 'For a linear reciprocal two-port network with Z11 = 10 Ω, Z22 = 20 Ω, and Z12 = 5 Ω, the parameter Z21 must equal:', opts: ['5 Ω', '10 Ω', '20 Ω', '-5 Ω'], ans: 0, exp: 'Reciprocity condition in Z-parameters requires Z12 = Z21.' },
+            { sec: 'Control Systems', q: 'A unity feedback system has open-loop transfer function G(s) = K / [s(s+2)(s+4)]. The centroid of root locus asymptotes lies on the real axis at:', opts: ['-2', '-3', '-6', '-1.5'], ans: 0, exp: 'Centroid = (Sum of poles - Sum of zeros) / (P - Z) = (-2 - 4 - 0) / 3 = -2.' }
           ]
         },
         {
@@ -846,7 +882,7 @@
     }
 
     // =========================================================================
-    // 2. NON-REPEATABLE QUESTION ENGINE & AUTOMATED AI TEST GENERATOR
+    // 2. EXAM-SPECIFIC PATTERN ENGINE, NON-REPEATABLE HASH & AI PROMPT BUILDER
     // =========================================================================
     function makeQuestionHash(qText) {
       return String(qText || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 90);
@@ -883,35 +919,87 @@
       return added;
     }
 
-    const CORE_EE_TEMPLATES = [
-      { sec: 'Electrical Machines', q: 'In a DC shunt generator, if critical field resistance is exceeded, the generator will:', opts: ['Fail to build up voltage', 'Deliver double rated voltage', 'Reverse polarity automatically', 'Run as motor'], ans: 0, exp: 'Resistance line lies steeper than magnetization curve, so no stable intersection occurs.' },
-      { sec: 'Electrical Machines', q: 'A 6-pole, 50 Hz alternator has 72 slots. Distribution factor Kd for full-pitch winding is:', opts: ['0.96', '1.00', '0.866', '0.707'], ans: 0, exp: 'm = 72/(3×6) = 4, β = 180°/12 = 15°; Kd = sin(4×7.5°)/(4×sin 7.5°) ≈ 0.96.' },
-      { sec: 'Power Systems', q: 'Skin depth of copper conductor at 50 Hz (σ = 5.8×10⁷ S/m, µr = 1) is approximately:', opts: ['9.37 mm', '2.50 mm', '25.0 mm', '1.12 mm'], ans: 0, exp: 'δ = 1 / √(π × 50 × 4π×10⁻⁷ × 5.8×10⁷) ≈ 9.37 mm.' },
-      { sec: 'Power Systems', q: 'Which fault is most common in overhead transmission lines?', opts: ['Single line-to-ground (L-G) fault', 'Three-phase symmetrical fault', 'Line-to-line fault', 'Double line-to-ground fault'], ans: 0, exp: 'Around 70–85% of overhead transmission line faults are L-G faults.' },
-      { sec: 'Network Theory', q: 'Maximum power transferred from source to load occurs when load impedance ZL equals:', opts: ['Complex conjugate of Thevenin impedance (Zth*)', 'Equal to Zth without conjugate', 'Zero', 'Infinite'], ans: 0, exp: 'For AC networks, ZL = Zth* maximizes active power transfer.' },
-      { sec: 'Network Theory', q: 'Quality factor (Q-factor) of a series RLC circuit is given by:', opts: ['(1/R)√(L/C)', 'R√(C/L)', 'ωL / R²', 'R / ωL'], ans: 0, exp: 'Q = ω0L / R = (1/R)√(L/C).' },
-      { sec: 'Measurements', q: 'Swamping resistor is connected in series with PMMC coil to compensate for:', opts: ['Temperature variation of copper coil', 'Eddy current damping', 'Air friction', 'Earth magnetic field'], ans: 0, exp: 'Swamping resistor has near-zero tempco, stabilizing meter current against coil temp rise.' },
-      { sec: 'Measurements', q: 'Maxwell’s inductance-capacitance bridge is best suited for measuring:', opts: ['Medium quality factor inductance', 'Very high resistance', 'Very low resistance', 'Frequency'], ans: 0, exp: 'Balance equation is independent of frequency and uses a standard capacitor.' },
-      { sec: 'Basic Electronics', q: 'In an N-channel enhancement MOSFET, conduction channel is formed when gate-source voltage VGS is:', opts: ['Greater than threshold voltage Vth', 'Negative', 'Zero', 'Equal to drain voltage'], ans: 0, exp: 'Positive VGS above Vth attracts electrons to form an inversion channel.' },
-      { sec: 'Basic Electronics', q: 'Ideal operational amplifier has open-loop voltage gain and input impedance equal to:', opts: ['Infinite and Infinite', 'Zero and Zero', 'Unity and Infinite', 'Infinite and Zero'], ans: 0, exp: 'Ideal op-amp properties: Av = ∞, Rin = ∞, Rout = 0.' },
-      { sec: 'Digital Electronics', q: 'Minimum number of 2-input NAND gates required to implement an OR gate is:', opts: ['3', '2', '4', '1'], ans: 0, exp: 'Invert both inputs using 2 NAND gates, then NAND them together (total 3 NAND gates).' },
-      { sec: 'Control Systems', q: 'Steady-state error for a unit step input in a Type-1 system is:', opts: ['Zero', '1 / Kp', '1 / Kv', 'Infinite'], ans: 0, exp: 'Type-1 system has Kp = ∞, giving ess = 1/(1+Kp) = 0 for step input.' }
-    ];
+    const EXAM_QUESTION_BANKS = {
+      'RRB JE': [
+        { sec: 'RRB JE Technical (EE)', q: 'In a DC series motor, torque is proportional to:', opts: ['Square of armature current (Ia²) before saturation', 'Armature current only at all loads', 'Square root of flux', 'Inverse of speed square'], ans: 0, exp: 'Before saturation Φ ∝ Ia, so T ∝ ΦIa ∝ Ia².' },
+        { sec: 'RRB JE Technical (EE)', q: 'A 100 VA, 200 V / 100 V single-phase transformer has maximum rated secondary current equal to:', opts: ['1.0 A', '0.5 A', '2.0 A', '0.25 A'], ans: 0, exp: 'I2 = VA / V2 = 100 / 100 = 1.0 A.' },
+        { sec: 'RRB JE Physics & Chemistry', q: 'SI unit of electrical resistivity is:', opts: ['Ohm-meter (Ω·m)', 'Siemens per meter', 'Ohm per meter', 'Farad per meter'], ans: 0, exp: 'R = ρL/A ⇒ ρ = RA/L, unit is Ω·m.' },
+        { sec: 'RRB JE Computers', q: 'Which protocol is used to translate domain names into IP addresses?', opts: ['DNS', 'FTP', 'SMTP', 'SNMP'], ans: 0, exp: 'Domain Name System (DNS) resolves hostnames to IP addresses.' },
+        { sec: 'RRB JE Environment', q: 'BOD in water pollution testing stands for:', opts: ['Biochemical Oxygen Demand', 'Biological Ozone Density', 'Basic Oxygen Dispersion', 'Biomass Oxidation Demand'], ans: 0, exp: 'BOD measures oxygen required by microorganisms to decompose organic matter.' },
+        { sec: 'RRB JE General Awareness', q: 'Bhakra Nangal dam is built across which river?', opts: ['Sutlej', 'Godavari', 'Kaveri', 'Mahanadi'], ans: 0, exp: 'Bhakra Nangal dam is constructed on the Sutlej river.' }
+      ],
+      'GATE': [
+        { sec: 'GATE Analytical • Machines', q: 'A 3-phase slip-ring induction motor has rotor resistance R2 and standstill reactance X2. Maximum starting torque occurs when:', opts: ['R2 = X2', 'R2 = sX2', 'R2 = 0', 'X2 = 0'], ans: 0, exp: 'At starting (s = 1), maximum torque condition is R2 = sX2 = X2.' },
+        { sec: 'GATE Analytical • Power Systems', q: 'In a lossless transmission line of surge impedance Zc, if sending end is terminated by load ZL = Zc, then:', opts: ['Voltage and current profiles are flat along the line', 'Standing wave ratio is infinity', 'Reflection coefficient is +1', 'Ferranti effect is maximum'], ans: 0, exp: 'Matched termination (ZL = Zc) eliminates reflected waves, giving flat voltage/current profile.' },
+        { sec: 'GATE Analytical • Network Theory', q: 'In a series RLC circuit operating above resonant frequency (ω > ω0), the net reactance is:', opts: ['Inductive', 'Capacitive', 'Zero', 'Purely resistive'], ans: 0, exp: 'For ω > ω0, ωL > 1/(ωC), so net reactance is inductive.' },
+        { sec: 'GATE Analytical • Control Systems', q: 'For characteristic equation s³ + 3s² + 2s + K = 0, the system remains marginally stable at K equal to:', opts: ['6', '2', '3', '9'], ans: 0, exp: 'Routh array: row s¹ gives (3×2 - K)/3 = 0 ⇒ K = 6.' },
+        { sec: 'GATE Analytical • Power Electronics', q: 'In a single-phase full-wave controlled bridge rectifier with continuous RLE load, average output voltage for firing angle α is:', opts: ['(2Vm/π)cos α - Ed (for α ≤ π/2)', '(Vm/π)(1 + cos α)', '(2Vm/π)sin α', '(Vm/2)cos α'], ans: 0, exp: 'Average output voltage across load is (2Vm/π)cos α.' },
+        { sec: 'GATE Analytical • Electromagnetics', q: 'In a source-free, lossless homogeneous medium, intrinsic impedance η is given by:', opts: ['√(µ / ε)', '√(ε / µ)', 'µ / ε', 'ωµ / β'], ans: 0, exp: 'Intrinsic impedance η = √(µ/ε) (377 Ω in free space).' }
+      ],
+      'SSC JE': [
+        { sec: 'SSC JE Core • Machines', q: 'Hunting in a synchronous motor is caused by:', opts: ['Periodic variations in load or supply frequency', 'Over-excitation alone', 'High armature resistance', 'Low ambient temperature'], ans: 0, exp: 'Sustained load/torque pulsations matching natural oscillation frequency cause hunting.' },
+        { sec: 'SSC JE Core • Power Systems', q: 'Pin insulators are generally used for transmission voltages up to:', opts: ['33 kV', '132 kV', '220 kV', '400 kV'], ans: 0, exp: 'Above 33 kV, pin insulators become bulky and uneconomical; suspension type is used.' },
+        { sec: 'SSC JE Core • Measurements', q: 'Creeping error in an energy meter is prevented by:', opts: ['Drilling two diametrically opposite holes in the disc', 'Using higher resistance shunt', 'Increasing braking magnet strength', 'Removing compensation loop'], ans: 0, exp: 'Two holes/slots in the aluminium disc prevent continuous slow rotation at no-load.' },
+        { sec: 'SSC JE Core • Network', q: 'Superposition theorem is applicable only to:', opts: ['Linear bilateral networks', 'Non-linear networks only', 'Unilateral networks only', 'Time-varying networks only'], ans: 0, exp: 'Superposition requires linearity and holds for bilateral elements.' }
+      ],
+      'ESE': [
+        { sec: 'ESE Conceptual • Machines', q: 'Consider the statements regarding Transformer Open-Circuit (OC) test: 1. Performed on LV side at rated voltage. 2. Measures core loss at rated flux. Which is/are correct?', opts: ['Both 1 and 2', 'Only 1', 'Only 2', 'Neither 1 nor 2'], ans: 0, exp: 'OC test at rated voltage on LV side establishes rated flux and gives core loss.' },
+        { sec: 'ESE Conceptual • Power Systems', q: 'Which relay characteristic is preferred for protection of long transmission lines against power swings?', opts: ['Mho relay', 'Plain impedance relay', 'Reactance relay', 'Directional overcurrent relay'], ans: 0, exp: 'Mho relay is inherently directional and less affected by power swings than impedance relay.' },
+        { sec: 'ESE Conceptual • Measurements', q: 'For a Q-meter working on series resonance, the main source of error comes from:', opts: ['Distributed self-capacitance of inductor and low injected voltage drop', 'High ambient humidity', 'Eddy current in meter case', 'Zero phase angle'], ans: 0, exp: 'Coil self-capacitance and injecting resistor drop affect apparent Q reading.' },
+        { sec: 'ESE Conceptual • Basic EE', q: 'In a balanced 3-phase star-connected system, line current is related to phase current by:', opts: ['IL = Iph', 'IL = √3 Iph', 'IL = Iph / √3', 'IL = 3 Iph'], ans: 0, exp: 'In star connection, each line conductor carries the full phase current (IL = Iph).' }
+      ],
+      'AE': [
+        { sec: 'AE Exam • Power Systems', q: 'Per-unit impedance at a new base (kV_new, MVA_new) from old base (kV_old, MVA_old) is:', opts: ['Z_pu(new) = Z_pu(old) × (MVA_new/MVA_old) × (kV_old/kV_new)²', 'Z_pu(new) = Z_pu(old) × (kV_new/kV_old)²', 'Z_pu(new) = Z_pu(old) / (MVA_new/MVA_old)', 'Z_pu(new) = Z_pu(old) + (kV_old/kV_new)'], ans: 0, exp: 'Standard PU base change formula scales linearly with MVA and square of kV ratio.' },
+        { sec: 'AE Exam • Machines', q: 'In a Scott-connected (T-T) transformer supplying 2-phase load from 3-phase supply, teaser transformer voltage is:', opts: ['(√3 / 2) × main transformer secondary voltage', 'Equal to main transformer secondary voltage', 'Half of main transformer secondary voltage', 'Twice of main transformer secondary voltage'], ans: 0, exp: 'Teaser winding has 0.866 (√3/2) turns tap for 90° phase shift.' },
+        { sec: 'AE Exam • Switchgear', q: 'Current chopping in a circuit breaker occurs mainly when interrupting:', opts: ['Small inductive magnetizing currents', 'High short-circuit currents', 'Purely resistive currents', 'Capacitive charging currents'], ans: 0, exp: 'Sudden interruption of small inductive current before natural zero causes high L(di/dt) transient.' }
+      ],
+      'JE': [
+        { sec: 'JE (RSEB/State) • Generation', q: 'Base load power plants are characterized by:', opts: ['High load factor and low operating cost per unit', 'Low load factor and high peak starting flexibility', 'Zero capital cost', 'Operation only for 2 hours daily'], ans: 0, exp: 'Base load plants (like thermal/nuclear/hydro base) run continuously with high load factor.' },
+        { sec: 'JE (RSEB/State) • Distribution', q: 'Power factor improvement by shunt capacitor bank near inductive load:', opts: ['Reduces line current and I²R losses in upstream feeders', 'Increases reactive power drawn from grid', 'Reduces terminal voltage at load', 'Increases kVA demand for same kW'], ans: 0, exp: 'Local VAR supply lowers total kVA and line current, reducing feeder I²R loss.' },
+        { sec: 'JE (RSEB/State) • Machines', q: 'Which starter is commonly used for medium-sized 3-phase slip-ring induction motors?', opts: ['Rotor resistance starter', 'DOL starter only', 'Auto-transformer starter on rotor', 'Capacitor start switch'], ans: 0, exp: 'External resistance added to rotor circuit via slip rings limits starting current and boosts torque.' }
+      ],
+      'PSU': [
+        { sec: 'PSU CBT • Machines', q: 'In a synchronous generator, synchronous impedance Xs is used to approximate:', opts: ['Armature reaction + leakage reactance drop', 'Core loss + friction loss', 'Field copper loss only', 'Windage loss'], ans: 0, exp: 'Synchronous reactance represents both armature reaction flux and leakage reactance.' },
+        { sec: 'PSU CBT • Power Systems', q: 'Bundle conductors in EHV transmission lines are used primarily to:', opts: ['Reduce inductance/reactance and corona loss while increasing GMR', 'Increase line resistance', 'Eliminate tower height requirement', 'Increase surge impedance'], ans: 0, exp: 'Bundling increases effective GMR, lowering inductive reactance and surface voltage gradient.' },
+        { sec: 'PSU CBT • Measurements', q: 'Which instrument has a uniform scale?', opts: ['PMMC ammeter/voltmeter', 'Moving iron (MI) ammeter', 'Electrodynamometer wattmeter', 'Hot-wire instrument'], ans: 0, exp: 'Deflecting torque in PMMC is directly proportional to current (Td ∝ I), giving uniform scale.' }
+      ]
+    };
 
-    function buildAutomatedBatchQuestions(examCode, mockNo, count) {
+    function buildExamSpecificBatch(examCode, mockNo, count) {
+      const bank = EXAM_QUESTION_BANKS[examCode] || EXAM_QUESTION_BANKS['RRB JE'];
       const batch = [];
       for (let i = 0; i < count; i++) {
-        const tpl = CORE_EE_TEMPLATES[(i + mockNo * 3) % CORE_EE_TEMPLATES.length];
-        const variantTag = ` [${examCode} • Mock-${mockNo} • Q${i + 1}]`;
+        const tpl = bank[(i + mockNo * 2) % bank.length];
+        const cycle = Math.floor((i + mockNo * 2) / bank.length);
+        const tag = cycle > 0 ? ` [Variant-${cycle + 1} • M${mockNo}]` : ` [${examCode} • M${mockNo}]`;
         batch.push({
           sec: tpl.sec,
-          q: `${tpl.q}${variantTag}`,
+          q: `${tpl.q}${tag}`,
           opts: [...tpl.opts],
           ans: tpl.ans,
-          exp: tpl.exp
+          exp: `${tpl.exp} (${EXAM_PATTERNS[examCode]?.level || examCode})`
         });
       }
       return batch;
+    }
+
+    function getAiPromptForExam(examCode, qCount) {
+      const info = EXAM_PATTERNS[examCode] || EXAM_PATTERNS['RRB JE'];
+      return `Generate ${qCount} strictly ${examCode} Electrical Engineering MCQ questions matching the exact ${examCode} exam pattern and difficulty level (${info.level}). Focus on: ${info.pattern}. Return ONLY a valid JSON array with no extra text in this format:\n[{"sec":"${examCode} Topic","q":"Question text","opts":["Option A","Option B","Option C","Option D"],"ans":0,"exp":"Short explanation"}]`;
+    }
+
+    function copyExamAiPrompt() {
+      const exam = document.getElementById('autoGenExam').value;
+      const qCount = Math.min(100, Math.max(5, parseInt(document.getElementById('autoGenCount').value, 10) || 15));
+      const promptText = getAiPromptForExam(exam, qCount);
+      const area = document.getElementById('aiPromptBox');
+      if (area) area.value = promptText;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(promptText).catch(() => {});
+      }
+      const b = document.getElementById('autoGenBanner');
+      b.textContent = `${exam} (${qCount} Qs) ka exam-specific AI prompt copy ho gaya! Ise AI mein paste karke JSON yahan import karein.`;
+      b.className = 'banner ok';
     }
 
     function adminGenerateAutoTest() {
@@ -920,22 +1008,23 @@
       const qCount = Math.min(150, Math.max(5, parseInt(document.getElementById('autoGenCount').value, 10) || 20));
       const duration = parseInt(document.getElementById('autoGenDur').value, 10) || 45;
       const customTitle = document.getElementById('autoGenTitle').value.trim();
+      const lvl = EXAM_PATTERNS[exam]?.level || 'Exam Pattern';
 
       const newTest = {
         id: 't_auto_' + Date.now(),
         exam,
-        title: customTitle || `${exam} Automated Non-Repeated Mock ${String(mockNo).padStart(2, '0')}`,
+        title: customTitle || `${exam} (${lvl.split('/')[0].trim()}) Mock ${String(mockNo).padStart(2, '0')}`,
         duration,
         questions: []
       };
 
-      const generated = buildAutomatedBatchQuestions(exam, mockNo, qCount);
+      const generated = buildExamSpecificBatch(exam, mockNo, qCount);
       const added = mergeNonRepeatedQuestions(newTest, generated);
       db.tests.unshift(newTest);
       persist();
       renderAdminDashboard();
       const b = document.getElementById('autoGenBanner');
-      b.textContent = `Generated "${newTest.title}" with ${added} unique non-repeated questions!`;
+      b.textContent = `${exam} pattern & difficulty ke hisaab se "${newTest.title}" mein ${added} sawal jode gaye!`;
       b.className = 'banner ok';
     }
 
@@ -957,7 +1046,7 @@
         persist();
         renderAdminDashboard();
         const b2 = document.getElementById('autoGenBanner');
-        b2.textContent = `Imported ${added} non-repeated questions into "${target.title}" (duplicates skipped automatically).`;
+        b2.textContent = `Imported ${added} non-repeated ${target.exam} questions into "${target.title}" (duplicates skipped).`;
         b2.className = 'banner ok';
       } catch (e) {
         b.textContent = 'Invalid JSON format: ' + e.message;
@@ -1499,24 +1588,13 @@
     // 9. COMPLETE ONLINE TEST SERIES + SPECIAL RRB JE CBT-2 (150 Qs)
     // =========================================================================
     function generateRrbJe150Questions() {
-      const seedBank = [
-        { sec: 'Technical (EE)', q: 'In a DC shunt motor running at no-load, if the field circuit opens suddenly, the motor will:', opts: ['Run at dangerously high speed', 'Stop immediately', 'Run at half speed', 'Reverse direction'], ans: 0, exp: 'N ∝ 1/Φ; as Φ → 0, speed becomes dangerously high.' },
-        { sec: 'Technical (EE)', q: 'A 4-pole, 50 Hz, 3-phase induction motor runs at 1440 rpm. Its slip is:', opts: ['4%', '2%', '5%', '6%'], ans: 0, exp: 'Ns = 1500 rpm; s = (1500 - 1440)/1500 = 0.04 = 4%.' },
-        { sec: 'Technical (EE)', q: 'The maximum efficiency of a distribution transformer occurs when:', opts: ['Iron loss = Copper loss', 'Iron loss = 2 × Copper loss', 'Copper loss = 0', 'Power factor = 0.8'], ans: 0, exp: 'Condition for max efficiency: Pi = I²R.' },
-        { sec: 'Technical (EE)', q: 'In a 2-wattmeter method of 3-phase power measurement, if one wattmeter reads zero, the power factor is:', opts: ['0.5', '1.0', '0.866', '0.0'], ans: 0, exp: 'At φ = 60°, cos 60° = 0.5, so W2 = VL IL cos(30°+60°) = 0.' },
-        { sec: 'Technical (EE)', q: 'Corona loss in an overhead transmission line is directly proportional to:', opts: ['(f + 25)', 'f²', '1/f', '√f'], ans: 0, exp: 'Peek’s formula: Pc ∝ (f + 25).' },
-        { sec: 'Physics & Chemistry', q: 'Which electromagnetic wave has the shortest wavelength?', opts: ['Gamma rays', 'X-rays', 'Ultraviolet rays', 'Microwaves'], ans: 0, exp: 'Gamma rays have highest frequency and shortest wavelength.' },
-        { sec: 'Basics of Computers', q: 'Which memory is volatile and loses data when power is turned off?', opts: ['RAM', 'ROM', 'EPROM', 'Flash Drive'], ans: 0, exp: 'RAM is volatile primary memory.' },
-        { sec: 'Environment & Pollution', q: 'The unit used to measure the thickness of the Ozone layer is:', opts: ['Dobson Unit (DU)', 'Decibel (dB)', 'Becquerel', 'Sievert'], ans: 0, exp: 'Ozone column thickness is measured in Dobson Units.' },
-        { sec: 'General Awareness', q: 'Who is known as the Father of Indian Railways?', opts: ['Lord Dalhousie', 'Lord Curzon', 'Lord Ripon', 'Lord Canning'], ans: 0, exp: 'First passenger train ran between Bombay and Thane in 1853.' },
-        { sec: 'Technical (EE)', q: 'A 100 Ω resistor carries a sinusoidal current of peak value 2 A. Average power dissipated is:', opts: ['200 W', '400 W', '100 W', '282.8 W'], ans: 0, exp: 'P = Irms² × R = (2/√2)² × 100 = 2 × 100 = 200 W.' }
-      ];
+      const bank = EXAM_QUESTION_BANKS['RRB JE'];
       const fullList = [];
       for (let i = 0; i < 150; i++) {
-        const base = seedBank[i % seedBank.length];
+        const base = bank[i % bank.length];
         fullList.push({
-          sec: i < 100 ? 'Part-B: Technical (EE)' : (i < 115 ? 'Physics & Chemistry' : (i < 130 ? 'General Awareness' : (i < 140 ? 'Computers' : 'Environment'))),
-          q: i < 10 ? base.q : `[Set-${Math.floor(i / 10) + 1}] ${base.q}`,
+          sec: i < 100 ? 'RRB JE Part-B: Technical (EE)' : (i < 115 ? 'Physics & Chemistry' : (i < 130 ? 'General Awareness' : (i < 140 ? 'Computers' : 'Environment'))),
+          q: i < bank.length ? base.q : `[RRB CBT-2 Set-${Math.floor(i / bank.length) + 1}] ${base.q}`,
           opts: base.opts,
           ans: base.ans,
           exp: base.exp
@@ -1531,19 +1609,22 @@
       `).join('');
 
       const list = filter === 'ALL' ? db.tests : db.tests.filter(t => t.exam === filter);
-      document.getElementById('testSeriesCards').innerHTML = list.map(t => `
-        <div class="item-card">
-          <div>
-            <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
-              <span class="badge">${t.exam}</span>
-              <span style="font-size:11px;color:var(--muted);font-weight:700;">${t.questions.length} Qs • ${t.duration} Min</span>
+      document.getElementById('testSeriesCards').innerHTML = list.map(t => {
+        const lvl = EXAM_PATTERNS[t.exam]?.level || 'Exam Pattern';
+        return `
+          <div class="item-card">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;">
+                <span class="badge">${t.exam}</span>
+                <span class="badge badge-purple">${lvl}</span>
+              </div>
+              <div style="font-size:14.5px;font-weight:800;">${t.title}</div>
+              <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">${t.questions.length} Qs • ${t.duration} Min • +1 / -0.33 Negative</div>
             </div>
-            <div style="font-size:14.5px;font-weight:800;">${t.title}</div>
-            <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">+1 Mark / -0.33 Negative • Scientific Calc & Palette</div>
+            <button type="button" class="btn btn-full btn-blue" style="padding:9px;" onclick="launchCbtById('${t.id}')">Start CBT Test</button>
           </div>
-          <button type="button" class="btn btn-full btn-blue" style="padding:9px;" onclick="launchCbtById('${t.id}')">Start CBT Test</button>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     let cbtState = { test: null, idx: 0, answers: [], marked: [], seconds: 0, timer: null };
@@ -1810,7 +1891,7 @@
           }
         } else {
           if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
-            throw new Error('Is browser mein Camera access available nahi hai.');
+            throw new Error('Is mobile browser mein Camera access available nahi hai.');
           }
           studioStream = await navigator.mediaDevices.getUserMedia({
             video: { facingMode: { ideal: 'user' } },
@@ -1904,8 +1985,22 @@
       b.className = 'banner ok';
     }
 
+    function refreshExamPatternHint() {
+      const ex = document.getElementById('autoGenExam').value;
+      const info = EXAM_PATTERNS[ex] || EXAM_PATTERNS['RRB JE'];
+      const box = document.getElementById('examPatternHint');
+      if (box) {
+        box.innerHTML = `<strong>${ex} Level:</strong> ${info.level}<br/><strong>Pattern Focus:</strong> ${info.pattern}`;
+      }
+      const pBox = document.getElementById('aiPromptBox');
+      const qCount = Math.min(100, Math.max(5, parseInt(document.getElementById('autoGenCount').value, 10) || 15));
+      if (pBox) pBox.value = getAiPromptForExam(ex, qCount);
+    }
+
     function renderAdminDashboard() {
       if (!isAdmin()) return;
+      const defaultExam = document.getElementById('autoGenExam')?.value || 'RRB JE';
+      const defaultInfo = EXAM_PATTERNS[defaultExam] || EXAM_PATTERNS['RRB JE'];
 
       document.getElementById('view-admin').innerHTML = `
         <div class="sec-hdr">
@@ -1923,27 +2018,40 @@
           <button type="button" class="btn btn-full btn-gold" onclick="changeAdminPassword()">Update Admin Password</button>
         </div>
 
-        <!-- AUTOMATED AI NON-REPEATED TEST GENERATOR -->
+        <!-- EXAM-SPECIFIC TEST GENERATOR & AI PROMPT/JSON ENGINE -->
         <div class="panel" style="border:2px solid var(--purple);">
-          <h3 style="font-size:14.5px;color:var(--navy);margin-bottom:6px;">Automated Non-Repeated Test Generator (AI + Engine)</h3>
-          <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Kisi bhi course/exam ke liye unique non-repeated mock test generate karein ya AI se aaye JSON questions ko duplicate-free merge karein.</p>
+          <h3 style="font-size:14.5px;color:var(--navy);margin-bottom:6px;">Exam-Specific Test Generator (Pattern & Difficulty Matched)</h3>
+          <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">RRB JE ke liye RRB JE level, GATE ke liye GATE analytical level — har exam ka alag pattern aur difficulty set hota hai.</p>
           <div id="autoGenBanner" class="banner"></div>
 
-          <select id="autoGenExam" class="inp">${EXAMS.map(e => `<option value="${e}">${e} Course</option>`).join('')}</select>
+          <select id="autoGenExam" class="inp" onchange="refreshExamPatternHint()">
+            ${EXAMS.map(e => `<option value="${e}" ${e === defaultExam ? 'selected' : ''}>${e} (${EXAM_PATTERNS[e].level.split('/')[0].trim()})</option>`).join('')}
+          </select>
+
+          <div class="pattern-box" id="examPatternHint">
+            <strong>${defaultExam} Level:</strong> ${defaultInfo.level}<br/>
+            <strong>Pattern Focus:</strong> ${defaultInfo.pattern}
+          </div>
+
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
             <input type="number" id="autoGenMockNo" class="inp" value="${db.tests.length + 1}" placeholder="Mock #" />
-            <input type="number" id="autoGenCount" class="inp" value="20" placeholder="Questions" />
+            <input type="number" id="autoGenCount" class="inp" value="15" placeholder="Questions" onchange="refreshExamPatternHint()" />
             <input type="number" id="autoGenDur" class="inp" value="45" placeholder="Minutes" />
           </div>
           <input type="text" id="autoGenTitle" class="inp" placeholder="Optional Custom Test Title" />
-          <button type="button" class="btn btn-full btn-purple" onclick="adminGenerateAutoTest()">Generate Non-Repeated Test Now</button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button type="button" class="btn btn-purple" style="padding:10px;font-size:12px;" onclick="adminGenerateAutoTest()">Generate Exam Test</button>
+            <button type="button" class="btn btn-gold" style="padding:10px;font-size:12px;" onclick="copyExamAiPrompt()">Copy AI Prompt</button>
+          </div>
 
-          <hr style="margin:14px 0;border:none;border-top:1px solid var(--border);" />
+          <textarea id="aiPromptBox" rows="3" class="inp" style="margin-top:9px;font-size:11.5px;" readonly>${getAiPromptForExam(defaultExam, 15)}</textarea>
+
+          <hr style="margin:12px 0;border:none;border-top:1px solid var(--border);" />
           <strong style="font-size:12.5px;color:var(--navy);display:block;margin-bottom:6px;">Import AI JSON Questions into Existing Test (Auto-Deduplicated):</strong>
           <select id="aiJsonTargetTest" class="inp">
             ${db.tests.map(t => `<option value="${t.id}">${t.exam} — ${t.title} (${t.questions.length} Qs)</option>`).join('')}
           </select>
-          <textarea id="aiJsonInput" rows="3" class="inp" placeholder='[{"sec":"Electrical Machines","q":"...","opts":["A","B","C","D"],"ans":0,"exp":"..."}]'></textarea>
+          <textarea id="aiJsonInput" rows="3" class="inp" placeholder='[{"sec":"GATE Analytical • Machines","q":"...","opts":["A","B","C","D"],"ans":0,"exp":"..."}]'></textarea>
           <button type="button" class="btn btn-full btn-blue" onclick="adminImportAiJson()">Import AI JSON (Skip Duplicates)</button>
         </div>
 
