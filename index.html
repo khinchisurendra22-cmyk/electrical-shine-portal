@@ -3,1303 +3,2115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Electrical Shine Institute by Surendra Sir | www.electricalshine.in</title>
-  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <title>Electrical Shine Institute | Online Coaching & RRB JE CBT-2 Platform</title>
   <style>
     :root {
-      --primary: #0b1f3a;
+      --navy: #0f254a;
+      --navy-deep: #091730;
       --blue: #1d4ed8;
+      --blue-light: #eff6ff;
       --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --green: #16a34a;
+      --green-light: #dcfce7;
+      --red: #dc2626;
+      --red-light: #fee2e2;
+      --purple: #7c3aed;
       --bg: #f1f5f9;
       --card: #ffffff;
+      --border: #cbd5e1;
       --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --green: #16a34a;
-      --red: #dc2626;
+      --muted: #475569;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 78px; -webkit-user-select: none; user-select: none; }
-    input, textarea, select { -webkit-user-select: text; user-select: text; }
 
-    /* AUTH SCREEN */
-    .auth-gate {
-      min-height: 100vh;
-      background: linear-gradient(155deg, #0b1f3a 0%, #1e3a8a 58%, #0f172a 100%);
-      display: flex; align-items: center; justify-content: center; padding: 16px;
-    }
-    .auth-card {
-      width: 100%; max-width: 400px; background: #fff; border-radius: 18px;
-      padding: 20px 18px; box-shadow: 0 24px 48px rgba(0,0,0,0.35);
-    }
-    .auth-brand {
-      display: flex; align-items: center; gap: 11px; padding-bottom: 12px;
-      margin-bottom: 12px; border-bottom: 1px solid var(--border);
-    }
-    .auth-brand img {
-      width: 48px; height: 48px; border-radius: 12px; border: 2px solid var(--gold); object-fit: cover; background: #fff;
-    }
-    .auth-brand h1 { font-size: 15.5px; font-weight: 800; color: var(--primary); }
-    .auth-brand p { font-size: 11px; color: #b45309; font-weight: 700; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 74px; }
+    @media (min-width: 900px) { body { padding-bottom: 24px; } }
 
-    .seg-tabs {
-      display: grid; grid-template-columns: 1fr 1fr; background: #f1f5f9;
-      padding: 4px; border-radius: 10px; margin-bottom: 12px; gap: 4px;
+    /* TOP HEADER */
+    .topbar {
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy));
+      color: #fff;
+      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.22);
     }
-    .seg-btn {
-      border: none; background: transparent; padding: 8px; border-radius: 8px;
-      font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer;
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-badge {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: var(--navy-deep); font-weight: 900; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 6px rgba(245,158,11,0.4);
     }
-    .seg-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+    .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.3px; line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: #cbd5e1; }
+    .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .inp, select.inp {
-      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
-      border-radius: 9px; font-size: 13.5px; margin-bottom: 9px; outline: none; background: #fff;
+    /* DESKTOP NAV BAR */
+    .desktop-nav {
+      display: none;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      gap: 4px;
+      position: sticky;
+      top: 60px;
+      z-index: 110;
     }
+    @media (min-width: 900px) { .desktop-nav { display: flex; } }
+    .dnav-btn {
+      border: none; background: none; padding: 12px 14px;
+      font-size: 13px; font-weight: 700; color: var(--muted);
+      cursor: pointer; border-bottom: 3px solid transparent; transition: 0.15s;
+    }
+    .dnav-btn:hover { color: var(--blue); }
+    .dnav-btn.active { color: var(--blue); border-bottom-color: var(--blue); background: #f8fafc; }
+
+    /* MOBILE BOTTOM NAV */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #fff; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      z-index: 120; box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
+    @media (min-width: 900px) { .bottom-nav { display: none; } }
+    .bnav-btn {
+      border: none; background: none; padding: 8px 4px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .bnav-btn span.ico { font-size: 18px; }
+    .bnav-btn.active { color: var(--blue); background: #eff6ff; }
+
+    /* BUTTONS & BADGES */
     .btn {
-      border: none; border-radius: 9px; font-weight: 700; cursor: pointer;
+      border: none; border-radius: 8px; padding: 8px 14px;
+      font-size: 12.5px; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      touch-action: manipulation; text-decoration: none;
+      transition: 0.15s; text-decoration: none;
     }
-    .btn-full { width: 100%; padding: 11px; font-size: 13.5px; }
-    .btn-blue { background: var(--blue); color: #fff; }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-gold { background: var(--gold); color: var(--navy-deep); }
     .btn-green { background: var(--green); color: #fff; }
-    .btn-gold { background: var(--gold); color: #0f172a; font-weight: 800; }
-    .btn-navy { background: var(--primary); color: #fde68a; }
     .btn-red { background: var(--red); color: #fff; }
-    .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--text); }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-sm { padding: 5px 10px; font-size: 11.5px; }
 
-    .status-banner {
-      font-size: 12px; padding: 9px 10px; border-radius: 8px; margin-bottom: 10px;
-      display: none; line-height: 1.35;
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
     }
-    .status-ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-    .status-err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .b-green { background: var(--green-light); color: #166534; }
+    .b-red { background: var(--red-light); color: #991b1b; }
+    .b-blue { background: #dbeafe; color: #1e40af; }
+    .b-gold { background: #fef3c7; color: #92400e; }
+    .b-purple { background: #ede9fe; color: #5b21b6; }
 
-    /* APP SHELL */
-    #appShell { display: none; }
-    header.top-bar {
-      background: linear-gradient(135deg, var(--primary), var(--blue)); color: #fff;
-      padding: 10px 13px; position: sticky; top: 0; z-index: 80;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    /* LAYOUT & CARDS */
+    .container { max-width: 1220px; margin: 14px auto; padding: 0 12px; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+      box-shadow: var(--shadow);
     }
-    .brand-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .brand-left img {
-      width: 38px; height: 38px; border-radius: 9px; border: 1.5px solid var(--gold);
-      background: #fff; object-fit: cover; flex-shrink: 0;
+    .sec-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 8px; margin-bottom: 12px;
     }
-    .brand-txt { min-width: 0; }
-    .brand-txt h1 { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand-txt p { font-size: 10.5px; color: #fde68a; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .hdr-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .pill-btn { padding: 6px 9px; border-radius: 8px; font-size: 11px; }
-    .logout-btn { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+    .sec-head h2 { font-size: 17px; color: var(--navy); font-weight: 800; }
 
-    .view { display: none; }
-    .view.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 
-    .sec-hdr {
-      padding: 13px 12px 7px; display: flex; justify-content: space-between; align-items: center;
+    /* HERO & LIVE PULSE */
+    .hero-banner {
+      background: linear-gradient(120deg, #0f254a 0%, #1d4ed8 65%, #2563eb 100%);
+      color: #fff; border-radius: 14px; padding: 20px; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
     }
-    .sec-hdr h3 { font-size: 15px; font-weight: 800; color: var(--primary); }
+    .live-strip {
+      background: linear-gradient(90deg, #991b1b, #dc2626);
+      color: #fff; border-radius: 12px; padding: 12px 16px; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .pulse-dot {
+      display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+      background: #fff; margin-right: 6px; animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.35); } }
 
-    /* 7 EXAM FOLDERS */
-    .exam-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; padding: 0 12px;
+    .quick-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px;
     }
-    @media (min-width: 720px) { .exam-grid { grid-template-columns: repeat(4, 1fr); } }
-    .exam-tile {
-      background: #fff; border: 1.5px solid var(--border); border-radius: 12px;
-      padding: 12px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
-      box-shadow: 0 2px 6px rgba(15,23,42,0.04); touch-action: manipulation;
+    .quick-tile {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 8px; text-align: center; cursor: pointer; transition: 0.15s;
     }
-    .exam-tile:active { border-color: var(--blue); transform: scale(0.99); }
-    .exam-tile .name { font-size: 14.5px; font-weight: 800; color: var(--primary); }
-    .exam-tile .cnt { font-size: 11px; font-weight: 700; color: var(--blue); }
+    .quick-tile:hover { border-color: var(--blue); background: var(--blue-light); transform: translateY(-2px); }
+    .quick-tile .q-ico { font-size: 24px; margin-bottom: 4px; }
+    .quick-tile .q-lbl { font-size: 12px; font-weight: 700; color: var(--navy); }
 
-    /* SEPARATE YOUTUBE & TELEGRAM CARDS */
-    .social-pair {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 12px;
+    /* FORMS */
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--navy); }
+    .input, select, textarea {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 13px; background: #fff; color: var(--text);
     }
-    .soc-card {
-      background: #fff; border: 1.5px solid var(--border); border-radius: 12px;
-      padding: 11px; text-decoration: none; color: var(--text);
-      display: flex; align-items: center; gap: 9px; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
-    }
-    .soc-badge {
-      width: 36px; height: 36px; border-radius: 10px; color: #fff;
-      display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; flex-shrink: 0;
-    }
-    .soc-card strong { display: block; font-size: 13px; color: var(--primary); }
-    .soc-card small { display: block; font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); }
 
-    /* COURSES (DEMO -> BUY) */
-    .course-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-      gap: 11px; padding: 0 12px;
+    /* COURSE & CONTENT CARDS */
+    .course-banner-box {
+      height: 115px; border-radius: 9px; padding: 12px; color: #fff;
+      display: flex; flex-direction: column; justify-content: space-between;
+      margin-bottom: 10px; position: relative; overflow: hidden;
     }
-    .course-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 13px;
-      padding: 13px; box-shadow: 0 3px 10px rgba(15,23,42,0.05);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-    }
-    .c-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-    .c-tag { background: #dbeafe; color: #1e40af; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
-    .c-price { font-size: 16px; font-weight: 800; color: var(--primary); }
-    .c-title { font-size: 14.5px; font-weight: 800; color: var(--text); }
-    .c-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
-    .c-flow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .c-flow .btn { padding: 9px 8px; font-size: 12.5px; }
+    .progress-track { width: 100%; height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--green); border-radius: 99px; }
 
-    /* DUAL LIVE CLASS + CHAT WINDOW */
-    .live-box {
-      background: #0f172a; color: #fff; margin: 10px 12px; border-radius: 14px;
-      overflow: hidden; border: 1px solid #1e293b;
+    /* CBT EXAM CONSOLE (FULLSCREEN OVERLAY) */
+    #cbtOverlay {
+      display: none; position: fixed; inset: 0; background: #f1f5f9;
+      z-index: 500; overflow-y: auto;
     }
-    .live-hdr {
-      padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;
-      background: #1e293b; gap: 8px;
-    }
-    .live-pill {
-      background: #dc2626; color: #fff; font-size: 10px; font-weight: 800;
-      padding: 3px 8px; border-radius: 99px; letter-spacing: 0.4px;
-    }
-    .mode-switch {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px 12px; background: #0b1f3a;
-    }
-    .mode-btn {
-      border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #cbd5e1;
-      padding: 7px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .mode-btn.active { background: #1d4ed8; color: #fff; border-color: #3b82f6; }
-    .player-wrap {
-      position: relative; width: 100%; padding-top: 56.25%; background: #000;
-    }
-    .player-wrap iframe {
-      position: absolute; inset: 0; width: 100%; height: 100%; border: none;
-    }
-    .chat-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 14px;
-      margin: 0 12px 12px; overflow: hidden; display: flex; flex-direction: column;
-    }
-    .chat-hdr {
-      background: var(--primary); color: #fff; padding: 9px 12px;
-      font-size: 13px; font-weight: 800; display: flex; justify-content: space-between; align-items: center;
-    }
-    .chat-msgs {
-      height: 230px; overflow-y: auto; padding: 10px; background: #f8fafc;
-      display: flex; flex-direction: column; gap: 7px;
-    }
-    .msg-bubble {
-      background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px;
-      font-size: 12.5px;
-    }
-    .msg-bubble.teacher {
-      background: #eff6ff; border-color: #93c5fd;
-    }
-    .msg-meta {
-      font-size: 10.5px; font-weight: 800; color: var(--muted); margin-bottom: 2px;
-      display: flex; justify-content: space-between;
-    }
-    .msg-bubble.teacher .msg-meta { color: var(--blue); }
-    .chat-input-bar {
-      display: flex; gap: 6px; padding: 8px; border-top: 1px solid var(--border); background: #fff;
-    }
-    .chat-input-bar input {
-      flex: 1; padding: 9px 11px; border: 1.5px solid var(--border); border-radius: 9px; font-size: 13px; outline: none;
-    }
-
-    /* ALAG TEST SERIES SECTION */
-    .chip-row {
-      display: flex; gap: 6px; overflow-x: auto; padding: 4px 12px 10px; scrollbar-width: none;
-    }
-    .chip-row::-webkit-scrollbar { display: none; }
-    .chip {
-      border: 1px solid var(--border); background: #fff; padding: 6px 12px;
-      border-radius: 99px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
-    }
-    .chip.active { background: var(--primary); color: #fde68a; border-color: var(--primary); }
-
-    /* SUBVIEWS (FOLDER & CBT EXAM HALL) */
-    .subview {
-      display: none; position: fixed; inset: 0; background: var(--bg);
-      z-index: 160; overflow-y: auto; padding-bottom: 60px;
-    }
-    .subview.open { display: block; }
-    .sub-hdr {
-      background: var(--primary); color: #fff; padding: 11px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    .cbt-top {
+      background: #0f172a; color: #fff; padding: 10px 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
       position: sticky; top: 0; z-index: 20;
     }
-    .back-btn {
-      background: rgba(255,255,255,0.18); border: none; color: #fff;
-      padding: 6px 10px; border-radius: 8px; font-weight: 700; cursor: pointer;
+    .cbt-timer {
+      background: #1e293b; border: 1px solid #475569; color: #fbbf24;
+      padding: 6px 12px; border-radius: 7px; font-weight: 900; font-size: 15px;
     }
-    .sub-tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
-      padding: 8px 12px; background: #fff; border-bottom: 1px solid var(--border);
+    .cbt-sec-bar {
+      background: #e2e8f0; padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 6px;
+      border-bottom: 1px solid var(--border);
     }
-    .st-tab {
-      border: 1px solid var(--border); background: #f8fafc; padding: 7px 4px;
-      border-radius: 8px; font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer;
+    .cbt-sec-btn {
+      padding: 6px 11px; border-radius: 6px; border: 1px solid #94a3b8;
+      background: #fff; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .st-tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
-    .res-list { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
-    .res-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 11px;
-      padding: 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    .cbt-sec-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .cbt-main {
+      max-width: 1340px; margin: 12px auto; padding: 0 12px 30px;
+      display: grid; grid-template-columns: 1fr 310px; gap: 12px;
     }
-    .res-card h5 { font-size: 13px; color: var(--primary); margin-bottom: 2px; }
-    .res-card span { font-size: 11px; color: var(--muted); word-break: break-all; }
+    @media (max-width: 880px) { .cbt-main { grid-template-columns: 1fr; } }
+    .cbt-qbox {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; min-height: 440px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .opt-card {
+      border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 11px 13px;
+      margin-bottom: 9px; cursor: pointer; display: flex; gap: 10px; align-items: flex-start;
+      font-size: 14px; transition: 0.12s;
+    }
+    .opt-card:hover { border-color: var(--blue); background: #f8fafc; }
+    .opt-card.selected { border-color: var(--blue); background: #eff6ff; font-weight: 600; }
 
-    /* CBT EXAM STYLES */
-    .cbt-box { padding: 12px; }
-    .q-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: 14px; margin-bottom: 12px;
+    .pal-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .pal-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+      max-height: 310px; overflow-y: auto; margin-top: 8px;
     }
-    .opt-btn {
-      width: 100%; text-align: left; padding: 11px 12px; border-radius: 9px;
-      border: 1.5px solid var(--border); background: #fff; margin-top: 8px;
-      font-size: 13.5px; font-weight: 600; cursor: pointer;
+    .p-num {
+      padding: 7px 0; border-radius: 6px; border: 1px solid #94a3b8;
+      background: #f1f5f9; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .opt-btn.selected { background: #dbeafe; border-color: var(--blue); color: #1e3a8a; }
-    .palette-grid {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px;
-    }
-    .pal-btn {
-      padding: 8px 0; border-radius: 7px; border: 1px solid var(--border);
-      background: #fff; font-weight: 800; font-size: 12px; cursor: pointer;
-    }
-    .pal-btn.ans { background: var(--green); color: #fff; border-color: var(--green); }
-    .pal-btn.cur { outline: 2px solid var(--blue); }
+    .p-num.st-1 { background: var(--red); color: #fff; border-color: var(--red); }
+    .p-num.st-2 { background: var(--green); color: #fff; border-color: var(--green); }
+    .p-num.st-3 { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .p-num.st-4 { background: #4338ca; color: #fff; border: 2px solid #22c55e; }
+    .p-num.curr { outline: 2.5px solid #0f172a; }
 
-    /* ADMIN & MODALS */
-    .panel-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 13px;
-      padding: 13px; margin: 0 12px 11px;
+    /* SCIENTIFIC CALCULATOR */
+    #sciCalc {
+      display: none; position: fixed; right: 14px; bottom: 14px; width: 295px;
+      background: #0f172a; color: #fff; border-radius: 12px; padding: 12px;
+      z-index: 650; box-shadow: 0 12px 30px rgba(0,0,0,0.45); border: 1px solid #334155;
     }
-    .row-item {
-      border: 1px solid var(--border); border-radius: 9px; padding: 9px 10px;
-      margin-top: 8px; background: #f8fafc; display: flex; justify-content: space-between;
-      align-items: center; gap: 8px;
+    .calc-screen {
+      width: 100%; background: #1e293b; color: #38bdf8; border: 1px solid #475569;
+      border-radius: 7px; padding: 9px; font-size: 17px; text-align: right; margin-bottom: 8px;
+      font-family: monospace;
     }
-    .row-item small { display: block; font-size: 11px; color: var(--muted); }
-    .sm-btn { padding: 6px 9px; border-radius: 7px; font-size: 11px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    .calc-grid button {
+      padding: 8px 2px; border: none; border-radius: 5px; background: #334155;
+      color: #fff; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .calc-grid button.fn { background: #1e3a8a; }
+    .calc-grid button.op { background: #2563eb; }
+    .calc-grid button.eq { background: #16a34a; }
 
+    /* MODALS */
     .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65);
-      z-index: 220; align-items: center; justify-content: center; padding: 14px;
+      display: none; position: fixed; inset: 0; background: rgba(9, 23, 48, 0.72);
+      z-index: 600; align-items: center; justify-content: center; padding: 12px;
     }
-    .modal-bg.open { display: flex; }
-    .modal {
-      background: #fff; border-radius: 16px; width: 100%; max-width: 390px;
-      padding: 18px; max-height: 92vh; overflow-y: auto;
+    .modal-card {
+      background: #fff; border-radius: 14px; width: 100%; max-width: 720px;
+      max-height: 90vh; overflow-y: auto; padding: 18px; box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .modal-top {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 12px;
     }
 
-    nav.bnav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
-      border-top: 1px solid var(--border); display: flex; justify-content: space-around;
-      padding: 6px 0; z-index: 90;
+    /* TABLES & TABS */
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+    th { background: #f1f5f9; color: var(--navy); }
+    .pill-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .pill {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    nav.bnav button {
-      background: none; border: none; color: var(--muted); font-size: 10px; font-weight: 700;
-      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+    .pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .toast {
+      position: fixed; top: 72px; right: 16px; background: #0f172a; color: #fff;
+      padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      z-index: 900; display: none; box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      border-left: 4px solid var(--gold);
     }
-    nav.bnav button.active { color: var(--blue); }
-    nav.bnav span.ico { font-size: 17px; line-height: 1; }
   </style>
 </head>
 <body>
 
-  <!-- AUTH SCREEN -->
-  <div id="authGate" class="auth-gate">
-    <div class="auth-card">
-      <div class="auth-brand">
-        <img src="https://raw.githubusercontent.com/khinchisurendra22-cmyk/electrical-shine-portal/main/logo.png" alt="ESI" onerror="this.src='https://electricl.netlify.app/logo.png'" />
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="toast"></div>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand" onclick="navTo('home')">
+      <div class="brand-badge">ESI</div>
+      <div>
+        <div class="brand-title">ELECTRICAL SHINE INSTITUTE</div>
+        <div class="brand-sub">www.electricalshine.in • GATE • ESE • RRB JE • SSC JE • RSEB</div>
+      </div>
+    </div>
+    <div class="top-right">
+      <button class="btn btn-red btn-sm" onclick="navTo('live')">🔴 Live Class</button>
+      <button class="btn btn-ghost btn-sm" onclick="openNotificationsModal()">🔔 <span id="notifBadge">3</span></button>
+      <button class="btn btn-gold btn-sm" onclick="openAuthOrProfile()" id="userTopBtn">👤 Login / Register</button>
+      <button class="btn btn-ghost btn-sm" onclick="openAdminGate()">⚙️ Admin</button>
+    </div>
+  </header>
+
+  <!-- DESKTOP TOP NAVIGATION -->
+  <nav class="desktop-nav" id="desktopNav">
+    <button class="dnav-btn active" data-tab="home" onclick="navTo('home')">🏠 Home Dashboard</button>
+    <button class="dnav-btn" data-tab="courses" onclick="navTo('courses')">📚 Courses</button>
+    <button class="dnav-btn" data-tab="live" onclick="navTo('live')">🔴 Live Classes</button>
+    <button class="dnav-btn" data-tab="lectures" onclick="navTo('lectures')">🎬 Recorded Lectures</button>
+    <button class="dnav-btn" data-tab="materials" onclick="navTo('materials')">📄 PDF Library</button>
+    <button class="dnav-btn" data-tab="tests" onclick="navTo('tests')">📝 Test Series & RRB JE CBT-2</button>
+    <button class="dnav-btn" data-tab="analytics" onclick="navTo('analytics')">📊 Analytics & Doubts</button>
+    <button class="dnav-btn" data-tab="profile" onclick="navTo('profile')">👤 Profile</button>
+  </nav>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="container">
+
+    <!-- =========================================================
+         SCREEN 1: HOME DASHBOARD
+         ========================================================= -->
+    <section id="screen-home" class="screen active">
+      <!-- Live Class Strip -->
+      <div id="homeLiveStrip" class="live-strip">
         <div>
-          <h1>Electrical Shine Institute</h1>
-          <p>by Surendra Sir • www.electricalshine.in</p>
+          <div style="font-size:13px;font-weight:800;"><span class="pulse-dot"></span><span id="homeLiveBadge">LIVE CLASS IN PROGRESS</span></div>
+          <div id="homeLiveTitle" style="font-size:12.5px;margin-top:2px;">Power Systems & Protection — RRB JE CBT-2 Special Class</div>
         </div>
+        <button class="btn btn-gold" onclick="joinActiveLiveClass()">▶ Join Live Class Now</button>
       </div>
 
-      <div class="seg-tabs">
-        <button class="seg-btn active" id="tabLogin" onclick="setAuthMode('login')">Student Login</button>
-        <button class="seg-btn" id="tabReg" onclick="setAuthMode('reg')">New Registration</button>
-      </div>
-
-      <div id="authStatus" class="status-banner"></div>
-
-      <div id="loginForm">
-        <input type="email" id="lEmail" class="inp" placeholder="Registered Mail ID" />
-        <input type="password" id="lPass" class="inp" placeholder="Password" />
-        <button class="btn btn-full btn-blue" onclick="handleLogin()">Login</button>
-      </div>
-
-      <div id="regForm" style="display:none;">
-        <input type="text" id="rName" class="inp" placeholder="Full Name" />
-        <input type="tel" id="rMobile" class="inp" maxlength="10" placeholder="10-Digit Mobile Number" />
-        <input type="email" id="rEmail" class="inp" placeholder="Email ID" />
-        <input type="password" id="rPass" class="inp" placeholder="Create Password (min 6 chars)" />
-        <button class="btn btn-full btn-green" onclick="handleRegister()">Register & Enter</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MAIN APP SHELL -->
-  <div id="appShell">
-    <header class="top-bar">
-      <div class="brand-left">
-        <img src="https://raw.githubusercontent.com/khinchisurendra22-cmyk/electrical-shine-portal/main/logo.png" alt="ESI" onerror="this.src='https://electricl.netlify.app/logo.png'" />
-        <div class="brand-txt">
-          <h1>Electrical Shine Institute</h1>
-          <p id="hdrUserSub">Surendra Sir</p>
-        </div>
-      </div>
-      <div class="hdr-actions" id="hdrActions">
-        <button class="btn pill-btn logout-btn" onclick="handleLogout()">Logout</button>
-      </div>
-    </header>
-
-    <!-- 1. HOME VIEW (7 EXAMS + YOUTUBE & TELEGRAM + COURSES DEMO->BUY) -->
-    <div id="view-home" class="view active">
-      <div class="sec-hdr">
-        <h3>📁 Exams</h3>
-      </div>
-      <div class="exam-grid" id="homeExamGrid"></div>
-
-      <div class="sec-hdr">
-        <h3>🔗 Official Channels</h3>
-      </div>
-      <div class="social-pair">
-        <a class="soc-card" id="ytLinkCard" href="https://www.youtube.com/@electricalshineinstitute" target="_blank" rel="noopener noreferrer">
-          <div class="soc-badge" style="background:#e11d48;">▶</div>
-          <div style="min-width:0;">
-            <strong>YouTube</strong>
-            <small id="ytText">@electricalshineinstitute</small>
+      <!-- Hero Welcome Banner -->
+      <div class="hero-banner">
+        <div style="max-width:650px;">
+          <span class="badge b-gold" id="welcomeRoleTag">ASPIRANT PORTAL</span>
+          <h1 style="font-size:21px;margin:6px 0;" id="welcomeHeading">Welcome to Electrical Shine Institute!</h1>
+          <p style="font-size:13px;color:#e2e8f0;line-height:1.45;">
+            India’s dedicated Electrical Engineering preparation ecosystem for <strong>RRB JE, SSC JE, RSEB JEN, GATE, ESE & PSUs</strong>. Attempt verified CBT mocks, watch HD lectures, and download crisp formula notes.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+            <button class="btn btn-gold" onclick="navTo('tests')">⚡ Start RRB JE CBT-2 Mock</button>
+            <button class="btn btn-ghost" onclick="navTo('courses')">Explore All Courses</button>
           </div>
-        </a>
-        <a class="soc-card" id="tgLinkCard" href="https://t.me/electricalshineinstitute" target="_blank" rel="noopener noreferrer">
-          <div class="soc-badge" style="background:#0284c7;">✈</div>
-          <div style="min-width:0;">
-            <strong>Telegram</strong>
-            <small id="tgText">@electricalshineinstitute</small>
+        </div>
+        <div style="background:rgba(255,255,255,0.12);padding:14px;border-radius:12px;min-width:230px;">
+          <div style="font-size:11px;font-weight:700;color:#fde68a;">YOUR LIVE PERFORMANCE</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+            <div><div style="font-size:18px;font-weight:900;" id="kpiTests">0</div><div style="font-size:11px;color:#cbd5e1;">Tests Done</div></div>
+            <div><div style="font-size:18px;font-weight:900;" id="kpiAcc">0%</div><div style="font-size:11px;color:#cbd5e1;">Accuracy</div></div>
+            <div><div style="font-size:18px;font-weight:900;" id="kpiBest">0.0</div><div style="font-size:11px;color:#cbd5e1;">Best Score</div></div>
+            <div><div style="font-size:18px;font-weight:900;" id="kpiRank">#—</div><div style="font-size:11px;color:#cbd5e1;">All-India Rank</div></div>
           </div>
-        </a>
-      </div>
-
-      <div class="sec-hdr">
-        <h3>🎓 Courses (Demo → Buy)</h3>
-      </div>
-      <div class="course-grid" id="homeCourseGrid"></div>
-    </div>
-
-    <!-- 2. DUAL LIVE CLASS (YOUTUBE + IN-APP LIVE) & CHAT WINDOW -->
-    <div id="view-live" class="view">
-      <div class="live-box">
-        <div class="live-hdr">
-          <strong style="font-size:13.5px;color:#fde68a;" id="liveClassTitle">EE Live Concept & Doubt Class</strong>
-          <span class="live-pill">● LIVE</span>
-        </div>
-        <div class="mode-switch">
-          <button type="button" class="mode-btn active" id="modeYtBtn" onclick="setLiveMode('yt')">▶ YouTube Live</button>
-          <button type="button" class="mode-btn" id="modeAppBtn" onclick="setLiveMode('app')">📡 In-App Live</button>
-        </div>
-        <div class="player-wrap">
-          <iframe id="liveFrame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
-        </div>
-        <div style="padding:8px 12px;display:flex;justify-content:space-between;align-items:center;background:#0b1f3a;">
-          <span style="font-size:11px;color:#cbd5e1;" id="liveModeHint">YouTube Stream Active</span>
-          <a id="liveExternalBtn" href="https://www.youtube.com/@electricalshineinstitute" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="padding:5px 10px;font-size:11px;">Open Full Screen ↗</a>
         </div>
       </div>
 
-      <div class="chat-card">
-        <div class="chat-hdr">
-          <span>💬 Live Class Chat & Doubts</span>
-          <span style="font-size:11px;color:#fde68a;" id="chatCountBadge">0 msgs</span>
-        </div>
-        <div class="chat-msgs" id="chatMsgsBox"></div>
-        <div class="chat-input-bar">
-          <input type="text" id="chatInput" placeholder="Apna doubt ya message likhein..." onkeydown="if(event.key==='Enter') sendChatMsg()" />
-          <button type="button" class="btn btn-blue" style="padding:0 14px;" onclick="sendChatMsg()">Send</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. ALAG TEST SERIES SECTION (ALL 7 EXAMS) -->
-    <div id="view-tests" class="view">
-      <div class="sec-hdr">
-        <h3>📝 All Exams CBT Test Series</h3>
-      </div>
-      <div class="chip-row" id="testFilterChips"></div>
-      <div class="course-grid" id="testSeriesGrid"></div>
-    </div>
-
-    <!-- 4. MY COURSES (INSTANT UNLOCKED PURCHASES) -->
-    <div id="view-mybuy" class="view">
-      <div class="sec-hdr">
-        <h3>✅ My Purchased Courses</h3>
-      </div>
-      <div id="myBuyList"></div>
-    </div>
-
-    <!-- 5. HIDDEN ADMIN CMS (ONLY INJECTED WHEN ADMIN LOGS IN) -->
-    <div id="view-admin" class="view"></div>
-
-    <!-- FOLDER EXPLORER SUBVIEW -->
-    <div class="subview" id="folderSubView">
-      <div class="sub-hdr">
-        <div style="display:flex;align-items:center;gap:9px;">
-          <button type="button" class="back-btn" onclick="closeFolder()">← Back</button>
-          <h4 id="subFolderTitle" style="font-size:14.5px;">Folder</h4>
+      <!-- Quick Access Tiles (1-Click Navigation) -->
+      <div class="card">
+        <div class="sec-head"><h2>⚡ Quick Learning Hub</h2><span style="font-size:12px;color:var(--muted);">1-Click Access</span></div>
+        <div class="quick-grid">
+          <div class="quick-tile" onclick="navTo('tests')"><div class="q-ico">🎯</div><div class="q-lbl">RRB JE CBT-2</div></div>
+          <div class="quick-tile" onclick="navTo('courses')"><div class="q-ico">🎓</div><div class="q-lbl">My Courses</div></div>
+          <div class="quick-tile" onclick="navTo('lectures')"><div class="q-ico">🎬</div><div class="q-lbl">Recorded Classes</div></div>
+          <div class="quick-tile" onclick="navTo('materials')"><div class="q-ico">📑</div><div class="q-lbl">PDF Notes</div></div>
+          <div class="quick-tile" onclick="openErrorBook()"><div class="q-ico">📕</div><div class="q-lbl">Error Book</div></div>
+          <div class="quick-tile" onclick="startQuickQuiz()"><div class="q-ico">⏱️</div><div class="q-lbl">Daily Quiz</div></div>
+          <div class="quick-tile" onclick="navTo('analytics')"><div class="q-ico">📈</div><div class="q-lbl">Analytics</div></div>
+          <div class="quick-tile" onclick="navTo('analytics')"><div class="q-ico">💬</div><div class="q-lbl">Ask Doubt</div></div>
         </div>
       </div>
-      <div class="sub-tabs">
-        <button type="button" class="st-tab active" id="tab-lectures" onclick="renderFolderTab('lectures')">Lectures</button>
-        <button type="button" class="st-tab" id="tab-pdfs" onclick="renderFolderTab('pdfs')">PDFs</button>
-        <button type="button" class="st-tab" id="tab-pyqs" onclick="renderFolderTab('pyqs')">PYQs</button>
-        <button type="button" class="st-tab" id="tab-mocks" onclick="renderFolderTab('mocks')">Mocks</button>
-      </div>
-      <div class="res-list" id="subFolderItems"></div>
-    </div>
 
-    <!-- CBT TEST EXAM HALL SUBVIEW -->
-    <div class="subview" id="cbtSubView">
-      <div class="sub-hdr">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <button type="button" class="back-btn" onclick="exitCbt()">Exit</button>
-          <h4 id="cbtTitle" style="font-size:13.5px;">CBT Mock Test</h4>
+      <!-- Continue Watching & Latest Announcements -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="sec-head"><h2>▶️ Continue Watching</h2><button class="btn btn-outline btn-sm" onclick="navTo('lectures')">All Lectures</button></div>
+          <div id="continueWatchingBox"></div>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span id="cbtTimer" style="background:#dc2626;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:800;">60:00</span>
-          <button type="button" class="btn btn-gold" style="padding:5px 10px;font-size:11.5px;" onclick="submitCbt()">Submit</button>
+        <div class="card">
+          <div class="sec-head"><h2>📢 Announcements & Exam Updates</h2></div>
+          <div id="homeAnnouncementsBox"></div>
         </div>
       </div>
-      <div class="cbt-box" id="cbtBody"></div>
-    </div>
 
-    <!-- DEMO MODAL -->
-    <div class="modal-bg" id="demoModal">
-      <div class="modal">
-        <h3 style="font-size:16px;color:var(--primary);margin-bottom:4px;" id="demoTitle">Course Demo</h3>
-        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;" id="demoDesc">Demo class dekhein, uske baad Buy par jaayein.</p>
-        <a id="demoOpenLink" class="btn btn-full btn-blue" href="#" target="_blank" rel="noopener noreferrer" style="margin-bottom:10px;">▶ Open Demo Class</a>
-        <button type="button" class="btn btn-full btn-green" onclick="proceedToBuyFromDemo()">Demo Done → Proceed to Buy</button>
-        <button type="button" onclick="closeDemoModal()" style="margin-top:9px;width:100%;background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;">Close</button>
+      <!-- Telegram & YouTube Community Integration -->
+      <div class="card" style="background:linear-gradient(135deg,#f8fafc,#eff6ff);">
+        <div class="sec-head"><h2>🌐 Official Telegram & YouTube Community</h2><span class="badge b-blue">Free Daily Updates</span></div>
+        <div class="grid-4" id="socialLinksGrid"></div>
       </div>
-    </div>
+    </section>
 
-    <!-- SMOOTH BUY MODAL -->
-    <div class="modal-bg" id="buyModal">
-      <div class="modal">
-        <h3 style="font-size:16px;color:var(--primary);margin-bottom:3px;" id="buyCourseTitle">Buy Course</h3>
-        <p style="font-size:14px;color:var(--green);font-weight:800;margin-bottom:8px;" id="buyCoursePrice">₹199</p>
-        <p style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">Instant enrollment • Full access to Lectures, PDFs, PYQs & Tests.</p>
-        <div id="buyErr" class="status-banner"></div>
-        <button type="button" class="btn btn-full btn-blue" style="margin-bottom:8px;" onclick="payWithRazorpay()">💳 Pay Online (UPI / Card / NetBanking)</button>
-        <div style="text-align:center;font-size:11px;color:var(--muted);margin:6px 0;">— Ya Direct UPI (surendrakhinchi@ybl) —</div>
-        <input type="text" id="buyUtr" class="inp" placeholder="Enter 12-Digit UPI UTR No." />
-        <button type="button" class="btn btn-full btn-green" onclick="confirmDirectBuy()">Instant Unlock Course</button>
-        <button type="button" onclick="closeBuyModal()" style="margin-top:9px;width:100%;background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;">Cancel</button>
-      </div>
-    </div>
-
-    <!-- BOTTOM NAVIGATION (NO ADMIN TAB SHOWN TO STUDENTS) -->
-    <nav class="bnav">
-      <button id="bnav-home" class="active" onclick="switchView('home')"><span class="ico">🏠</span><span>Home</span></button>
-      <button id="bnav-live" onclick="switchView('live')"><span class="ico">📡</span><span>Live + Chat</span></button>
-      <button id="bnav-tests" onclick="switchView('tests')"><span class="ico">📝</span><span>Test Series</span></button>
-      <button id="bnav-mybuy" onclick="switchView('mybuy')"><span class="ico">🎓</span><span>My Buy</span></button>
-    </nav>
-  </div>
-
-  <script>
-    const ADMIN_EMAILS = ['khinchisurendra22@gmail.com', 'electricalshineinstitute@gmail.com'];
-    const EXAMS = ['GATE', 'ESE', 'AE', 'JE', 'PSU', 'RRB JE', 'SSC JE'];
-    const RAZORPAY_KEY_ID = 'rzp_live_REPLACE_KEY';
-    const KEY = 'esi_pro_v1_';
-
-    let users = JSON.parse(localStorage.getItem(KEY + 'users')) || [
-      { name: 'Surendra Sir', mobile: '9999999999', email: 'khinchisurendra22@gmail.com', pass: 'esiadmin123' }
-    ];
-    let session = JSON.parse(localStorage.getItem(KEY + 'session')) || null;
-
-    let config = JSON.parse(localStorage.getItem(KEY + 'config')) || {
-      yt: 'https://www.youtube.com/@electricalshineinstitute',
-      tg: 'https://t.me/electricalshineinstitute',
-      liveTitle: 'EE Live Concept & Doubt Session — Surendra Sir',
-      ytLiveUrl: 'https://www.youtube.com/embed/live_stream?channel=UC_x5XG1OV2P6uZZ5FSM9Ttw',
-      ytOpenUrl: 'https://www.youtube.com/@electricalshineinstitute',
-      appLiveUrl: 'https://www.electricalshine.in'
-    };
-
-    let folders = JSON.parse(localStorage.getItem(KEY + 'folders')) || {
-      GATE: { lectures: [{ title: 'Network Theory Lecture 01', url: 'https://www.youtube.com/@electricalshineinstitute' }], pdfs: [], pyqs: [], mocks: [] },
-      ESE: { lectures: [], pdfs: [], pyqs: [], mocks: [] },
-      AE: { lectures: [], pdfs: [], pyqs: [], mocks: [] },
-      JE: { lectures: [], pdfs: [], pyqs: [], mocks: [] },
-      PSU: { lectures: [], pdfs: [], pyqs: [], mocks: [] },
-      'RRB JE': { lectures: [], pdfs: [], pyqs: [], mocks: [] },
-      'SSC JE': { lectures: [], pdfs: [], pyqs: [], mocks: [] }
-    };
-
-    let courses = JSON.parse(localStorage.getItem(KEY + 'courses')) || [
-      { id: 'c1', title: 'GATE Electrical Complete Batch', exam: 'GATE', price: 499, demoUrl: 'https://www.youtube.com/@electricalshineinstitute' },
-      { id: 'c2', title: 'ESE Electrical Target Batch', exam: 'ESE', price: 599, demoUrl: 'https://www.youtube.com/@electricalshineinstitute' },
-      { id: 'c3', title: 'AE Electrical Master Course', exam: 'AE', price: 399, demoUrl: 'https://www.youtube.com/@electricalshineinstitute' },
-      { id: 'c4', title: 'JE Electrical Foundation Course', exam: 'JE', price: 249, demoUrl: 'https://www.youtube.com/@electricalshineinstitute' },
-      { id: 'c5', title: 'PSU Electrical Special Batch', exam: 'PSU', price: 349, demoUrl: 'https://www.youtube.com/@electricalshineinstitute' },
-      { id: 'c6', title: 'RRB JE CBT-1 & CBT-2 EE Batch', exam: 'RRB JE', price: 149, demoUrl: 'https://www.youtube.com/@electricalshineinstitute' },
-      { id: 'c7', title: 'SSC JE Electrical Paper-1 & 2', exam: 'SSC JE', price: 199, demoUrl: 'https://www.youtube.com/@electricalshineinstitute' }
-    ];
-
-    let testSeries = JSON.parse(localStorage.getItem(KEY + 'tests')) || [
-      {
-        id: 't1', exam: 'GATE', title: 'GATE EE Full-Length CBT Mock 01', durationMin: 60,
-        questions: [
-          { q: 'Commutator in a DC generator acts primarily as:', opts: ['Mechanical rectifier', 'Voltage booster', 'Eddy brake', 'Phase shifter'], ans: 0 },
-          { q: 'Synchronous speed of a 4-pole, 50 Hz alternator is:', opts: ['1500 rpm', '1000 rpm', '3000 rpm', '750 rpm'], ans: 0 },
-          { q: 'Buchholz relay protects which equipment against internal faults?', opts: ['Oil-immersed transformer', 'Induction motor', 'Synchronous condenser', 'Transmission line'], ans: 0 },
-          { q: 'Form factor of a pure sinusoidal wave is:', opts: ['1.11', '1.414', '0.707', '0.637'], ans: 0 },
-          { q: 'Ferranti effect occurs when receiving-end voltage is:', opts: ['Greater than sending-end voltage', 'Zero', 'Equal to sending voltage', 'Negative'], ans: 0 }
-        ]
-      },
-      {
-        id: 't2', exam: 'ESE', title: 'ESE Electrical Prelims CBT Test 01', durationMin: 45,
-        questions: [
-          { q: 'Which motor has the highest starting torque?', opts: ['DC Series Motor', 'DC Shunt Motor', 'Squirrel Cage IM', 'Synchronous Motor'], ans: 0 },
-          { q: 'Skin effect in AC conductors increases with:', opts: ['Increase in frequency', 'Decrease in conductor radius', 'Decrease in permeability', 'DC supply'], ans: 0 },
-          { q: 'Unit of magnetic flux density is:', opts: ['Tesla (Wb/m²)', 'Weber', 'Henry', 'AT/m'], ans: 0 }
-        ]
-      },
-      {
-        id: 't3', exam: 'AE', title: 'State AE Electrical Mock Test 01', durationMin: 45,
-        questions: [
-          { q: 'Transformer core is laminated to reduce:', opts: ['Eddy current loss', 'Hysteresis loss', 'Copper loss', 'Stray loss'], ans: 0 },
-          { q: 'In a balanced 3-phase star system, line voltage equals:', opts: ['√3 × Phase voltage', 'Phase voltage', 'Phase voltage / √3', '3 × Phase voltage'], ans: 0 }
-        ]
-      },
-      {
-        id: 't4', exam: 'JE', title: 'All India JE Electrical CBT Mock 01', durationMin: 40,
-        questions: [
-          { q: 'Ohm’s law is not applicable to:', opts: ['Semiconductors / Vacuum tubes', 'Copper wire', 'Carbon resistor', 'Silver conductor'], ans: 0 },
-          { q: 'Power factor of a purely inductive circuit is:', opts: ['Zero lagging', 'Unity', 'Zero leading', '0.5 lagging'], ans: 0 }
-        ]
-      },
-      {
-        id: 't5', exam: 'PSU', title: 'PSU (NTPC / PGCIL / CIL) EE CBT Mock 01', durationMin: 45,
-        questions: [
-          { q: 'Surge impedance of an overhead transmission line is around:', opts: ['400 Ω', '40 Ω', '4 Ω', '4000 Ω'], ans: 0 },
-          { q: 'Kelvin’s double bridge is used to measure:', opts: ['Low resistance', 'High resistance', 'Inductance', 'Capacitance'], ans: 0 }
-        ]
-      },
-      {
-        id: 't6', exam: 'RRB JE', title: 'RRB JE Electrical CBT-2 Mock 01', durationMin: 45,
-        questions: [
-          { q: 'Slip of an induction motor at standstill is:', opts: ['1', '0', '0.04', 'Infinity'], ans: 0 },
-          { q: 'Megger is used to measure:', opts: ['Insulation resistance', 'Earth fault current', 'Frequency', 'Power factor'], ans: 0 }
-        ]
-      },
-      {
-        id: 't7', exam: 'SSC JE', title: 'SSC JE Electrical Paper-1 CBT Mock 01', durationMin: 45,
-        questions: [
-          { q: 'Kirchhoff’s Current Law (KCL) is based on conservation of:', opts: ['Charge', 'Energy', 'Momentum', 'Mass'], ans: 0 },
-          { q: 'Maximum power transfer occurs when load resistance equals:', opts: ['Source internal resistance', 'Zero', 'Infinity', 'Half of source resistance'], ans: 0 }
-        ]
-      }
-    ];
-
-    let chatMsgs = JSON.parse(localStorage.getItem(KEY + 'chat')) || [
-      { id: 'm1', sender: 'Surendra Sir (Teacher)', isTeacher: true, text: 'Welcome to Electrical Shine Institute Live Class! Apna doubt yahan likhein.', time: '10:00 AM' }
-    ];
-
-    let orders = JSON.parse(localStorage.getItem(KEY + 'orders')) || [];
-    let demoSeenIds = JSON.parse(localStorage.getItem(KEY + 'demo_seen')) || [];
-
-    function saveAll() {
-      localStorage.setItem(KEY + 'users', JSON.stringify(users));
-      localStorage.setItem(KEY + 'config', JSON.stringify(config));
-      localStorage.setItem(KEY + 'folders', JSON.stringify(folders));
-      localStorage.setItem(KEY + 'courses', JSON.stringify(courses));
-      localStorage.setItem(KEY + 'tests', JSON.stringify(testSeries));
-      localStorage.setItem(KEY + 'chat', JSON.stringify(chatMsgs));
-      localStorage.setItem(KEY + 'orders', JSON.stringify(orders));
-      localStorage.setItem(KEY + 'demo_seen', JSON.stringify(demoSeenIds));
-      if (session) localStorage.setItem(KEY + 'session', JSON.stringify(session));
-      else localStorage.removeItem(KEY + 'session');
-    }
-
-    function fixUrl(u) {
-      let s = String(u || '').trim();
-      if (!s) return 'https://www.youtube.com/@electricalshineinstitute';
-      if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
-      return s;
-    }
-
-    function isAdmin() {
-      return !!(session && ADMIN_EMAILS.includes(session.email.trim().toLowerCase()));
-    }
-
-    // AUTH
-    function setAuthMode(m) {
-      document.getElementById('loginForm').style.display = m === 'login' ? 'block' : 'none';
-      document.getElementById('regForm').style.display = m === 'reg' ? 'block' : 'none';
-      document.getElementById('tabLogin').classList.toggle('active', m === 'login');
-      document.getElementById('tabReg').classList.toggle('active', m === 'reg');
-      document.getElementById('authStatus').className = 'status-banner';
-    }
-
-    function showAuthErr(msg) {
-      const el = document.getElementById('authStatus');
-      el.textContent = msg;
-      el.className = 'status-banner status-err';
-    }
-
-    function handleLogin() {
-      const email = document.getElementById('lEmail').value.trim().toLowerCase();
-      const pass = document.getElementById('lPass').value.trim();
-      if (!email.includes('@') || !pass) return showAuthErr('Mail ID aur Password daalein.');
-      const u = users.find(x => x.email === email);
-      if (u && u.pass !== pass) return showAuthErr('Password galat hai.');
-      session = u ? { name: u.name, mobile: u.mobile, email: u.email } : { name: email.split('@')[0], mobile: '-', email };
-      if (!u) users.push({ ...session, pass });
-      saveAll();
-      bootApp();
-    }
-
-    function handleRegister() {
-      const name = document.getElementById('rName').value.trim();
-      const mobile = document.getElementById('rMobile').value.trim();
-      const email = document.getElementById('rEmail').value.trim().toLowerCase();
-      const pass = document.getElementById('rPass').value.trim();
-      if (name.length < 2 || !/^[6-9]\d{9}$/.test(mobile) || !email.includes('@') || pass.length < 6) {
-        return showAuthErr('Sahi Name, 10-digit Mobile, Email aur min 6-char Password bharein.');
-      }
-      users.push({ name, mobile, email, pass });
-      session = { name, mobile, email };
-      saveAll();
-      bootApp();
-    }
-
-    function handleLogout() {
-      session = null;
-      saveAll();
-      document.getElementById('view-admin').innerHTML = '';
-      document.getElementById('appShell').style.display = 'none';
-      document.getElementById('authGate').style.display = 'flex';
-    }
-
-    function bootApp() {
-      document.getElementById('authGate').style.display = 'none';
-      document.getElementById('appShell').style.display = 'block';
-      document.getElementById('hdrUserSub').textContent = `${session.name} • ${session.email}`;
-
-      // STRICT HIDDEN ADMIN: Inject button & CMS HTML ONLY if logged-in email is admin
-      const hdrActions = document.getElementById('hdrActions');
-      const adminView = document.getElementById('view-admin');
-      if (isAdmin()) {
-        hdrActions.innerHTML = `
-          <button class="btn pill-btn btn-gold" onclick="switchView('admin')">⚙️ CMS</button>
-          <button class="btn pill-btn logout-btn" onclick="handleLogout()">Logout</button>
-        `;
-        mountAdminCms();
-      } else {
-        hdrActions.innerHTML = `<button class="btn pill-btn logout-btn" onclick="handleLogout()">Logout</button>`;
-        adminView.innerHTML = '';
-      }
-
-      renderHome();
-      setLiveMode('yt');
-      renderChat();
-      renderTestSeriesHub('ALL');
-      renderMyBuy();
-      switchView('home');
-    }
-
-    if (session && session.email) bootApp();
-
-    function switchView(v) {
-      if (v === 'admin' && !isAdmin()) return;
-      closeFolder();
-      document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('nav.bnav button').forEach(b => b.classList.remove('active'));
-      document.getElementById('view-' + v).classList.add('active');
-      const nb = document.getElementById('bnav-' + v);
-      if (nb) nb.classList.add('active');
-      if (v === 'mybuy') renderMyBuy();
-      if (v === 'live') renderChat();
-      if (v === 'admin' && isAdmin()) renderAdminLists();
-    }
-
-    // 1. HOME PAGE
-    function renderHome() {
-      document.getElementById('homeExamGrid').innerHTML = EXAMS.map(ex => {
-        const f = folders[ex] || { lectures: [], pdfs: [], pyqs: [], mocks: [] };
-        const cnt = f.lectures.length + f.pdfs.length + f.pyqs.length + f.mocks.length;
-        return `<div class="exam-tile" onclick="openFolder('${ex}')"><span class="name">${ex}</span><span class="cnt">${cnt} items →</span></div>`;
-      }).join('');
-
-      const yt = fixUrl(config.yt);
-      const tg = fixUrl(config.tg);
-      document.getElementById('ytLinkCard').href = yt;
-      document.getElementById('tgLinkCard').href = tg;
-      document.getElementById('ytText').textContent = yt;
-      document.getElementById('tgText').textContent = tg;
-
-      const ownedIds = orders.filter(o => o.email === session.email).map(o => o.courseId);
-      document.getElementById('homeCourseGrid').innerHTML = courses.map(c => {
-        const isOwned = ownedIds.includes(c.id);
-        const demoDone = demoSeenIds.includes(c.id);
-        return `
-          <div class="course-card">
-            <div>
-              <div class="c-top">
-                <span class="c-tag">${c.exam}</span>
-                <span class="c-price">₹${c.price}</span>
-              </div>
-              <div class="c-title">${c.title}</div>
-              <div class="c-sub">${isOwned ? '✅ Purchased & Unlocked' : (demoDone ? 'Demo complete — Ready to Buy' : 'Pehle Demo dekhein, phir Buy karein')}</div>
-            </div>
-            <div class="c-flow">
-              <button type="button" class="btn btn-outline" onclick="openDemo('${c.id}')">▶ Demo</button>
-              ${isOwned
-                ? `<button type="button" class="btn btn-green" onclick="openFolder('${c.exam}')">Open Batch</button>`
-                : `<button type="button" class="btn ${demoDone ? 'btn-blue' : 'btn-outline'}" onclick="tryBuy('${c.id}')">${demoDone ? 'Buy Now' : 'Buy (After Demo)'}</button>`}
-            </div>
-          </div>`;
-      }).join('');
-    }
-
-    // DEMO -> SMOOTH BUY
-    let activeCourseId = null;
-
-    function openDemo(cid) {
-      const c = courses.find(x => x.id === cid);
-      if (!c) return;
-      activeCourseId = cid;
-      if (!demoSeenIds.includes(cid)) {
-        demoSeenIds.push(cid);
-        saveAll();
-      }
-      document.getElementById('demoTitle').textContent = `${c.title} — Demo`;
-      document.getElementById('demoDesc').textContent = `${c.exam} free demo class open karein ya direct Buy par jaayein.`;
-      document.getElementById('demoOpenLink').href = fixUrl(c.demoUrl || config.yt);
-      document.getElementById('demoModal').classList.add('open');
-      renderHome();
-    }
-
-    function closeDemoModal() { document.getElementById('demoModal').classList.remove('open'); }
-
-    function proceedToBuyFromDemo() {
-      const cid = activeCourseId;
-      closeDemoModal();
-      if (cid) openBuyModal(cid);
-    }
-
-    function tryBuy(cid) {
-      if (!demoSeenIds.includes(cid)) {
-        openDemo(cid);
-        return;
-      }
-      openBuyModal(cid);
-    }
-
-    function openBuyModal(cid) {
-      const c = courses.find(x => x.id === cid);
-      if (!c) return;
-      activeCourseId = cid;
-      document.getElementById('buyCourseTitle').textContent = c.title;
-      document.getElementById('buyCoursePrice').textContent = `₹${c.price}`;
-      document.getElementById('buyUtr').value = '';
-      document.getElementById('buyErr').className = 'status-banner';
-      document.getElementById('buyModal').classList.add('open');
-    }
-
-    function closeBuyModal() { document.getElementById('buyModal').classList.remove('open'); }
-
-    function completePurchase(c, refId) {
-      orders.unshift({
-        id: 'ORD-' + Date.now().toString().slice(-6),
-        email: session.email,
-        name: session.name,
-        courseId: c.id,
-        title: c.title,
-        exam: c.exam,
-        amount: c.price,
-        utr: refId,
-        date: new Date().toLocaleString()
-      });
-      saveAll();
-      closeBuyModal();
-      renderHome();
-      renderMyBuy();
-      if (isAdmin()) renderAdminLists();
-      switchView('mybuy');
-    }
-
-    function payWithRazorpay() {
-      const c = courses.find(x => x.id === activeCourseId);
-      if (!c) return;
-      if (!window.Razorpay || RAZORPAY_KEY_ID.includes('REPLACE')) {
-        const err = document.getElementById('buyErr');
-        err.textContent = 'Online Gateway key configure karein ya neeche UPI UTR daalkar instant unlock karein.';
-        err.className = 'status-banner status-err';
-        return;
-      }
-      const rzp = new Razorpay({
-        key: RAZORPAY_KEY_ID,
-        amount: c.price * 100,
-        currency: 'INR',
-        name: 'Electrical Shine Institute',
-        description: c.title,
-        prefill: { name: session.name, email: session.email, contact: session.mobile },
-        theme: { color: '#0b1f3a' },
-        handler: function (resp) {
-          completePurchase(c, resp.razorpay_payment_id || 'RZP_PAID');
-        }
-      });
-      rzp.open();
-    }
-
-    function confirmDirectBuy() {
-      const c = courses.find(x => x.id === activeCourseId);
-      if (!c) return;
-      const utr = document.getElementById('buyUtr').value.trim().toUpperCase();
-      if (utr.length < 6) {
-        const err = document.getElementById('buyErr');
-        err.textContent = 'Valid UPI UTR number daalein (min 6 characters).';
-        err.className = 'status-banner status-err';
-        return;
-      }
-      completePurchase(c, utr);
-    }
-
-    // 2. DUAL LIVE CLASS (YOUTUBE + IN-APP LIVE) & CHAT WINDOW
-    let liveMode = 'yt';
-    function setLiveMode(mode) {
-      liveMode = mode;
-      document.getElementById('modeYtBtn').classList.toggle('active', mode === 'yt');
-      document.getElementById('modeAppBtn').classList.toggle('active', mode === 'app');
-      document.getElementById('liveClassTitle').textContent = config.liveTitle || 'EE Live Class';
-      const frame = document.getElementById('liveFrame');
-      const extBtn = document.getElementById('liveExternalBtn');
-      const hint = document.getElementById('liveModeHint');
-      if (mode === 'yt') {
-        frame.src = fixUrl(config.ytLiveUrl);
-        extBtn.href = fixUrl(config.ytOpenUrl || config.yt);
-        hint.textContent = 'YouTube Live Stream Mode';
-      } else {
-        frame.src = fixUrl(config.appLiveUrl);
-        extBtn.href = fixUrl(config.appLiveUrl);
-        hint.textContent = 'In-App Live Classroom Mode';
-      }
-    }
-
-    function renderChat() {
-      document.getElementById('chatCountBadge').textContent = `${chatMsgs.length} msgs`;
-      const box = document.getElementById('chatMsgsBox');
-      box.innerHTML = chatMsgs.map((m, idx) => `
-        <div class="msg-bubble ${m.isTeacher ? 'teacher' : ''}">
-          <div class="msg-meta">
-            <span>${m.sender}</span>
-            <span>${m.time} ${isAdmin() ? `<a href="#" onclick="delChat(${idx});return false;" style="color:#dc2626;margin-left:6px;">✕</a>` : ''}</span>
+    <!-- =========================================================
+         SCREEN 2: COURSES MANAGEMENT (CATALOG & MY COURSES)
+         ========================================================= -->
+    <section id="screen-courses" class="screen">
+      <div class="card">
+        <div class="sec-head">
+          <h2>🎓 Electrical Engineering Courses</h2>
+          <div class="pill-tabs" style="margin:0;">
+            <button class="pill active" onclick="filterCourses('ALL', this)">All Courses</button>
+            <button class="pill" onclick="filterCourses('MY', this)">My Purchased</button>
+            <button class="pill" onclick="filterCourses('FREE', this)">Free Courses</button>
+            <button class="pill" onclick="filterCourses('JE', this)">RRB / SSC / RSEB JE</button>
+            <button class="pill" onclick="filterCourses('GATE', this)">GATE / ESE / PSU</button>
           </div>
-          <div>${m.text}</div>
         </div>
-      `).join('');
-      box.scrollTop = box.scrollHeight;
-    }
+        <div class="grid-3" id="coursesGrid"></div>
+      </div>
+    </section>
 
-    function sendChatMsg() {
-      const inp = document.getElementById('chatInput');
-      const txt = inp.value.trim();
-      if (!txt) return;
-      inp.value = '';
-      chatMsgs.push({
-        id: 'm-' + Date.now(),
-        sender: isAdmin() ? 'Surendra Sir (Teacher)' : session.name,
-        isTeacher: isAdmin(),
-        text: txt,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      });
-      saveAll();
-      renderChat();
-    }
+    <!-- =========================================================
+         SCREEN 3: LIVE CLASSES
+         ========================================================= -->
+    <section id="screen-live" class="screen">
+      <div class="card">
+        <div class="sec-head">
+          <h2>🔴 Live Classes & Interactive Doubt Room</h2>
+          <div class="pill-tabs" style="margin:0;">
+            <button class="pill active" onclick="renderLiveClasses('all', this)">All Classes</button>
+            <button class="pill" onclick="renderLiveClasses('live', this)">🔴 Live Now</button>
+            <button class="pill" onclick="renderLiveClasses('upcoming', this)">🗓️ Upcoming</button>
+            <button class="pill" onclick="renderLiveClasses('completed', this)">📼 Recordings</button>
+          </div>
+        </div>
+        <div class="grid-2" id="liveClassesGrid"></div>
+      </div>
+    </section>
 
-    function delChat(idx) {
-      if (!isAdmin()) return;
-      chatMsgs.splice(idx, 1);
-      saveAll();
-      renderChat();
-    }
+    <!-- =========================================================
+         SCREEN 4: RECORDED VIDEO LECTURES
+         ========================================================= -->
+    <section id="screen-lectures" class="screen">
+      <div class="card">
+        <div class="sec-head">
+          <h2>🎬 Recorded Video Lectures & Playlists</h2>
+          <select id="lecSubjectFilter" onchange="renderLectures()" style="max-width:240px;">
+            <option value="ALL">All Electrical Subjects</option>
+            <option value="Electrical Machines">Electrical Machines</option>
+            <option value="Power Systems">Power Systems</option>
+            <option value="Network Theory">Network Theory</option>
+            <option value="Electrical Measurements">Electrical Measurements</option>
+            <option value="Power Electronics">Power Electronics</option>
+            <option value="Basic Electronics">Basic & Digital Electronics</option>
+          </select>
+        </div>
+        <div class="grid-3" id="lecturesGrid"></div>
+      </div>
+    </section>
 
-    // 3. ALAG TEST SERIES SECTION
-    let activeTestFilter = 'ALL';
-    function renderTestSeriesHub(filterExam) {
-      activeTestFilter = filterExam;
-      document.getElementById('testFilterChips').innerHTML = ['ALL', ...EXAMS].map(ex => `
-        <button type="button" class="chip ${activeTestFilter === ex ? 'active' : ''}" onclick="renderTestSeriesHub('${ex}')">${ex}</button>
-      `).join('');
+    <!-- =========================================================
+         SCREEN 5: STUDY MATERIAL & PDF LIBRARY
+         ========================================================= -->
+    <section id="screen-materials" class="screen">
+      <div class="card">
+        <div class="sec-head">
+          <h2>📄 Digital Study Material & PDF Library</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="text" id="pdfSearchInput" class="input" placeholder="Search notes, formulas, PYQs..." onkeyup="renderMaterials()" style="width:220px;" />
+            <select id="pdfCatFilter" onchange="renderMaterials()" style="width:175px;">
+              <option value="ALL">All Categories</option>
+              <option value="Handwritten Notes">Handwritten Notes</option>
+              <option value="Formula Sheets">Formula Sheets</option>
+              <option value="Short Tricks">Short Tricks</option>
+              <option value="Verified PYQs">Verified PYQs</option>
+              <option value="Bookmarked">⭐ Bookmarked</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-3" id="materialsGrid"></div>
+      </div>
+    </section>
 
-      const list = activeTestFilter === 'ALL' ? testSeries : testSeries.filter(t => t.exam === activeTestFilter);
-      document.getElementById('testSeriesGrid').innerHTML = list.map(t => `
-        <div class="course-card">
+    <!-- =========================================================
+         SCREEN 6: ONLINE TEST SERIES & SPECIAL RRB JE CBT-2
+         ========================================================= -->
+    <section id="screen-tests" class="screen">
+      <!-- Special RRB JE CBT-2 Banner -->
+      <div class="card" style="border-left:5px solid var(--gold);background:linear-gradient(135deg,#fff,#fefce8);">
+        <div class="sec-head">
           <div>
-            <div class="c-top">
-              <span class="c-tag">${t.exam}</span>
-              <span style="font-size:11.5px;font-weight:700;color:var(--muted);">${t.questions.length} Qs • ${t.durationMin} Min</span>
+            <span class="badge b-gold">SPECIAL FLAGSHIP TEST ENGINE</span>
+            <h2 style="margin-top:4px;">RRB JE CBT-2 Electrical Mock Test Series (TCS iON Pattern)</h2>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-purple" onclick="openErrorBook()">📕 Personal Error Book (<span id="errBookCount">0</span>)</button>
+            <button class="btn btn-navy" onclick="startWeakTopicTest()">🎯 Weak-Topic Auto Test</button>
+          </div>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
+          Features: 150 Qs (100 Technical + 15 GA/Current Affairs + 15 Physics & Chem + 10 Computers + 10 Environment) • 120 Mins • +1 / -0.33 Marking • Bilingual (EN/HI) • On-Screen Scientific Calculator • Live All-India Rank.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="sec-head">
+          <h2>📝 Available Mock Tests & Daily Practice</h2>
+          <div class="pill-tabs" style="margin:0;">
+            <button class="pill active" onclick="renderTestList('ALL', this)">All Tests</button>
+            <button class="pill" onclick="renderTestList('CBT2', this)">RRB JE CBT-2 Full</button>
+            <button class="pill" onclick="renderTestList('SUBJECT', this)">Subject Tests</button>
+            <button class="pill" onclick="renderTestList('DAILY', this)">Daily / Quick</button>
+          </div>
+        </div>
+        <div class="grid-3" id="testsGrid"></div>
+      </div>
+
+      <!-- All-India Leaderboard Card -->
+      <div class="card">
+        <div class="sec-head"><h2>🏆 Live All-India Student Leaderboard</h2><span class="badge b-green">Real-Time Rank</span></div>
+        <div style="overflow-x:auto;" id="mainLeaderboardBox"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 7: PERFORMANCE ANALYTICS & DOUBT SOLVING
+         ========================================================= -->
+    <section id="screen-analytics" class="screen">
+      <div class="grid-2">
+        <div class="card">
+          <div class="sec-head"><h2>📊 Subject-Wise Accuracy & Recommendations</h2></div>
+          <div id="subjectAnalyticsBox"></div>
+        </div>
+        <div class="card">
+          <div class="sec-head"><h2>❓ Ask a Doubt (Teacher Support)</h2></div>
+          <div class="form-group">
+            <label>Subject</label>
+            <select id="doubtSubject">
+              <option>Electrical Machines</option>
+              <option>Power Systems</option>
+              <option>Network Theory</option>
+              <option>Measurements & Instrumentation</option>
+              <option>Basic & Power Electronics</option>
+              <option>Non-Technical / General Awareness</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Your Doubt / Question</label>
+            <textarea id="doubtText" rows="3" placeholder="Type your concept or numerical doubt here..."></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="submitStudentDoubt()">Submit Doubt to Faculty</button>
+          <hr style="margin:14px 0;border:none;border-top:1px solid #e2e8f0;" />
+          <h3 style="font-size:13.5px;margin-bottom:8px;color:var(--navy);">Recent Doubts & Faculty Replies</h3>
+          <div id="doubtsListBox"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-head"><h2>📜 Past Test Attempts & Scorecards</h2></div>
+        <div style="overflow-x:auto;" id="attemptHistoryBox"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 8: STUDENT PROFILE & PURCHASE HISTORY
+         ========================================================= -->
+    <section id="screen-profile" class="screen">
+      <div class="grid-2">
+        <div class="card">
+          <div class="sec-head"><h2>👤 Student Profile & Account</h2><button class="btn btn-red btn-sm" onclick="logoutStudent()">Logout</button></div>
+          <div class="form-group"><label>Full Name</label><input id="profName" class="input" /></div>
+          <div class="form-group"><label>Mobile Number</label><input id="profPhone" class="input" /></div>
+          <div class="form-group"><label>Email Address</label><input id="profEmail" class="input" /></div>
+          <div class="form-group">
+            <label>Target Examination</label>
+            <select id="profExam">
+              <option>RRB JE Electrical</option>
+              <option>SSC JE Electrical</option>
+              <option>RSEB / RVUNL JEN Electrical</option>
+              <option>GATE & ESE Electrical</option>
+              <option>PSU Trainee Electrical</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="saveStudentProfile()">Save Profile Changes</button>
+        </div>
+
+        <div class="card">
+          <div class="sec-head"><h2>🧾 Course Enrollments & Payment Receipts</h2></div>
+          <div id="invoicesBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 9: COMPLETE ADMIN & FACULTY STUDIO
+         ========================================================= -->
+    <section id="screen-admin" class="screen">
+      <div class="card" style="background:var(--navy);color:#fff;">
+        <div class="sec-head" style="margin:0;">
+          <div>
+            <span class="badge b-gold">FACULTY & ADMIN CONTROL CENTER</span>
+            <h2 style="color:#fff;margin-top:4px;">Electrical Shine Institute — Admin Dashboard</h2>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="navTo('home')">← Exit Admin View</button>
+        </div>
+      </div>
+
+      <div class="pill-tabs">
+        <button class="pill active" onclick="switchAdminTab('adm-overview', this)">📊 Overview</button>
+        <button class="pill" onclick="switchAdminTab('adm-courses', this)">🎓 Courses & Videos</button>
+        <button class="pill" onclick="switchAdminTab('adm-live', this)">🔴 Live Class Control</button>
+        <button class="pill" onclick="switchAdminTab('adm-pdfs', this)">📄 Upload PDFs</button>
+        <button class="pill" onclick="switchAdminTab('adm-qbank', this)">🧠 Question Bank & Bulk Import</button>
+        <button class="pill" onclick="switchAdminTab('adm-students', this)">👥 Students & Doubts</button>
+        <button class="pill" onclick="switchAdminTab('adm-settings', this)">📢 Announcements & Links</button>
+      </div>
+
+      <div id="adm-overview" class="admin-pane card"></div>
+      <div id="adm-courses" class="admin-pane card" style="display:none;"></div>
+      <div id="adm-live" class="admin-pane card" style="display:none;"></div>
+      <div id="adm-pdfs" class="admin-pane card" style="display:none;"></div>
+      <div id="adm-qbank" class="admin-pane card" style="display:none;"></div>
+      <div id="adm-students" class="admin-pane card" style="display:none;"></div>
+      <div id="adm-settings" class="admin-pane card" style="display:none;"></div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="bnav-btn active" data-tab="home" onclick="navTo('home')"><span class="ico">🏠</span>Home</button>
+    <button class="bnav-btn" data-tab="courses" onclick="navTo('courses')"><span class="ico">🎓</span>Courses</button>
+    <button class="bnav-btn" data-tab="live" onclick="navTo('live')"><span class="ico">🔴</span>Live</button>
+    <button class="bnav-btn" data-tab="tests" onclick="navTo('tests')"><span class="ico">📝</span>Tests</button>
+    <button class="bnav-btn" data-tab="profile" onclick="navTo('profile')"><span class="ico">👤</span>Profile</button>
+  </nav>
+
+  <!-- =========================================================
+       CBT EXAM CONSOLE OVERLAY (TCS iON STYLE)
+       ========================================================= -->
+  <div id="cbtOverlay">
+    <div class="cbt-top">
+      <div>
+        <strong id="cbtExamTitle">RRB JE CBT-2 Mock Test</strong>
+        <div style="font-size:11px;color:#cbd5e1;" id="cbtUserLabel">Candidate: Aspirant</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-ghost btn-sm" onclick="toggleLang()" id="langToggleBtn">🌐 EN / HI</button>
+        <button class="btn btn-gold btn-sm" onclick="toggleCalc()">🧮 Scientific Calc</button>
+        <div class="cbt-timer" id="cbtTimerDisplay">120:00</div>
+        <button class="btn btn-red btn-sm" onclick="openSubmitConfirm()">Submit Test</button>
+      </div>
+    </div>
+
+    <div class="cbt-sec-bar" id="cbtSectionTabs"></div>
+
+    <div class="cbt-main">
+      <div class="cbt-qbox">
+        <div>
+          <div style="display:flex;justify-content:space-between;border-bottom:1px solid #e2e8f0;padding-bottom:8px;margin-bottom:12px;font-size:12.5px;font-weight:700;color:var(--navy);">
+            <span id="cbtQNum">Question 1 of 150</span>
+            <span id="cbtMarksTag">Marks: +1.00 | Negative: -0.33</span>
+          </div>
+          <div id="cbtQText" style="font-size:15px;line-height:1.58;margin-bottom:16px;font-weight:500;"></div>
+          <div id="cbtOptionsWrap"></div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid #e2e8f0;padding-top:12px;margin-top:16px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-outline" onclick="cbtClear()">Clear Response</button>
+            <button class="btn btn-purple" onclick="cbtReviewNext()">Mark for Review & Next</button>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline" onclick="cbtPrev()">◀ Previous</button>
+            <button class="btn btn-green" onclick="cbtSaveNext()">Save & Next ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pal-box">
+        <div style="font-weight:800;font-size:13.5px;color:var(--navy);margin-bottom:6px;">Question Palette</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:11px;padding-bottom:8px;border-bottom:1px solid #e2e8f0;">
+          <div><span style="color:var(--green);font-weight:900;">■</span> Answered (<span id="stCnt2">0</span>)</div>
+          <div><span style="color:var(--red);font-weight:900;">■</span> Not Answered (<span id="stCnt1">0</span>)</div>
+          <div><span style="color:#64748b;font-weight:900;">■</span> Not Visited (<span id="stCnt0">0</span>)</div>
+          <div><span style="color:var(--purple);font-weight:900;">■</span> Marked (<span id="stCnt3">0</span>)</div>
+        </div>
+        <div class="pal-grid" id="cbtPaletteGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ON-SCREEN SCIENTIFIC CALCULATOR -->
+  <div id="sciCalc">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;">
+      <span>Scientific Calculator (DEG)</span>
+      <button onclick="toggleCalc()" style="background:none;border:none;color:#fff;cursor:pointer;font-weight:700;">✕</button>
+    </div>
+    <input type="text" id="calcDisp" class="calc-screen" readonly value="0" />
+    <div class="calc-grid">
+      <button class="fn" onclick="calcFn('sin')">sin</button>
+      <button class="fn" onclick="calcFn('cos')">cos</button>
+      <button class="fn" onclick="calcFn('tan')">tan</button>
+      <button class="fn" onclick="calcFn('log')">log</button>
+      <button class="fn" onclick="calcFn('ln')">ln</button>
+      <button class="fn" onclick="calcFn('sqrt')">√x</button>
+      <button class="fn" onclick="calcFn('sq')">x²</button>
+      <button class="fn" onclick="calcFn('inv')">1/x</button>
+      <button onclick="calcAdd('(')">(</button>
+      <button onclick="calcAdd(')')">)</button>
+      <button onclick="calcAdd('7')">7</button>
+      <button onclick="calcAdd('8')">8</button>
+      <button onclick="calcAdd('9')">9</button>
+      <button class="op" onclick="calcBack()">⌫</button>
+      <button class="op" onclick="calcClear()">C</button>
+      <button onclick="calcAdd('4')">4</button>
+      <button onclick="calcAdd('5')">5</button>
+      <button onclick="calcAdd('6')">6</button>
+      <button class="op" onclick="calcAdd('*')">×</button>
+      <button class="op" onclick="calcAdd('/')">÷</button>
+      <button onclick="calcAdd('1')">1</button>
+      <button onclick="calcAdd('2')">2</button>
+      <button onclick="calcAdd('3')">3</button>
+      <button class="op" onclick="calcAdd('+')">+</button>
+      <button class="op" onclick="calcAdd('-')">−</button>
+      <button onclick="calcAdd('0')">0</button>
+      <button onclick="calcAdd('.')">.</button>
+      <button class="fn" onclick="calcAdd('3.14159')">π</button>
+      <button class="fn" onclick="calcAdd('**')">xʸ</button>
+      <button class="eq" onclick="calcEval()">=</button>
+    </div>
+  </div>
+
+  <!-- UNIVERSAL MODAL -->
+  <div id="universalModal" class="modal-bg">
+    <div class="modal-card">
+      <div class="modal-top">
+        <strong id="modalTitle" style="font-size:16px;color:var(--navy);">Modal</strong>
+        <button class="btn btn-outline btn-sm" onclick="closeModal()">✕ Close</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+<script>
+/* ============================================================================
+   1. CENTRALIZED BACKEND-READY DATA STORE (FIREBASE / SUPABASE SCHEMA READY)
+   ============================================================================ */
+const DB_KEY = 'ESI_PLATFORM_V1';
+
+const DEFAULT_DB = {
+  config: {
+    instituteName: 'Electrical Shine Institute',
+    website: 'www.electricalshine.in',
+    upiId: 'surendrakhinchi@ybl',
+    telegramChannel: 'https://t.me/electricalshineinstitue',
+    telegramGroup: 'https://t.me/electricalshineinstitue',
+    youtubeChannel: 'https://youtube.com/@electricalshineinstitute',
+    whatsappSupport: 'https://wa.me/919829000000',
+    adminPin: '2026'
+  },
+  currentUser: {
+    id: 'STU-101',
+    name: 'Surendra Kumar',
+    phone: '9829012345',
+    email: 'student@electricalshine.in',
+    targetExam: 'RRB JE Electrical',
+    role: 'student',
+    isGuest: false
+  },
+  enrolledCourseIds: ['CRS-FREE-1'],
+  watchProgress: {
+    'LEC-1': { sec: 840, total: 1800, completed: false }
+  },
+  bookmarkedPdfs: ['PDF-1'],
+  errorBook: [],
+  coupons: {
+    'ESI20': 20,
+    'RRBJE50': 50
+  },
+  orders: [
+    { id: 'INV-2026-001', courseTitle: 'Electrical Engineering Free Foundation Starter', amount: 0, method: 'Free Enrollment', date: '2026-12-01' }
+  ],
+  announcements: [
+    { id: 'ANN-1', title: 'RRB JE CBT-2 Special Live Test Series Live Now!', body: 'Attempt full 150-question bilingual mocks with scientific calculator and All-India Rank.', date: 'Today' },
+    { id: 'ANN-2', title: 'New Power Systems Protection Handwritten PDF Uploaded', body: 'Download the latest Circuit Breakers & Relays revision formula sheet from PDF Library.', date: 'Yesterday' },
+    { id: 'ANN-3', title: 'Daily 8:00 PM Live Doubt & PYQ Session on App & YouTube', body: 'Join directly from the Live Classes tab with real-time chat.', date: '2 days ago' }
+  ],
+  courses: [
+    {
+      id: 'CRS-RRB-CBT2',
+      title: 'RRB JE CBT-2 Electrical Complete Selection Batch',
+      category: 'JE',
+      price: 1499,
+      discountPrice: 499,
+      validityDays: 365,
+      isFree: false,
+      color: 'linear-gradient(135deg,#0f254a,#1d4ed8)',
+      desc: 'Complete Technical (100 Marks) + Non-Tech (50 Marks) coverage with 150-Q CBT-2 mock tests, live classes & PDF notes.',
+      syllabus: ['Electrical Circuits & Magnetic Circuits', 'Electrical Machines (DC, Transformer, Induction, Synchronous)', 'Power Systems, Switchgear & Protection', 'Measurements, Basic & Power Electronics', 'General Awareness, Physics, Chemistry, Computers & Environment']
+    },
+    {
+      id: 'CRS-SSC-JE',
+      title: 'SSC JE & RSEB JEN Electrical Master Course',
+      category: 'JE',
+      price: 1999,
+      discountPrice: 699,
+      validityDays: 365,
+      isFree: false,
+      color: 'linear-gradient(135deg,#1e3a8a,#0284c7)',
+      desc: 'Targeted batch for SSC JE Paper-1 & Paper-2 and Rajasthan RVUNL/RSEB JEN Electrical with numerical practice.',
+      syllabus: ['Network Theorems & AC Fundamentals', 'Transformers & 3-Phase Induction Motors', 'Transmission, Distribution & Estimation', 'Utilization & IE Rules', 'Rajasthan & India Technical GK']
+    },
+    {
+      id: 'CRS-GATE-ESE',
+      title: 'GATE & ESE Electrical Core Conceptual Booster',
+      category: 'GATE',
+      price: 2999,
+      discountPrice: 999,
+      validityDays: 540,
+      isFree: false,
+      color: 'linear-gradient(135deg,#312e81,#6d28d9)',
+      desc: 'In-depth analytical problem solving for GATE, ESE Prelims, and PSU (PGCIL, NTPC, NHPC, CIL) exams.',
+      syllabus: ['Power Electronics & Drives', 'Control Systems & Stability', 'Power System Analysis & Load Flow', 'Electrical Machines & Electromagnetic Fields']
+    },
+    {
+      id: 'CRS-FREE-1',
+      title: 'Electrical Engineering Free Foundation & Demo Pack',
+      category: 'FREE',
+      price: 0,
+      discountPrice: 0,
+      validityDays: 365,
+      isFree: true,
+      color: 'linear-gradient(135deg,#065f46,#16a34a)',
+      desc: 'Free starter course containing demo video lectures, formula sheets, and sample CBT mock tests.',
+      syllabus: ['Basic Electrical Laws & Phasors', 'Transformer Equivalent Circuit Demo', 'Formula Revision PDFs']
+    }
+  ],
+  liveClasses: [
+    {
+      id: 'LIVE-1',
+      title: 'Power Systems & Switchgear — RRB JE CBT-2 Numericals',
+      instructor: 'Surendra Sir',
+      time: 'Live Now • 8:00 PM IST',
+      status: 'live',
+      courseId: 'CRS-FREE-1',
+      videoId: 'dQw4w9WgXcQ',
+      chat: [
+        { user: 'Rakesh (Jaipur)', msg: 'Good evening Sir! Voice and board both are crystal clear.' },
+        { user: 'Priya (Delhi)', msg: 'Sir please explain Buchholz relay vs Differential relay.' },
+        { user: 'Surendra Sir (Faculty)', msg: 'Welcome everyone! Covering Buchholz and Merz-Price protection right now.' }
+      ]
+    },
+    {
+      id: 'LIVE-2',
+      title: '3-Phase Induction Motor Torque-Slip & Starting Methods',
+      instructor: 'Surendra Sir',
+      time: 'Tomorrow • 7:30 PM IST',
+      status: 'upcoming',
+      courseId: 'CRS-RRB-CBT2',
+      videoId: '',
+      chat: []
+    },
+    {
+      id: 'LIVE-3',
+      title: 'DC Machines Armature Reaction & Commutation (Recorded)',
+      instructor: 'Surendra Sir',
+      time: 'Completed • 1h 45m',
+      status: 'completed',
+      courseId: 'CRS-FREE-1',
+      videoId: 'dQw4w9WgXcQ',
+      chat: []
+    }
+  ],
+  lectures: [
+    { id: 'LEC-1', courseId: 'CRS-FREE-1', subject: 'Electrical Machines', chapter: 'Transformers', title: '01. Single-Phase Transformer Phasor Diagram & Losses', duration: '30:00', isDemo: true, pdfId: 'PDF-1', comments: ['Very clear explanation of core losses Sir!'] },
+    { id: 'LEC-2', courseId: 'CRS-RRB-CBT2', subject: 'Power Systems', chapter: 'Fault Analysis', title: '02. Symmetrical Components & Per-Unit Reactance Diagrams', duration: '42:15', isDemo: false, pdfId: 'PDF-2', comments: [] },
+    { id: 'LEC-3', courseId: 'CRS-RRB-CBT2', subject: 'Network Theory', chapter: 'Theorems', title: '03. Thevenin, Norton & Maximum Power Transfer PYQs', duration: '36:40', isDemo: false, pdfId: 'PDF-1', comments: [] },
+    { id: 'LEC-4', courseId: 'CRS-SSC-JE', subject: 'Electrical Measurements', chapter: 'Wattmeters', title: '04. Two-Wattmeter Method & Power Factor Measurement', duration: '28:50', isDemo: true, pdfId: 'PDF-3', comments: [] },
+    { id: 'LEC-5', courseId: 'CRS-GATE-ESE', subject: 'Power Electronics', chapter: 'Converters', title: '05. Single-Phase & Three-Phase Controlled Rectifiers', duration: '51:10', isDemo: false, pdfId: 'PDF-2', comments: [] }
+  ],
+  materials: [
+    {
+      id: 'PDF-1', title: 'Complete Electrical Machines Formula & Short Tricks Sheet', subject: 'Electrical Machines',
+      category: 'Formula Sheets', isFree: true, pages: 18,
+      previewText: '1. Transformer EMF Equation: E = 4.44 * f * N * Φm\n2. Condition for Max Efficiency: Core Loss (Pi) = Copper Loss (I²R)\n3. Induction Motor Rotor Copper Loss : Rotor Input : Gross Mechanical Power = s : 1 : (1 - s)\n4. Synchronous Speed Ns = 120f / P rpm.'
+    },
+    {
+      id: 'PDF-2', title: 'Power Systems Protection & Switchgear Handwritten Notes', subject: 'Power Systems',
+      category: 'Handwritten Notes', isFree: false, pages: 34,
+      previewText: '1. Buchholz Relay: Gas-actuated relay placed between main tank and conservator of oil-immersed transformers (>500 kVA).\n2. Making Capacity of Circuit Breaker = 2.55 × Symmetrical Breaking Capacity.\n3. Ferranti Effect occurs on lightly loaded long transmission lines (Vr > Vs).'
+    },
+    {
+      id: 'PDF-3', title: 'RRB JE & SSC JE Verified PYQ Capsule (2015–2024)', subject: 'Network Theory',
+      category: 'Verified PYQs', isFree: true, pages: 42,
+      previewText: 'Q1. Superposition theorem is valid only for linear bilateral networks (voltage & current, NOT power).\nQ2. At resonance in series RLC circuit, impedance Z = R (minimum) and power factor is unity.\nQ3. Quality factor Q = (1/R)√(L/C).'
+    }
+  ],
+  customQuestionBank: [],
+  attempts: [],
+  leaderboard: [
+    { name: 'Rakesh Sharma (Jaipur)', testTitle: 'RRB JE CBT-2 Full Mock 01', score: 118.67, acc: 86 },
+    { name: 'Priya Verma (Delhi)', testTitle: 'RRB JE CBT-2 Full Mock 01', score: 111.33, acc: 82 },
+    { name: 'Amit Meena (Sikar)', testTitle: 'RRB JE CBT-2 Full Mock 01', score: 104.00, acc: 79 }
+  ],
+  doubts: [
+    { id: 'DBT-1', student: 'Amit Meena', subject: 'Electrical Machines', text: 'Why is a transformer rated in kVA instead of kW?', reply: 'Copper loss depends on current (I) and core loss depends on voltage (V), so total loss depends on V×I (kVA) and is independent of load power factor.', status: 'Resolved' }
+  ],
+  studentsList: [
+    { id: 'STU-101', name: 'Surendra Kumar', phone: '9829012345', email: 'student@electricalshine.in', courses: ['CRS-FREE-1'] },
+    { id: 'STU-102', name: 'Rakesh Sharma', phone: '9414055667', email: 'rakesh@gmail.com', courses: ['CRS-RRB-CBT2', 'CRS-FREE-1'] },
+    { id: 'STU-103', name: 'Priya Verma', phone: '9811223344', email: 'priya@gmail.com', courses: ['CRS-RRB-CBT2'] }
+  ]
+};
+
+let store = JSON.parse(localStorage.getItem(DB_KEY) || 'null') || DEFAULT_DB;
+function saveStore() { localStorage.setItem(DB_KEY, JSON.stringify(store)); }
+
+function showToast(msg) {
+  const el = document.getElementById('toastBox');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(() => { el.style.display = 'none'; }, 3000);
+}
+
+/* ============================================================================
+   2. NAVIGATION & DASHBOARD RENDERING
+   ============================================================================ */
+function navTo(tab) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById('screen-' + tab);
+  if (target) target.classList.add('active');
+
+  document.querySelectorAll('.dnav-btn, .bnav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+
+  if (tab === 'home') renderHome();
+  if (tab === 'courses') renderCourses('ALL');
+  if (tab === 'live') renderLiveClasses('all');
+  if (tab === 'lectures') renderLectures();
+  if (tab === 'materials') renderMaterials();
+  if (tab === 'tests') renderTestsHub();
+  if (tab === 'analytics') renderAnalytics();
+  if (tab === 'profile') renderProfile();
+  if (tab === 'admin') renderAdminDashboard();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderHome() {
+  const u = store.currentUser;
+  document.getElementById('userTopBtn').textContent = u.isGuest ? '👤 Login / Register' : `👤 ${u.name.split(' ')[0]}`;
+  document.getElementById('welcomeHeading').textContent = `Welcome back, ${u.name}!`;
+  document.getElementById('welcomeRoleTag').textContent = `${u.targetExam.toUpperCase()} • ${u.isGuest ? 'FREE DEMO ACCESS' : 'VERIFIED STUDENT'}`;
+
+  // Live class strip
+  const live = store.liveClasses.find(c => c.status === 'live') || store.liveClasses[0];
+  if (live) {
+    document.getElementById('homeLiveBadge').textContent = live.status === 'live' ? 'LIVE CLASS ACTIVE NOW' : 'UPCOMING LIVE CLASS';
+    document.getElementById('homeLiveTitle').textContent = `${live.title} (${live.time})`;
+  }
+
+  // Performance KPIs
+  const atts = store.attempts;
+  document.getElementById('kpiTests').textContent = atts.length;
+  if (atts.length > 0) {
+    const avgAcc = Math.round(atts.reduce((a, b) => a + b.accuracy, 0) / atts.length);
+    const best = Math.max(...atts.map(a => a.score)).toFixed(2);
+    document.getElementById('kpiAcc').textContent = avgAcc + '%';
+    document.getElementById('kpiBest').textContent = best;
+    const myRank = store.leaderboard.findIndex(r => r.name.includes(u.name)) + 1;
+    document.getElementById('kpiRank').textContent = myRank > 0 ? `#${myRank}` : '#4';
+  }
+
+  // Continue watching
+  const cwLec = store.lectures[0];
+  const prog = store.watchProgress[cwLec.id] || { sec: 420, total: 1800 };
+  const pct = Math.min(100, Math.round((prog.sec / prog.total) * 100));
+  document.getElementById('continueWatchingBox').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+      <div>
+        <span class="badge b-blue">${cwLec.subject}</span>
+        <div style="font-weight:700;font-size:14px;margin-top:4px;">${cwLec.title}</div>
+        <div style="font-size:11.5px;color:var(--muted);">Watched ${pct}% • Resume where you left off</div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openLecturePlayer('${cwLec.id}')">▶ Resume</button>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+  `;
+
+  // Announcements
+  document.getElementById('homeAnnouncementsBox').innerHTML = store.announcements.slice(0, 3).map(a => `
+    <div style="border-bottom:1px solid #e2e8f0;padding:8px 0;">
+      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--navy);">
+        <span>${a.title}</span><span style="font-size:11px;color:var(--muted);">${a.date}</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-top:2px;">${a.body}</div>
+    </div>
+  `).join('');
+
+  // Social Links
+  const cfg = store.config;
+  document.getElementById('socialLinksGrid').innerHTML = `
+    <a href="${cfg.telegramChannel}" target="_blank" class="btn btn-primary" style="background:#0088cc;">✈️ Telegram Channel</a>
+    <a href="${cfg.telegramGroup}" target="_blank" class="btn btn-outline">💬 Telegram Doubt Group</a>
+    <a href="${cfg.youtubeChannel}" target="_blank" class="btn btn-red">▶️ YouTube Channel</a>
+    <button class="btn btn-green" onclick="sharePlatform()">🔗 Share App with Friends</button>
+  `;
+}
+
+function sharePlatform() {
+  const txt = `Join Electrical Shine Institute (${store.config.website}) for RRB JE, SSC JE, RSEB JEN & GATE Electrical Live Classes, PDF Notes & CBT Mock Tests!`;
+  if (navigator.share) {
+    navigator.share({ title: 'Electrical Shine Institute', text: txt, url: window.location.href });
+  } else {
+    navigator.clipboard?.writeText(txt);
+    showToast('Institute link copied! Share with your friends on WhatsApp/Telegram.');
+  }
+}
+
+/* ============================================================================
+   3. AUTHENTICATION (LOGIN / REGISTRATION / OTP / PASSWORD RESET)
+   ============================================================================ */
+function openAuthOrProfile() {
+  if (!store.currentUser.isGuest) {
+    navTo('profile');
+    return;
+  }
+  openAuthModal();
+}
+
+function openAuthModal() {
+  document.getElementById('modalTitle').textContent = 'Student Login & Registration — Electrical Shine Institute';
+  document.getElementById('modalBody').innerHTML = `
+    <div class="pill-tabs">
+      <button class="pill active" id="tabLoginPill" onclick="toggleAuthMode('login')">Student Login</button>
+      <button class="pill" id="tabRegPill" onclick="toggleAuthMode('reg')">New Registration</button>
+      <button class="pill" id="tabOtpPill" onclick="toggleAuthMode('otp')">Mobile OTP Login</button>
+    </div>
+    <div id="authFormWrap"></div>
+  `;
+  toggleAuthMode('login');
+  document.getElementById('universalModal').style.display = 'flex';
+}
+
+function toggleAuthMode(mode) {
+  ['tabLoginPill', 'tabRegPill', 'tabOtpPill'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+  const wrap = document.getElementById('authFormWrap');
+  if (mode === 'login') {
+    document.getElementById('tabLoginPill').classList.add('active');
+    wrap.innerHTML = `
+      <div class="form-group"><label>Email or Mobile Number</label><input id="authId" class="input" value="student@electricalshine.in" /></div>
+      <div class="form-group"><label>Password</label><input id="authPass" type="password" class="input" value="123456" /></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <label style="font-size:12px;"><input type="checkbox" checked /> Remember Login</label>
+        <button class="btn btn-outline btn-sm" onclick="showToast('Password reset link sent to your registered email!')">Forgot Password?</button>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="completeLogin()">Login to Dashboard</button>
+    `;
+  } else if (mode === 'reg') {
+    document.getElementById('tabRegPill').classList.add('active');
+    wrap.innerHTML = `
+      <div class="form-group"><label>Full Name</label><input id="regName" class="input" placeholder="Enter your full name" /></div>
+      <div class="form-group"><label>Mobile Number (+91)</label><input id="regPhone" class="input" placeholder="10-digit mobile number" /></div>
+      <div class="form-group"><label>Email Address</label><input id="regEmail" class="input" placeholder="you@example.com" /></div>
+      <div class="form-group"><label>Target Exam</label>
+        <select id="regExam"><option>RRB JE Electrical</option><option>SSC JE Electrical</option><option>RSEB JEN Electrical</option><option>GATE & ESE Electrical</option></select>
+      </div>
+      <div class="form-group"><label>Create Password</label><input id="regPass" type="password" class="input" placeholder="Minimum 6 characters" /></div>
+      <button class="btn btn-green" style="width:100%;" onclick="completeRegister()">Create Account & Start Learning</button>
+    `;
+  } else {
+    document.getElementById('tabOtpPill').classList.add('active');
+    wrap.innerHTML = `
+      <div class="form-group"><label>Mobile Number (+91)</label><input id="otpMobile" class="input" placeholder="9829012345" /></div>
+      <button class="btn btn-outline btn-sm" style="margin-bottom:10px;" onclick="showToast('Demo OTP sent: 482910')">Send 6-Digit OTP</button>
+      <div class="form-group"><label>Enter OTP</label><input id="otpCode" class="input" value="482910" /></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="completeLogin()">Verify OTP & Login</button>
+    `;
+  }
+}
+
+function completeLogin() {
+  store.currentUser.isGuest = false;
+  saveStore();
+  closeModal();
+  renderHome();
+  showToast(`Welcome back, ${store.currentUser.name}!`);
+}
+
+function completeRegister() {
+  const name = document.getElementById('regName').value.trim() || 'New Aspirant';
+  const phone = document.getElementById('regPhone').value.trim() || '9800000000';
+  const email = document.getElementById('regEmail').value.trim() || 'aspirant@electricalshine.in';
+  const targetExam = document.getElementById('regExam').value;
+  store.currentUser = { id: 'STU-' + Date.now().toString().slice(-4), name, phone, email, targetExam, role: 'student', isGuest: false };
+  store.studentsList.push({ id: store.currentUser.id, name, phone, email, courses: ['CRS-FREE-1'] });
+  saveStore();
+  closeModal();
+  renderHome();
+  showToast('Registration successful! Free Starter Course unlocked.');
+}
+
+function logoutStudent() {
+  store.currentUser.isGuest = true;
+  saveStore();
+  navTo('home');
+  openAuthModal();
+}
+
+/* ============================================================================
+   4. COURSES & RAZORPAY / UPI ENROLLMENT ENGINE
+   ============================================================================ */
+let currentCourseFilter = 'ALL';
+function filterCourses(cat, btn) {
+  currentCourseFilter = cat;
+  if (btn) {
+    btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  renderCourses(cat);
+}
+
+function renderCourses(cat = currentCourseFilter) {
+  let list = store.courses;
+  if (cat === 'MY') list = list.filter(c => store.enrolledCourseIds.includes(c.id));
+  else if (cat === 'FREE') list = list.filter(c => c.isFree);
+  else if (cat !== 'ALL') list = list.filter(c => c.category === cat);
+
+  const grid = document.getElementById('coursesGrid');
+  if (!list.length) {
+    grid.innerHTML = '<p style="color:var(--muted);font-size:13px;">No courses in this filter yet.</p>';
+    return;
+  }
+
+  grid.innerHTML = list.map(c => {
+    const enrolled = c.isFree || store.enrolledCourseIds.includes(c.id);
+    return `
+      <div class="card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div class="course-banner-box" style="background:${c.color};">
+            <div style="display:flex;justify-content:space-between;">
+              <span class="badge b-gold">${c.category}</span>
+              <span class="badge ${enrolled ? 'b-green' : 'b-blue'}">${enrolled ? '✓ ENROLLED' : c.validityDays + ' Days'}</span>
             </div>
-            <div class="c-title">${t.title}</div>
-            <div class="c-sub">Real CBT Interface • +1 / -0.33 Negative Marking • Instant Scorecard</div>
+            <strong style="font-size:14.5px;line-height:1.3;">${c.title}</strong>
           </div>
-          <button type="button" class="btn btn-full btn-blue" onclick="startCbt('${t.id}')">Start CBT Test</button>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">${c.desc}</p>
         </div>
-      `).join('');
-    }
-
-    let cbtTest = null, cbtIdx = 0, cbtAnswers = [], cbtSeconds = 0, cbtInterval = null;
-
-    function startCbt(tid) {
-      const t = testSeries.find(x => x.id === tid);
-      if (!t || !t.questions.length) return;
-      cbtTest = t;
-      cbtIdx = 0;
-      cbtAnswers = new Array(t.questions.length).fill(null);
-      cbtSeconds = (t.durationMin || 45) * 60;
-      document.getElementById('cbtTitle').textContent = t.title;
-      document.getElementById('cbtSubView').classList.add('open');
-      clearInterval(cbtInterval);
-      cbtInterval = setInterval(() => {
-        cbtSeconds--;
-        if (cbtSeconds <= 0) {
-          submitCbt();
-          return;
-        }
-        const m = String(Math.floor(cbtSeconds / 60)).padStart(2, '0');
-        const s = String(cbtSeconds % 60).padStart(2, '0');
-        document.getElementById('cbtTimer').textContent = `${m}:${s}`;
-      }, 1000);
-      renderCbtQuestion();
-    }
-
-    function renderCbtQuestion() {
-      const qObj = cbtTest.questions[cbtIdx];
-      document.getElementById('cbtBody').innerHTML = `
-        <div class="q-card">
-          <div style="font-size:12px;font-weight:800;color:var(--blue);margin-bottom:6px;">Question ${cbtIdx + 1} of ${cbtTest.questions.length}</div>
-          <div style="font-size:15px;font-weight:800;margin-bottom:10px;">${qObj.q}</div>
-          ${qObj.opts.map((op, i) => `
-            <button type="button" class="opt-btn ${cbtAnswers[cbtIdx] === i ? 'selected' : ''}" onclick="pickCbtOpt(${i})">
-              ${String.fromCharCode(65 + i)}. ${op}
-            </button>
-          `).join('')}
-        </div>
-        <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:14px;">
-          <button type="button" class="btn btn-outline" style="flex:1;padding:10px;" ${cbtIdx === 0 ? 'disabled' : ''} onclick="cbtIdx--;renderCbtQuestion()">← Previous</button>
-          <button type="button" class="btn btn-outline" style="flex:1;padding:10px;" onclick="cbtAnswers[cbtIdx]=null;renderCbtQuestion()">Clear</button>
-          <button type="button" class="btn btn-blue" style="flex:1;padding:10px;" onclick="if(cbtIdx < cbtTest.questions.length - 1){cbtIdx++;renderCbtQuestion();}else{submitCbt();}">
-            ${cbtIdx < cbtTest.questions.length - 1 ? 'Save & Next →' : 'Finish'}
-          </button>
-        </div>
-        <div class="q-card">
-          <div style="font-size:12px;font-weight:800;color:var(--primary);">Question Palette</div>
-          <div class="palette-grid">
-            ${cbtTest.questions.map((_, i) => `
-              <button type="button" class="pal-btn ${cbtAnswers[i] !== null ? 'ans' : ''} ${i === cbtIdx ? 'cur' : ''}" onclick="cbtIdx=${i};renderCbtQuestion()">${i + 1}</button>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function pickCbtOpt(i) {
-      cbtAnswers[cbtIdx] = i;
-      renderCbtQuestion();
-    }
-
-    function submitCbt() {
-      clearInterval(cbtInterval);
-      let correct = 0, wrong = 0, unattempted = 0;
-      cbtTest.questions.forEach((q, i) => {
-        if (cbtAnswers[i] === null) unattempted++;
-        else if (cbtAnswers[i] === q.ans) correct++;
-        else wrong++;
-      });
-      const net = (correct - wrong / 3).toFixed(2);
-      document.getElementById('cbtBody').innerHTML = `
-        <div class="q-card">
-          <h3 style="color:var(--primary);margin-bottom:8px;">📊 ${cbtTest.title} — Scorecard</h3>
-          <p style="font-size:18px;font-weight:800;color:var(--green);margin-bottom:8px;">Net Score: ${net} / ${cbtTest.questions.length}</p>
-          <p style="font-size:13px;">✅ Correct: <strong>${correct}</strong> • ❌ Wrong: <strong>${wrong}</strong> • ⚪ Unattempted: <strong>${unattempted}</strong></p>
-          <button type="button" class="btn btn-full btn-blue" style="margin-top:14px;" onclick="exitCbt()">Back to Test Series</button>
-        </div>
-      `;
-    }
-
-    function exitCbt() {
-      clearInterval(cbtInterval);
-      document.getElementById('cbtSubView').classList.remove('open');
-    }
-
-    // 4. MY BUY
-    function renderMyBuy() {
-      const mine = orders.filter(o => o.email === session.email);
-      document.getElementById('myBuyList').innerHTML = mine.length
-        ? `<div class="course-grid">${mine.map(o => `
-            <div class="course-card">
-              <div>
-                <span class="c-tag">${o.exam}</span>
-                <div class="c-title" style="margin-top:6px;">${o.title}</div>
-                <div class="c-sub">Paid ₹${o.amount} • Ref: ${o.utr} • ${o.date}</div>
-              </div>
-              <button type="button" class="btn btn-blue" onclick="openFolder('${o.exam}')">Open ${o.exam} Batch</button>
-            </div>`).join('')}</div>`
-        : `<div class="panel-card"><p style="font-size:13px;color:var(--muted);">Abhi koi course buy nahi kiya gaya hai. Home par jaakar Demo dekhein aur Buy karein.</p></div>`;
-    }
-
-    // FOLDER EXPLORER
-    let curFolder = 'GATE', curSub = 'lectures';
-    function openFolder(ex) {
-      curFolder = ex;
-      document.getElementById('subFolderTitle').textContent = `📁 ${ex}`;
-      document.getElementById('folderSubView').classList.add('open');
-      renderFolderTab('lectures');
-    }
-    function closeFolder() { document.getElementById('folderSubView').classList.remove('open'); }
-    function renderFolderTab(sub) {
-      curSub = sub;
-      ['lectures', 'pdfs', 'pyqs', 'mocks'].forEach(t => document.getElementById('tab-' + t).classList.toggle('active', t === sub));
-      const list = (folders[curFolder] && folders[curFolder][sub]) || [];
-      document.getElementById('subFolderItems').innerHTML = list.length
-        ? list.map(it => `
-            <div class="res-card">
-              <div style="min-width:0;"><h5>${it.title}</h5><span>${it.url}</span></div>
-              <a class="btn btn-blue" style="padding:8px 12px;font-size:12px;" href="${fixUrl(it.url)}" target="_blank" rel="noopener noreferrer">Open</a>
-            </div>`).join('')
-        : `<div class="res-card"><span>${curFolder} → ${sub} abhi empty hai.</span></div>`;
-    }
-
-    // 5. HIDDEN ADMIN CMS (ONLY MOUNTED FOR ADMIN EMAILS)
-    function mountAdminCms() {
-      document.getElementById('view-admin').innerHTML = `
-        <div class="sec-hdr"><h3>⚙️ Admin CMS (Hidden From Students)</h3></div>
-
-        <div class="panel-card">
-          <h4 style="font-size:14px;color:var(--primary);margin-bottom:8px;">1. YouTube, Telegram & Live Class Links</h4>
-          <div id="cmsLinkMsg" class="status-banner"></div>
-          <input type="url" id="admYt" class="inp" placeholder="YouTube Channel URL" />
-          <input type="url" id="admTg" class="inp" placeholder="Telegram Channel URL" />
-          <input type="text" id="admLiveTitle" class="inp" placeholder="Live Class Title" />
-          <input type="url" id="admYtLive" class="inp" placeholder="YouTube Live Embed URL" />
-          <input type="url" id="admAppLive" class="inp" placeholder="In-App Live Stream URL" />
-          <button class="btn btn-full btn-blue" onclick="saveAdminConfig()">Save All Links & Live Settings</button>
-        </div>
-
-        <div class="panel-card">
-          <h4 style="font-size:14px;color:var(--primary);margin-bottom:8px;">2. Add / Edit Course</h4>
-          <div id="cmsCourseMsg" class="status-banner"></div>
-          <input type="hidden" id="editCId" />
-          <select id="admCExam" class="inp">${EXAMS.map(e => `<option value="${e}">${e}</option>`).join('')}</select>
-          <input type="text" id="admCTitle" class="inp" placeholder="Course Title" />
-          <input type="number" id="admCPrice" class="inp" placeholder="Price ₹" />
-          <input type="url" id="admCDemo" class="inp" placeholder="Demo Link" />
-          <button class="btn btn-full btn-green" onclick="saveAdminCourse()">Save Course</button>
-          <div id="admCourseList"></div>
-        </div>
-
-        <div class="panel-card">
-          <h4 style="font-size:14px;color:var(--primary);margin-bottom:8px;">3. Add / Edit Item in Exam Folder</h4>
-          <div id="cmsFolderMsg" class="status-banner"></div>
-          <input type="hidden" id="editFEx" /><input type="hidden" id="editFSub" /><input type="hidden" id="editFIdx" />
-          <select id="admFEx" class="inp">${EXAMS.map(e => `<option value="${e}">${e}</option>`).join('')}</select>
-          <select id="admFSub" class="inp">
-            <option value="lectures">Lectures</option><option value="pdfs">PDFs</option>
-            <option value="pyqs">PYQs</option><option value="mocks">Mocks</option>
-          </select>
-          <input type="text" id="admFTitle" class="inp" placeholder="Title" />
-          <input type="url" id="admFUrl" class="inp" placeholder="URL" />
-          <button class="btn btn-full btn-navy" onclick="saveAdminFolderItem()">Save Folder Item</button>
-          <div id="admFolderList"></div>
-        </div>
-
-        <div class="panel-card">
-          <h4 style="font-size:14px;color:var(--primary);margin-bottom:8px;">4. Add MCQ to Test Series</h4>
-          <div id="cmsTestMsg" class="status-banner"></div>
-          <select id="admTId" class="inp">${testSeries.map(t => `<option value="${t.id}">${t.exam} — ${t.title}</option>`).join('')}</select>
-          <input type="text" id="admTq" class="inp" placeholder="Question Text" />
-          <input type="text" id="admTo0" class="inp" placeholder="Option A" />
-          <input type="text" id="admTo1" class="inp" placeholder="Option B" />
-          <input type="text" id="admTo2" class="inp" placeholder="Option C" />
-          <input type="text" id="admTo3" class="inp" placeholder="Option D" />
-          <select id="admTans" class="inp">
-            <option value="0">Correct: Option A</option><option value="1">Correct: Option B</option>
-            <option value="2">Correct: Option C</option><option value="3">Correct: Option D</option>
-          </select>
-          <button class="btn btn-full btn-blue" onclick="addAdminMcq()">Add Question to Test</button>
-        </div>
-
-        <div class="panel-card">
-          <h4 style="font-size:14px;color:var(--primary);">5. Student Purchases (${orders.length})</h4>
-          <div id="admOrdersList"></div>
-        </div>
-      `;
-      renderAdminLists();
-    }
-
-    function showCmsMsg(id, txt) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.textContent = txt;
-      el.className = 'status-banner status-ok';
-    }
-
-    function renderAdminLists() {
-      if (!isAdmin()) return;
-      document.getElementById('admYt').value = config.yt;
-      document.getElementById('admTg').value = config.tg;
-      document.getElementById('admLiveTitle').value = config.liveTitle;
-      document.getElementById('admYtLive').value = config.ytLiveUrl;
-      document.getElementById('admAppLive').value = config.appLiveUrl;
-
-      document.getElementById('admCourseList').innerHTML = courses.map(c => `
-        <div class="row-item">
-          <div><strong>${c.title}</strong><small>${c.exam} • ₹${c.price}</small></div>
-          <div style="display:flex;gap:5px;">
-            <button class="btn btn-blue sm-btn" onclick="editAdminCourse('${c.id}')">Edit</button>
-            <button class="btn btn-red sm-btn" onclick="delAdminCourse('${c.id}')">Del</button>
-          </div>
-        </div>`).join('');
-
-      const rows = [];
-      EXAMS.forEach(ex => ['lectures', 'pdfs', 'pyqs', 'mocks'].forEach(sub => {
-        (folders[ex][sub] || []).forEach((it, idx) => rows.push(`
-          <div class="row-item">
-            <div><strong>${it.title}</strong><small>${ex}/${sub}</small></div>
-            <div style="display:flex;gap:5px;">
-              <button class="btn btn-blue sm-btn" onclick="editAdminFItem('${ex}','${sub}',${idx})">Edit</button>
-              <button class="btn btn-red sm-btn" onclick="delAdminFItem('${ex}','${sub}',${idx})">Del</button>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <div>
+              ${c.isFree ? '<strong style="color:var(--green);font-size:16px;">FREE</strong>' :
+              `<strong style="font-size:17px;color:var(--navy);">₹${c.discountPrice}</strong> <span style="text-decoration:line-through;font-size:12px;color:var(--muted);">₹${c.price}</span>`}
             </div>
-          </div>`));
-      }));
-      document.getElementById('admFolderList').innerHTML = rows.join('');
+            <button class="btn btn-outline btn-sm" onclick="openCourseDetails('${c.id}')">Syllabus</button>
+          </div>
+          ${enrolled
+            ? `<button class="btn btn-green" style="width:100%;" onclick="navTo('lectures')">Open Course Content ▶</button>`
+            : `<button class="btn btn-primary" style="width:100%;" onclick="openCheckout('${c.id}')">Enroll / Buy Now</button>`}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
 
-      document.getElementById('admOrdersList').innerHTML = orders.length
-        ? orders.map(o => `<div class="row-item"><div><strong>${o.name} (${o.email})</strong><small>${o.title} • ₹${o.amount} • ${o.utr}</small></div></div>`).join('')
-        : '<p style="font-size:12px;color:var(--muted);margin-top:6px;">No orders yet.</p>';
+function openCourseDetails(cid) {
+  const c = store.courses.find(x => x.id === cid);
+  const enrolled = c.isFree || store.enrolledCourseIds.includes(c.id);
+  document.getElementById('modalTitle').textContent = c.title;
+  document.getElementById('modalBody').innerHTML = `
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">${c.desc}</p>
+    <h4 style="font-size:13.5px;color:var(--navy);margin-bottom:6px;">Included Syllabus & Modules:</h4>
+    <ul style="padding-left:18px;font-size:13px;line-height:1.7;margin-bottom:14px;">
+      ${c.syllabus.map(s => `<li>${s}</li>`).join('')}
+    </ul>
+    <div style="display:flex;justify-content:space-between;align-items:center;background:#f8fafc;padding:12px;border-radius:10px;">
+      <div><strong>Validity:</strong> ${c.validityDays} Days • <strong>Fee:</strong> ${c.isFree ? 'FREE' : '₹' + c.discountPrice}</div>
+      ${enrolled ? `<button class="btn btn-green" onclick="closeModal();navTo('lectures')">Start Learning</button>` : `<button class="btn btn-primary" onclick="openCheckout('${c.id}')">Proceed to Payment</button>`}
+    </div>
+  `;
+  document.getElementById('universalModal').style.display = 'flex';
+}
+
+function openCheckout(cid) {
+  const c = store.courses.find(x => x.id === cid);
+  window._checkoutCourse = c;
+  window._checkoutFinal = c.discountPrice;
+
+  document.getElementById('modalTitle').textContent = 'Secure Course Checkout — Razorpay / UPI';
+  document.getElementById('modalBody').innerHTML = `
+    <div style="background:#f8fafc;padding:12px;border-radius:10px;border:1px solid #cbd5e1;margin-bottom:12px;">
+      <div style="font-weight:800;color:var(--navy);">${c.title}</div>
+      <div style="font-size:12px;color:var(--muted);">Validity: ${c.validityDays} Days • Instant Activation</div>
+      <div style="font-size:18px;font-weight:900;color:var(--green);margin-top:6px;" id="checkoutPayAmt">Payable Amount: ₹${c.discountPrice}</div>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
+      <input id="couponInput" class="input" placeholder="Coupon Code (Try ESI20 or RRBJE50)" />
+      <button class="btn btn-navy" onclick="applyCoupon()">Apply</button>
+    </div>
+
+    <div class="form-group">
+      <label>Select Payment Method</label>
+      <select id="payMethod">
+        <option value="UPI (${store.config.upiId})">UPI / PhonePe / GPay (${store.config.upiId})</option>
+        <option value="Debit / Credit Card">Debit / Credit Card</option>
+        <option value="Net Banking">Net Banking</option>
+      </select>
+    </div>
+
+    <button class="btn btn-green" style="width:100%;padding:12px;font-size:14px;" onclick="confirmPayment('${c.id}')">
+      🔒 Pay & Unlock Course Instantly
+    </button>
+  `;
+  document.getElementById('universalModal').style.display = 'flex';
+}
+
+function applyCoupon() {
+  const code = document.getElementById('couponInput').value.trim().toUpperCase();
+  const discPct = store.coupons[code];
+  if (!discPct) {
+    showToast('Invalid coupon code. Try ESI20 or RRBJE50.');
+    return;
+  }
+  const orig = window._checkoutCourse.discountPrice;
+  const finalAmt = Math.max(1, Math.round(orig * (1 - discPct / 100)));
+  window._checkoutFinal = finalAmt;
+  document.getElementById('checkoutPayAmt').textContent = `Payable Amount: ₹${finalAmt} (${discPct}% Coupon Applied!)`;
+  showToast(`Coupon ${code} applied!`);
+}
+
+function confirmPayment(cid) {
+  const c = store.courses.find(x => x.id === cid);
+  const method = document.getElementById('payMethod').value;
+  if (!store.enrolledCourseIds.includes(cid)) store.enrolledCourseIds.push(cid);
+  store.orders.unshift({
+    id: 'INV-' + Date.now().toString().slice(-6),
+    courseTitle: c.title,
+    amount: window._checkoutFinal,
+    method,
+    date: new Date().toLocaleDateString()
+  });
+  saveStore();
+  closeModal();
+  renderCourses();
+  showToast(`Payment Successful! "${c.title}" unlocked.`);
+}
+
+/* ============================================================================
+   5. LIVE CLASSES & RECORDED VIDEO PLAYER
+   ============================================================================ */
+function renderLiveClasses(filter = 'all', btn) {
+  if (btn) {
+    btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  let list = store.liveClasses;
+  if (filter !== 'all') list = list.filter(c => c.status === filter);
+
+  document.getElementById('liveClassesGrid').innerHTML = list.map(lc => {
+    const badgeCls = lc.status === 'live' ? 'b-red' : (lc.status === 'upcoming' ? 'b-gold' : 'b-blue');
+    return `
+      <div class="card" style="margin:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span class="badge ${badgeCls}">${lc.status.toUpperCase()}</span>
+          <span style="font-size:12px;color:var(--muted);">${lc.time}</span>
+        </div>
+        <h3 style="font-size:15px;color:var(--navy);margin-bottom:4px;">${lc.title}</h3>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Faculty: <strong>${lc.instructor}</strong></div>
+        ${lc.status === 'upcoming'
+          ? `<button class="btn btn-outline" onclick="showToast('Reminder set! You will be notified 10 mins before class.')">🔔 Set Class Reminder</button>`
+          : `<button class="btn ${lc.status === 'live' ? 'btn-red' : 'btn-primary'}" onclick="openLiveClassroom('${lc.id}')">${lc.status === 'live' ? '🔴 Join Live Classroom' : '▶ Watch Recording'}</button>`}
+      </div>
+    `;
+  }).join('');
+}
+
+function joinActiveLiveClass() {
+  const live = store.liveClasses.find(c => c.status === 'live') || store.liveClasses[0];
+  if (live) openLiveClassroom(live.id);
+}
+
+function openLiveClassroom(id) {
+  const lc = store.liveClasses.find(c => c.id === id);
+  window._activeLiveId = id;
+  document.getElementById('modalTitle').textContent = `🔴 Live Classroom — ${lc.title}`;
+  document.getElementById('modalBody').innerHTML = `
+    <div style="background:#0f172a;color:#fff;border-radius:10px;padding:18px;text-align:center;margin-bottom:12px;">
+      <div style="font-size:12px;color:#38bdf8;font-weight:700;">IN-APP HD STREAMING PLAYER • AUTO ATTENDANCE MARKED ✓</div>
+      <div style="font-size:16px;font-weight:800;margin:8px 0;">${lc.title}</div>
+      <div style="font-size:12px;color:#cbd5e1;margin-bottom:12px;">Instructor: ${lc.instructor} • Interactive Whiteboard & Screen Share Active</div>
+      <a href="${store.config.youtubeChannel}" target="_blank" class="btn btn-red btn-sm">▶ Open Backup Stream on YouTube</a>
+    </div>
+
+    <div style="font-weight:800;font-size:13px;color:var(--navy);margin-bottom:6px;">💬 Live Class Doubt Chat</div>
+    <div id="liveChatFeed" style="max-height:180px;overflow-y:auto;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin-bottom:8px;">
+      ${lc.chat.map(m => `<div style="font-size:12.5px;margin-bottom:6px;"><strong>${m.user}:</strong> ${m.msg}</div>`).join('')}
+    </div>
+    <div style="display:flex;gap:8px;">
+      <input id="liveChatInput" class="input" placeholder="Ask a live doubt to Sir..." />
+      <button class="btn btn-primary" onclick="sendLiveChat()">Send</button>
+    </div>
+  `;
+  document.getElementById('universalModal').style.display = 'flex';
+}
+
+function sendLiveChat() {
+  const txt = document.getElementById('liveChatInput').value.trim();
+  if (!txt) return;
+  const lc = store.liveClasses.find(c => c.id === window._activeLiveId);
+  lc.chat.push({ user: store.currentUser.name, msg: txt });
+  saveStore();
+  openLiveClassroom(lc.id);
+}
+
+function renderLectures() {
+  const sub = document.getElementById('lecSubjectFilter').value;
+  let list = store.lectures;
+  if (sub !== 'ALL') list = list.filter(l => l.subject === sub);
+
+  document.getElementById('lecturesGrid').innerHTML = list.map(l => {
+    const unlocked = l.isDemo || store.enrolledCourseIds.includes(l.courseId);
+    const prog = store.watchProgress[l.id] || { completed: false };
+    return `
+      <div class="card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+            <span class="badge b-blue">${l.subject}</span>
+            <span class="badge ${unlocked ? 'b-green' : 'b-red'}">${l.isDemo ? 'FREE DEMO' : (unlocked ? 'UNLOCKED' : 'LOCKED')}</span>
+          </div>
+          <div style="font-weight:700;font-size:14px;color:var(--navy);margin-bottom:4px;">${l.title}</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">Chapter: ${l.chapter} • Duration: ${l.duration} ${prog.completed ? '• ✓ Completed' : ''}</div>
+        </div>
+        ${unlocked
+          ? `<button class="btn btn-primary" onclick="openLecturePlayer('${l.id}')">▶ Watch Lecture</button>`
+          : `<button class="btn btn-outline" onclick="openCheckout('${l.courseId}')">🔒 Unlock Course to Watch</button>`}
+      </div>
+    `;
+  }).join('');
+}
+
+function openLecturePlayer(lid) {
+  const l = store.lectures.find(x => x.id === lid);
+  window._activeLecId = lid;
+  document.getElementById('modalTitle').textContent = l.title;
+  document.getElementById('modalBody').innerHTML = `
+    <div style="background:#0f172a;color:#fff;border-radius:10px;padding:18px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span class="badge b-gold">${l.subject} • ${l.chapter}</span>
+        <select id="playSpeedSel" onchange="showToast('Playback speed set to ' + this.value)" style="width:auto;padding:4px 8px;font-size:12px;">
+          <option>1.0x Normal</option><option>0.75x</option><option>1.25x</option><option>1.5x</option><option>2.0x</option>
+        </select>
+      </div>
+      <div style="padding:26px 12px;text-align:center;background:#1e293b;border-radius:8px;margin-bottom:10px;">
+        <div style="font-size:28px;">🎬</div>
+        <div style="font-weight:700;margin-top:6px;">HD Recorded Lecture Stream (${l.duration})</div>
+        <div style="font-size:11.5px;color:#94a3b8;margin-top:4px;">Adaptive Low-Data Streaming • Progress Auto-Saved</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-green btn-sm" onclick="markLectureComplete('${l.id}')">✓ Mark Lecture Completed</button>
+        <button class="btn btn-gold btn-sm" onclick="openPdfReader('${l.pdfId}')">📄 Open Attached Lecture Notes</button>
+      </div>
+    </div>
+
+    <div style="font-weight:700;font-size:13px;margin-bottom:6px;">Student Doubts & Comments</div>
+    <div style="margin-bottom:8px;">
+      ${(l.comments || []).map(c => `<div style="font-size:12px;background:#f8fafc;padding:7px;border-radius:6px;margin-bottom:4px;">💬 ${c}</div>`).join('')}
+    </div>
+    <div style="display:flex;gap:8px;">
+      <input id="lecCommentInput" class="input" placeholder="Post a question on this lecture..." />
+      <button class="btn btn-primary" onclick="addLectureComment()">Post</button>
+    </div>
+  `;
+  document.getElementById('universalModal').style.display = 'flex';
+}
+
+function markLectureComplete(lid) {
+  store.watchProgress[lid] = { sec: 1800, total: 1800, completed: true };
+  saveStore();
+  renderLectures();
+  showToast('Lecture marked as completed!');
+}
+
+function addLectureComment() {
+  const txt = document.getElementById('lecCommentInput').value.trim();
+  if (!txt) return;
+  const l = store.lectures.find(x => x.id === window._activeLecId);
+  l.comments.push(`${store.currentUser.name}: ${txt}`);
+  saveStore();
+  openLecturePlayer(l.id);
+}
+
+/* ============================================================================
+   6. STUDY MATERIAL & ONLINE PDF READER
+   ============================================================================ */
+function renderMaterials() {
+  const q = (document.getElementById('pdfSearchInput')?.value || '').toLowerCase();
+  const cat = document.getElementById('pdfCatFilter')?.value || 'ALL';
+
+  let list = store.materials.filter(m =>
+    m.title.toLowerCase().includes(q) || m.subject.toLowerCase().includes(q)
+  );
+  if (cat === 'Bookmarked') list = list.filter(m => store.bookmarkedPdfs.includes(m.id));
+  else if (cat !== 'ALL') list = list.filter(m => m.category === cat);
+
+  document.getElementById('materialsGrid').innerHTML = list.map(m => {
+    const bookmarked = store.bookmarkedPdfs.includes(m.id);
+    const unlocked = m.isFree || store.enrolledCourseIds.length > 1;
+    return `
+      <div class="card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+            <span class="badge b-purple">${m.category}</span>
+            <button class="btn btn-outline btn-sm" onclick="toggleBookmark('${m.id}')">${bookmarked ? '⭐ Saved' : '☆ Bookmark'}</button>
+          </div>
+          <div style="font-weight:700;font-size:14px;color:var(--navy);margin-bottom:4px;">${m.title}</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">Subject: ${m.subject} • ${m.pages} Pages</div>
+        </div>
+        ${unlocked
+          ? `<button class="btn btn-primary" onclick="openPdfReader('${m.id}')">📖 Read & Download PDF</button>`
+          : `<button class="btn btn-outline" onclick="navTo('courses')">🔒 Enroll in Any Paid Course to Unlock</button>`}
+      </div>
+    `;
+  }).join('');
+}
+
+function toggleBookmark(pid) {
+  const idx = store.bookmarkedPdfs.indexOf(pid);
+  if (idx >= 0) store.bookmarkedPdfs.splice(idx, 1);
+  else store.bookmarkedPdfs.push(pid);
+  saveStore();
+  renderMaterials();
+}
+
+function openPdfReader(pid) {
+  const m = store.materials.find(x => x.id === pid) || store.materials[0];
+  document.getElementById('modalTitle').textContent = `📄 ${m.title}`;
+  document.getElementById('modalBody').innerHTML = `
+    <div style="background:#fefce8;border:1px solid #fde047;padding:14px;border-radius:10px;white-space:pre-line;font-size:13.5px;line-height:1.65;margin-bottom:12px;">
+      <strong>Electrical Shine Institute — Verified Study Sheet (${m.subject})</strong>\n\n${m.previewText}
+    </div>
+    <button class="btn btn-green" onclick="downloadStudySheet('${m.id}')">⬇️ Download Offline Study File</button>
+  `;
+  document.getElementById('universalModal').style.display = 'flex';
+}
+
+function downloadStudySheet(pid) {
+  const m = store.materials.find(x => x.id === pid);
+  const blob = new Blob([`${m.title}\nElectrical Shine Institute (${store.config.website})\n\n${m.previewText}`], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${m.title.replace(/\s+/g, '_')}.txt`;
+  a.click();
+  showToast('Study sheet downloaded!');
+}
+
+/* ============================================================================
+   7. ADVANCED RRB JE CBT-2 QUESTION BANK & EXAM ENGINE
+   ============================================================================ */
+const TECH_BANK = [
+  { sub: 'Electrical Machines', qEn: 'In a single-phase transformer, if the supply frequency is increased by 20% while keeping applied voltage constant, what happens to eddy-current loss and hysteresis loss?', qHi: 'एकल-फेज ट्रांसफार्मर में यदि प्रयुक्त वोल्टेज को स्थिर रखते हुए आवृत्ति 20% बढ़ा दी जाए, तो भंवर धारा हानि और शैथिल्य हानि पर क्या प्रभाव पड़ेगा?', oEn: ['Eddy-current loss remains constant; hysteresis loss decreases', 'Both eddy-current and hysteresis losses increase', 'Eddy-current loss increases; hysteresis loss remains constant', 'Both losses decrease'], oHi: ['भंवर धारा हानि स्थिर रहती है; शैथिल्य हानि घटती है', 'दोनों हानियाँ बढ़ती हैं', 'भंवर धारा हानि बढ़ती है; शैथिल्य हानि स्थिर रहती है', 'दोनों हानियाँ घटती हैं'], a: 0, exp: 'At constant V, Bm ∝ V/f. Eddy current loss Pe ∝ Bm²f² ∝ V² (independent of f). Hysteresis loss Ph ∝ f·Bm^1.6 ∝ V^1.6 · f^(-0.6), so Ph decreases.' },
+  { sub: 'Power Systems', qEn: 'Which relay is universally employed on oil-immersed transformers rated above 500 kVA to detect incipient internal faults?', qHi: '500 kVA से अधिक रेटिंग वाले तेल-डूबे ट्रांसफार्मर में आंतरिक दोषों का पता लगाने के लिए किस रिले का उपयोग किया जाता है?', oEn: ['Buchholz Relay', 'Mho Relay', 'Impedance Relay', 'Thermal Overload Relay'], oHi: ['बुखोल्ज़ रिले', 'मो रिले', 'प्रतिबाधा रिले', 'थर्मल ओवरलोड रिले'], a: 0, exp: 'Buchholz relay is a gas- and oil-actuated relay placed between the main tank and conservator.' },
+  { sub: 'Network Theory', qEn: 'A series RLC circuit has R = 10 Ω, L = 0.1 H, and C = 100 μF. Find the resonant frequency in rad/s and the Quality Factor (Q) at resonance.', qHi: 'एक श्रेणी RLC परिपथ में R = 10 Ω, L = 0.1 H और C = 100 μF है। अनुनाद आवृत्ति (rad/s) और क्वालिटी फैक्टर (Q) ज्ञात करें।', oEn: ['ω₀ = 316.2 rad/s, Q = 3.16', 'ω₀ = 100 rad/s, Q = 10', 'ω₀ = 316.2 rad/s, Q = 31.6', 'ω₀ = 500 rad/s, Q = 5.0'], oHi: ['ω₀ = 316.2 rad/s, Q = 3.16', 'ω₀ = 100 rad/s, Q = 10', 'ω₀ = 316.2 rad/s, Q = 31.6', 'ω₀ = 500 rad/s, Q = 5.0'], a: 0, exp: 'ω₀ = 1/√(LC) = 1/√(0.1 × 100×10⁻⁶) = 316.23 rad/s. Q = (ω₀L)/R = (316.23 × 0.1)/10 = 3.16.' },
+  { sub: 'Electrical Measurements', qEn: 'In the two-wattmeter method of 3-phase balanced power measurement, when the load power factor is 0.5 lagging, one wattmeter reads zero and the other reads:', qHi: 'तीन-फेज संतुलित शक्ति मापन की दो-वाटमीटर विधि में जब लोड पावर फैक्टर 0.5 पश्चगामी हो, तो एक वाटमीटर शून्य पढ़ता है और दूसरा क्या पढ़ेगा?', oEn: ['Total 3-phase active power', 'Half of total active power', 'Total reactive power', 'Negative of total power'], oHi: ['कुल तीन-फेज सक्रिय शक्ति', 'कुल सक्रिय शक्ति का आधा', 'कुल प्रतिघाती शक्ति', 'कुल शक्ति का ऋणात्मक'], a: 0, exp: 'At cosφ = 0.5 (φ = 60°), W2 = VL IL cos(30°+60°) = 0 and W1 = VL IL cos(30°−60°) = √3 VL IL cos60° = Total active power.' },
+  { sub: 'Electrical Machines', qEn: 'A 3-phase, 4-pole, 50 Hz induction motor runs at 1440 rpm at full load. Calculate the frequency of rotor induced EMF.', qHi: 'एक 3-फेज, 4-पोल, 50 Hz प्रेरण मोटर पूर्ण भार पर 1440 rpm पर चलती है। रोटर प्रेरित EMF की आवृत्ति ज्ञात करें।', oEn: ['2 Hz', '4 Hz', '50 Hz', '1.5 Hz'], oHi: ['2 Hz', '4 Hz', '50 Hz', '1.5 Hz'], a: 0, exp: 'Ns = 120×50/4 = 1500 rpm. Slip s = (1500 − 1440)/1500 = 0.04. Rotor frequency fr = s·f = 0.04 × 50 = 2 Hz.' },
+  { sub: 'Power Electronics', qEn: 'In a single-phase full-wave controlled bridge rectifier feeding a highly inductive continuous load at firing angle α = 60° with Vm = 325 V, the average output DC voltage is:', qHi: 'एकल-फेज पूर्ण-तरंग नियंत्रित ब्रिज रेक्टिफायर में α = 60° और Vm = 325 V पर औसत आउटपुट DC वोल्टेज क्या होगा?', oEn: ['103.45 V', '206.90 V', '179.18 V', '0 V'], oHi: ['103.45 V', '206.90 V', '179.18 V', '0 V'], a: 0, exp: 'Vdc = (2Vm / π) cosα = (2 × 325 / 3.1416) × cos60° = 206.9 × 0.5 = 103.45 V.' },
+  { sub: 'Power Systems', qEn: 'For a lossless overhead transmission line with inductance L = 1.0 mH/km and capacitance C = 0.01 μF/km, the Surge Impedance Loading (SIL) at 400 kV is:', qHi: 'L = 1.0 mH/km और C = 0.01 μF/km वाली हानिरहित संचरण लाइन के लिए 400 kV पर सर्ज प्रतिबाधा लोडिंग (SIL) कितनी होगी?', oEn: ['506 MW', '400 MW', '316 MW', '640 MW'], oHi: ['506 MW', '400 MW', '316 MW', '640 MW'], a: 0, exp: 'Zc = √(L/C) = √(10⁻³ / 10⁻⁸) = √10⁵ = 316.23 Ω. SIL = V² / Zc = 400² / 316.23 = 505.96 MW ≈ 506 MW.' },
+  { sub: 'Basic Electronics', qEn: 'How many 2-input NAND gates are required to implement a 2-input XOR gate?', qHi: 'एक 2-इनपुट XOR गेट बनाने के लिए न्यूनतम कितने 2-इनपुट NAND गेट की आवश्यकता होती है?', oEn: ['4', '3', '5', '2'], oHi: ['4', '3', '5', '2'], a: 0, exp: 'A minimum of 4 two-input NAND gates are required to construct an XOR gate.' }
+];
+
+const NONTECH_BANK = [
+  { sub: 'General Awareness', qEn: 'Which indigenous Automatic Train Protection (ATP) system is being deployed across Indian Railways routes under Mission Raftar?', qHi: 'मिशन रफ्तार के तहत भारतीय रेलवे मार्गों पर कौन सी स्वदेशी स्वचालित ट्रेन सुरक्षा प्रणाली तैनात की जा रही है?', oEn: ['Kavach 4.0', 'Netra ATP', 'Vajra Rail', 'Suraksha-X'], oHi: ['कवच 4.0', 'नेत्रा ATP', 'वज्र रेल', 'सुरक्षा-X'], a: 0, exp: 'Kavach 4.0 is India’s indigenous Automatic Train Protection (ATP) system.' },
+  { sub: 'General Awareness', qEn: 'Under PM Surya Ghar: Muft Bijli Yojana, up to how many units of free electricity per month are targeted for rooftop solar households?', qHi: 'पीएम सूर्य घर: मुफ्त बिजली योजना के तहत प्रति माह कितने यूनिट तक मुफ्त बिजली का लक्ष्य है?', oEn: ['300 units', '100 units', '200 units', '500 units'], oHi: ['300 यूनिट', '100 यूनिट', '200 यूनिट', '500 यूनिट'], a: 0, exp: 'PM Surya Ghar: Muft Bijli Yojana supports rooftop solar for up to 300 units/month free power.' },
+  { sub: 'Physics & Chemistry', qEn: 'What is the SI unit of electrical resistivity?', qHi: 'विद्युत प्रतिरोधकता (Resistivity) की SI इकाई क्या है?', oEn: ['Ohm-metre (Ω·m)', 'Ohm/metre', 'Siemens/metre', 'Volt/ampere'], oHi: ['ओम-मीटर (Ω·m)', 'ओम/मीटर', 'सीमेंस/मीटर', 'वोल्ट/एम्पीयर'], a: 0, exp: 'Resistivity ρ = R·A/l has SI unit Ω·m.' },
+  { sub: 'Computer Applications', qEn: 'Which protocol translates domain names like www.electricalshine.in into IP addresses?', qHi: 'कौन सा प्रोटोकॉल डोमेन नाम को IP एड्रेस में परिवर्तित करता है?', oEn: ['DNS', 'DHCP', 'ARP', 'SMTP'], oHi: ['DNS', 'DHCP', 'ARP', 'SMTP'], a: 0, exp: 'Domain Name System (DNS) resolves domain names to IP addresses.' },
+  { sub: 'Environment & Pollution', qEn: 'Which international protocol was signed in 1987 to phase out ozone-depleting substances like CFCs?', qHi: 'CFC जैसे ओजोन-क्षयकारी पदार्थों को समाप्त करने के लिए 1987 में किस प्रोटोकॉल पर हस्ताक्षर किए गए थे?', oEn: ['Montreal Protocol', 'Kyoto Protocol', 'Basel Convention', 'Ramsar Convention'], oHi: ['मॉन्ट्रियल प्रोटोकॉल', 'क्योटो प्रोटोकॉल', 'बेसल कन्वेंशन', 'रामसर कन्वेंशन'], a: 0, exp: 'The 1987 Montreal Protocol phases out ozone-depleting substances.' }
+];
+
+const TEST_CATALOG = [
+  { id: 'TST-CBT2-01', title: 'RRB JE CBT-2 Full-Length Mock 01 (150 Qs)', type: 'CBT2', totalQ: 150, mins: 120, isFree: true },
+  { id: 'TST-CBT2-02', title: 'RRB JE CBT-2 Full-Length Mock 02 (150 Qs)', type: 'CBT2', totalQ: 150, mins: 120, isFree: false },
+  { id: 'TST-CBT2-QUICK', title: 'RRB JE CBT-2 Express Mock (25 Mixed Qs)', type: 'DAILY', totalQ: 25, mins: 20, isFree: true },
+  { id: 'TST-SUB-MACH', title: 'Electrical Machines & Transformers Special Test', type: 'SUBJECT', totalQ: 30, mins: 25, isFree: true },
+  { id: 'TST-SUB-POW', title: 'Power Systems & Protection Numerical Test', type: 'SUBJECT', totalQ: 30, mins: 25, isFree: false }
+];
+
+function buildTestQuestions(testObj) {
+  const qs = [];
+  const total = testObj.totalQ;
+  const techCount = total === 150 ? 100 : Math.ceil(total * 0.7);
+
+  for (let i = 0; i < total; i++) {
+    // Include admin custom questions first if available
+    if (i < store.customQuestionBank.length) {
+      qs.push({ ...store.customQuestionBank[i], sec: i < techCount ? 0 : 1 });
+      continue;
     }
 
-    function saveAdminConfig() {
-      config.yt = fixUrl(document.getElementById('admYt').value);
-      config.tg = fixUrl(document.getElementById('admTg').value);
-      config.liveTitle = document.getElementById('admLiveTitle').value.trim() || 'EE Live Class';
-      config.ytLiveUrl = fixUrl(document.getElementById('admYtLive').value);
-      config.ytOpenUrl = config.yt;
-      config.appLiveUrl = fixUrl(document.getElementById('admAppLive').value);
-      saveAll();
-      renderHome();
-      setLiveMode(liveMode);
-      showCmsMsg('cmsLinkMsg', 'All links & live class updated!');
-    }
-
-    function saveAdminCourse() {
-      const exam = document.getElementById('admCExam').value;
-      const title = document.getElementById('admCTitle').value.trim();
-      const price = parseInt(document.getElementById('admCPrice').value, 10) || 199;
-      const demoUrl = fixUrl(document.getElementById('admCDemo').value);
-      const eid = document.getElementById('editCId').value;
-      if (!title) return;
-      if (eid) {
-        courses = courses.map(c => c.id === eid ? { ...c, exam, title, price, demoUrl } : c);
-        document.getElementById('editCId').value = '';
+    if (i < techCount) {
+      const base = TECH_BANK[i % TECH_BANK.length];
+      const variant = Math.floor(i / TECH_BANK.length);
+      if (variant > 0 && i % 3 === 0) {
+        const r1 = 4 + (i % 12), r2 = 6 + (i % 10), v = 24 + (i % 6) * 12;
+        const req = +((r1 * r2) / (r1 + r2)).toFixed(2);
+        const cur = +(v / req).toFixed(2);
+        qs.push({
+          sec: 0, sub: 'Network Theory',
+          qEn: `[Q.${i + 1}] Two resistors of ${r1} Ω and ${r2} Ω are connected in parallel across a ${v} V DC supply. Calculate total supply current.`,
+          qHi: `[प्र.${i + 1}] ${r1} Ω और ${r2} Ω के दो प्रतिरोधक ${v} V DC सप्लाई के समानांतर जुड़े हैं। कुल धारा ज्ञात करें।`,
+          oEn: [`${cur} A`, `${+(v / (r1 + r2)).toFixed(2)} A`, `${+(cur * 1.4).toFixed(2)} A`, `${+(v / r1).toFixed(2)} A`],
+          oHi: [`${cur} A`, `${+(v / (r1 + r2)).toFixed(2)} A`, `${+(cur * 1.4).toFixed(2)} A`, `${+(v / r1).toFixed(2)} A`],
+          a: 0,
+          exp: `Req = (${r1}×${r2})/(${r1}+${r2}) = ${req} Ω. Total current I = ${v}/${req} = ${cur} A.`
+        });
       } else {
-        courses.unshift({ id: 'c-' + Date.now(), exam, title, price, demoUrl });
+        qs.push({ sec: 0, ...base });
       }
-      saveAll();
-      document.getElementById('admCTitle').value = '';
-      renderHome();
-      renderAdminLists();
-      showCmsMsg('cmsCourseMsg', 'Course saved!');
-    }
-
-    function editAdminCourse(id) {
-      const c = courses.find(x => x.id === id);
-      if (!c) return;
-      document.getElementById('editCId').value = c.id;
-      document.getElementById('admCExam').value = c.exam;
-      document.getElementById('admCTitle').value = c.title;
-      document.getElementById('admCPrice').value = c.price;
-      document.getElementById('admCDemo').value = c.demoUrl;
-    }
-
-    function delAdminCourse(id) {
-      courses = courses.filter(x => x.id !== id);
-      saveAll();
-      renderHome();
-      renderAdminLists();
-    }
-
-    function saveAdminFolderItem() {
-      const ex = document.getElementById('admFEx').value;
-      const sub = document.getElementById('admFSub').value;
-      const title = document.getElementById('admFTitle').value.trim();
-      const url = fixUrl(document.getElementById('admFUrl').value);
-      const eEx = document.getElementById('editFEx').value;
-      const eSub = document.getElementById('editFSub').value;
-      const eIdx = document.getElementById('editFIdx').value;
-      if (!title) return;
-      if (eEx && eSub && eIdx !== '') {
-        folders[eEx][eSub].splice(parseInt(eIdx, 10), 1);
-        document.getElementById('editFEx').value = '';
-        document.getElementById('editFSub').value = '';
-        document.getElementById('editFIdx').value = '';
+    } else {
+      const nonIdx = i - techCount;
+      const base = NONTECH_BANK[nonIdx % NONTECH_BANK.length];
+      let secId = 1;
+      if (total === 150) {
+        if (i >= 115 && i < 130) secId = 2;
+        else if (i >= 130 && i < 140) secId = 3;
+        else if (i >= 140) secId = 4;
       }
-      folders[ex][sub].push({ title, url });
-      saveAll();
-      document.getElementById('admFTitle').value = '';
-      document.getElementById('admFUrl').value = '';
-      renderHome();
-      renderAdminLists();
-      showCmsMsg('cmsFolderMsg', `${ex} → ${sub} updated!`);
+      qs.push({ sec: secId, ...base });
     }
+  }
+  return qs;
+}
 
-    function editAdminFItem(ex, sub, idx) {
-      const it = folders[ex][sub][idx];
-      if (!it) return;
-      document.getElementById('editFEx').value = ex;
-      document.getElementById('editFSub').value = sub;
-      document.getElementById('editFIdx').value = String(idx);
-      document.getElementById('admFEx').value = ex;
-      document.getElementById('admFSub').value = sub;
-      document.getElementById('admFTitle').value = it.title;
-      document.getElementById('admFUrl').value = it.url;
-    }
+function renderTestsHub() {
+  document.getElementById('errBookCount').textContent = store.errorBook.length;
+  renderTestList('ALL');
+  renderMainLeaderboard();
+}
 
-    function delAdminFItem(ex, sub, idx) {
-      folders[ex][sub].splice(idx, 1);
-      saveAll();
-      renderHome();
-      renderAdminLists();
-    }
+function renderTestList(filter, btn) {
+  if (btn) {
+    btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  let list = TEST_CATALOG;
+  if (filter !== 'ALL') list = list.filter(t => t.type === filter);
 
-    function addAdminMcq() {
-      const tid = document.getElementById('admTId').value;
-      const q = document.getElementById('admTq').value.trim();
-      const opts = [
-        document.getElementById('admTo0').value.trim(),
-        document.getElementById('admTo1').value.trim(),
-        document.getElementById('admTo2').value.trim(),
-        document.getElementById('admTo3').value.trim()
-      ];
-      const ans = parseInt(document.getElementById('admTans').value, 10) || 0;
-      const t = testSeries.find(x => x.id === tid);
-      if (!t || !q || opts.some(o => !o)) return;
-      t.questions.push({ q, opts, ans });
-      saveAll();
-      ['admTq', 'admTo0', 'admTo1', 'admTo2', 'admTo3'].forEach(id => document.getElementById(id).value = '');
-      renderTestSeriesHub(activeTestFilter);
-      showCmsMsg('cmsTestMsg', 'New question added to ' + t.title);
+  document.getElementById('testsGrid').innerHTML = list.map(t => {
+    const unlocked = t.isFree || store.enrolledCourseIds.includes('CRS-RRB-CBT2');
+    return `
+      <div class="card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+            <span class="badge ${t.type === 'CBT2' ? 'b-gold' : 'b-blue'}">${t.type}</span>
+            <span class="badge ${unlocked ? 'b-green' : 'b-red'}">${t.isFree ? 'FREE LIVE' : (unlocked ? 'UNLOCKED' : 'PRO BATCH')}</span>
+          </div>
+          <h3 style="font-size:14.5px;color:var(--navy);margin-bottom:4px;">${t.title}</h3>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">${t.totalQ} Questions • ${t.mins} Mins • +1 / -0.33</div>
+        </div>
+        ${unlocked
+          ? `<button class="btn btn-primary" onclick="launchCbtExam('${t.id}')">Start CBT Exam ▶</button>`
+          : `<button class="btn btn-outline" onclick="openCheckout('CRS-RRB-CBT2')">🔒 Unlock RRB JE CBT-2 Batch</button>`}
+      </div>
+    `;
+  }).join('');
+}
+
+function renderMainLeaderboard() {
+  const rows = [...store.leaderboard].sort((a, b) => b.score - a.score);
+  document.getElementById('mainLeaderboardBox').innerHTML = `
+    <table>
+      <thead><tr><th>Rank</th><th>Student Name</th><th>Mock Test</th><th>Net Score</th><th>Accuracy</th></tr></thead>
+      <tbody>
+        ${rows.map((r, i) => `
+          <tr style="${r.name.includes(store.currentUser.name) ? 'background:#fef9c3;font-weight:700;' : ''}">
+            <td>#${i + 1}</td><td>${r.name}</td><td>${r.testTitle}</td><td><strong>${r.score.toFixed(2)}</strong></td><td>${r.acc}%</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function startQuickQuiz() { launchCbtExam('TST-CBT2-QUICK'); }
+
+function openErrorBook() {
+  if (!store.errorBook.length) {
+    showToast('Your Error Book is currently empty! Attempt a test to auto-save wrong/skipped questions.');
+    return;
+  }
+  document.getElementById('modalTitle').textContent = `📕 Personal Error Book (${store.errorBook.length} Questions)`;
+  document.getElementById('modalBody').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <span style="font-size:12.5px;color:var(--muted);">Questions you answered incorrectly or skipped are saved here automatically.</span>
+      <button class="btn btn-purple btn-sm" onclick="closeModal();launchCustomQuestionSet('Error Book Re-Attempt Test', store.errorBook)">Retake All Error Questions ▶</button>
+    </div>
+    ${store.errorBook.map((q, i) => `
+      <div style="border-bottom:1px solid #e2e8f0;padding:10px 0;font-size:13px;">
+        <span class="badge b-blue">${q.sub}</span>
+        <div style="font-weight:700;margin-top:4px;">Q${i + 1}. ${q.qEn}</div>
+        <div style="color:var(--green);margin-top:3px;">Correct Answer: <strong>${q.oEn[q.a]}</strong></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px;">${q.exp}</div>
+      </div>
+    `).join('')}
+  `;
+  document.getElementById('universalModal').style.display = 'flex';
+}
+
+function startWeakTopicTest() {
+  const weakQs = TECH_BANK.slice(0, 6).map((q, i) => ({ sec: 0, ...q }));
+  launchCustomQuestionSet('Weak-Topic Adaptive Practice Test', weakQs);
+}
+
+/* ============================================================================
+   8. CBT EXAM CONSOLE CONTROLLER
+   ============================================================================ */
+let CBT = {
+  title: '', questions: [], answers: [], status: [],
+  idx: 0, lang: 'EN', secLeft: 0, timer: null, sections: []
+};
+
+function launchCbtExam(testId) {
+  const t = TEST_CATALOG.find(x => x.id === testId) || TEST_CATALOG[0];
+  const qs = buildTestQuestions(t);
+  CBT.title = t.title;
+  CBT.questions = qs;
+  CBT.answers = new Array(qs.length).fill(null);
+  CBT.status = new Array(qs.length).fill(0);
+  CBT.idx = 0;
+  CBT.lang = 'EN';
+  CBT.secLeft = t.mins * 60;
+  CBT.sections = t.totalQ === 150
+    ? [{ id: 0, name: 'Technical Abilities (100)', start: 0 }, { id: 1, name: 'General Awareness (15)', start: 100 }, { id: 2, name: 'Physics & Chemistry (15)', start: 115 }, { id: 3, name: 'Computers (10)', start: 130 }, { id: 4, name: 'Environment (10)', start: 140 }]
+    : [{ id: 0, name: 'Technical Section', start: 0 }, { id: 1, name: 'Non-Technical Section', start: Math.ceil(qs.length * 0.7) }];
+
+  startCbtOverlay();
+}
+
+function launchCustomQuestionSet(title, qsList) {
+  CBT.title = title;
+  CBT.questions = qsList.map(q => ({ sec: 0, ...q }));
+  CBT.answers = new Array(CBT.questions.length).fill(null);
+  CBT.status = new Array(CBT.questions.length).fill(0);
+  CBT.idx = 0;
+  CBT.secLeft = CBT.questions.length * 60;
+  CBT.sections = [{ id: 0, name: 'Practice Questions', start: 0 }];
+  startCbtOverlay();
+}
+
+function startCbtOverlay() {
+  document.getElementById('cbtExamTitle').textContent = CBT.title;
+  document.getElementById('cbtUserLabel').textContent = `Candidate: ${store.currentUser.name} (${store.currentUser.id})`;
+  document.getElementById('cbtOverlay').style.display = 'block';
+  renderCbtQuestion(0);
+
+  clearInterval(CBT.timer);
+  CBT.timer = setInterval(() => {
+    CBT.secLeft--;
+    const m = Math.floor(CBT.secLeft / 60);
+    const s = CBT.secLeft % 60;
+    document.getElementById('cbtTimerDisplay').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    if (CBT.secLeft <= 0) finalizeCbtSubmission();
+  }, 1000);
+}
+
+function toggleLang() {
+  CBT.lang = CBT.lang === 'EN' ? 'HI' : 'EN';
+  document.getElementById('langToggleBtn').textContent = CBT.lang === 'EN' ? '🌐 English' : '🌐 हिन्दी';
+  renderCbtQuestion(CBT.idx);
+}
+
+function renderCbtQuestion(idx) {
+  CBT.idx = idx;
+  if (CBT.status[idx] === 0) CBT.status[idx] = 1;
+  const q = CBT.questions[idx];
+  const isHi = CBT.lang === 'HI';
+
+  document.getElementById('cbtQNum').textContent = `Question ${idx + 1} of ${CBT.questions.length}`;
+  document.getElementById('cbtQText').textContent = isHi ? (q.qHi || q.qEn) : q.qEn;
+
+  const opts = isHi ? (q.oHi || q.oEn) : q.oEn;
+  const letters = ['A', 'B', 'C', 'D'];
+  document.getElementById('cbtOptionsWrap').innerHTML = opts.map((opt, oIdx) => `
+    <div class="opt-card ${CBT.answers[idx] === oIdx ? 'selected' : ''}" onclick="cbtSelectOpt(${oIdx})">
+      <strong>(${letters[oIdx]})</strong> <span>${opt}</span>
+    </div>
+  `).join('');
+
+  // Sections
+  document.getElementById('cbtSectionTabs').innerHTML = CBT.sections.map(s => `
+    <button class="cbt-sec-btn ${q.sec === s.id ? 'active' : ''}" onclick="renderCbtQuestion(${s.start})">${s.name}</button>
+  `).join('');
+
+  // Palette & Counters
+  const cnt = [0, 0, 0, 0];
+  CBT.status.forEach(st => { if (st >= 3) cnt[3]++; else cnt[st]++; });
+  document.getElementById('stCnt0').textContent = cnt[0];
+  document.getElementById('stCnt1').textContent = cnt[1];
+  document.getElementById('stCnt2').textContent = cnt[2];
+  document.getElementById('stCnt3').textContent = cnt[3];
+
+  document.getElementById('cbtPaletteGrid').innerHTML = CBT.status.map((st, i) => `
+    <button class="p-num st-${st} ${i === idx ? 'curr' : ''}" onclick="renderCbtQuestion(${i})">${i + 1}</button>
+  `).join('');
+}
+
+function cbtSelectOpt(oIdx) { CBT.answers[CBT.idx] = oIdx; renderCbtQuestion(CBT.idx); }
+function cbtClear() { CBT.answers[CBT.idx] = null; CBT.status[CBT.idx] = 1; renderCbtQuestion(CBT.idx); }
+function cbtSaveNext() {
+  CBT.status[CBT.idx] = CBT.answers[CBT.idx] !== null ? 2 : 1;
+  if (CBT.idx + 1 < CBT.questions.length) renderCbtQuestion(CBT.idx + 1);
+  else renderCbtQuestion(CBT.idx);
+}
+function cbtReviewNext() {
+  CBT.status[CBT.idx] = CBT.answers[CBT.idx] !== null ? 4 : 3;
+  if (CBT.idx + 1 < CBT.questions.length) renderCbtQuestion(CBT.idx + 1);
+  else renderCbtQuestion(CBT.idx);
+}
+function cbtPrev() { if (CBT.idx > 0) renderCbtQuestion(CBT.idx - 1); }
+
+function openSubmitConfirm() {
+  const ansCount = CBT.answers.filter(a => a !== null).length;
+  document.getElementById('modalTitle').textContent = 'Confirm Exam Submission';
+  document.getElementById('modalBody').innerHTML = `
+    <p style="font-size:14px;margin-bottom:12px;">
+      Total Questions: <strong>${CBT.questions.length}</strong> • Answered: <strong style="color:var(--green);">${ansCount}</strong> • Unanswered: <strong style="color:var(--red);">${CBT.questions.length - ansCount}</strong>
+    </p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeModal()">Continue Test</button>
+      <button class="btn btn-red" onclick="closeModal();finalizeCbtSubmission()">Yes, Submit & View Scorecard</button>
+    </div>
+  `;
+  document.getElementById('universalModal').style.display = 'flex';
+}
+
+function finalizeCbtSubmission() {
+  clearInterval(CBT.timer);
+  document.getElementById('cbtOverlay').style.display = 'none';
+  document.getElementById('sciCalc').style.display = 'none';
+
+  let corr = 0, wrong = 0;
+  const subStats = {};
+
+  CBT.questions.forEach((q, i) => {
+    const s = q.sub || 'General';
+    if (!subStats[s]) subStats[s] = { corr: 0, total: 0 };
+    subStats[s].total++;
+
+    const ua = CBT.answers[i];
+    if (ua === q.a) {
+      corr++;
+      subStats[s].corr++;
+    } else {
+      if (ua !== null) wrong++;
+      // Add wrong or skipped question to Personal Error Book
+      if (!store.errorBook.some(eb => eb.qEn === q.qEn)) {
+        store.errorBook.push(q);
+      }
     }
-  </script>
+  });
+
+  const net = +(corr - wrong / 3).toFixed(2);
+  const att = corr + wrong;
+  const acc = att ? Math.round((corr / att) * 100) : 0;
+
+  store.attempts.unshift({
+    testTitle: CBT.title,
+    score: net,
+    maxMarks: CBT.questions.length,
+    correct: corr,
+    wrong,
+    accuracy: acc,
+    subStats,
+    date: new Date().toLocaleDateString()
+  });
+
+  store.leaderboard.push({
+    name: `${store.currentUser.name} (You)`,
+    testTitle: CBT.title,
+    score: net,
+    acc
+  });
+  saveStore();
+
+  // Show detailed scorecard modal
+  const rank = [...store.leaderboard].sort((a, b) => b.score - a.score).findIndex(r => r.name.includes('(You)') && r.score === net) + 1;
+  document.getElementById('modalTitle').textContent = `📊 Scorecard — ${CBT.title}`;
+  document.getElementById('modalBody').innerHTML = `
+    <div class="grid-4" style="margin-bottom:12px;">
+      <div class="card" style="margin:0;text-align:center;background:#eff6ff;"><div style="font-size:11px;">NET SCORE</div><strong style="font-size:20px;color:var(--blue);">${net} / ${CBT.questions.length}</strong></div>
+      <div class="card" style="margin:0;text-align:center;background:#fef3c7;"><div style="font-size:11px;">LIVE RANK</div><strong style="font-size:20px;color:var(--gold-dark);">#${rank} / ${store.leaderboard.length}</strong></div>
+      <div class="card" style="margin:0;text-align:center;background:#dcfce7;"><div style="font-size:11px;">CORRECT / WRONG</div><strong style="font-size:18px;color:var(--green);">${corr} / ${wrong}</strong></div>
+      <div class="card" style="margin:0;text-align:center;"><div style="font-size:11px;">ACCURACY</div><strong style="font-size:20px;">${acc}%</strong></div>
+    </div>
+    <h4 style="font-size:13.5px;margin-bottom:8px;color:var(--navy);">Detailed Solutions & Explanations:</h4>
+    <div style="max-height:300px;overflow-y:auto;">
+      ${CBT.questions.slice(0, 30).map((q, i) => {
+        const ua = CBT.answers[i];
+        return `
+          <div style="border-bottom:1px solid #e2e8f0;padding:8px 0;font-size:12.5px;">
+            <div><strong>Q${i + 1}.</strong> ${q.qEn}</div>
+            <div style="margin-top:3px;">Correct: <strong style="color:var(--green);">${q.oEn[q.a]}</strong> ${ua !== null && ua !== q.a ? `| Yours: <span style="color:var(--red);">${q.oEn[ua]}</span>` : ''}</div>
+            <div style="color:var(--muted);font-size:11.5px;">${q.exp}</div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+  document.getElementById('universalModal').style.display = 'flex';
+  renderHome();
+  renderTestsHub();
+}
+
+/* ============================================================================
+   9. SCIENTIFIC CALCULATOR
+   ============================================================================ */
+let calcStr = '';
+function toggleCalc() {
+  const el = document.getElementById('sciCalc');
+  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+}
+function calcAdd(v) { calcStr += v; document.getElementById('calcDisp').value = calcStr; }
+function calcClear() { calcStr = ''; document.getElementById('calcDisp').value = '0'; }
+function calcBack() { calcStr = calcStr.slice(0, -1); document.getElementById('calcDisp').value = calcStr || '0'; }
+function calcFn(fn) {
+  try {
+    const val = eval(calcStr || '0');
+    const rad = val * Math.PI / 180;
+    let res = val;
+    if (fn === 'sin') res = Math.sin(rad);
+    if (fn === 'cos') res = Math.cos(rad);
+    if (fn === 'tan') res = Math.tan(rad);
+    if (fn === 'log') res = Math.log10(val);
+    if (fn === 'ln') res = Math.log(val);
+    if (fn === 'sqrt') res = Math.sqrt(val);
+    if (fn === 'sq') res = val * val;
+    if (fn === 'inv') res = 1 / val;
+    calcStr = String(+res.toFixed(6));
+    document.getElementById('calcDisp').value = calcStr;
+  } catch { document.getElementById('calcDisp').value = 'Error'; }
+}
+function calcEval() {
+  try {
+    calcStr = String(+eval(calcStr || '0').toFixed(6));
+    document.getElementById('calcDisp').value = calcStr;
+  } catch { document.getElementById('calcDisp').value = 'Error'; }
+}
+
+/* ============================================================================
+   10. ANALYTICS, DOUBTS & STUDENT PROFILE
+   ============================================================================ */
+function renderAnalytics() {
+  const last = store.attempts[0];
+  const box = document.getElementById('subjectAnalyticsBox');
+  if (!last) {
+    box.innerHTML = '<p style="font-size:13px;color:var(--muted);">Attempt any mock test to unlock subject-wise accuracy bars and weak-topic recommendations.</p>';
+  } else {
+    box.innerHTML = Object.entries(last.subStats).map(([sub, st]) => {
+      const pct = Math.round((st.corr / st.total) * 100);
+      return `
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:3px;">
+            <span>${sub}</span><span>${st.corr}/${st.total} (${pct}%)</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${pct < 50 ? 'var(--red)' : 'var(--green)'};"></div></div>
+        </div>
+      `;
+    }).join('') + `<div style="background:#eff6ff;padding:10px;border-radius:8px;font-size:12px;margin-top:10px;"><strong>AI Study Recommendation:</strong> Revise Formula Sheets for subjects below 60% accuracy and retake your Personal Error Book daily.</div>`;
+  }
+
+  document.getElementById('doubtsListBox').innerHTML = store.doubts.map(d => `
+    <div style="border:1px solid #e2e8f0;border-radius:8px;padding:9px;margin-bottom:8px;font-size:12.5px;">
+      <div style="display:flex;justify-content:space-between;"><span class="badge b-blue">${d.subject}</span><span class="badge ${d.status === 'Resolved' ? 'b-green' : 'b-gold'}">${d.status}</span></div>
+      <div style="font-weight:700;margin-top:4px;">Q: ${d.text}</div>
+      ${d.reply ? `<div style="color:var(--green);margin-top:4px;"><strong>Faculty Reply:</strong> ${d.reply}</div>` : ''}
+    </div>
+  `).join('');
+
+  document.getElementById('attemptHistoryBox').innerHTML = store.attempts.length
+    ? `<table><thead><tr><th>Date</th><th>Test Name</th><th>Score</th><th>Correct</th><th>Wrong</th><th>Accuracy</th></tr></thead><tbody>
+        ${store.attempts.map(a => `<tr><td>${a.date}</td><td>${a.testTitle}</td><td><strong>${a.score}/${a.maxMarks}</strong></td><td>${a.correct}</td><td>${a.wrong}</td><td>${a.accuracy}%</td></tr>`).join('')}
+      </tbody></table>`
+    : '<p style="font-size:13px;color:var(--muted);">No test attempts recorded yet.</p>';
+}
+
+function submitStudentDoubt() {
+  const subject = document.getElementById('doubtSubject').value;
+  const text = document.getElementById('doubtText').value.trim();
+  if (!text) return;
+  store.doubts.unshift({ id: 'DBT-' + Date.now(), student: store.currentUser.name, subject, text, reply: '', status: 'Pending' });
+  saveStore();
+  document.getElementById('doubtText').value = '';
+  renderAnalytics();
+  showToast('Doubt submitted! Faculty will reply shortly.');
+}
+
+function renderProfile() {
+  const u = store.currentUser;
+  document.getElementById('profName').value = u.name;
+  document.getElementById('profPhone').value = u.phone;
+  document.getElementById('profEmail').value = u.email;
+  document.getElementById('profExam').value = u.targetExam;
+
+  document.getElementById('invoicesBox').innerHTML = store.orders.map(o => `
+    <div style="border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin-bottom:8px;font-size:12.5px;">
+      <div style="display:flex;justify-content:space-between;"><strong>${o.id}</strong><span class="badge b-green">PAID ₹${o.amount}</span></div>
+      <div style="font-weight:700;margin-top:4px;">${o.courseTitle}</div>
+      <div style="color:var(--muted);font-size:11.5px;">Method: ${o.method} • Date: ${o.date}</div>
+    </div>
+  `).join('');
+}
+
+function saveStudentProfile() {
+  store.currentUser.name = document.getElementById('profName').value.trim();
+  store.currentUser.phone = document.getElementById('profPhone').value.trim();
+  store.currentUser.email = document.getElementById('profEmail').value.trim();
+  store.currentUser.targetExam = document.getElementById('profExam').value;
+  saveStore();
+  renderHome();
+  showToast('Student profile updated!');
+}
+
+/* ============================================================================
+   11. COMPLETE ADMIN DASHBOARD (PIN: 2026)
+   ============================================================================ */
+function openAdminGate() {
+  const pin = prompt('Enter Faculty / Admin PIN (Default: 2026):');
+  if (pin === store.config.adminPin) {
+    navTo('admin');
+  } else if (pin !== null) {
+    showToast('Incorrect Admin PIN!');
+  }
+}
+
+function switchAdminTab(paneId, btn) {
+  document.querySelectorAll('.admin-pane').forEach(p => p.style.display = 'none');
+  document.getElementById(paneId).style.display = 'block';
+  btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function renderAdminDashboard() {
+  const rev = store.orders.reduce((s, o) => s + Number(o.amount || 0), 0);
+  document.getElementById('adm-overview').innerHTML = `
+    <h3 style="margin-bottom:10px;color:var(--navy);">Institute Performance Snapshot</h3>
+    <div class="grid-4">
+      <div class="card" style="margin:0;background:#eff6ff;"><div style="font-size:11px;">TOTAL STUDENTS</div><strong style="font-size:22px;">${store.studentsList.length}</strong></div>
+      <div class="card" style="margin:0;background:#dcfce7;"><div style="font-size:11px;">TOTAL REVENUE</div><strong style="font-size:22px;">₹${rev}</strong></div>
+      <div class="card" style="margin:0;background:#fef3c7;"><div style="font-size:11px;">ACTIVE COURSES</div><strong style="font-size:22px;">${store.courses.length}</strong></div>
+      <div class="card" style="margin:0;background:#fee2e2;"><div style="font-size:11px;">PENDING DOUBTS</div><strong style="font-size:22px;">${store.doubts.filter(d => d.status !== 'Resolved').length}</strong></div>
+    </div>
+  `;
+
+  document.getElementById('adm-courses').innerHTML = `
+    <div class="grid-2">
+      <div>
+        <h3 style="margin-bottom:8px;">➕ Add New Course</h3>
+        <div class="form-group"><label>Course Title</label><input id="admCrsTitle" class="input" placeholder="e.g., RRB JE CBT-2 Crash Course" /></div>
+        <div class="form-group"><label>Discounted Price (₹)</label><input id="admCrsPrice" type="number" class="input" value="499" /></div>
+        <button class="btn btn-primary" onclick="adminAddCourse()">Publish Course</button>
+      </div>
+      <div>
+        <h3 style="margin-bottom:8px;">🎬 Upload Recorded Video Lecture</h3>
+        <div class="form-group"><label>Lecture Title</label><input id="admLecTitle" class="input" placeholder="e.g., Synchronous Motor V-Curves" /></div>
+        <div class="form-group"><label>Subject</label><input id="admLecSub" class="input" value="Electrical Machines" /></div>
+        <button class="btn btn-green" onclick="adminAddLecture()">Upload Lecture</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('adm-live').innerHTML = `
+    <h3 style="margin-bottom:8px;">🔴 Start / Schedule Live Class</h3>
+    <div class="form-group"><label>Live Class Topic</label><input id="admLiveTopic" class="input" value="${store.liveClasses[0].title}" /></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-red" onclick="adminToggleLive('live')">🔴 Go Live Now</button>
+      <button class="btn btn-outline" onclick="adminToggleLive('completed')">⏹ End Class & Save Recording</button>
+    </div>
+  `;
+
+  document.getElementById('adm-pdfs').innerHTML = `
+    <h3 style="margin-bottom:8px;">📄 Upload Study Material / PDF</h3>
+    <div class="form-group"><label>PDF Title</label><input id="admPdfTitle" class="input" placeholder="e.g., Control Systems Bode Plot Tricks" /></div>
+    <div class="form-group"><label>Subject</label><input id="admPdfSub" class="input" value="Control Systems" /></div>
+    <div class="form-group"><label>Notes Content / Summary</label><textarea id="admPdfText" rows="3" class="input"></textarea></div>
+    <button class="btn btn-primary" onclick="adminAddPdf()">Publish PDF to Library</button>
+  `;
+
+  document.getElementById('adm-qbank').innerHTML = `
+    <h3 style="margin-bottom:8px;">🧠 Add Bilingual Question to RRB JE CBT-2 Bank</h3>
+    <div class="form-group"><label>Question (English)</label><input id="admQEn" class="input" placeholder="Enter question in English..." /></div>
+    <div class="form-group"><label>Question (Hindi)</label><input id="admQHi" class="input" placeholder="प्रश्न हिन्दी में लिखें..." /></div>
+    <div class="grid-2">
+      <input id="admOpt0" class="input" placeholder="Option A (Correct Answer)" />
+      <input id="admOpt1" class="input" placeholder="Option B" />
+      <input id="admOpt2" class="input" placeholder="Option C" />
+      <input id="admOpt3" class="input" placeholder="Option D" />
+    </div>
+    <div class="form-group" style="margin-top:8px;"><label>Detailed Explanation</label><input id="admQExp" class="input" placeholder="Step-by-step solution..." /></div>
+    <button class="btn btn-green" onclick="adminAddQuestion()">Add to Verified Question Bank</button>
+  `;
+
+  document.getElementById('adm-students').innerHTML = `
+    <h3 style="margin-bottom:8px;">💬 Student Doubts Resolution Desk</h3>
+    ${store.doubts.map((d, idx) => `
+      <div style="border:1px solid #cbd5e1;padding:10px;border-radius:8px;margin-bottom:8px;">
+        <strong>${d.student} (${d.subject}):</strong> ${d.text}
+        <div style="display:flex;gap:8px;margin-top:6px;">
+          <input id="repInp-${idx}" class="input" value="${d.reply}" placeholder="Type faculty reply..." />
+          <button class="btn btn-primary btn-sm" onclick="adminReplyDoubt(${idx})">Reply</button>
+        </div>
+      </div>
+    `).join('')}
+  `;
+
+  document.getElementById('adm-settings').innerHTML = `
+    <h3 style="margin-bottom:8px;">📢 Broadcast Announcement & Social Links</h3>
+    <div class="form-group"><label>New Announcement Title</label><input id="admAnnTitle" class="input" placeholder="e.g., RRB JE CBT-2 Admit Card Update" /></div>
+    <div class="form-group"><label>Announcement Details</label><input id="admAnnBody" class="input" placeholder="Details..." /></div>
+    <button class="btn btn-primary" onclick="adminAddAnnouncement()">Publish Announcement</button>
+    <hr style="margin:12px 0;" />
+    <div class="form-group"><label>Telegram Channel URL</label><input id="admTgUrl" class="input" value="${store.config.telegramChannel}" /></div>
+    <div class="form-group"><label>YouTube Channel URL</label><input id="admYtUrl" class="input" value="${store.config.youtubeChannel}" /></div>
+    <button class="btn btn-green" onclick="adminSaveLinks()">Save Social Links</button>
+  `;
+}
+
+function adminAddCourse() {
+  const title = document.getElementById('admCrsTitle').value.trim();
+  const price = Number(document.getElementById('admCrsPrice').value || 499);
+  if (!title) return;
+  store.courses.unshift({
+    id: 'CRS-' + Date.now(), title, category: 'JE', price: price * 2, discountPrice: price,
+    validityDays: 365, isFree: price === 0, color: 'linear-gradient(135deg,#0f254a,#1d4ed8)',
+    desc: 'Newly launched Electrical Shine Institute batch.', syllabus: ['Full Syllabus Coverage', 'Live & Recorded Classes', 'CBT Mock Tests']
+  });
+  saveStore(); showToast('New course published!');
+}
+
+function adminAddLecture() {
+  const title = document.getElementById('admLecTitle').value.trim();
+  const subject = document.getElementById('admLecSub').value.trim();
+  if (!title) return;
+  store.lectures.unshift({ id: 'LEC-' + Date.now(), courseId: 'CRS-FREE-1', subject, chapter: 'Latest', title, duration: '35:00', isDemo: true, pdfId: 'PDF-1', comments: [] });
+  saveStore(); showToast('Recorded lecture uploaded!');
+}
+
+function adminToggleLive(status) {
+  store.liveClasses[0].title = document.getElementById('admLiveTopic').value.trim();
+  store.liveClasses[0].status = status;
+  saveStore(); showToast(`Live class status updated to: ${status.toUpperCase()}`);
+}
+
+function adminAddPdf() {
+  const title = document.getElementById('admPdfTitle').value.trim();
+  const subject = document.getElementById('admPdfSub').value.trim();
+  const previewText = document.getElementById('admPdfText').value.trim() || 'Electrical Shine Institute Study Notes.';
+  if (!title) return;
+  store.materials.unshift({ id: 'PDF-' + Date.now(), title, subject, category: 'Formula Sheets', isFree: true, pages: 12, previewText });
+  saveStore(); showToast('PDF added to Digital Library!');
+}
+
+function adminAddQuestion() {
+  const qEn = document.getElementById('admQEn').value.trim();
+  if (!qEn) return;
+  const oEn = [
+    document.getElementById('admOpt0').value.trim() || 'Option A',
+    document.getElementById('admOpt1').value.trim() || 'Option B',
+    document.getElementById('admOpt2').value.trim() || 'Option C',
+    document.getElementById('admOpt3').value.trim() || 'Option D'
+  ];
+  store.customQuestionBank.push({
+    sub: 'Electrical Engineering', qEn, qHi: document.getElementById('admQHi').value.trim() || qEn,
+    oEn, oHi: oEn, a: 0, exp: document.getElementById('admQExp').value.trim() || 'Verified by ESI Faculty.'
+  });
+  saveStore(); showToast('Question added to live CBT-2 Question Bank!');
+}
+
+function adminReplyDoubt(idx) {
+  store.doubts[idx].reply = document.getElementById('repInp-' + idx).value.trim();
+  store.doubts[idx].status = 'Resolved';
+  saveStore(); renderAdminDashboard(); showToast('Reply sent to student!');
+}
+
+function adminAddAnnouncement() {
+  const title = document.getElementById('admAnnTitle').value.trim();
+  const body = document.getElementById('admAnnBody').value.trim();
+  if (!title) return;
+  store.announcements.unshift({ id: 'ANN-' + Date.now(), title, body, date: 'Just now' });
+  saveStore(); showToast('Announcement broadcasted!');
+}
+
+function adminSaveLinks() {
+  store.config.telegramChannel = document.getElementById('admTgUrl').value.trim();
+  store.config.youtubeChannel = document.getElementById('admYtUrl').value.trim();
+  saveStore(); showToast('Telegram & YouTube links updated!');
+}
+
+function openNotificationsModal() {
+  document.getElementById('modalTitle').textContent = '🔔 Notifications & Institute Updates';
+  document.getElementById('modalBody').innerHTML = store.announcements.map(a => `
+    <div style="border-bottom:1px solid #e2e8f0;padding:10px 0;">
+      <strong>${a.title}</strong> <span style="font-size:11px;color:var(--muted);">(${a.date})</span>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:3px;">${a.body}</p>
+    </div>
+  `).join('');
+  document.getElementById('universalModal').style.display = 'flex';
+}
+
+function closeModal() { document.getElementById('universalModal').style.display = 'none'; }
+
+// INITIALIZE APPLICATION
+renderHome();
+</script>
 </body>
 </html>
