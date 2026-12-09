@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Electrical Shine Institute by Surendra Sir | www.electricalshine.in</title>
+  <title>Electrical Shine Institute — Surendra Sir | www.electricalshine.in</title>
   <style>
     :root {
       --navy: #0b1f3a;
@@ -22,7 +22,7 @@
       --purple: #7c3aed;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 78px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
     a { text-decoration: none; }
 
     /* AUTH GATE */
@@ -32,7 +32,7 @@
       display: flex; align-items: center; justify-content: center; padding: 16px;
     }
     .auth-box {
-      width: 100%; max-width: 420px; background: #fff; border-radius: 18px;
+      width: 100%; max-width: 430px; background: #fff; border-radius: 18px;
       padding: 22px 20px; box-shadow: 0 24px 50px rgba(0,0,0,0.35);
     }
     .brand-hdr {
@@ -128,7 +128,7 @@
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
     }
     .hero-card h2 { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
-    .hero-card p { font-size: 12px; color: #dbeafe; max-width: 520px; }
+    .hero-card p { font-size: 12px; color: #dbeafe; max-width: 560px; line-height: 1.45; }
 
     .kpi-grid {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; padding: 0 12px;
@@ -210,7 +210,7 @@
     .video-box iframe, .video-box video { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
     .wm-tag {
       position: absolute; top: 10px; right: 10px; z-index: 12;
-      background: rgba(15,23,42,0.62); color: rgba(255,255,255,0.8);
+      background: rgba(15,23,42,0.65); color: rgba(255,255,255,0.85);
       font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
       pointer-events: none; user-select: none;
     }
@@ -224,7 +224,7 @@
       display: flex; justify-content: space-between;
     }
     .chat-list {
-      height: 220px; overflow-y: auto; padding: 10px; background: #f8fafc;
+      height: 210px; overflow-y: auto; padding: 10px; background: #f8fafc;
       display: flex; flex-direction: column; gap: 7px;
     }
     .chat-msg {
@@ -245,6 +245,20 @@
     .rec-badge {
       position: absolute; top: 10px; left: 10px; background: #dc2626; color: #fff;
       padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; display: none;
+    }
+    .rec-timer-tag {
+      position: absolute; top: 10px; right: 10px; background: rgba(15,23,42,0.85); color: #fde68a;
+      padding: 4px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 800;
+    }
+
+    /* STUDY NOTES & AI LECTURE SCRIPTS */
+    .notes-box {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; font-size: 12.5px; line-height: 1.55; color: var(--text);
+    }
+    .notes-box pre {
+      white-space: pre-wrap; font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      margin-top: 6px; color: #1e293b;
     }
 
     /* OVERLAYS (CBT EXAM + FOLDER) */
@@ -353,29 +367,29 @@
         <img src="https://raw.githubusercontent.com/khinchisurendra22-cmyk/electrical-shine-portal/main/logo.png" alt="ESI" onerror="this.src='https://electricl.netlify.app/logo.png'" />
         <div>
           <h1>Electrical Shine Institute</h1>
-          <p>by Surendra Sir • www.electricalshine.in</p>
+          <p>Surendra Sir • www.electricalshine.in</p>
         </div>
       </div>
 
       <div class="seg-bar">
         <button type="button" class="seg-btn active" id="authTabLogin" onclick="setAuthTab('login')">Login</button>
-        <button type="button" class="seg-btn" id="authTabReg" onclick="setAuthTab('reg')">New Registration</button>
+        <button type="button" class="seg-btn" id="authTabReg" onclick="setAuthTab('reg')">Naya Registration</button>
       </div>
 
       <div id="authBanner" class="banner"></div>
 
       <div id="loginBox">
-        <input type="email" id="loginEmail" class="inp" placeholder="Email ID (e.g. student@gmail.com)" />
+        <input type="email" id="loginEmail" class="inp" placeholder="Email ID (jaise student@gmail.com)" />
         <input type="password" id="loginPass" class="inp" placeholder="Password" />
         <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
-          <button type="button" class="link-btn" onclick="openForgotModal('student')">Forgot Password?</button>
+          <button type="button" class="link-btn" onclick="openForgotModal('student')">Password bhool gaye? (Reset)</button>
         </div>
-        <button type="button" class="btn btn-full btn-blue" onclick="loginUser()">Login to Platform</button>
+        <button type="button" class="btn btn-full btn-blue" onclick="loginUser()">Platform Mein Login Karein</button>
       </div>
 
       <div id="regBox" style="display:none;">
-        <input type="text" id="regName" class="inp" placeholder="Full Name" />
-        <input type="tel" id="regMobile" class="inp" maxlength="10" placeholder="10-Digit Mobile Number" />
+        <input type="text" id="regName" class="inp" placeholder="Poora Naam (Full Name)" />
+        <input type="tel" id="regMobile" class="inp" maxlength="10" placeholder="10-Ankon Ka Mobile Number" />
         <input type="email" id="regEmail" class="inp" placeholder="Email ID" />
         <select id="regExam" class="inp">
           <option value="RRB JE">Target Exam: RRB JE Electrical</option>
@@ -386,8 +400,8 @@
           <option value="JE">Target Exam: State JE / RSEB JEN</option>
           <option value="PSU">Target Exam: PSU (NTPC/PGCIL/CIL)</option>
         </select>
-        <input type="password" id="regPass" class="inp" placeholder="Create Password (min 6 chars)" />
-        <button type="button" class="btn btn-full btn-green" onclick="registerUser()">Register & Enter Dashboard</button>
+        <input type="password" id="regPass" class="inp" placeholder="Naya Password Banayein (min 6 chars)" />
+        <button type="button" class="btn btn-full btn-green" onclick="registerUser()">Register Karein & Dashboard Kholein</button>
       </div>
     </div>
   </div>
@@ -395,7 +409,7 @@
   <!-- FORGOT PASSWORD MODAL (STUDENT & ADMIN) -->
   <div class="modal-bg" id="forgotModal">
     <div class="modal-card">
-      <h3 style="font-size:16px;color:var(--navy);margin-bottom:4px;">Reset Password</h3>
+      <h3 style="font-size:16px;color:var(--navy);margin-bottom:4px;">Password Reset Karein</h3>
       <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Apna registered Email verify karke naya password set karein.</p>
       <div id="fpBanner" class="banner"></div>
 
@@ -407,20 +421,20 @@
       <div id="fpStudentFields">
         <input type="email" id="fpStuEmail" class="inp" placeholder="Registered Email ID" />
         <input type="tel" id="fpStuMobile" class="inp" maxlength="10" placeholder="Registered 10-Digit Mobile Number" />
-        <input type="password" id="fpStuNewPass" class="inp" placeholder="New Password (min 6 chars)" />
-        <input type="password" id="fpStuConfPass" class="inp" placeholder="Confirm New Password" />
-        <button type="button" class="btn btn-full btn-blue" onclick="resetStudentPassword()">Reset Student Password</button>
+        <input type="password" id="fpStuNewPass" class="inp" placeholder="Naya Password (min 6 chars)" />
+        <input type="password" id="fpStuConfPass" class="inp" placeholder="Naya Password Confirm Karein" />
+        <button type="button" class="btn btn-full btn-blue" onclick="resetStudentPassword()">Student Password Reset Karein</button>
       </div>
 
       <div id="fpAdminFields" style="display:none;">
         <input type="email" id="fpAdmEmail" class="inp" placeholder="Admin Email ID" />
         <input type="password" id="fpAdmKey" class="inp" placeholder="Admin Recovery Key" />
-        <input type="password" id="fpAdmNewPass" class="inp" placeholder="New Admin Password (min 6 chars)" />
-        <input type="password" id="fpAdmConfPass" class="inp" placeholder="Confirm New Admin Password" />
-        <button type="button" class="btn btn-full btn-gold" onclick="resetAdminPassword()">Reset Admin Password</button>
+        <input type="password" id="fpAdmNewPass" class="inp" placeholder="Naya Admin Password (min 6 chars)" />
+        <input type="password" id="fpAdmConfPass" class="inp" placeholder="Naya Admin Password Confirm Karein" />
+        <button type="button" class="btn btn-full btn-gold" onclick="resetAdminPassword()">Admin Password Reset Karein</button>
       </div>
 
-      <button type="button" onclick="closeModal('forgotModal')" style="width:100%;margin-top:10px;background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;">Back to Login</button>
+      <button type="button" onclick="closeModal('forgotModal')" style="width:100%;margin-top:10px;background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;">Login Par Wapas Jayein</button>
     </div>
   </div>
 
@@ -431,7 +445,7 @@
         <img src="https://raw.githubusercontent.com/khinchisurendra22-cmyk/electrical-shine-portal/main/logo.png" alt="ESI" onerror="this.src='https://electricl.netlify.app/logo.png'" />
         <div class="tb-title">
           <h1>Electrical Shine Institute</h1>
-          <p id="hdrUserMeta">by Surendra Sir</p>
+          <p id="hdrUserMeta">Surendra Sir • Hindi Coaching Hub</p>
         </div>
       </div>
       <div class="tb-right" id="hdrRightBtns">
@@ -449,12 +463,12 @@
 
         <div class="hero-card">
           <div>
-            <h2 id="heroWelcome">Welcome, Future Engineer!</h2>
-            <p>GATE, ESE, AE, JE, PSU, RRB JE & SSC JE Electrical ki complete live classes, recorded lectures, PDF notes aur real TCS iON CBT test series.</p>
+            <h2 id="heroWelcome">Swagat Hai, Bhavi Engineer!</h2>
+            <p>RRB JE, SSC JE, GATE, ESE, State AE, State JE (RSEB JEN) aur PSU Electrical ki Hindi-first courses, PYQ & pattern-based CBT test series, live class player, webcam recorder aur notes ek hi jagah.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-gold btn-sm" style="padding:9px 13px;" onclick="startSpecialRrbCbt()">⚡ Special RRB JE CBT-2 Mock</button>
-            <button type="button" class="btn btn-outline btn-sm" style="padding:9px 13px;" onclick="switchTab('live')">📡 Join Live Class</button>
+            <button type="button" class="btn btn-outline btn-sm" style="padding:9px 13px;" onclick="switchTab('live')">📡 Live Class Join Karein</button>
           </div>
         </div>
 
@@ -487,13 +501,13 @@
 
         <div class="sec-hdr">
           <h2>📚 Recorded Video Lectures</h2>
-          <button type="button" class="btn btn-sm btn-outline" onclick="switchTab('library')">All Lectures & PDFs →</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="switchTab('library')">Sabhi Lectures & Notes →</button>
         </div>
         <div class="cards-grid" id="homeVideoGrid"></div>
 
         <div class="sec-hdr">
-          <h2>🎓 Featured Courses (Demo → Enroll)</h2>
-          <button type="button" class="btn btn-sm btn-outline" onclick="switchTab('courses')">All Courses →</button>
+          <h2>🎓 Featured Hindi Courses (Free Demo → Enroll)</h2>
+          <button type="button" class="btn btn-sm btn-outline" onclick="switchTab('courses')">Sabhi Courses →</button>
         </div>
         <div class="cards-grid" id="homeFeaturedCourses"></div>
       </div>
@@ -507,11 +521,11 @@
 
         <div class="live-shell">
           <div class="live-top">
-            <strong style="font-size:13.5px;color:#fde68a;" id="liveStreamTitle">EE Live Concept & Numerical Class</strong>
-            <span class="live-dot">● IN-APP PLAYER</span>
+            <strong style="font-size:13.5px;color:#fde68a;" id="liveStreamTitle">EE Live Concept & PYQ Class</strong>
+            <span class="live-dot">● LIVE PLAYER</span>
           </div>
           <div class="mode-tabs">
-            <button type="button" class="mode-btn active" id="btnModeYt" onclick="setLiveSource('yt')">▶ Live Class Stream</button>
+            <button type="button" class="mode-btn active" id="btnModeYt" onclick="setLiveSource('yt')">▶ Live Stream</button>
             <button type="button" class="mode-btn" id="btnModeApp" onclick="setLiveSource('app')">🎬 Recorded / Studio Stream</button>
           </div>
           <div class="video-box" id="inAppPlayerContainer">
@@ -533,13 +547,13 @@
 
         <div class="chat-box">
           <div class="chat-hdr">
-            <span>💬 Live Class Chat Window</span>
+            <span>💬 Live Class Doubt Chat</span>
             <span style="font-size:11px;color:#fde68a;" id="liveChatCount">0 messages</span>
           </div>
           <div class="chat-list" id="liveChatList"></div>
           <div class="chat-form">
-            <input type="text" id="liveChatInp" placeholder="Apna doubt ya sawal likhein..." onkeydown="if(event.key==='Enter') postLiveChat()" />
-            <button type="button" class="btn btn-blue" style="padding:0 15px;" onclick="postLiveChat()">Send</button>
+            <input type="text" id="liveChatInp" placeholder="Apna doubt ya sawal Hindi/English mein likhein..." onkeydown="if(event.key==='Enter') postLiveChat()" />
+            <button type="button" class="btn btn-blue" style="padding:0 15px;" onclick="postLiveChat()">Bhejein</button>
           </div>
         </div>
       </div>
@@ -548,18 +562,33 @@
       <div id="view-courses" class="view">
         <div class="sec-hdr">
           <button type="button" class="btn btn-sm btn-outline" onclick="goHome()">← Home</button>
-          <h2>🎓 Courses & Batches</h2>
+          <h2>🎓 Hindi Courses & Target Batches</h2>
         </div>
         <div class="chip-row" id="courseFilterRow"></div>
         <div class="cards-grid" id="allCoursesGrid"></div>
       </div>
 
-      <!-- LECTURES & PDF STUDY MATERIAL LIBRARY -->
+      <!-- LECTURES, AI LECTURE SCRIPTS & ENGLISH THEORY BOOK NOTES -->
       <div id="view-library" class="view">
         <div class="sec-hdr">
           <button type="button" class="btn btn-sm btn-outline" onclick="goHome()">← Home</button>
-          <h2>📖 Lectures & PDF Library</h2>
+          <h2>📖 Lectures, AI Scripts & Theory Notes</h2>
         </div>
+
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <strong style="font-size:14px;color:var(--navy);">Subject-Wise English Theory Notes + Hindi AI Lecture Script</strong>
+            <select id="rrbSubjectSelect" class="inp" style="width:auto;margin:0;padding:7px 10px;font-size:12px;" onchange="renderRrbStudyModule()">
+              <option value="machines">Electrical Machines</option>
+              <option value="network">Network Theory</option>
+              <option value="power">Power Systems</option>
+              <option value="measurements">Measurements & Instrumentation</option>
+              <option value="electronics">Basic Electronics</option>
+            </select>
+          </div>
+          <div id="rrbStudyContent" class="notes-box"></div>
+        </div>
+
         <div class="chip-row" id="libFilterRow"></div>
         <div class="sec-hdr"><h2>🎥 Recorded Video Lectures</h2></div>
         <div class="cards-grid" id="allVideosGrid"></div>
@@ -571,16 +600,16 @@
       <div id="view-tests" class="view">
         <div class="sec-hdr">
           <button type="button" class="btn btn-sm btn-outline" onclick="goHome()">← Home</button>
-          <h2>📝 Online CBT Test Series</h2>
+          <h2>📝 Pattern & PYQ CBT Test Series</h2>
         </div>
 
         <div class="hero-card" style="background:linear-gradient(135deg,#1e1b4b,#312e81);">
           <div>
             <span class="badge badge-gold" style="margin-bottom:6px;">FLAGSHIP CBT SIMULATOR</span>
             <h2>Special RRB JE CBT-2 Full Mock (150 Qs • 120 Min)</h2>
-            <p>TCS iON interface, Scientific Calculator, Mark for Review, -1/3 Negative Marking & Section-wise Performance Analysis.</p>
+            <p>TCS iON interface, Scientific Calculator, Mark for Review, +1 / -1/3 Negative Marking & PYQ/Concept Analysis.</p>
           </div>
-          <button type="button" class="btn btn-gold" style="padding:11px 16px;font-size:13px;" onclick="startSpecialRrbCbt()">Start RRB JE CBT-2 Now →</button>
+          <button type="button" class="btn btn-gold" style="padding:11px 16px;font-size:13px;" onclick="startSpecialRrbCbt()">RRB JE CBT-2 Shuru Karein →</button>
         </div>
 
         <div class="chip-row" id="testExamChips"></div>
@@ -600,7 +629,7 @@
         <div class="cards-grid" id="testHistoryGrid"></div>
       </div>
 
-      <!-- HIDDEN ADMIN CMS, AI TEST GENERATOR & FACULTY LIVE STUDIO -->
+      <!-- HIDDEN ADMIN CMS, AUTOMATED JSON ENGINE & WEBCAM STUDIO -->
       <div id="view-admin" class="view"></div>
     </div>
 
@@ -676,13 +705,13 @@
         <h3 id="enModalTitle" style="font-size:16px;color:var(--navy);margin-bottom:4px;">Course Enrollment</h3>
         <p id="enModalSub" style="font-size:12px;color:var(--muted);margin-bottom:10px;"></p>
         <div id="enModalBanner" class="banner"></div>
-        <button type="button" id="enDemoBtn" class="btn btn-full btn-outline" style="margin-bottom:9px;">▶ Play Free Demo in App Player</button>
+        <button type="button" id="enDemoBtn" class="btn btn-full btn-outline" style="margin-bottom:9px;">▶ Free Demo Class Chalayein</button>
         <div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:9px;font-size:12px;">
           <strong>UPI ID:</strong> surendrakhinchi@ybl<br/>
           <span style="color:var(--muted);">Payment ke baad 12-digit UTR number daalein — course turant unlock ho jayega.</span>
         </div>
-        <input type="text" id="enUtrInp" class="inp" placeholder="Enter 12-Digit UPI UTR / Ref ID" />
-        <button type="button" class="btn btn-full btn-green" onclick="completeCourseEnrollment()">Complete Payment & Unlock Course</button>
+        <input type="text" id="enUtrInp" class="inp" placeholder="12-Digit UPI UTR / Ref ID Daalein" />
+        <button type="button" class="btn btn-full btn-green" onclick="completeCourseEnrollment()">Payment Confirm Karein & Course Unlock Karein</button>
         <button type="button" onclick="closeModal('enrollModal')" style="width:100%;margin-top:9px;background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;">Cancel</button>
       </div>
     </div>
@@ -697,7 +726,7 @@
     </div>
 
     <!-- BOTTOM NAVIGATION BAR -->
-    nav.bnav">
+    <nav class="bnav">
       <button type="button" id="nav-home" class="active" onclick="switchTab('home')"><span class="ico">🏠</span><span>Home</span></button>
       <button type="button" id="nav-live" onclick="switchTab('live')"><span class="ico">📡</span><span>Live</span></button>
       <button type="button" id="nav-courses" onclick="switchTab('courses')"><span class="ico">🎓</span><span>Courses</span></button>
@@ -709,7 +738,7 @@
 
   <script>
     // =========================================================================
-    // 1. CLOUD-READY DATA LAYER, FORGOT PASSWORD & CHANGEABLE ADMIN PASSWORD
+    // 1. PERSISTENT STORAGE, AUTH & ROLE PROTECTION
     // =========================================================================
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister()));
@@ -718,36 +747,83 @@
     const ADMIN_EMAILS = ['khinchisurendra22@gmail.com', 'electricalshineinstitute@gmail.com'];
     const ADMIN_RECOVERY_KEY = 'ESI-2026-SURE';
     const EXAMS = ['GATE', 'ESE', 'AE', 'JE', 'PSU', 'RRB JE', 'SSC JE'];
-    const DB_PREFIX = 'esi_secure_v9_';
+    const DB_PREFIX = 'esi_master_v11_';
 
     const EXAM_PATTERNS = {
       'RRB JE': {
-        level: 'Moderate / Direct CBT-2 Pattern',
-        pattern: 'Core EE fundamentals + Physics/Chemistry + Computers + Environment + General Awareness; direct formula & standard CBT-2 questions.'
+        level: 'Moderate / CBT-2 PYQ & Concept Mix',
+        pattern: 'Core EE technical (100 Qs) + Physics & Chemistry + Computers + Environment + General Awareness; direct formula & conceptual clarity.'
       },
       'GATE': {
-        level: 'High Analytical & Conceptual Level',
-        pattern: 'Deep concept coupling, circuit/machine/system state reasoning, stability, phasor/frequency conditions & analytical problem-solving.'
+        level: 'Hard / Analytical & Multi-Step Conceptual',
+        pattern: 'Deep concept coupling, circuit/machine/system state reasoning, stability, phasor/frequency conditions & analytical problem solving.'
       },
       'SSC JE': {
-        level: 'Moderate-High Core Technical Pattern',
+        level: 'Moderate-Hard / Paper-1 & 2 Core PYQ',
         pattern: 'Standard Electrical Machines, Power Systems, Network Theory & Measurements with practical operating & fault conditions.'
       },
       'ESE': {
-        level: 'High Conceptual & Statement Rigor',
-        pattern: 'Theory depth, principle statements, design/efficiency trade-offs, power electronics & control/measurement nuances.'
+        level: 'Hard / Statement & Design Rigor',
+        pattern: 'High conceptual depth, principle statements, efficiency/design trade-offs, power electronics & control/measurement theory.'
       },
       'AE': {
-        level: 'Competitive AE Numerical & Concept Pattern',
-        pattern: 'Application-oriented numericals, transformer/alternator/transmission/protection parameters & multi-step theory.'
+        level: 'Hard / Competitive Numerical & Concept',
+        pattern: 'Application-oriented numericals, transformer/alternator/transmission/protection parameters & analytical theory.'
       },
       'JE': {
-        level: 'State JEN (RSEB / RVUNL) Standard Pattern',
+        level: 'Moderate-Hard / State JEN (RSEB / RVUNL)',
         pattern: 'Core Electrical Engineering concepts, generation/transmission/distribution, fault analysis & standard objective theory.'
       },
       'PSU': {
-        level: 'High-Speed PSU CBT Pattern',
+        level: 'Moderate-Hard / High-Speed PSU CBT',
         pattern: 'Time-bound concept + numerical questions focused on PGCIL, NTPC, CIL, HAL & Maharatna/Navratna EE syllabus.'
+      }
+    };
+
+    const RRB_STUDY_MODULES = {
+      machines: {
+        title: 'Electrical Machines — DC Machines & Transformers (Hindi + English Notes)',
+        englishNotes:
+          '• Transformer EMF Equation: E = 4.44 * f * Phi_m * N (frequency remains constant across primary and secondary).\n' +
+          '• Core Loss = Hysteresis loss + Eddy current loss; nearly constant at rated voltage and frequency.\n' +
+          '• DC Shunt Motor: Back EMF Eb = V - Ia*Ra; Speed N is proportional to Eb / Phi; Torque T is proportional to Phi * Ia.',
+        hindiScript:
+          'Namaskar doston, Electrical Shine Institute mein aapka swagat hai. RRB JE CBT-2 mein Transformer aur DC Machines se direct formula aur concept based sawal aate hain. Transformer mutual induction par kaam karta hai aur frequency change nahi karta. DC shunt motor mein field open hone par flux bahut kam ho jata hai, jisse speed dangerously high ho sakti hai.'
+      },
+      network: {
+        title: 'Network Theory — KCL, KVL, Theorems & Resonance (Hindi + English Notes)',
+        englishNotes:
+          '• KCL (sum of currents at a node = 0) follows conservation of charge; KVL (sum of voltages in a closed loop = 0) follows conservation of energy.\n' +
+          '• Thevenin Theorem: Equivalent voltage Vth (open-circuit voltage) in series with Rth (equivalent resistance with independent sources deactivated).\n' +
+          '• Series RLC Resonance: XL = XC => w0 = 1 / sqrt(L*C); minimum impedance Z = R, maximum current I = V/R, unity power factor.',
+        hindiScript:
+          'Aaj hum Network Theory ke high-scoring PYQ concepts samjhenge. Series resonance par inductive aur capacitive reactance barabar ho jaate hain, circuit resistive banta hai aur power factor 1 hota hai. Thevenin nikalte waqt ideal voltage source ko short aur ideal current source ko open kiya jata hai.'
+      },
+      power: {
+        title: 'Power Systems — Transmission, Ferranti & Corona (Hindi + English Notes)',
+        englishNotes:
+          '• High-voltage transmission lowers line current (I = P / (sqrt(3)*V*cos(phi))), reducing I^2*R losses and conductor volume.\n' +
+          '• Ferranti Effect: VR > VS at light or no load on medium/long transmission lines due to capacitive charging current.\n' +
+          '• Corona Loss: Occurs when conductor surface gradient exceeds breakdown strength of air (~30 kV/cm peak at NTP).',
+        hindiScript:
+          'Power Systems mein high voltage transmission se current kam hota hai aur I^2*R loss ghat-ta hai. Light load ya no-load par receiving end voltage sending end voltage se zyada ho jaye toh usse Ferranti Effect kehte hain.'
+      },
+      measurements: {
+        title: 'Measurements & Instrumentation — Wattmeter & Meters (Hindi + English Notes)',
+        englishNotes:
+          '• Two-Wattmeter Method: Total 3-phase active power P = W1 + W2; for balanced load, tan(phi) = sqrt(3) * (W1 - W2) / (W1 + W2).\n' +
+          '• PMMC has a uniform scale and measures DC only; Moving Iron (MI) has a non-linear square-law scale and measures both AC and DC (RMS).',
+        hindiScript:
+          'Measurements mein PMMC ka scale uniform hota hai aur yeh sirf DC maapta hai, jabki Moving Iron (MI) ka scale square-law hota hai aur yeh AC/DC dono ke RMS value par kaam karta hai.'
+      },
+      electronics: {
+        title: 'Basic Electronics — Rectifiers & Zener Diode (Hindi + English Notes)',
+        englishNotes:
+          '• Half-Wave Rectifier: Max efficiency ~40.6%, ripple factor = 1.21, Vdc = Vm / pi.\n' +
+          '• Full-Wave Rectifier: Max efficiency ~81.2%, ripple factor = 0.482, Vdc = (2 * Vm) / pi.\n' +
+          '• Zener Diode: Operates in reverse breakdown region and works as a voltage regulator.',
+        hindiScript:
+          'Basic Electronics mein Full-Wave rectifier ki maximum efficiency 81.2% hoti hai aur ripple factor 0.482 hota hai. Zener diode reverse breakdown region mein voltage regulator ke roop mein kaam karta hai.'
       }
     };
 
@@ -777,63 +853,56 @@
         notice: 'RRB JE CBT-2 Special 150-Question Full Mock Test Live! (-1/3 Negative Marking & Scientific Calculator)',
         yt: 'https://www.youtube.com/@electricalshineinstitute',
         tg: 'https://t.me/electricalshineinstitue',
-        liveTitle: 'Electrical Machines & Power Systems Live Class — Surendra Sir',
+        liveTitle: 'Electrical Machines & PYQ Concept Class — Surendra Sir',
         ytLiveUrl: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
         appLiveUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'
       }),
       courses: Store.get('courses', [
-        { id: 'c1', exam: 'RRB JE', title: 'RRB JE CBT-2 Electrical Complete Target Batch', price: 199, validity: '12 Months', demoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
-        { id: 'c2', exam: 'SSC JE', title: 'SSC JE Electrical Paper-1 & Paper-2 Master Course', price: 249, validity: '12 Months', demoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
-        { id: 'c3', exam: 'GATE', title: 'GATE Electrical Core + Test Series Batch', price: 499, validity: '18 Months', demoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
-        { id: 'c4', exam: 'ESE', title: 'UPSC ESE Electrical Prelims + Mains Batch', price: 599, validity: '18 Months', demoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
-        { id: 'c5', exam: 'AE', title: 'State AE Electrical Complete Foundation', price: 399, validity: '12 Months', demoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
-        { id: 'c6', exam: 'JE', title: 'RSEB / State JEN Electrical Special Batch', price: 299, validity: '12 Months', demoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
-        { id: 'c7', exam: 'PSU', title: 'PSU (NTPC / PGCIL / CIL / HAL) EE Crash Batch', price: 349, validity: '12 Months', demoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' }
+        { id: 'c1', exam: 'RRB JE', title: 'RRB JE CBT-2 Electrical Hindi Target Batch (PYQ + Concept)', price: 199, validity: '12 Months', demoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
+        { id: 'c2', exam: 'SSC JE', title: 'SSC JE Electrical Paper-1 & Paper-2 Hindi Master Batch', price: 249, validity: '12 Months', demoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
+        { id: 'c3', exam: 'GATE', title: 'GATE Electrical Core Concept + Analytical Test Series', price: 499, validity: '18 Months', demoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
+        { id: 'c4', exam: 'ESE', title: 'UPSC ESE Electrical Prelims + Mains Hindi Foundation', price: 599, validity: '18 Months', demoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
+        { id: 'c5', exam: 'AE', title: 'State AE Electrical Complete Concept & Numerical Batch', price: 399, validity: '12 Months', demoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
+        { id: 'c6', exam: 'JE', title: 'State JE / RSEB JEN Electrical Special PYQ Batch', price: 299, validity: '12 Months', demoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
+        { id: 'c7', exam: 'PSU', title: 'PSU (NTPC / PGCIL / CIL / HAL) EE High-Speed Batch', price: 349, validity: '12 Months', demoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' }
       ]),
       videos: Store.get('videos', [
-        { id: 'v1', exam: 'RRB JE', subject: 'Electrical Machines', title: 'DC Machine Armature Reaction & Commutation', duration: '54 Min', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
-        { id: 'v2', exam: 'GATE', subject: 'Network Theory', title: 'Thevenin, Norton & Maximum Power Transfer PYQs', duration: '62 Min', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4' },
+        { id: 'v1', exam: 'RRB JE', subject: 'Electrical Machines', title: 'DC Machine Armature Reaction & Commutation (Hindi PYQ)', duration: '54 Min', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
+        { id: 'v2', exam: 'GATE', subject: 'Network Theory', title: 'Thevenin, Norton & Maximum Power Transfer Concept', duration: '62 Min', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4' },
         { id: 'v3', exam: 'SSC JE', subject: 'Power Systems', title: 'Transmission Line ABCD Parameters & Ferranti Effect', duration: '48 Min', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4' },
-        { id: 'v4', exam: 'PSU', subject: 'Measurements', title: 'Two-Wattmeter Method & Bridge Measurements', duration: '45 Min', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4' },
-        { id: 'v5', exam: 'ESE', subject: 'Power Electronics', title: 'Thyristor Commutation & Controlled Rectifiers', duration: '58 Min', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
-        { id: 'v6', exam: 'AE', subject: 'Control Systems', title: 'Root Locus, Nyquist & Bode Plot Concepts', duration: '52 Min', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4' },
-        { id: 'v7', exam: 'JE', subject: 'Basic Electrical', title: 'KCL, KVL, Mesh & Nodal Analysis Practice', duration: '46 Min', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4' }
+        { id: 'v4', exam: 'PSU', subject: 'Measurements', title: 'Two-Wattmeter Method & Bridge Measurements', duration: '45 Min', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4' }
       ]),
       pdfs: Store.get('pdfs', [
-        { id: 'p1', exam: 'RRB JE', subject: 'Formula Handbook', title: 'Complete Electrical Engineering Short Notes PDF', pages: '120 Pages', url: 'https://www.electricalshine.in' },
-        { id: 'p2', exam: 'GATE', subject: 'Machines PYQ', title: 'GATE 2010–2026 Electrical Machines Solved PDF', pages: '95 Pages', url: 'https://www.electricalshine.in' },
-        { id: 'p3', exam: 'JE', subject: 'RSEB / SSC JE', title: '200 Most Expected EE Numericals & Theory PDF', pages: '68 Pages', url: 'https://www.electricalshine.in' },
-        { id: 'p4', exam: 'SSC JE', subject: 'Paper-1 & 2 Notes', title: 'SSC JE Electrical Quick Revision PDF', pages: '84 Pages', url: 'https://www.electricalshine.in' },
-        { id: 'p5', exam: 'ESE', subject: 'Prelims & Mains', title: 'ESE Electrical Standard Formulae & Concept PDF', pages: '110 Pages', url: 'https://www.electricalshine.in' },
-        { id: 'p6', exam: 'AE', subject: 'Core EE', title: 'State AE Electrical Practice Set PDF', pages: '75 Pages', url: 'https://www.electricalshine.in' },
-        { id: 'p7', exam: 'PSU', subject: 'Technical MCQs', title: 'PSU Electrical High-Yield Question Bank PDF', pages: '64 Pages', url: 'https://www.electricalshine.in' }
+        { id: 'p1', exam: 'RRB JE', subject: 'Formula & Concept Book', title: 'RRB JE Electrical Complete Notes & PYQ Handbook', pages: '120 Pages', url: 'https://www.electricalshine.in' },
+        { id: 'p2', exam: 'GATE', subject: 'Machines & Network', title: 'GATE Electrical Core Concept & Formula PDF', pages: '95 Pages', url: 'https://www.electricalshine.in' },
+        { id: 'p3', exam: 'JE', subject: 'RSEB / SSC JE', title: 'State JEN & SSC JE Electrical Expected PYQ Notes', pages: '68 Pages', url: 'https://www.electricalshine.in' }
       ]),
       tests: Store.get('tests', [
         {
-          id: 't_rrb2_01', exam: 'RRB JE', title: 'RRB JE CBT-2 Electrical Mock 01', duration: 90,
+          id: 't_rrb2_01', exam: 'RRB JE', title: 'RRB JE CBT-2 Electrical Mock 01 (PYQ + Concept)', duration: 90,
           questions: [
-            { sec: 'Technical (EE)', q: 'In a DC shunt motor at no-load, opening the field winding causes:', opts: ['Dangerously high speed', 'Instant stop', 'Half speed', 'Reversal of rotation'], ans: 0, exp: 'N is inversely proportional to flux Φ; tiny residual flux gives high speed.' },
-            { sec: 'Technical (EE)', q: 'A 4-pole, 50 Hz induction motor runs at 1440 rpm. Rotor frequency is:', opts: ['2 Hz', '50 Hz', '4 Hz', '1.5 Hz'], ans: 0, exp: 'Ns = 1500 rpm, s = 0.04, fr = s × f = 0.04 × 50 = 2 Hz.' }
+            { sec: 'Technical (EE)', q: 'DC shunt motor mein no-load par field winding open hone se kya hota hai? (In a DC shunt motor at no-load, opening the field winding causes:)', opts: ['Speed dangerously high ho jati hai', 'Motor turant ruk jati hai', 'Speed aadhi ho jati hai', 'Rotation reverse ho jata hai'], ans: 0, exp: 'N is inversely proportional to flux Phi; tiny residual flux gives dangerously high speed.' },
+            { sec: 'Technical (EE)', q: 'Ek 4-pole, 50 Hz induction motor 1440 rpm par chalti hai. Rotor frequency kya hogi?', opts: ['2 Hz', '50 Hz', '4 Hz', '1.5 Hz'], ans: 0, exp: 'Ns = 1500 rpm, slip s = (1500-1440)/1500 = 0.04, rotor frequency fr = s * f = 0.04 * 50 = 2 Hz.' }
           ]
         },
         {
-          id: 't_gate_01', exam: 'GATE', title: 'GATE EE Analytical CBT Mock 01', duration: 60,
+          id: 't_gate_01', exam: 'GATE', title: 'GATE EE Analytical & Concept CBT Mock 01', duration: 60,
           questions: [
-            { sec: 'Network Theory', q: 'For a linear reciprocal two-port network with Z11 = 10 Ω, Z22 = 20 Ω, and Z12 = 5 Ω, the parameter Z21 must equal:', opts: ['5 Ω', '10 Ω', '20 Ω', '-5 Ω'], ans: 0, exp: 'Reciprocity condition in Z-parameters requires Z12 = Z21.' },
-            { sec: 'Control Systems', q: 'A unity feedback system has open-loop transfer function G(s) = K / [s(s+2)(s+4)]. The centroid of root locus asymptotes lies on the real axis at:', opts: ['-2', '-3', '-6', '-1.5'], ans: 0, exp: 'Centroid = (Sum of poles - Sum of zeros) / (P - Z) = (-2 - 4 - 0) / 3 = -2.' }
+            { sec: 'Network Theory', q: 'For a linear reciprocal two-port network with Z11 = 10 ohm, Z22 = 20 ohm, and Z12 = 5 ohm, Z21 ka man kya hoga?', opts: ['5 ohm', '10 ohm', '20 ohm', '-5 ohm'], ans: 0, exp: 'Reciprocity condition in Z-parameters states Z12 = Z21.' },
+            { sec: 'Control Systems', q: 'For characteristic equation s^3 + 3s^2 + 2s + K = 0, marginal stability ke liye K ka man kya hoga?', opts: ['6', '2', '3', '9'], ans: 0, exp: 'Routh array row s^1 gives (3*2 - K)/3 = 0 => K = 6.' }
           ]
         },
         {
-          id: 't_ssc_01', exam: 'SSC JE', title: 'SSC JE Electrical Paper-1 CBT Mock 01', duration: 45,
+          id: 't_ssc_01', exam: 'SSC JE', title: 'SSC JE Electrical Paper-1 PYQ & Concept Mock 01', duration: 45,
           questions: [
-            { sec: 'Basic Electrical', q: 'Kirchhoff’s Current Law (KCL) is based on conservation of:', opts: ['Charge', 'Energy', 'Momentum', 'Mass'], ans: 0, exp: 'Algebraic sum of currents at a node is zero due to charge conservation.' }
+            { sec: 'Basic Electrical', q: 'Kirchhoff’s Current Law (KCL) kis conservation principle par aadharit hai?', opts: ['Charge conservation', 'Energy conservation', 'Momentum conservation', 'Mass conservation'], ans: 0, exp: 'Algebraic sum of currents at a node is zero due to conservation of electric charge.' }
           ]
         }
       ]),
       orders: Store.get('orders', []),
       attempts: Store.get('attempts', []),
       chat: Store.get('chat', [
-        { sender: 'Surendra Sir (Teacher)', isTeacher: true, text: 'Welcome to Electrical Shine Institute In-App Classroom! Apna doubt yahan poochhein.', time: '10:00 AM' }
+        { sender: 'Surendra Sir (Teacher)', isTeacher: true, text: 'Swagat hai Electrical Shine Institute mein! Apna doubt ya PYQ sawal yahan likhein.', time: '10:00 AM' }
       ])
     };
 
@@ -882,8 +951,43 @@
     }
 
     // =========================================================================
-    // 2. EXAM-SPECIFIC PATTERN ENGINE, NON-REPEATABLE HASH & AI PROMPT BUILDER
+    // 2. AUTOMATED EXAM-SPECIFIC JSON ENGINE & DUPLICATE-FREE IMPORTER
     // =========================================================================
+    const EXAM_QUESTION_BANKS = {
+      'RRB JE': [
+        { sec: 'RRB JE Technical (EE)', q: 'DC series motor mein saturation se pehle torque kis ke proportional hota hai?', opts: ['Armature current ke square (Ia^2)', 'Sirf armature current (Ia)', 'Flux ke square root', 'Speed ke inverse square'], ans: 0, exp: 'Saturation se pehle flux armature current ke proportional hota hai, isliye T proportional to Ia^2.' },
+        { sec: 'RRB JE Technical (EE)', q: 'Ek 100 VA, 200 V / 100 V single-phase transformer ki maximum rated secondary current kya hogi?', opts: ['1.0 A', '0.5 A', '2.0 A', '0.25 A'], ans: 0, exp: 'I2 = VA / V2 = 100 / 100 = 1.0 A.' },
+        { sec: 'RRB JE Physics & Chemistry', q: 'Electrical resistivity (vishishta pratirodh) ki SI unit kya hai?', opts: ['Ohm-meter', 'Siemens per meter', 'Ohm per meter', 'Farad per meter'], ans: 0, exp: 'R = rho * L / A => rho = R * A / L (Ohm-meter).' },
+        { sec: 'RRB JE Computers', q: 'Domain names ko IP address mein translate karne ke liye kaunsa protocol use hota hai?', opts: ['DNS', 'FTP', 'SMTP', 'SNMP'], ans: 0, exp: 'Domain Name System (DNS) hostnames ko IP address mein resolve karta hai.' },
+        { sec: 'RRB JE Environment', q: 'Water pollution testing mein BOD ka full form kya hai?', opts: ['Biochemical Oxygen Demand', 'Biological Ozone Density', 'Basic Oxygen Dispersion', 'Biomass Oxidation Demand'], ans: 0, exp: 'BOD organic matter decompose karne ke liye required oxygen ko darshata hai.' }
+      ],
+      'GATE': [
+        { sec: 'GATE Analytical • Machines', q: 'A 3-phase slip-ring induction motor has rotor resistance R2 and standstill reactance X2. Maximum starting torque kab milta hai?', opts: ['Jab R2 = X2 ho', 'Jab R2 = s*X2 ho', 'Jab R2 = 0 ho', 'Jab X2 = 0 ho'], ans: 0, exp: 'Starting (s = 1) par maximum torque ki condition R2 = X2 hoti hai.' },
+        { sec: 'GATE Analytical • Power Systems', q: 'A lossless transmission line with surge impedance Zc is terminated by load ZL = Zc. Tab kya hoga?', opts: ['Line par voltage aur current profile flat rahega', 'SWR infinite hoga', 'Reflection coefficient +1 hoga', 'Ferranti effect maximum hoga'], ans: 0, exp: 'Matched load (ZL = Zc) par reflected wave nahi banti, isliye profile flat rehta hai.' },
+        { sec: 'GATE Analytical • Control Systems', q: 'Characteristic equation s^3 + 3s^2 + 2s + K = 0 ke liye marginal stability kis K par aati hai?', opts: ['K = 6', 'K = 2', 'K = 3', 'K = 9'], ans: 0, exp: 'Routh array row s^1 se (3*2 - K)/3 = 0 => K = 6.' }
+      ],
+      'SSC JE': [
+        { sec: 'SSC JE Core • Machines', q: 'Synchronous motor mein hunting ka mukhya karan kya hai?', opts: ['Load ya supply frequency mein periodic variation', 'Sirf over-excitation', 'High armature resistance', 'Low ambient temperature'], ans: 0, exp: 'Periodic torque/load variations natural oscillation se match hone par hunting hoti hai.' },
+        { sec: 'SSC JE Core • Measurements', q: 'Energy meter mein creeping error ko rokne ke liye kya kiya jata hai?', opts: ['Aluminium disc mein do opposite holes banaye jate hain', 'High resistance shunt lagaya jata hai', 'Brake magnet badhaya jata hai', 'Compensation loop hataya jata hai'], ans: 0, exp: 'Do opposite holes disc ko no-load par continuous ghumne se rokte hain.' }
+      ],
+      'ESE': [
+        { sec: 'ESE Conceptual • Machines', q: 'Transformer Open-Circuit (OC) test LV side par rated voltage par karke kya mapte hain?', opts: ['Rated flux par core loss', 'Full-load copper loss', 'Sirf winding resistance', 'Short-circuit impedance'], ans: 0, exp: 'LV side par rated voltage se rated flux banta hai aur core loss milta hai.' },
+        { sec: 'ESE Conceptual • Power Systems', q: 'Long transmission lines ko power swings se bachane ke liye kaunsi relay prefer hoti hai?', opts: ['Mho relay', 'Plain impedance relay', 'Reactance relay', 'Directional overcurrent relay'], ans: 0, exp: 'Mho relay directional hoti hai aur power swings se kam prabhavit hoti hai.' }
+      ],
+      'AE': [
+        { sec: 'AE Exam • Power Systems', q: 'Per-unit impedance (Z_pu) naye MVA base par kaise badalta hai?', opts: ['(MVA_new / MVA_old) ke direct proportional', '(MVA_new / MVA_old) ke inverse proportional', 'MVA ratio ke square ke proportional', 'MVA base se independent'], ans: 0, exp: 'Z_pu(new) = Z_pu(old) * (MVA_new / MVA_old) * (kV_old / kV_new)^2.' },
+        { sec: 'AE Exam • Switchgear', q: 'Circuit breaker mein current chopping mukhya roop se kab hoti hai?', opts: ['Small inductive magnetizing current interrupt karte waqt', 'High short-circuit current interrupt karte waqt', 'Purely resistive load par', 'Capacitive charging current par'], ans: 0, exp: 'Natural zero se pehle small inductive current katne par high transient voltage banta hai.' }
+      ],
+      'JE': [
+        { sec: 'JE (RSEB/State) • Generation', q: 'Base load power plants ki mukhya visheshta kya hoti hai?', opts: ['High load factor aur kam per-unit operating cost', 'Kam load factor aur sirf peak hours mein chalna', 'Zero capital cost', 'Din mein sirf 2 ghante chalna'], ans: 0, exp: 'Base load plants lagatar chalte hain aur unka load factor high hota hai.' },
+        { sec: 'JE (RSEB/State) • Distribution', q: 'Inductive load ke paas shunt capacitor bank lagane se kya fayda hota hai?', opts: ['Line current aur I^2*R losses kam hote hain', 'Grid se reactive power draw badhta hai', 'Load terminal voltage kam hota hai', 'Same kW ke liye kVA badhta hai'], ans: 0, exp: 'Local reactive power milne se line current aur feeder losses kam hote hain.' }
+      ],
+      'PSU': [
+        { sec: 'PSU CBT • Machines', q: 'Synchronous generator mein synchronous impedance Xs kis ka approximation hai?', opts: ['Armature reaction + leakage reactance drop', 'Core loss + friction loss', 'Sirf field copper loss', 'Windage loss'], ans: 0, exp: 'Synchronous reactance armature reaction aur leakage reactance ko represent karta hai.' },
+        { sec: 'PSU CBT • Measurements', q: 'Kis measuring instrument ka scale uniform (linear) hota hai?', opts: ['PMMC ammeter/voltmeter', 'Moving iron (MI) instrument', 'Electrodynamometer wattmeter', 'Hot-wire instrument'], ans: 0, exp: 'PMMC mein deflecting torque current ke proportional hota hai, isliye scale uniform hota hai.' }
+      ]
+    };
+
     function makeQuestionHash(qText) {
       return String(qText || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 90);
     }
@@ -911,7 +1015,7 @@
           q: String(item.q).trim(),
           opts: item.opts.map(o => String(o).trim()),
           ans: Number.isInteger(item.ans) && item.ans >= 0 && item.ans <= 3 ? item.ans : 0,
-          exp: String(item.exp || 'Standard exam concept.').trim()
+          exp: String(item.exp || 'Standard EE concept & PYQ principle.').trim()
         });
         added++;
       }
@@ -919,59 +1023,13 @@
       return added;
     }
 
-    const EXAM_QUESTION_BANKS = {
-      'RRB JE': [
-        { sec: 'RRB JE Technical (EE)', q: 'In a DC series motor, torque is proportional to:', opts: ['Square of armature current (Ia²) before saturation', 'Armature current only at all loads', 'Square root of flux', 'Inverse of speed square'], ans: 0, exp: 'Before saturation Φ ∝ Ia, so T ∝ ΦIa ∝ Ia².' },
-        { sec: 'RRB JE Technical (EE)', q: 'A 100 VA, 200 V / 100 V single-phase transformer has maximum rated secondary current equal to:', opts: ['1.0 A', '0.5 A', '2.0 A', '0.25 A'], ans: 0, exp: 'I2 = VA / V2 = 100 / 100 = 1.0 A.' },
-        { sec: 'RRB JE Physics & Chemistry', q: 'SI unit of electrical resistivity is:', opts: ['Ohm-meter (Ω·m)', 'Siemens per meter', 'Ohm per meter', 'Farad per meter'], ans: 0, exp: 'R = ρL/A ⇒ ρ = RA/L, unit is Ω·m.' },
-        { sec: 'RRB JE Computers', q: 'Which protocol is used to translate domain names into IP addresses?', opts: ['DNS', 'FTP', 'SMTP', 'SNMP'], ans: 0, exp: 'Domain Name System (DNS) resolves hostnames to IP addresses.' },
-        { sec: 'RRB JE Environment', q: 'BOD in water pollution testing stands for:', opts: ['Biochemical Oxygen Demand', 'Biological Ozone Density', 'Basic Oxygen Dispersion', 'Biomass Oxidation Demand'], ans: 0, exp: 'BOD measures oxygen required by microorganisms to decompose organic matter.' },
-        { sec: 'RRB JE General Awareness', q: 'Bhakra Nangal dam is built across which river?', opts: ['Sutlej', 'Godavari', 'Kaveri', 'Mahanadi'], ans: 0, exp: 'Bhakra Nangal dam is constructed on the Sutlej river.' }
-      ],
-      'GATE': [
-        { sec: 'GATE Analytical • Machines', q: 'A 3-phase slip-ring induction motor has rotor resistance R2 and standstill reactance X2. Maximum starting torque occurs when:', opts: ['R2 = X2', 'R2 = sX2', 'R2 = 0', 'X2 = 0'], ans: 0, exp: 'At starting (s = 1), maximum torque condition is R2 = sX2 = X2.' },
-        { sec: 'GATE Analytical • Power Systems', q: 'In a lossless transmission line of surge impedance Zc, if sending end is terminated by load ZL = Zc, then:', opts: ['Voltage and current profiles are flat along the line', 'Standing wave ratio is infinity', 'Reflection coefficient is +1', 'Ferranti effect is maximum'], ans: 0, exp: 'Matched termination (ZL = Zc) eliminates reflected waves, giving flat voltage/current profile.' },
-        { sec: 'GATE Analytical • Network Theory', q: 'In a series RLC circuit operating above resonant frequency (ω > ω0), the net reactance is:', opts: ['Inductive', 'Capacitive', 'Zero', 'Purely resistive'], ans: 0, exp: 'For ω > ω0, ωL > 1/(ωC), so net reactance is inductive.' },
-        { sec: 'GATE Analytical • Control Systems', q: 'For characteristic equation s³ + 3s² + 2s + K = 0, the system remains marginally stable at K equal to:', opts: ['6', '2', '3', '9'], ans: 0, exp: 'Routh array: row s¹ gives (3×2 - K)/3 = 0 ⇒ K = 6.' },
-        { sec: 'GATE Analytical • Power Electronics', q: 'In a single-phase full-wave controlled bridge rectifier with continuous RLE load, average output voltage for firing angle α is:', opts: ['(2Vm/π)cos α - Ed (for α ≤ π/2)', '(Vm/π)(1 + cos α)', '(2Vm/π)sin α', '(Vm/2)cos α'], ans: 0, exp: 'Average output voltage across load is (2Vm/π)cos α.' },
-        { sec: 'GATE Analytical • Electromagnetics', q: 'In a source-free, lossless homogeneous medium, intrinsic impedance η is given by:', opts: ['√(µ / ε)', '√(ε / µ)', 'µ / ε', 'ωµ / β'], ans: 0, exp: 'Intrinsic impedance η = √(µ/ε) (377 Ω in free space).' }
-      ],
-      'SSC JE': [
-        { sec: 'SSC JE Core • Machines', q: 'Hunting in a synchronous motor is caused by:', opts: ['Periodic variations in load or supply frequency', 'Over-excitation alone', 'High armature resistance', 'Low ambient temperature'], ans: 0, exp: 'Sustained load/torque pulsations matching natural oscillation frequency cause hunting.' },
-        { sec: 'SSC JE Core • Power Systems', q: 'Pin insulators are generally used for transmission voltages up to:', opts: ['33 kV', '132 kV', '220 kV', '400 kV'], ans: 0, exp: 'Above 33 kV, pin insulators become bulky and uneconomical; suspension type is used.' },
-        { sec: 'SSC JE Core • Measurements', q: 'Creeping error in an energy meter is prevented by:', opts: ['Drilling two diametrically opposite holes in the disc', 'Using higher resistance shunt', 'Increasing braking magnet strength', 'Removing compensation loop'], ans: 0, exp: 'Two holes/slots in the aluminium disc prevent continuous slow rotation at no-load.' },
-        { sec: 'SSC JE Core • Network', q: 'Superposition theorem is applicable only to:', opts: ['Linear bilateral networks', 'Non-linear networks only', 'Unilateral networks only', 'Time-varying networks only'], ans: 0, exp: 'Superposition requires linearity and holds for bilateral elements.' }
-      ],
-      'ESE': [
-        { sec: 'ESE Conceptual • Machines', q: 'Consider the statements regarding Transformer Open-Circuit (OC) test: 1. Performed on LV side at rated voltage. 2. Measures core loss at rated flux. Which is/are correct?', opts: ['Both 1 and 2', 'Only 1', 'Only 2', 'Neither 1 nor 2'], ans: 0, exp: 'OC test at rated voltage on LV side establishes rated flux and gives core loss.' },
-        { sec: 'ESE Conceptual • Power Systems', q: 'Which relay characteristic is preferred for protection of long transmission lines against power swings?', opts: ['Mho relay', 'Plain impedance relay', 'Reactance relay', 'Directional overcurrent relay'], ans: 0, exp: 'Mho relay is inherently directional and less affected by power swings than impedance relay.' },
-        { sec: 'ESE Conceptual • Measurements', q: 'For a Q-meter working on series resonance, the main source of error comes from:', opts: ['Distributed self-capacitance of inductor and low injected voltage drop', 'High ambient humidity', 'Eddy current in meter case', 'Zero phase angle'], ans: 0, exp: 'Coil self-capacitance and injecting resistor drop affect apparent Q reading.' },
-        { sec: 'ESE Conceptual • Basic EE', q: 'In a balanced 3-phase star-connected system, line current is related to phase current by:', opts: ['IL = Iph', 'IL = √3 Iph', 'IL = Iph / √3', 'IL = 3 Iph'], ans: 0, exp: 'In star connection, each line conductor carries the full phase current (IL = Iph).' }
-      ],
-      'AE': [
-        { sec: 'AE Exam • Power Systems', q: 'Per-unit impedance at a new base (kV_new, MVA_new) from old base (kV_old, MVA_old) is:', opts: ['Z_pu(new) = Z_pu(old) × (MVA_new/MVA_old) × (kV_old/kV_new)²', 'Z_pu(new) = Z_pu(old) × (kV_new/kV_old)²', 'Z_pu(new) = Z_pu(old) / (MVA_new/MVA_old)', 'Z_pu(new) = Z_pu(old) + (kV_old/kV_new)'], ans: 0, exp: 'Standard PU base change formula scales linearly with MVA and square of kV ratio.' },
-        { sec: 'AE Exam • Machines', q: 'In a Scott-connected (T-T) transformer supplying 2-phase load from 3-phase supply, teaser transformer voltage is:', opts: ['(√3 / 2) × main transformer secondary voltage', 'Equal to main transformer secondary voltage', 'Half of main transformer secondary voltage', 'Twice of main transformer secondary voltage'], ans: 0, exp: 'Teaser winding has 0.866 (√3/2) turns tap for 90° phase shift.' },
-        { sec: 'AE Exam • Switchgear', q: 'Current chopping in a circuit breaker occurs mainly when interrupting:', opts: ['Small inductive magnetizing currents', 'High short-circuit currents', 'Purely resistive currents', 'Capacitive charging currents'], ans: 0, exp: 'Sudden interruption of small inductive current before natural zero causes high L(di/dt) transient.' }
-      ],
-      'JE': [
-        { sec: 'JE (RSEB/State) • Generation', q: 'Base load power plants are characterized by:', opts: ['High load factor and low operating cost per unit', 'Low load factor and high peak starting flexibility', 'Zero capital cost', 'Operation only for 2 hours daily'], ans: 0, exp: 'Base load plants (like thermal/nuclear/hydro base) run continuously with high load factor.' },
-        { sec: 'JE (RSEB/State) • Distribution', q: 'Power factor improvement by shunt capacitor bank near inductive load:', opts: ['Reduces line current and I²R losses in upstream feeders', 'Increases reactive power drawn from grid', 'Reduces terminal voltage at load', 'Increases kVA demand for same kW'], ans: 0, exp: 'Local VAR supply lowers total kVA and line current, reducing feeder I²R loss.' },
-        { sec: 'JE (RSEB/State) • Machines', q: 'Which starter is commonly used for medium-sized 3-phase slip-ring induction motors?', opts: ['Rotor resistance starter', 'DOL starter only', 'Auto-transformer starter on rotor', 'Capacitor start switch'], ans: 0, exp: 'External resistance added to rotor circuit via slip rings limits starting current and boosts torque.' }
-      ],
-      'PSU': [
-        { sec: 'PSU CBT • Machines', q: 'In a synchronous generator, synchronous impedance Xs is used to approximate:', opts: ['Armature reaction + leakage reactance drop', 'Core loss + friction loss', 'Field copper loss only', 'Windage loss'], ans: 0, exp: 'Synchronous reactance represents both armature reaction flux and leakage reactance.' },
-        { sec: 'PSU CBT • Power Systems', q: 'Bundle conductors in EHV transmission lines are used primarily to:', opts: ['Reduce inductance/reactance and corona loss while increasing GMR', 'Increase line resistance', 'Eliminate tower height requirement', 'Increase surge impedance'], ans: 0, exp: 'Bundling increases effective GMR, lowering inductive reactance and surface voltage gradient.' },
-        { sec: 'PSU CBT • Measurements', q: 'Which instrument has a uniform scale?', opts: ['PMMC ammeter/voltmeter', 'Moving iron (MI) ammeter', 'Electrodynamometer wattmeter', 'Hot-wire instrument'], ans: 0, exp: 'Deflecting torque in PMMC is directly proportional to current (Td ∝ I), giving uniform scale.' }
-      ]
-    };
-
     function buildExamSpecificBatch(examCode, mockNo, count) {
       const bank = EXAM_QUESTION_BANKS[examCode] || EXAM_QUESTION_BANKS['RRB JE'];
       const batch = [];
       for (let i = 0; i < count; i++) {
         const tpl = bank[(i + mockNo * 2) % bank.length];
         const cycle = Math.floor((i + mockNo * 2) / bank.length);
-        const tag = cycle > 0 ? ` [Variant-${cycle + 1} • M${mockNo}]` : ` [${examCode} • M${mockNo}]`;
+        const tag = cycle > 0 ? ` [PYQ-Variant-${cycle + 1} • M${mockNo}]` : ` [${examCode} • M${mockNo}]`;
         batch.push({
           sec: tpl.sec,
           q: `${tpl.q}${tag}`,
@@ -983,29 +1041,50 @@
       return batch;
     }
 
-    function getAiPromptForExam(examCode, qCount) {
-      const info = EXAM_PATTERNS[examCode] || EXAM_PATTERNS['RRB JE'];
-      return `Generate ${qCount} strictly ${examCode} Electrical Engineering MCQ questions matching the exact ${examCode} exam pattern and difficulty level (${info.level}). Focus on: ${info.pattern}. Return ONLY a valid JSON array with no extra text in this format:\n[{"sec":"${examCode} Topic","q":"Question text","opts":["Option A","Option B","Option C","Option D"],"ans":0,"exp":"Short explanation"}]`;
+    function generateAutomatedJsonPayload() {
+      const exam = document.getElementById('autoGenExam').value;
+      const mockNo = parseInt(document.getElementById('autoGenMockNo').value, 10) || (db.tests.length + 1);
+      const qCount = Math.min(150, Math.max(5, parseInt(document.getElementById('autoGenCount').value, 10) || 15));
+      const payload = buildExamSpecificBatch(exam, mockNo, qCount);
+      const jsonStr = JSON.stringify(payload, null, 2);
+      const box = document.getElementById('aiJsonInput');
+      if (box) box.value = jsonStr;
+      const b = document.getElementById('autoGenBanner');
+      if (b) {
+        b.textContent = `${exam} (${payload.length} Qs) ka automated JSON code ready hai!`;
+        b.className = 'banner ok';
+      }
+      return jsonStr;
     }
 
-    function copyExamAiPrompt() {
-      const exam = document.getElementById('autoGenExam').value;
-      const qCount = Math.min(100, Math.max(5, parseInt(document.getElementById('autoGenCount').value, 10) || 15));
-      const promptText = getAiPromptForExam(exam, qCount);
-      const area = document.getElementById('aiPromptBox');
-      if (area) area.value = promptText;
+    function copyAutomatedJsonPayload() {
+      const str = document.getElementById('aiJsonInput').value.trim() || generateAutomatedJsonPayload();
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(promptText).catch(() => {});
+        navigator.clipboard.writeText(str).catch(() => {});
       }
       const b = document.getElementById('autoGenBanner');
-      b.textContent = `${exam} (${qCount} Qs) ka exam-specific AI prompt copy ho gaya! Ise AI mein paste karke JSON yahan import karein.`;
-      b.className = 'banner ok';
+      if (b) {
+        b.textContent = 'Automated JSON code clipboard mein copy ho gaya!';
+        b.className = 'banner ok';
+      }
+    }
+
+    function downloadAutomatedJsonPayload() {
+      const exam = document.getElementById('autoGenExam').value;
+      const str = document.getElementById('aiJsonInput').value.trim() || generateAutomatedJsonPayload();
+      const blob = new Blob([str], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${exam.toLowerCase().replace(/\s+/g, '_')}_questions.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     function adminGenerateAutoTest() {
       const exam = document.getElementById('autoGenExam').value;
       const mockNo = parseInt(document.getElementById('autoGenMockNo').value, 10) || (db.tests.length + 1);
-      const qCount = Math.min(150, Math.max(5, parseInt(document.getElementById('autoGenCount').value, 10) || 20));
+      const qCount = Math.min(150, Math.max(5, parseInt(document.getElementById('autoGenCount').value, 10) || 15));
       const duration = parseInt(document.getElementById('autoGenDur').value, 10) || 45;
       const customTitle = document.getElementById('autoGenTitle').value.trim();
       const lvl = EXAM_PATTERNS[exam]?.level || 'Exam Pattern';
@@ -1024,7 +1103,7 @@
       persist();
       renderAdminDashboard();
       const b = document.getElementById('autoGenBanner');
-      b.textContent = `${exam} pattern & difficulty ke hisaab se "${newTest.title}" mein ${added} sawal jode gaye!`;
+      b.textContent = `${exam} pattern & PYQ level ke hisaab se "${newTest.title}" mein ${added} sawal jode gaye!`;
       b.className = 'banner ok';
     }
 
@@ -1034,7 +1113,7 @@
       const b = document.getElementById('autoGenBanner');
       const target = db.tests.find(t => t.id === tid);
       if (!target || !raw) {
-        b.textContent = 'Target test chunein aur AI JSON array paste karein.';
+        b.textContent = 'Target test chunein aur JSON array paste karein.';
         b.className = 'banner err';
         return;
       }
@@ -1046,7 +1125,7 @@
         persist();
         renderAdminDashboard();
         const b2 = document.getElementById('autoGenBanner');
-        b2.textContent = `Imported ${added} non-repeated ${target.exam} questions into "${target.title}" (duplicates skipped).`;
+        b2.textContent = `"${target.title}" mein ${added} naye ${target.exam} sawal jode gaye (duplicates automatically skip hue).`;
         b2.className = 'banner ok';
       } catch (e) {
         b.textContent = 'Invalid JSON format: ' + e.message;
@@ -1130,7 +1209,7 @@
       if (tab === 'home') renderHome();
       if (tab === 'live') { setLiveSource(liveSource); renderLiveChat(); }
       if (tab === 'courses') renderCoursesPage('ALL');
-      if (tab === 'library') renderLibraryPage('ALL');
+      if (tab === 'library') { renderRrbStudyModule(); renderLibraryPage('ALL'); }
       if (tab === 'tests') renderTestsPage('ALL');
       if (tab === 'profile') renderProfilePage();
       if (tab === 'admin' && isAdmin()) renderAdminDashboard();
@@ -1143,7 +1222,7 @@
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
     // =========================================================================
-    // 4. AUTHENTICATION, FORGOT PASSWORD & HIDDEN ADMIN LOGIN
+    // 4. AUTHENTICATION, FORGOT PASSWORD & ADMIN LOGIN
     // =========================================================================
     function setAuthTab(mode) {
       document.getElementById('loginBox').style.display = mode === 'login' ? 'block' : 'none';
@@ -1200,7 +1279,7 @@
         return;
       }
       if (pass1.length < 6 || pass1 !== pass2) {
-        b.textContent = 'New Password kam se kam 6 characters ka ho aur dono match karein.';
+        b.textContent = 'Naya Password kam se kam 6 characters ka ho aur dono match karein.';
         b.className = 'banner err';
         return;
       }
@@ -1231,7 +1310,7 @@
         return;
       }
       if (pass1.length < 6 || pass1 !== pass2) {
-        b.textContent = 'New Admin Password kam se kam 6 characters ka ho aur dono match karein.';
+        b.textContent = 'Naya Admin Password kam se kam 6 characters ka ho aur dono match karein.';
         b.className = 'banner err';
         return;
       }
@@ -1276,7 +1355,7 @@
       const exam = document.getElementById('regExam').value;
       const pass = document.getElementById('regPass').value.trim();
       if (name.length < 2 || !/^[6-9]\d{9}$/.test(mobile) || !email.includes('@') || pass.length < 6) {
-        return authErr('Sahi Name, 10-digit Mobile, Email aur min 6-character Password bharein.');
+        return authErr('Sahi Naam, 10-digit Mobile, Email aur min 6-character Password bharein.');
       }
       if (ADMIN_EMAILS.includes(email)) {
         return authErr('Yeh email reserved hai.');
@@ -1325,7 +1404,7 @@
     // =========================================================================
     function renderHome() {
       document.getElementById('topNoticeText').textContent = db.config.notice;
-      document.getElementById('heroWelcome').textContent = `Welcome, ${db.session.name}!`;
+      document.getElementById('heroWelcome').textContent = `Swagat Hai, ${db.session.name}!`;
 
       const myOrders = db.orders.filter(o => o.email === db.session.email);
       const myAttempts = db.attempts.filter(a => a.email === db.session.email);
@@ -1401,14 +1480,14 @@
         vid.style.display = 'block';
         vid.src = parsed.src;
         vid.play().catch(() => {});
-        lbl.textContent = 'In-App Native HD Player (Speed Control Active)';
+        lbl.textContent = 'In-App HD Player (Speed & Fullscreen Active)';
       } else {
         vid.pause();
         vid.style.display = 'none';
         vid.removeAttribute('src');
         frame.style.display = 'block';
         frame.src = parsed.src;
-        lbl.textContent = 'In-App Embedded Player Active';
+        lbl.textContent = 'In-App Stream Player Active';
       }
     }
 
@@ -1461,7 +1540,7 @@
     }
 
     // =========================================================================
-    // 7. COURSES, ENROLLMENT & PAYMENT UI
+    // 7. COURSES, FREE DEMO & UPI UTR ENROLLMENT
     // =========================================================================
     let selectedEnrollCourse = null;
 
@@ -1477,13 +1556,13 @@
               <strong style="font-size:16px;color:var(--navy);">₹${c.price}</strong>
             </div>
             <div style="font-size:14.5px;font-weight:800;color:var(--text);">${c.title}</div>
-            <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">Validity: ${c.validity || '12 Months'} • Live + Recorded + PDFs</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">Validity: ${c.validity || '12 Months'} • Hindi Concept + PYQ + Notes</div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
             <button type="button" class="btn btn-outline" style="padding:9px;font-size:12px;" onclick="playLectureInApp('Demo: ${safeTitle}', '${safeDemo}', '')">▶ Free Demo</button>
             ${owned
-              ? `<button type="button" class="btn btn-green" style="padding:9px;font-size:12px;" onclick="openExamFolder('${c.exam}')">✅ Open Batch</button>`
-              : `<button type="button" class="btn btn-blue" style="padding:9px;font-size:12px;" onclick="openEnrollModal('${c.id}')">Enroll Now</button>`}
+              ? `<button type="button" class="btn btn-green" style="padding:9px;font-size:12px;" onclick="openExamFolder('${c.exam}')">✅ Batch Kholein</button>`
+              : `<button type="button" class="btn btn-blue" style="padding:9px;font-size:12px;" onclick="openEnrollModal('${c.id}')">Enroll Karein</button>`}
           </div>
         </div>
       `;
@@ -1538,8 +1617,26 @@
     }
 
     // =========================================================================
-    // 8. RECORDED VIDEO LECTURES (IN-APP PLAYER) & PDF LIBRARY
+    // 8. STUDY NOTES + HINDI AI LECTURE SCRIPTS + VIDEO & PDF LIBRARY
     // =========================================================================
+    function renderRrbStudyModule() {
+      const key = document.getElementById('rrbSubjectSelect')?.value || 'machines';
+      const mod = RRB_STUDY_MODULES[key] || RRB_STUDY_MODULES.machines;
+      const box = document.getElementById('rrbStudyContent');
+      if (!box) return;
+      box.innerHTML = `
+        <strong style="font-size:13.5px;color:var(--navy);">${mod.title}</strong>
+        <div style="margin-top:8px;">
+          <span class="badge">ENGLISH THEORY BOOK NOTES</span>
+          <pre>${mod.englishNotes}</pre>
+        </div>
+        <div style="margin-top:10px;">
+          <span class="badge badge-gold">HINDI AI LECTURE SCRIPT</span>
+          <pre>${mod.hindiScript}</pre>
+        </div>
+      `;
+    }
+
     function renderVideoCard(v) {
       const safeTitle = v.title.replace(/'/g, "\\'");
       const safeUrl = fixUrl(v.url).replace(/'/g, "\\'");
@@ -1553,7 +1650,7 @@
             <div style="font-size:14px;font-weight:800;">${v.title}</div>
             <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">Subject: ${v.subject}</div>
           </div>
-          <button type="button" class="btn btn-full btn-blue" style="padding:9px;font-size:12.5px;" onclick="playLectureInApp('${safeTitle}', '${safeUrl}', '${v.id}')">▶ Play in App Player</button>
+          <button type="button" class="btn btn-full btn-blue" style="padding:9px;font-size:12.5px;" onclick="playLectureInApp('${safeTitle}', '${safeUrl}', '${v.id}')">▶ App Player Mein Chalayein</button>
         </div>
       `;
     }
@@ -1569,7 +1666,7 @@
             <div style="font-size:14px;font-weight:800;">${p.title}</div>
             <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">Topic: ${p.subject}</div>
           </div>
-          <a href="${fixUrl(p.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-full btn-navy" style="padding:9px;font-size:12.5px;">⬇ Open / Download PDF</a>
+          <a href="${fixUrl(p.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-full btn-navy" style="padding:9px;font-size:12.5px;">⬇ Notes / PDF Kholein</a>
         </div>
       `;
     }
@@ -1580,8 +1677,8 @@
       `).join('');
       const vids = filter === 'ALL' ? db.videos : db.videos.filter(v => v.exam === filter);
       const pdfs = filter === 'ALL' ? db.pdfs : db.pdfs.filter(p => p.exam === filter);
-      document.getElementById('allVideosGrid').innerHTML = vids.length ? vids.map(renderVideoCard).join('') : '<div class="item-card"><p>No videos in this filter.</p></div>';
-      document.getElementById('allPdfsGrid').innerHTML = pdfs.length ? pdfs.map(renderPdfCard).join('') : '<div class="item-card"><p>No PDFs in this filter.</p></div>';
+      document.getElementById('allVideosGrid').innerHTML = vids.length ? vids.map(renderVideoCard).join('') : '<div class="item-card"><p>Is filter mein koi video nahi hai.</p></div>';
+      document.getElementById('allPdfsGrid').innerHTML = pdfs.length ? pdfs.map(renderPdfCard).join('') : '<div class="item-card"><p>Is filter mein koi PDF nahi hai.</p></div>';
     }
 
     // =========================================================================
@@ -1594,7 +1691,7 @@
         const base = bank[i % bank.length];
         fullList.push({
           sec: i < 100 ? 'RRB JE Part-B: Technical (EE)' : (i < 115 ? 'Physics & Chemistry' : (i < 130 ? 'General Awareness' : (i < 140 ? 'Computers' : 'Environment'))),
-          q: i < bank.length ? base.q : `[RRB CBT-2 Set-${Math.floor(i / bank.length) + 1}] ${base.q}`,
+          q: i < bank.length ? base.q : `[RRB CBT-2 PYQ/Concept Set-${Math.floor(i / bank.length) + 1}] ${base.q}`,
           opts: base.opts,
           ans: base.ans,
           exp: base.exp
@@ -1621,7 +1718,7 @@
               <div style="font-size:14.5px;font-weight:800;">${t.title}</div>
               <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">${t.questions.length} Qs • ${t.duration} Min • +1 / -0.33 Negative</div>
             </div>
-            <button type="button" class="btn btn-full btn-blue" style="padding:9px;" onclick="launchCbtById('${t.id}')">Start CBT Test</button>
+            <button type="button" class="btn btn-full btn-blue" style="padding:9px;" onclick="launchCbtById('${t.id}')">CBT Test Shuru Karein</button>
           </div>
         `;
       }).join('');
@@ -1775,7 +1872,7 @@
               <span style="font-size:11px;color:var(--muted);">💡 ${q.exp || 'Standard EE principle.'}</span>
             </div>
           `).join('')}
-          <button type="button" class="btn btn-full btn-blue" style="margin-top:14px;" onclick="abortCbt()">← Back to Test Series</button>
+          <button type="button" class="btn btn-full btn-blue" style="margin-top:14px;" onclick="abortCbt()">← Test Series Par Wapas Jayein</button>
         </div>
       `;
     }
@@ -1841,7 +1938,7 @@
                 <div style="font-size:14px;font-weight:800;margin-top:6px;">${o.title}</div>
                 <div style="font-size:11.5px;color:var(--muted);">Paid ₹${o.amount} • UTR: ${o.utr} • ${o.date}</div>
               </div>
-              <button type="button" class="btn btn-blue" style="padding:8px;" onclick="openExamFolder('${o.exam}')">Open Study Material</button>
+              <button type="button" class="btn btn-blue" style="padding:8px;" onclick="openExamFolder('${o.exam}')">Study Material Kholein</button>
             </div>`).join('')
         : '<div class="item-card"><p style="font-size:12.5px;color:var(--muted);">Abhi koi batch enroll nahi kiya gaya hai.</p></div>';
 
@@ -1860,12 +1957,20 @@
     }
 
     // =========================================================================
-    // 11. HIDDEN ADMIN CMS, PASSWORD CHANGER, AI GENERATOR & FACULTY STUDIO
+    // 11. HIDDEN ADMIN CMS, PASSWORD CHANGER, AUTOMATED JSON & WEBCAM STUDIO
     // =========================================================================
     let studioStream = null;
     let mediaRecorder = null;
     let recordedChunks = [];
     let lastRecordedBlobUrl = '';
+    let studioSecCounter = 0;
+    let studioTimerId = null;
+
+    function formatStudioTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
 
     async function startFacultyCapture(mode) {
       stopFacultyStudio();
@@ -1880,7 +1985,7 @@
       try {
         if (mode === 'screen') {
           if (!navigator.mediaDevices || typeof navigator.mediaDevices.getDisplayMedia !== 'function') {
-            throw new Error('Is browser mein Screen Share support nahi hai. Camera Live ya Library link use karein.');
+            throw new Error('Is browser mein Screen Share support nahi hai. Webcam Live ya Library link use karein.');
           }
           const screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
           try {
@@ -1894,7 +1999,7 @@
             throw new Error('Is mobile browser mein Camera access available nahi hai.');
           }
           studioStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: { ideal: 'user' } },
+            video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: { ideal: 'user' } },
             audio: { echoCancellation: true, noiseSuppression: true }
           });
         }
@@ -1914,8 +2019,18 @@
             const saveRow = document.getElementById('studioSaveActions');
             if (saveRow) saveRow.style.display = 'block';
           };
-          mediaRecorder.start();
+          mediaRecorder.start(1000);
         }
+
+        studioSecCounter = 0;
+        const tEl = document.getElementById('studioTimer');
+        if (tEl) tEl.textContent = '00:00';
+        clearInterval(studioTimerId);
+        studioTimerId = setInterval(() => {
+          studioSecCounter++;
+          const el = document.getElementById('studioTimer');
+          if (el) el.textContent = formatStudioTime(studioSecCounter);
+        }, 1000);
 
         document.getElementById('studioRecBadge').style.display = 'inline-block';
         banner.textContent = 'LIVE & AUTO-RECORDING CHALU HAI!';
@@ -1932,11 +2047,20 @@
     }
 
     function stopFacultyStudio() {
+      clearInterval(studioTimerId);
       if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
       if (studioStream) {
         studioStream.getTracks().forEach(t => t.stop());
         studioStream = null;
       }
+      const prevVid = document.getElementById('studioLivePreview');
+      if (prevVid) prevVid.srcObject = null;
+    }
+
+    function playLastRecordedInPlayer() {
+      if (!lastRecordedBlobUrl) return;
+      const title = document.getElementById('studioTitle')?.value.trim() || 'Recorded Live Session';
+      playLectureInApp(title, lastRecordedBlobUrl, '');
     }
 
     function saveRecordedClassToLibrary() {
@@ -1972,7 +2096,7 @@
         return;
       }
       if (next.length < 6 || next !== conf) {
-        b.textContent = 'New Password kam se kam 6 characters ka ho aur dono fields match karein.';
+        b.textContent = 'Naya Password kam se kam 6 characters ka ho aur dono fields match karein.';
         b.className = 'banner err';
         return;
       }
@@ -1990,11 +2114,8 @@
       const info = EXAM_PATTERNS[ex] || EXAM_PATTERNS['RRB JE'];
       const box = document.getElementById('examPatternHint');
       if (box) {
-        box.innerHTML = `<strong>${ex} Level:</strong> ${info.level}<br/><strong>Pattern Focus:</strong> ${info.pattern}`;
+        box.innerHTML = `<strong>${ex} Level:</strong> ${info.level}<br/><strong>Pattern & PYQ Focus:</strong> ${info.pattern}`;
       }
-      const pBox = document.getElementById('aiPromptBox');
-      const qCount = Math.min(100, Math.max(5, parseInt(document.getElementById('autoGenCount').value, 10) || 15));
-      if (pBox) pBox.value = getAiPromptForExam(ex, qCount);
     }
 
     function renderAdminDashboard() {
@@ -2013,15 +2134,15 @@
           <h3 style="font-size:14.5px;color:var(--navy);margin-bottom:6px;">Change Admin Password</h3>
           <div id="admPassBanner" class="banner"></div>
           <input type="password" id="admCurrPass" class="inp" placeholder="Current Admin Password" />
-          <input type="password" id="admNewPass" class="inp" placeholder="New Admin Password (min 6 chars)" />
-          <input type="password" id="admConfPass" class="inp" placeholder="Confirm New Admin Password" />
-          <button type="button" class="btn btn-full btn-gold" onclick="changeAdminPassword()">Update Admin Password</button>
+          <input type="password" id="admNewPass" class="inp" placeholder="Naya Admin Password (min 6 chars)" />
+          <input type="password" id="admConfPass" class="inp" placeholder="Naya Admin Password Confirm Karein" />
+          <button type="button" class="btn btn-full btn-gold" onclick="changeAdminPassword()">Admin Password Update Karein</button>
         </div>
 
-        <!-- EXAM-SPECIFIC TEST GENERATOR & AI PROMPT/JSON ENGINE -->
+        <!-- AUTOMATED EXAM-SPECIFIC JSON ENGINE -->
         <div class="panel" style="border:2px solid var(--purple);">
-          <h3 style="font-size:14.5px;color:var(--navy);margin-bottom:6px;">Exam-Specific Test Generator (Pattern & Difficulty Matched)</h3>
-          <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">RRB JE ke liye RRB JE level, GATE ke liye GATE analytical level — har exam ka alag pattern aur difficulty set hota hai.</p>
+          <h3 style="font-size:14.5px;color:var(--navy);margin-bottom:6px;">Automated Exam-Specific JSON Test Engine</h3>
+          <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Har exam (RRB JE, GATE, SSC JE, ESE, AE, JE, PSU) ke pattern aur PYQ level ke hisaab se automated JSON generate, copy, download ya import karein.</p>
           <div id="autoGenBanner" class="banner"></div>
 
           <select id="autoGenExam" class="inp" onchange="refreshExamPatternHint()">
@@ -2030,51 +2151,55 @@
 
           <div class="pattern-box" id="examPatternHint">
             <strong>${defaultExam} Level:</strong> ${defaultInfo.level}<br/>
-            <strong>Pattern Focus:</strong> ${defaultInfo.pattern}
+            <strong>Pattern & PYQ Focus:</strong> ${defaultInfo.pattern}
           </div>
 
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
             <input type="number" id="autoGenMockNo" class="inp" value="${db.tests.length + 1}" placeholder="Mock #" />
-            <input type="number" id="autoGenCount" class="inp" value="15" placeholder="Questions" onchange="refreshExamPatternHint()" />
+            <input type="number" id="autoGenCount" class="inp" value="15" placeholder="Questions" />
             <input type="number" id="autoGenDur" class="inp" value="45" placeholder="Minutes" />
           </div>
           <input type="text" id="autoGenTitle" class="inp" placeholder="Optional Custom Test Title" />
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <button type="button" class="btn btn-purple" style="padding:10px;font-size:12px;" onclick="adminGenerateAutoTest()">Generate Exam Test</button>
-            <button type="button" class="btn btn-gold" style="padding:10px;font-size:12px;" onclick="copyExamAiPrompt()">Copy AI Prompt</button>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+            <button type="button" class="btn btn-purple" style="padding:9px;font-size:11.5px;" onclick="adminGenerateAutoTest()">+ Create Test</button>
+            <button type="button" class="btn btn-gold" style="padding:9px;font-size:11.5px;" onclick="generateAutomatedJsonPayload()">⚡ Gen JSON</button>
+            <button type="button" class="btn btn-outline" style="padding:9px;font-size:11.5px;" onclick="copyAutomatedJsonPayload()">📋 Copy JSON</button>
+          </div>
+          <div style="margin-top:6px;">
+            <button type="button" class="btn btn-full btn-outline" style="padding:8px;font-size:12px;" onclick="downloadAutomatedJsonPayload()">⬇ Download .json File</button>
           </div>
 
-          <textarea id="aiPromptBox" rows="3" class="inp" style="margin-top:9px;font-size:11.5px;" readonly>${getAiPromptForExam(defaultExam, 15)}</textarea>
-
           <hr style="margin:12px 0;border:none;border-top:1px solid var(--border);" />
-          <strong style="font-size:12.5px;color:var(--navy);display:block;margin-bottom:6px;">Import AI JSON Questions into Existing Test (Auto-Deduplicated):</strong>
+          <strong style="font-size:12.5px;color:var(--navy);display:block;margin-bottom:6px;">Import JSON Questions into Existing Test (Auto-Deduplicated):</strong>
           <select id="aiJsonTargetTest" class="inp">
             ${db.tests.map(t => `<option value="${t.id}">${t.exam} — ${t.title} (${t.questions.length} Qs)</option>`).join('')}
           </select>
-          <textarea id="aiJsonInput" rows="3" class="inp" placeholder='[{"sec":"GATE Analytical • Machines","q":"...","opts":["A","B","C","D"],"ans":0,"exp":"..."}]'></textarea>
-          <button type="button" class="btn btn-full btn-blue" onclick="adminImportAiJson()">Import AI JSON (Skip Duplicates)</button>
+          <textarea id="aiJsonInput" rows="4" class="inp" placeholder='[{"sec":"RRB JE Technical (EE)","q":"...","opts":["A","B","C","D"],"ans":0,"exp":"..."}]'></textarea>
+          <button type="button" class="btn btn-full btn-blue" onclick="adminImportAiJson()">Import JSON (Skip Duplicates)</button>
         </div>
 
-        <!-- FACULTY LIVE + AUTO-RECORD STUDIO -->
+        <!-- FACULTY WEBCAM LIVE + AUTO-RECORD STUDIO -->
         <div class="panel" style="border:2px solid var(--blue);">
-          <h3 style="font-size:14.5px;color:var(--navy);margin-bottom:6px;">Faculty Live + Auto-Record Studio</h3>
+          <h3 style="font-size:14.5px;color:var(--navy);margin-bottom:6px;">Automated Webcam Live + Recording Studio</h3>
           <div id="studioBanner" class="banner"></div>
           <div class="studio-preview">
             <span class="rec-badge" id="studioRecBadge">● LIVE & REC</span>
+            <span class="rec-timer-tag" id="studioTimer">00:00</span>
             <video id="studioLivePreview" autoplay muted playsinline></video>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px;">
-            <button type="button" class="btn btn-blue" style="padding:9px;font-size:12px;" onclick="startFacultyCapture('camera')">📷 Camera Live</button>
+            <button type="button" class="btn btn-blue" style="padding:9px;font-size:12px;" onclick="startFacultyCapture('camera')">📷 Webcam + Rec</button>
             <button type="button" class="btn btn-purple" style="padding:9px;font-size:12px;" onclick="startFacultyCapture('screen')">🖥 Screen + Mic</button>
-            <button type="button" class="btn btn-red" style="padding:9px;font-size:12px;" onclick="stopFacultyStudio()">⏹ Stop & Save</button>
+            <button type="button" class="btn btn-red" style="padding:9px;font-size:12px;" onclick="stopFacultyStudio()">⏹ Stop Rec</button>
           </div>
           <div id="studioSaveActions" style="display:none;background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px;">
             <select id="studioExam" class="inp">${EXAMS.map(e => `<option value="${e}">${e}</option>`).join('')}</select>
             <input type="text" id="studioSub" class="inp" placeholder="Subject" />
             <input type="text" id="studioTitle" class="inp" placeholder="Lecture Title" />
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-              <button type="button" class="btn btn-green" style="padding:9px;font-size:12px;" onclick="saveRecordedClassToLibrary()">📤 Publish to App</button>
-              <button type="button" class="btn btn-outline" style="padding:9px;font-size:12px;" onclick="downloadRecordedWebm()">⬇ Download Video</button>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+              <button type="button" class="btn btn-green" style="padding:8px;font-size:11.5px;" onclick="saveRecordedClassToLibrary()">📤 Save Library</button>
+              <button type="button" class="btn btn-blue" style="padding:8px;font-size:11.5px;" onclick="playLastRecordedInPlayer()">▶ Play Now</button>
+              <button type="button" class="btn btn-outline" style="padding:8px;font-size:11.5px;" onclick="downloadRecordedWebm()">⬇ Download</button>
             </div>
           </div>
         </div>
@@ -2099,7 +2224,7 @@
           <input type="text" id="admCTitle" class="inp" placeholder="Course Title" />
           <input type="number" id="admCPrice" class="inp" placeholder="Fee ₹" />
           <input type="url" id="admCDemo" class="inp" placeholder="Free Demo Video URL" />
-          <button type="button" class="btn btn-full btn-green" onclick="adminAddCourse()">+ Add New Course</button>
+          <button type="button" class="btn btn-full btn-green" onclick="adminAddCourse()">+ Naya Course Jodein</button>
           ${db.courses.map((c, idx) => `
             <div class="list-row">
               <div style="min-width:0;flex:1;"><strong>${c.title}</strong><div style="font-size:11px;color:var(--muted);">${c.exam} • ₹${c.price}</div></div>
@@ -2121,7 +2246,7 @@
           <input type="text" id="admMSub" class="inp" placeholder="Subject / Topic" />
           <input type="text" id="admMTitle" class="inp" placeholder="Lecture or PDF Title" />
           <input type="url" id="admMUrl" class="inp" placeholder="YouTube / MP4 / Google Drive / PDF URL" />
-          <button type="button" class="btn btn-full btn-navy" onclick="adminUploadMedia()">+ Upload Lecture / PDF</button>
+          <button type="button" class="btn btn-full btn-navy" onclick="adminUploadMedia()">+ Lecture / PDF Upload Karein</button>
 
           ${db.videos.map((v, idx) => `
             <div class="list-row">
