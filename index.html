@@ -22,7 +22,7 @@
       --purple: #7c3aed;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 76px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 78px; }
     a { text-decoration: none; }
 
     /* AUTH GATE */
@@ -84,7 +84,7 @@
     .banner.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
     .banner.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
 
-    /* APP HEADER & SHELL */
+    /* HEADER & SHELL */
     #appShell { display: none; }
     header.topbar {
       background: linear-gradient(135deg, var(--navy), var(--blue)); color: #fff;
@@ -203,7 +203,7 @@
     .video-box iframe, .video-box video { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
     .wm-tag {
       position: absolute; top: 10px; right: 10px; z-index: 12;
-      background: rgba(15,23,42,0.58); color: rgba(255,255,255,0.75);
+      background: rgba(15,23,42,0.62); color: rgba(255,255,255,0.8);
       font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
       pointer-events: none; user-select: none;
     }
@@ -227,6 +227,17 @@
     .chat-form { display: flex; gap: 6px; padding: 8px; border-top: 1px solid var(--border); }
     .chat-form input {
       flex: 1; padding: 9px 11px; border: 1.5px solid var(--border); border-radius: 9px; font-size: 13px;
+    }
+
+    /* FACULTY LIVE STUDIO */
+    .studio-preview {
+      width: 100%; aspect-ratio: 16/9; background: #020617; border-radius: 11px;
+      overflow: hidden; position: relative; margin-bottom: 10px; border: 1px solid #334155;
+    }
+    .studio-preview video { width: 100%; height: 100%; object-fit: cover; }
+    .rec-badge {
+      position: absolute; top: 10px; left: 10px; background: #dc2626; color: #fff;
+      padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; display: none;
     }
 
     /* OVERLAYS (CBT EXAM + FOLDER) */
@@ -294,7 +305,7 @@
     }
     .modal-bg.open { display: flex; }
     .modal-card {
-      background: #fff; border-radius: 16px; width: 100%; max-width: 410px;
+      background: #fff; border-radius: 16px; width: 100%; max-width: 420px;
       padding: 18px; max-height: 92vh; overflow-y: auto;
     }
     .panel {
@@ -304,8 +315,9 @@
     .list-row {
       border: 1px solid var(--border); border-radius: 9px; padding: 9px 10px;
       margin-top: 8px; background: #f8fafc; display: flex; justify-content: space-between;
-      align-items: center; gap: 8px;
+      align-items: center; gap: 8px; flex-wrap: wrap;
     }
+    .row-actions { display: flex; gap: 5px; flex-shrink: 0; }
 
     /* BOTTOM NAVIGATION */
     nav.bnav {
@@ -418,11 +430,11 @@
               <small id="homeYtTxt" style="font-size:10.5px;color:var(--muted);">@electricalshineinstitute</small>
             </div>
           </a>
-          <a class="soc-box" id="homeTgLink" href="https://t.me/electricalshineinstitute" target="_blank" rel="noopener noreferrer">
+          <a class="soc-box" id="homeTgLink" href="https://t.me/electricalshineinstitue" target="_blank" rel="noopener noreferrer">
             <div class="soc-ico" style="background:#0284c7;">✈</div>
             <div style="min-width:0;">
-              <strong style="font-size:13px;color:var(--navy);display:block;">Telegram Group</strong>
-              <small id="homeTgTxt" style="font-size:10.5px;color:var(--muted);">@electricalshineinstitute</small>
+              <strong style="font-size:13px;color:var(--navy);display:block;">Telegram Channel</strong>
+              <small id="homeTgTxt" style="font-size:10.5px;color:var(--muted);">@electricalshineinstitue</small>
             </div>
           </a>
         </div>
@@ -454,7 +466,7 @@
           </div>
           <div class="mode-tabs">
             <button type="button" class="mode-btn active" id="btnModeYt" onclick="setLiveSource('yt')">▶ Live Class Stream</button>
-            <button type="button" class="mode-btn" id="btnModeApp" onclick="setLiveSource('app')">🎬 Selected Lecture / Room</button>
+            <button type="button" class="mode-btn" id="btnModeApp" onclick="setLiveSource('app')">🎬 Recorded / Studio Stream</button>
           </div>
           <div class="video-box" id="inAppPlayerContainer">
             <div class="wm-tag" id="playerWatermark">ESI • Student</div>
@@ -462,9 +474,10 @@
             <video id="nativeVideoPlayer" controls playsinline style="display:none;background:#000;"></video>
           </div>
           <div style="padding:9px 12px;background:#0b1f3a;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span style="font-size:11px;color:#cbd5e1;" id="liveSourceLabel">In-App Player Active (No external redirect)</span>
-            <div style="display:flex;gap:6px;">
+            <span style="font-size:11px;color:#cbd5e1;" id="liveSourceLabel">In-App Player Active</span>
+            <div style="display:flex;gap:5px;">
               <button type="button" class="btn btn-sm btn-outline" style="background:rgba(255,255,255,0.14);color:#fff;" onclick="setPlaybackRate(1)">1x</button>
+              <button type="button" class="btn btn-sm btn-outline" style="background:rgba(255,255,255,0.14);color:#fff;" onclick="setPlaybackRate(1.25)">1.25x</button>
               <button type="button" class="btn btn-sm btn-outline" style="background:rgba(255,255,255,0.14);color:#fff;" onclick="setPlaybackRate(1.5)">1.5x</button>
               <button type="button" class="btn btn-sm btn-outline" style="background:rgba(255,255,255,0.14);color:#fff;" onclick="setPlaybackRate(2)">2x</button>
               <button type="button" class="btn btn-sm btn-gold" onclick="requestPlayerFullscreen()">⛶ Fullscreen</button>
@@ -541,7 +554,7 @@
         <div class="cards-grid" id="testHistoryGrid"></div>
       </div>
 
-      <!-- HIDDEN ADMIN DASHBOARD (ONLY RENDERED FOR ADMIN EMAILS) -->
+      <!-- HIDDEN ADMIN CMS & FACULTY LIVE RECORDING STUDIO -->
       <div id="view-admin" class="view"></div>
     </div>
 
@@ -589,19 +602,19 @@
           <button type="button" class="op" onclick="calcFn('sqrt')">√</button>
           <button type="button" class="op" onclick="calcFn('log')">log</button>
           <button type="button" class="op" onclick="calcOp('/')">÷</button>
-          <button type="button" onclick="calcNum('7')">7</button>
-          <button type="button" onclick="calcNum('8')">8</button>
-          <button type="button" onclick="calcNum('9')">9</button>
+          <button type="button" class="calcNum" onclick="calcNum('7')">7</button>
+          <button type="button" class="calcNum" onclick="calcNum('8')">8</button>
+          <button type="button" class="calcNum" onclick="calcNum('9')">9</button>
           <button type="button" class="op" onclick="calcOp('*')">×</button>
-          <button type="button" onclick="calcNum('4')">4</button>
-          <button type="button" onclick="calcNum('5')">5</button>
-          <button type="button" onclick="calcNum('6')">6</button>
+          <button type="button" class="calcNum" onclick="calcNum('4')">4</button>
+          <button type="button" class="calcNum" onclick="calcNum('5')">5</button>
+          <button type="button" class="calcNum" onclick="calcNum('6')">6</button>
           <button type="button" class="op" onclick="calcOp('-')">−</button>
-          <button type="button" onclick="calcNum('1')">1</button>
-          <button type="button" onclick="calcNum('2')">2</button>
-          <button type="button" onclick="calcNum('3')">3</button>
+          <button type="button" class="calcNum" onclick="calcNum('1')">1</button>
+          <button type="button" class="calcNum" onclick="calcNum('2')">2</button>
+          <button type="button" class="calcNum" onclick="calcNum('3')">3</button>
           <button type="button" class="op" onclick="calcOp('+')">+</button>
-          <button type="button" onclick="calcNum('0')">0</button>
+          <button type="button" class="calcNum" onclick="calcNum('0')">0</button>
           <button type="button" class="calcNum" onclick="calcNum('.')">.</button>
           <button type="button" class="op" onclick="calcFn('pi')">π</button>
           <button type="button" class="eq" onclick="calcEval()">=</button>
@@ -628,6 +641,15 @@
       </div>
     </div>
 
+    <!-- ADMIN EDIT ITEM MODAL -->
+    <div class="modal-bg" id="adminEditModal">
+      <div class="modal-card">
+        <h3 id="editModalTitle" style="font-size:16px;color:var(--navy);margin-bottom:10px;">Edit Item</h3>
+        <div id="editModalBody"></div>
+        <button type="button" onclick="closeModal('adminEditModal')" style="width:100%;margin-top:9px;background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;">Cancel</button>
+      </div>
+    </div>
+
     <!-- BOTTOM NAVIGATION BAR -->
     <nav class="bnav">
       <button type="button" id="nav-home" class="active" onclick="switchTab('home')"><span class="ico">🏠</span><span>Home</span></button>
@@ -641,7 +663,7 @@
 
   <script>
     // =========================================================================
-    // 1. CLOUD-READY DATA LAYER (READY FOR FIREBASE / SUPABASE SWAP)
+    // 1. CLOUD-READY DATA LAYER
     // =========================================================================
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister()));
@@ -649,7 +671,7 @@
 
     const ADMIN_EMAILS = ['khinchisurendra22@gmail.com', 'electricalshineinstitute@gmail.com'];
     const EXAMS = ['GATE', 'ESE', 'AE', 'JE', 'PSU', 'RRB JE', 'SSC JE'];
-    const DB_PREFIX = 'esi_full_v4_';
+    const DB_PREFIX = 'esi_master_v5_';
 
     const Store = {
       get(key, fallback) {
@@ -675,7 +697,7 @@
       config: Store.get('config', {
         notice: 'RRB JE CBT-2 Special 150-Question Full Mock Test Live! (-1/3 Negative Marking & Scientific Calculator)',
         yt: 'https://www.youtube.com/@electricalshineinstitute',
-        tg: 'https://t.me/electricalshineinstitute',
+        tg: 'https://t.me/electricalshineinstitue',
         liveTitle: 'Electrical Machines & Power Systems Live Class — Surendra Sir',
         ytLiveUrl: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
         appLiveUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'
@@ -732,6 +754,9 @@
       ])
     };
 
+    // Temporary in-memory Blob URLs for instant session recordings
+    const sessionVideoBlobs = {};
+
     function persist() {
       Object.keys(db).forEach(k => {
         if (k === 'session') {
@@ -746,14 +771,14 @@
     function fixUrl(u) {
       let s = String(u || '').trim();
       if (!s) return 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
+      if (/^blob:/i.test(s)) return s;
       if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
       return s;
     }
 
-    // SMART IN-APP VIDEO PARSER (SUPPORTS YOUTUBE, GOOGLE DRIVE & DIRECT MP4/M3U8)
     function parseInAppVideo(rawUrl) {
       const u = fixUrl(rawUrl);
-      if (/\.(mp4|webm|ogg|m3u8)(\?.*)?$/i.test(u)) {
+      if (/^blob:/i.test(u) || /\.(mp4|webm|ogg|m3u8)(\?.*)?$/i.test(u)) {
         return { kind: 'native', src: u };
       }
       const ytMatch = u.match(/(?:youtube\.com\/(?:watch\?v=|live\/|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
@@ -788,6 +813,11 @@
 
     window.addEventListener('popstate', () => {
       if (!db.session) return;
+      if (document.getElementById('adminEditModal').classList.contains('open')) {
+        closeModal('adminEditModal');
+        pushHistory('edit');
+        return;
+      }
       if (document.getElementById('enrollModal').classList.contains('open')) {
         closeModal('enrollModal');
         pushHistory('modal');
@@ -820,6 +850,7 @@
 
     function goHome() {
       closeModal('enrollModal');
+      closeModal('adminEditModal');
       closeOverlay('folderOverlay');
       if (document.getElementById('cbtOverlay').classList.contains('open')) {
         clearInterval(cbtState.timer);
@@ -904,6 +935,7 @@
 
     function logoutUser() {
       stopInAppPlayers();
+      stopFacultyStudio();
       db.session = null;
       persist();
       document.getElementById('view-admin').innerHTML = '';
@@ -920,7 +952,7 @@
       const hdrBtns = document.getElementById('hdrRightBtns');
       if (isAdmin()) {
         hdrBtns.innerHTML = `
-          <button type="button" class="btn btn-sm btn-gold" onclick="switchTab('admin')">⚙️ Admin</button>
+          <button type="button" class="btn btn-sm btn-gold" onclick="switchTab('admin')">🎥 Studio & CMS</button>
           <button type="button" class="btn btn-sm btn-outline" style="background:rgba(255,255,255,0.15);color:#fff;" onclick="logoutUser()">Logout</button>
         `;
       } else {
@@ -986,10 +1018,11 @@
     let liveSource = 'yt';
     let customLecture = null;
 
-    function playLectureInApp(title, url) {
+    function playLectureInApp(title, url, vidId) {
       closeOverlay('folderOverlay');
       closeModal('enrollModal');
-      customLecture = { title, url };
+      const resolvedUrl = (vidId && sessionVideoBlobs[vidId]) ? sessionVideoBlobs[vidId] : url;
+      customLecture = { title, url: resolvedUrl };
       switchTab('live');
       setLiveSource('app');
     }
@@ -1014,7 +1047,7 @@
         vid.style.display = 'block';
         vid.src = parsed.src;
         vid.play().catch(() => {});
-        lbl.textContent = 'In-App Native HD Player (Speed Control Enabled)';
+        lbl.textContent = 'In-App Native HD Player (Speed Control Active)';
       } else {
         vid.pause();
         vid.style.display = 'none';
@@ -1027,9 +1060,7 @@
 
     function setPlaybackRate(rate) {
       const vid = document.getElementById('nativeVideoPlayer');
-      if (vid && vid.style.display !== 'none') {
-        vid.playbackRate = rate;
-      }
+      if (vid && vid.style.display !== 'none') vid.playbackRate = rate;
     }
 
     function requestPlayerFullscreen() {
@@ -1095,7 +1126,7 @@
             <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">Validity: ${c.validity || '12 Months'} • Live + Recorded + PDFs</div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <button type="button" class="btn btn-outline" style="padding:9px;font-size:12px;" onclick="playLectureInApp('Demo: ${safeTitle}', '${safeDemo}')">▶ Free Demo</button>
+            <button type="button" class="btn btn-outline" style="padding:9px;font-size:12px;" onclick="playLectureInApp('Demo: ${safeTitle}', '${safeDemo}', '')">▶ Free Demo</button>
             ${owned
               ? `<button type="button" class="btn btn-green" style="padding:9px;font-size:12px;" onclick="openExamFolder('${c.exam}')">✅ Open Batch</button>`
               : `<button type="button" class="btn btn-blue" style="padding:9px;font-size:12px;" onclick="openEnrollModal('${c.id}')">Enroll Now</button>`}
@@ -1118,7 +1149,7 @@
       selectedEnrollCourse = c;
       document.getElementById('enModalTitle').textContent = c.title;
       document.getElementById('enModalSub').textContent = `${c.exam} Batch • Fee: ₹${c.price} (${c.validity || '12 Months'})`;
-      document.getElementById('enDemoBtn').onclick = () => playLectureInApp('Demo: ' + c.title, c.demoUrl);
+      document.getElementById('enDemoBtn').onclick = () => playLectureInApp('Demo: ' + c.title, c.demoUrl, '');
       document.getElementById('enUtrInp').value = '';
       document.getElementById('enModalBanner').className = 'banner';
       document.getElementById('enrollModal').classList.add('open');
@@ -1168,7 +1199,7 @@
             <div style="font-size:14px;font-weight:800;">${v.title}</div>
             <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">Subject: ${v.subject}</div>
           </div>
-          <button type="button" class="btn btn-full btn-blue" style="padding:9px;font-size:12.5px;" onclick="playLectureInApp('${safeTitle}', '${safeUrl}')">▶ Play in App Player</button>
+          <button type="button" class="btn btn-full btn-blue" style="padding:9px;font-size:12.5px;" onclick="playLectureInApp('${safeTitle}', '${safeUrl}', '${v.id}')">▶ Play in App Player</button>
         </div>
       `;
     }
@@ -1343,24 +1374,15 @@
       `;
     }
 
-    function selectCbtOpt(oi) {
-      cbtState.answers[cbtState.idx] = oi;
-      renderCbtFrame();
-    }
-
+    function selectCbtOpt(oi) { cbtState.answers[cbtState.idx] = oi; renderCbtFrame(); }
     function markForReviewNext() {
       cbtState.marked[cbtState.idx] = true;
       if (cbtState.idx < cbtState.test.questions.length - 1) cbtState.idx++;
       renderCbtFrame();
     }
-
     function saveAndNextCbt() {
-      if (cbtState.idx < cbtState.test.questions.length - 1) {
-        cbtState.idx++;
-        renderCbtFrame();
-      } else {
-        finishCbtExam();
-      }
+      if (cbtState.idx < cbtState.test.questions.length - 1) { cbtState.idx++; renderCbtFrame(); }
+      else finishCbtExam();
     }
 
     function finishCbtExam() {
@@ -1492,59 +1514,204 @@
     }
 
     // =========================================================================
-    // 10. HIDDEN ADMIN DASHBOARD (COURSE, VIDEO, PDF, QUESTION BANK, STUDENTS, NOTICE)
+    // 10. FACULTY LIVE + AUTO-RECORD STUDIO & FULL EDIT/DELETE ADMIN CMS
     // =========================================================================
+    let studioStream = null;
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let lastRecordedBlobUrl = '';
+
+    async function startFacultyCapture(mode) {
+      stopFacultyStudio();
+      const banner = document.getElementById('studioBanner');
+      try {
+        if (mode === 'screen') {
+          const screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+          try {
+            const micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            studioStream = new MediaStream([...screenStream.getVideoTracks(), ...micStream.getAudioTracks()]);
+          } catch (e) {
+            studioStream = screenStream;
+          }
+        } else {
+          studioStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        }
+
+        const prevVid = document.getElementById('studioLivePreview');
+        prevVid.srcObject = studioStream;
+
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(studioStream);
+        mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(recordedChunks, { type: 'video/webm' });
+          lastRecordedBlobUrl = URL.createObjectURL(blob);
+          const recBadge = document.getElementById('studioRecBadge');
+          if (recBadge) recBadge.style.display = 'none';
+          const saveRow = document.getElementById('studioSaveActions');
+          if (saveRow) saveRow.style.display = 'block';
+        };
+        mediaRecorder.start();
+
+        document.getElementById('studioRecBadge').style.display = 'inline-block';
+        banner.textContent = 'LIVE & AUTO-RECORDING CHALU HAI! Padhana shuru karein.';
+        banner.className = 'banner ok';
+      } catch (err) {
+        banner.textContent = 'Camera/Screen permission nahi mili: ' + err.message;
+        banner.className = 'banner err';
+      }
+    }
+
+    function stopFacultyStudio() {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+      if (studioStream) {
+        studioStream.getTracks().forEach(t => t.stop());
+        studioStream = null;
+      }
+    }
+
+    function saveRecordedClassToLibrary() {
+      if (!lastRecordedBlobUrl) return;
+      const exam = document.getElementById('studioExam').value;
+      const subject = document.getElementById('studioSub').value.trim() || 'Live Class Recording';
+      const title = document.getElementById('studioTitle').value.trim() || ('Live Lecture - ' + new Date().toLocaleDateString());
+      const vidId = 'rec-' + Date.now();
+
+      sessionVideoBlobs[vidId] = lastRecordedBlobUrl;
+      db.videos.unshift({
+        id: vidId,
+        exam,
+        subject,
+        title,
+        duration: 'Recorded Live',
+        url: lastRecordedBlobUrl
+      });
+      persist();
+      renderAdminDashboard();
+      alert('Recorded class seedha Library aur ' + exam + ' folder mein publish ho gayi!');
+    }
+
+    function downloadRecordedWebm() {
+      if (!lastRecordedBlobUrl) return;
+      const a = document.createElement('a');
+      a.href = lastRecordedBlobUrl;
+      a.download = 'Electrical_Shine_Live_Class.webm';
+      a.click();
+    }
+
     function renderAdminDashboard() {
       if (!isAdmin()) return;
+      const selectedTestId = document.getElementById('admQTest') ? document.getElementById('admQTest').value : (db.tests[0] ? db.tests[0].id : '');
+      const activeTestObj = db.tests.find(t => t.id === selectedTestId) || db.tests[0];
+
       document.getElementById('view-admin').innerHTML = `
         <div class="sec-hdr">
           <button type="button" class="btn btn-sm btn-outline" onclick="goHome()">← Home</button>
-          <h2>⚙️ Admin Dashboard (Hidden CMS)</h2>
+          <h2>🎥 Faculty Studio & Full Admin CMS</h2>
         </div>
 
+        <!-- 1. FACULTY LIVE + AUTO-RECORD STUDIO -->
+        <div class="panel" style="border:2px solid var(--blue);">
+          <h3 style="font-size:14.5px;color:var(--navy);margin-bottom:6px;">1. Faculty Live + Auto-Record Studio</h3>
+          <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Camera ya Whiteboard/PDF Screen Share se live padhayein — class automatic record hogi aur aap ise seedha Library mein publish ya download kar sakte hain.</p>
+          <div id="studioBanner" class="banner"></div>
+
+          <div class="studio-preview">
+            <span class="rec-badge" id="studioRecBadge">● LIVE & REC</span>
+            <video id="studioLivePreview" autoplay muted playsinline></video>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px;">
+            <button type="button" class="btn btn-blue" style="padding:9px;font-size:12px;" onclick="startFacultyCapture('camera')">📷 Camera Live</button>
+            <button type="button" class="btn btn-purple" style="padding:9px;font-size:12px;" onclick="startFacultyCapture('screen')">🖥 Screen + Mic</button>
+            <button type="button" class="btn btn-red" style="padding:9px;font-size:12px;" onclick="stopFacultyStudio()">⏹ Stop & Save</button>
+          </div>
+
+          <div id="studioSaveActions" style="display:none;background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px;">
+            <strong style="font-size:12.5px;color:var(--green);display:block;margin-bottom:6px;">✅ Recording Taiyar Hai! Library mein Publish Karein:</strong>
+            <select id="studioExam" class="inp">${EXAMS.map(e => `<option value="${e}">${e}</option>`).join('')}</select>
+            <input type="text" id="studioSub" class="inp" placeholder="Subject (e.g. Electrical Machines)" />
+            <input type="text" id="studioTitle" class="inp" placeholder="Lecture Title" />
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button type="button" class="btn btn-green" style="padding:9px;font-size:12px;" onclick="saveRecordedClassToLibrary()">📤 Publish to App</button>
+              <button type="button" class="btn btn-outline" style="padding:9px;font-size:12px;" onclick="downloadRecordedWebm()">⬇ Download Video</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. ANNOUNCEMENTS, STREAM LINKS & SOCIAL -->
         <div class="panel">
-          <h3 style="font-size:14px;color:var(--navy);margin-bottom:8px;">1. Announcements, In-App Live Stream & Social Links</h3>
+          <h3 style="font-size:14px;color:var(--navy);margin-bottom:8px;">2. Announcements, Stream URLs & Social Links</h3>
           <div id="admBanner1" class="banner"></div>
           <input type="text" id="admNotice" class="inp" value="${db.config.notice}" placeholder="Top Announcement Banner" />
           <input type="text" id="admLiveTitle" class="inp" value="${db.config.liveTitle}" placeholder="Live Class Title" />
-          <input type="url" id="admYtLive" class="inp" value="${db.config.ytLiveUrl}" placeholder="YouTube Live Link (e.g. youtube.com/watch?v=... or youtube.com/live/...)" />
-          <input type="url" id="admAppLive" class="inp" value="${db.config.appLiveUrl}" placeholder="Direct MP4 / Google Drive / Stream URL" />
+          <input type="url" id="admYtLive" class="inp" value="${db.config.ytLiveUrl}" placeholder="YouTube Live / Unlisted Video Link" />
+          <input type="url" id="admAppLive" class="inp" value="${db.config.appLiveUrl}" placeholder="Direct MP4 / Google Drive Stream URL" />
           <input type="url" id="admYt" class="inp" value="${db.config.yt}" placeholder="YouTube Channel URL" />
           <input type="url" id="admTg" class="inp" value="${db.config.tg}" placeholder="Telegram Channel URL" />
-          <button type="button" class="btn btn-full btn-blue" onclick="adminSaveSettings()">Save Announcements & Live Links</button>
+          <button type="button" class="btn btn-full btn-blue" onclick="adminSaveSettings()">Save Settings & Links</button>
         </div>
 
+        <!-- 3. COURSE MANAGEMENT (ADD / EDIT / DELETE) -->
         <div class="panel">
-          <h3 style="font-size:14px;color:var(--navy);margin-bottom:8px;">2. Course Management (Add / Delete)</h3>
-          <div id="admBanner2" class="banner"></div>
+          <h3 style="font-size:14px;color:var(--navy);margin-bottom:8px;">3. Course Management (Add / Edit / Delete)</h3>
           <select id="admCExam" class="inp">${EXAMS.map(e => `<option value="${e}">${e}</option>`).join('')}</select>
           <input type="text" id="admCTitle" class="inp" placeholder="Course Title" />
           <input type="number" id="admCPrice" class="inp" placeholder="Fee ₹" />
-          <input type="url" id="admCDemo" class="inp" placeholder="Free Demo Video URL (YouTube / MP4 / Drive)" />
+          <input type="url" id="admCDemo" class="inp" placeholder="Free Demo Video URL" />
           <button type="button" class="btn btn-full btn-green" onclick="adminAddCourse()">+ Add New Course</button>
           ${db.courses.map((c, idx) => `
             <div class="list-row">
-              <div><strong>${c.title}</strong><div style="font-size:11px;color:var(--muted);">${c.exam} • ₹${c.price}</div></div>
-              <button type="button" class="btn btn-sm btn-red" onclick="db.courses.splice(${idx},1);persist();renderAdminDashboard();">Delete</button>
+              <div style="min-width:0;flex:1;"><strong>${c.title}</strong><div style="font-size:11px;color:var(--muted);">${c.exam} • ₹${c.price}</div></div>
+              <div class="row-actions">
+                <button type="button" class="btn btn-sm btn-outline" onclick="openEditCourse(${idx})">Edit</button>
+                <button type="button" class="btn btn-sm btn-red" onclick="db.courses.splice(${idx},1);persist();renderAdminDashboard();">Delete</button>
+              </div>
             </div>`).join('')}
         </div>
 
+        <!-- 4. RECORDED VIDEOS & PDF LIBRARY (ADD / EDIT / DELETE) -->
         <div class="panel">
-          <h3 style="font-size:14px;color:var(--navy);margin-bottom:8px;">3. Recorded Video & PDF Upload Management</h3>
+          <h3 style="font-size:14px;color:var(--navy);margin-bottom:8px;">4. Recorded Lectures & PDFs (Add / Edit / Delete)</h3>
           <select id="admMediaType" class="inp">
-            <option value="video">Recorded Video Lecture (Plays In-App)</option>
+            <option value="video">Recorded Video Lecture</option>
             <option value="pdf">Study Material PDF</option>
           </select>
           <select id="admMExam" class="inp">${EXAMS.map(e => `<option value="${e}">${e}</option>`).join('')}</select>
-          <input type="text" id="admMSub" class="inp" placeholder="Subject / Topic (e.g. Power Systems)" />
+          <input type="text" id="admMSub" class="inp" placeholder="Subject / Topic" />
           <input type="text" id="admMTitle" class="inp" placeholder="Lecture or PDF Title" />
           <input type="url" id="admMUrl" class="inp" placeholder="YouTube / MP4 / Google Drive / PDF URL" />
-          <button type="button" class="btn btn-full btn-navy" onclick="adminUploadMedia()">Upload Lecture / PDF</button>
+          <button type="button" class="btn btn-full btn-navy" onclick="adminUploadMedia()">+ Upload Lecture / PDF</button>
+
+          <div style="font-size:12px;font-weight:800;color:var(--navy);margin-top:12px;">Uploaded Videos (${db.videos.length}):</div>
+          ${db.videos.map((v, idx) => `
+            <div class="list-row">
+              <div style="min-width:0;flex:1;"><strong>${v.title}</strong><div style="font-size:11px;color:var(--muted);">${v.exam} • ${v.subject}</div></div>
+              <div class="row-actions">
+                <button type="button" class="btn btn-sm btn-outline" onclick="openEditVideo(${idx})">Edit</button>
+                <button type="button" class="btn btn-sm btn-red" onclick="db.videos.splice(${idx},1);persist();renderAdminDashboard();">Delete</button>
+              </div>
+            </div>`).join('')}
+
+          <div style="font-size:12px;font-weight:800;color:var(--navy);margin-top:12px;">Uploaded PDFs (${db.pdfs.length}):</div>
+          ${db.pdfs.map((p, idx) => `
+            <div class="list-row">
+              <div style="min-width:0;flex:1;"><strong>${p.title}</strong><div style="font-size:11px;color:var(--muted);">${p.exam} • ${p.subject}</div></div>
+              <div class="row-actions">
+                <button type="button" class="btn btn-sm btn-outline" onclick="openEditPdf(${idx})">Edit</button>
+                <button type="button" class="btn btn-sm btn-red" onclick="db.pdfs.splice(${idx},1);persist();renderAdminDashboard();">Delete</button>
+              </div>
+            </div>`).join('')}
         </div>
 
+        <!-- 5. TEST SERIES QUESTION BANK (ADD / DELETE) -->
         <div class="panel">
-          <h3 style="font-size:14px;color:var(--navy);margin-bottom:8px;">4. Question Bank Management (Add MCQ to Test Series)</h3>
-          <select id="admQTest" class="inp">${db.tests.map(t => `<option value="${t.id}">${t.exam} — ${t.title}</option>`).join('')}</select>
+          <h3 style="font-size:14px;color:var(--navy);margin-bottom:8px;">5. Question Bank Management (Add / Delete MCQs)</h3>
+          <select id="admQTest" class="inp" onchange="renderAdminDashboard()">
+            ${db.tests.map(t => `<option value="${t.id}" ${activeTestObj && t.id === activeTestObj.id ? 'selected' : ''}>${t.exam} — ${t.title} (${t.questions.length} Qs)</option>`).join('')}
+          </select>
           <input type="text" id="admQSec" class="inp" placeholder="Subject Section (e.g. Electrical Machines)" />
           <input type="text" id="admQText" class="inp" placeholder="Question Text" />
           <input type="text" id="admOpt0" class="inp" placeholder="Option A" />
@@ -1558,17 +1725,104 @@
             <option value="3">Correct Answer: Option D</option>
           </select>
           <input type="text" id="admQExp" class="inp" placeholder="Solution / Explanation" />
-          <button type="button" class="btn btn-full btn-blue" onclick="adminAddQuestion()">+ Add Question to Bank</button>
+          <button type="button" class="btn btn-full btn-blue" onclick="adminAddQuestion()">+ Add Question to Test</button>
+
+          ${activeTestObj ? activeTestObj.questions.map((qItem, qIdx) => `
+            <div class="list-row">
+              <div style="min-width:0;flex:1;"><strong>Q${qIdx + 1}. ${qItem.q}</strong><div style="font-size:11px;color:var(--green);">Ans: ${qItem.opts[qItem.ans]}</div></div>
+              <button type="button" class="btn btn-sm btn-red" onclick="deleteTestQuestion('${activeTestObj.id}', ${qIdx})">Delete</button>
+            </div>`).join('') : ''}
         </div>
 
+        <!-- 6. REGISTERED STUDENTS MANAGEMENT (DELETE) -->
         <div class="panel">
-          <h3 style="font-size:14px;color:var(--navy);margin-bottom:6px;">5. Registered Students (${db.users.length}) & Orders (${db.orders.length})</h3>
-          ${db.users.map(u => `
+          <h3 style="font-size:14px;color:var(--navy);margin-bottom:6px;">6. Registered Students (${db.users.length}) & Orders (${db.orders.length})</h3>
+          ${db.users.map((u, idx) => `
             <div class="list-row">
-              <div><strong>${u.name}</strong><div style="font-size:11px;color:var(--muted);">${u.email} • ${u.mobile} • Target: ${u.exam}</div></div>
+              <div style="min-width:0;flex:1;"><strong>${u.name}</strong><div style="font-size:11px;color:var(--muted);">${u.email} • ${u.mobile} • ${u.exam}</div></div>
+              ${!ADMIN_EMAILS.includes(u.email) ? `<button type="button" class="btn btn-sm btn-red" onclick="db.users.splice(${idx},1);persist();renderAdminDashboard();">Remove</button>` : '<span class="badge badge-gold">ADMIN</span>'}
             </div>`).join('')}
         </div>
       `;
+    }
+
+    // ADMIN EDIT MODALS
+    function openEditCourse(idx) {
+      const c = db.courses[idx];
+      document.getElementById('editModalTitle').textContent = 'Edit Course';
+      document.getElementById('editModalBody').innerHTML = `
+        <select id="edCExam" class="inp">${EXAMS.map(e => `<option value="${e}" ${c.exam === e ? 'selected' : ''}>${e}</option>`).join('')}</select>
+        <input type="text" id="edCTitle" class="inp" value="${c.title}" />
+        <input type="number" id="edCPrice" class="inp" value="${c.price}" />
+        <input type="url" id="edCDemo" class="inp" value="${c.demoUrl}" />
+        <button type="button" class="btn btn-full btn-green" onclick="saveEditCourse(${idx})">Save Changes</button>
+      `;
+      document.getElementById('adminEditModal').classList.add('open');
+    }
+
+    function saveEditCourse(idx) {
+      db.courses[idx].exam = document.getElementById('edCExam').value;
+      db.courses[idx].title = document.getElementById('edCTitle').value.trim();
+      db.courses[idx].price = parseInt(document.getElementById('edCPrice').value, 10) || 199;
+      db.courses[idx].demoUrl = fixUrl(document.getElementById('edCDemo').value);
+      persist();
+      closeModal('adminEditModal');
+      renderAdminDashboard();
+    }
+
+    function openEditVideo(idx) {
+      const v = db.videos[idx];
+      document.getElementById('editModalTitle').textContent = 'Edit Video Lecture';
+      document.getElementById('editModalBody').innerHTML = `
+        <select id="edVExam" class="inp">${EXAMS.map(e => `<option value="${e}" ${v.exam === e ? 'selected' : ''}>${e}</option>`).join('')}</select>
+        <input type="text" id="edVSub" class="inp" value="${v.subject}" />
+        <input type="text" id="edVTitle" class="inp" value="${v.title}" />
+        <input type="url" id="edVUrl" class="inp" value="${v.url}" />
+        <button type="button" class="btn btn-full btn-green" onclick="saveEditVideo(${idx})">Save Changes</button>
+      `;
+      document.getElementById('adminEditModal').classList.add('open');
+    }
+
+    function saveEditVideo(idx) {
+      db.videos[idx].exam = document.getElementById('edVExam').value;
+      db.videos[idx].subject = document.getElementById('edVSub').value.trim();
+      db.videos[idx].title = document.getElementById('edVTitle').value.trim();
+      db.videos[idx].url = fixUrl(document.getElementById('edVUrl').value);
+      persist();
+      closeModal('adminEditModal');
+      renderAdminDashboard();
+    }
+
+    function openEditPdf(idx) {
+      const p = db.pdfs[idx];
+      document.getElementById('editModalTitle').textContent = 'Edit PDF Note';
+      document.getElementById('editModalBody').innerHTML = `
+        <select id="edPExam" class="inp">${EXAMS.map(e => `<option value="${e}" ${p.exam === e ? 'selected' : ''}>${e}</option>`).join('')}</select>
+        <input type="text" id="edPSub" class="inp" value="${p.subject}" />
+        <input type="text" id="edPTitle" class="inp" value="${p.title}" />
+        <input type="url" id="edPUrl" class="inp" value="${p.url}" />
+        <button type="button" class="btn btn-full btn-green" onclick="saveEditPdf(${idx})">Save Changes</button>
+      `;
+      document.getElementById('adminEditModal').classList.add('open');
+    }
+
+    function saveEditPdf(idx) {
+      db.pdfs[idx].exam = document.getElementById('edPExam').value;
+      db.pdfs[idx].subject = document.getElementById('edPSub').value.trim();
+      db.pdfs[idx].title = document.getElementById('edPTitle').value.trim();
+      db.pdfs[idx].url = fixUrl(document.getElementById('edPUrl').value);
+      persist();
+      closeModal('adminEditModal');
+      renderAdminDashboard();
+    }
+
+    function deleteTestQuestion(tid, qIdx) {
+      const t = db.tests.find(x => x.id === tid);
+      if (t) {
+        t.questions.splice(qIdx, 1);
+        persist();
+        renderAdminDashboard();
+      }
     }
 
     function adminSaveSettings() {
